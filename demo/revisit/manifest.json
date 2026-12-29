@@ -1,0 +1,236 @@
+{
+  "schema": "sightline.synthetic-revisit.v1",
+  "synthetic": true,
+  "size": [
+    720,
+    540
+  ],
+  "axis": "origin at top left, x right, y down",
+  "cameras": {
+    "front": {
+      "eye_m": [
+        0.21,
+        1.12,
+        1.51
+      ],
+      "aim_m": [
+        0.39,
+        -0.03,
+        1.408
+      ],
+      "lens_mm": 60
+    },
+    "side": {
+      "eye_m": [
+        -0.22,
+        1.1,
+        1.66
+      ],
+      "aim_m": [
+        0.39,
+        -0.03,
+        1.408
+      ],
+      "lens_mm": 65
+    }
+  },
+  "sensor_width_mm": 36,
+  "views": {
+    "front-b": {
+      "file": "front-b.webp",
+      "sha256": "f01147624232c292ee4556e168cb95e86a85c319980f17a544d71b136407f52a",
+      "bytes": 44546,
+      "camera": "front",
+      "target_px": {
+        "A": [
+          352,
+          168
+        ],
+        "B": [
+          353,
+          360
+        ]
+      },
+      "marker_px": {
+        "A": [
+          519,
+          265
+        ],
+        "B": [
+          516,
+          474
+        ]
+      },
+      "expected": {
+        "A": "empty",
+        "B": "berry"
+      }
+    },
+    "front-a": {
+      "file": "front-a.webp",
+      "sha256": "a05c9fd90c8f17620abaa1b8a8693125a834739da607c9f11cba7d5ca50ce30b",
+      "bytes": 43224,
+      "camera": "front",
+      "target_px": {
+        "A": [
+          352,
+          168
+        ],
+        "B": [
+          353,
+          360
+        ]
+      },
+      "marker_px": {
+        "A": [
+          519,
+          265
+        ],
+        "B": [
+          516,
+          474
+        ]
+      },
+      "expected": {
+        "A": "berry",
+        "B": "empty"
+      }
+    },
+    "side-a": {
+      "file": "side-a.webp",
+      "sha256": "a9ff99ce2cdb1f611236d73c85875bcc539faa931f58e37d274da87ea9d3af1d",
+      "bytes": 54622,
+      "camera": "side",
+      "target_px": {
+        "A": [
+          359,
+          170
+        ],
+        "B": [
+          359,
+          353
+        ]
+      },
+      "marker_px": {
+        "A": [
+          472,
+          286
+        ],
+        "B": [
+          468,
+          486
+        ]
+      },
+      "expected": {
+        "A": "berry",
+        "B": "empty"
+      }
+    },
+    "side-b": {
+      "file": "side-b.webp",
+      "sha256": "a52f68edad7109f5f4a914356e7065d24d98cbcff98f0e9b046cdb18d9dd102d",
+      "bytes": 54640,
+      "camera": "side",
+      "target_px": {
+        "A": [
+          359,
+          170
+        ],
+        "B": [
+          359,
+          353
+        ]
+      },
+      "marker_px": {
+        "A": [
+          472,
+          286
+        ],
+        "B": [
+          468,
+          486
+        ]
+      },
+      "expected": {
+        "A": "empty",
+        "B": "berry"
+      }
+    },
+    "blocked": {
+      "file": "blocked.webp",
+      "sha256": "e3a7993e989c3d94551d9658873fc254d1d673dcfced00c7f1b1aba5cc1046c2",
+      "bytes": 47312,
+      "camera": "front",
+      "target_px": {
+        "A": [
+          352,
+          168
+        ],
+        "B": [
+          353,
+          360
+        ]
+      },
+      "marker_px": {
+        "A": [
+          519,
+          265
+        ],
+        "B": [
+          516,
+          474
+        ]
+      },
+      "expected": {
+        "A": "unknown",
+        "B": "unknown"
+      }
+    }
+  },
+  "render": {
+    "blender": "5.2.1 LTS",
+    "engine": "Cycles CPU",
+    "threads": 2,
+    "samples": 16,
+    "seed": 417,
+    "webp_quality": 82
+  },
+  "asset_sha256": {
+    "BarlowCondensed-Bold.ttf": "e476562ec9c1e16cf16475895b511f08c804f438cc9a9f80a44ea50a0eeb5b65",
+    "carton0.png": "8840a677e712cb058370e69b543171daa29102356e4120e670e4a22b1f4ef465",
+    "carton1.png": "2b3fec550724dc87d20ddd49c866c565533cbc6489fb96c9d443a83647408775",
+    "carton2.png": "9d3440df88e15141c3abbb38c1532a287212bdea2ed5aa34a94f81a2d1de9ed8",
+    "fruit0_0.png": "756d1ceee1bf15df4c7bbc754b25099ba7ce32997e43ed1c6c0937abdddbd039",
+    "fruit0_1.png": "7af280e839580c13e250a15ca2726a69ad4b353b35fc9f427e0f4313bc9f4dac",
+    "fruit1_0.png": "cd90370f93e66c49a9adbe78b05f798d655048dfb647d204fa8d585681dd74ff",
+    "fruit1_1.png": "126d25f8d6c608d5d7b2f6cf7ab52d4fab476665f07b8ef66fe879b8516ba820",
+    "fruit2_0.png": "1ebbf76be966c6e62062111b69f6d5a1fc220af885ddf9bb7f4f18dce0539717",
+    "fruit2_1.png": "37120c8e18ddaea5a5da8b6ade2a4003cc81f1cc06127961afdaf41d94b27bc6",
+    "margin0.png": "b780f462d30886bbb1f5cfb7ff29e66323ca019a292f1016ddd5f4eae944257e",
+    "margin1.png": "1b5ddbbcab5a79834fc74322d050a0a1069355b91af7e6e616ef73acf9214d86",
+    "margin2.png": "5b0f9a96aff325c0f4e39dd7ed32ea1b87834e685637303ed77e2ee9abcbba02",
+    "side0.png": "55b04e86ca2c3bce151698cdcdcf03de8ac6ae5d706c85fedb118e641da7de1f",
+    "side1.png": "e3ac0e1ab4b4a78ee15856aaa440147a106dc45d7fc62c724b95cf14b475ba8f",
+    "side2.png": "800d6f35b03c214d559f7d7e3eda2201a9cb19580ceaa646a117017dabd7a310",
+    "tag0.png": "b979bc91e72b70c190419a9419d0b2510a73a2cf8802bd250864d8bad9f9c734",
+    "tag1.png": "1a3ea2995441737d1f0da8cd0d3219251af155a55bee0ec985cee58b706b4464",
+    "tag2.png": "a5bf70e547f8cefea58f614f3f9ed3f8cbe23b71796205865b1b3804996cdc23",
+    "tag3.png": "51c56c86c79975771a94c9a52bf6d9260ff9d32b89b01b521793d0c56bba0545",
+    "tag4.png": "6109a50db92cbae787ab93fe40b3b9f12e8192954815271ece99254f07c6b774",
+    "tag5.png": "19492272e5f22dbcea276223b649ff80499b1931aad86ae0ed4b65ab99d65997"
+  },
+  "source_sha256": {
+    "design.py": "74941b4717fff9da3252d8cc4fc286379cf43759bdf9444a1239532f60e88a17",
+    "render.py": "cffcc1e820eb70da18833ecbb1f3dea431924015eeb34dd7561d07bd73f2e46b",
+    "shelf.py": "0d054cca41d95bada4463d6d34f276f15dd7550096837b636e4ff8e5efeb7fb9",
+    "subtle.py": "96b2719965a0f32f8e917d5e2c023a556ec59bb195ad264fdbcfdee4be0c0dab",
+    "subtle_rig.py": "00626d9fb4bc1c3908a74afd9bdfdbb79c15d702997d6fd67bc1075cf2a0c1ee",
+    "actor.py": "15a535c0b7b3db37a07d6b37a97c57cb837bc0c12a77cb1ab949c7112e14b16b",
+    "reach/reach.py": "2ba6938501698396327a5be5f6590f7418a126d4a6b29d3aaccba5f7d72f4227",
+    "transfer/hand.py": "76d91374b773ba78b2fcad85b7d690915c2278ea4f896fb587ab13cdbca8490d",
+    "transfer/fixture.py": "c35aaabdd3783efdd22863fa4bd8289b526763c516eb468f890ff71ab5f727aa",
+    "transfer/motion.py": "1bae4182d1c660cf698e2e4f8f422a26ed66d12c3bde1967e1a0d5d84cc3e526",
+    "revisit/views.py": "feea379224cc4f1ff1b4164ffdbbb0cf643aa6d84bc205422998d96379ae696c",
+    "revisit/worker.py": "f9b72bd76a1ef2fae49be7eac4f078722cc79d74f2d6c31d6774dde7db769b50"
+  }
+}

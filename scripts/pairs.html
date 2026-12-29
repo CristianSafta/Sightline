@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '@@SCRIPT_HASH@@'; style-src '@@STYLE_HASH@@'; font-src data:; img-src data:; media-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml;base64,@@ICON@@">
+  <title>Sightline · Same heatmap, different reaches</title>
+  <style>@@STYLE@@</style>
+</head>
+<body>
+  <header><div class="wrap mast">
+    <span class="brand"><img width="35" height="35" alt="" src="data:image/svg+xml;base64,@@ICON@@">Sightline</span>
+    <span class="by">A project by Cristian</span>
+    <button id="explain" aria-haspopup="dialog">How it works <svg viewBox="0 0 24 24"><path d="M5 19 19 5 M5 5h14v14"/></svg></button>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Same heatmap. Different reaches.</h1>
+        <p>In each scripted pair, both cans get one look and one reach. How often do they match?</p>
+      </div>
+      <div class="switch" role="group" aria-label="First look">
+        <button data-open="0" aria-pressed="true"><i class="berry"></i>Berry first</button>
+        <button data-open="1" aria-pressed="false"><i class="apple"></i>Apple first</button>
+      </div>
+    </div>
+    <noscript>Open this file directly in a browser with JavaScript enabled to play the comparison.</noscript>
+    <div class="cards">
+      <article aria-label="Pair 1">
+        <div class="film">
+          <canvas role="img" width="704" height="396"></canvas>
+          <svg viewBox="0 0 1280 720" class="guide"></svg>
+          <button class="label" disabled>Pair 1<span aria-hidden="true">▶</span></button>
+        </div>
+        <div class="receipt">
+          <div class="diagram" role="group"></div>
+          <div class="total"><strong>2<span>/2</span></strong><div>reaches matched <br>the first look</div></div>
+        </div>
+      </article>
+      <article aria-label="Pair 2">
+        <div class="film">
+          <canvas role="img" width="704" height="396"></canvas>
+          <svg viewBox="0 0 1280 720" class="guide"></svg>
+          <button class="label" disabled>Pair 2<span aria-hidden="true">▶</span></button>
+        </div>
+        <div class="receipt">
+          <div class="diagram" role="group"></div>
+          <div class="total"><strong>0<span>/2</span></strong><div>reaches matched <br>the first look</div></div>
+        </div>
+      </article>
+    </div>
+    <section class="player" aria-label="Synchronized playback">
+      <div class="deck">
+        <button id="play" disabled><svg viewBox="0 0 24 24"><path d="M5 4L20 12L5 20Z"/></svg><span>Play both</span></button>
+        <input disabled type="range" min="0" max="167" value="100" step="1" aria-label="Frame of both visits">
+        <output aria-live="off">4.17 / 7 s</output>
+        <button aria-pressed="true" id="outline"><svg viewBox="0 0 24 24"><path d="M3 9V5q0-2 2-2h4M15 3h4q2 0 2 2v4M21 15v4q0 2-2 2h-4M9 21H5q-2 0-2-2v-4"/><circle cx="12" cy="12" r="4"/></svg><span>Guide</span></button>
+      </div>
+      <div class="cues" role="group" aria-label="Jump to a moment"></div>
+      <p id="detail" role="status">Preparing the two views…</p>
+    </section>
+    <p id="error" role="alert" hidden>Playback is unavailable here. Save this HTML file locally and open it in Chrome or Edge with H.264 playback enabled. The recorded counts above work without video.</p>
+    <footer>
+      <span>Scripted animation · Recorded GPT-6.3 Astra answers</span>
+      <button id="read" aria-haspopup="dialog">See the four readings <svg viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button>
+    </footer>
+  </main>
+  <dialog aria-labelledby="title">
+   <header><h2 id="title">How it works</h2><button id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg></button></header>
+   <div class="body">
+    <h3>One look, then four more pictures</h3>
+    <p>We showed the opening picture to one Astra reader. A different reader saw the next four pictures. That kept the later reach out of the first answer. The green guide shows the animation script. The readers saw the pictures without the guide.</p>
+    <table>
+      <caption>Four separate readings, reused across four edits</caption>
+      <thead><tr><th scope="col">Input</th><th scope="col">Astra reply</th><th scope="col">Meaning</th></tr></thead>
+      <tbody id="answers"></tbody>
+    </table>
+    <p>The opening and the later movement can be joined either way. The diagrams keep those links. Counting the looks and the reaches separately loses them. These are scripted examples, with no measured accuracy on real shoppers.</p>
+    <h3>What would I check in a store?</h3>
+    <p>Can the camera tell a change in gaze from a turn of the head? In a separate test with 50 people looking at two tabletop markers, Astra chose the steeper target on 268 of 300 changes. It also chose a direction in 117 of 300 comparisons where the instructed target stayed the same.</p>
+    <p>Can it pick useful moments to review? On staged shelf footage, Astra kept 50 correctly timed reaches and withdrawals in 73 sets of pictures. Ranking by motion alone kept 37 for the same review count. The full process still missed 218 of 268 eligible gestures.</p>
+    <p>I'd test the opening, the reach and the return in the same visit, with volunteers, an eye tracker and an independent side view. An unclear look can stay unresolved. A return tells us nothing about a purchase.</p>
+    <h3>Inside the full application</h3>
+    <p>A reviewer can inspect a local clip, compare the pictures, challenge a reading and save counts to SQLite. A saved visit table needs no person ID. The application includes the original views, recorded replies, controls and research methods.</p>
+    <p class="source">Cristian directed the project. Codex and delegated agents assisted with research, implementation and testing. The readings came from fresh GPT-6.3 Astra contexts in Codex. This standalone file makes no model calls. Its smaller video is for playback only.</p>
+    <details><summary>Sources and credits</summary>
+     <p>The marker study used the gaze and head orientation dataset by Sezer et al. See gazeforhri.github.io. The comparison is our own. The movement test used the MERL Shopping Dataset, merl.com/research/highlights/merl-shopping-dataset. No study photos are included here.</p>
+     <pre>@@CREDITS@@</pre>
+    </details>
+   </div>
+  </dialog>
+  <video hidden muted playsinline preload="auto" src="data:video/mp4;base64,@@MEDIA@@"></video>
+  <script>@@SCRIPT@@</script>
+</body>
+</html>

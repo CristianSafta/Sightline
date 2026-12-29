@@ -1,0 +1,1066 @@
+{
+  "schema": "sightline-virtual-shelf/1",
+  "protocol": "011f4ee614a7f69caadb4314a72c9a1c0f890bb4d1a1642b84c4be0ef1a992c5",
+  "inputs_sha256": "75722dbb59a4f2710b7556be05052b2d32e12923b89d5315071fcab5ca340841",
+  "source": {
+    "trials": 1054,
+    "samples": 8080552,
+    "pickups": 15532,
+    "releases": 15532
+  },
+  "rejected": {
+    "unpaired": {
+      "trials": 1,
+      "pickups": 16
+    }
+  },
+  "clock_check": {
+    "flagged": {
+      "trials": 2,
+      "pickups": 35
+    },
+    "result": {
+      "n": 15497,
+      "people": 48,
+      "trials": 1052,
+      "answered": 13557,
+      "methods": {
+        "first": {
+          "matches": 3896,
+          "expected": 1118.588906
+        },
+        "most": {
+          "matches": 7464,
+          "expected": 1201.674029
+        },
+        "last": {
+          "matches": 9950,
+          "expected": 1311.445972
+        }
+      },
+      "paired": {
+        "first_last": {
+          "agree": 5337,
+          "agree_right": 3601,
+          "left_only": 295,
+          "right_only": 6349,
+          "disagree_wrong": 1576,
+          "ci": [
+            0.35679514,
+            0.42675635
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.40030566
+          }
+        },
+        "first_most": {
+          "agree": 7641,
+          "agree_right": 3703,
+          "left_only": 193,
+          "right_only": 3761,
+          "disagree_wrong": 1962,
+          "ci": [
+            0.20118343,
+            0.26208777
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.24102728
+          }
+        },
+        "most_last": {
+          "agree": 9431,
+          "agree_right": 7130,
+          "left_only": 334,
+          "right_only": 2820,
+          "disagree_wrong": 972,
+          "ci": [
+            0.14704398,
+            0.17422411
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.15927837
+          }
+        }
+      }
+    }
+  },
+  "resampling": {
+    "unit": "participant",
+    "seed": 261226,
+    "n": 20000
+  },
+  "settings": [
+    {
+      "lead_ms": 250,
+      "minimum_ms": 100,
+      "n": 15516,
+      "people": 48,
+      "trials": 1053,
+      "answered": 13559,
+      "methods": {
+        "first": {
+          "matches": 3897,
+          "expected": 1119.088906
+        },
+        "most": {
+          "matches": 7465,
+          "expected": 1202.174029
+        },
+        "last": {
+          "matches": 9951,
+          "expected": 1311.945972
+        }
+      },
+      "paired": {
+        "first_last": {
+          "agree": 5339,
+          "agree_right": 3602,
+          "left_only": 295,
+          "right_only": 6349,
+          "disagree_wrong": 1576,
+          "ci": [
+            0.35609131,
+            0.42640384
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.40015642
+          }
+        },
+        "first_most": {
+          "agree": 7643,
+          "agree_right": 3704,
+          "left_only": 193,
+          "right_only": 3761,
+          "disagree_wrong": 1962,
+          "ci": [
+            0.20084722,
+            0.26190674
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.24095266
+          }
+        },
+        "most_last": {
+          "agree": 9433,
+          "agree_right": 7131,
+          "left_only": 334,
+          "right_only": 2820,
+          "disagree_wrong": 972,
+          "ci": [
+            0.1467941,
+            0.17409823
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.15920375
+          }
+        }
+      }
+    },
+    {
+      "lead_ms": 0,
+      "minimum_ms": 100,
+      "n": 15516,
+      "people": 48,
+      "trials": 1053,
+      "answered": 14662,
+      "methods": {
+        "first": {
+          "matches": 4895,
+          "expected": 1212.806589
+        },
+        "most": {
+          "matches": 10094,
+          "expected": 1324.92713
+        },
+        "last": {
+          "matches": 12000,
+          "expected": 1409.108091
+        }
+      },
+      "paired": {
+        "first_last": {
+          "agree": 5530,
+          "agree_right": 4538,
+          "left_only": 357,
+          "right_only": 7462,
+          "disagree_wrong": 1313,
+          "ci": [
+            0.42523644,
+            0.49266408
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.46771334
+          }
+        },
+        "first_most": {
+          "agree": 7406,
+          "agree_right": 4712,
+          "left_only": 183,
+          "right_only": 5382,
+          "disagree_wrong": 1691,
+          "ci": [
+            0.30330588,
+            0.36918812
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.34572675
+          }
+        },
+        "most_last": {
+          "agree": 11188,
+          "agree_right": 9671,
+          "left_only": 423,
+          "right_only": 2329,
+          "disagree_wrong": 722,
+          "ci": [
+            0.10968766,
+            0.13659881
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.12198659
+          }
+        }
+      }
+    },
+    {
+      "lead_ms": 500,
+      "minimum_ms": 100,
+      "n": 15516,
+      "people": 48,
+      "trials": 1053,
+      "answered": 11328,
+      "methods": {
+        "first": {
+          "matches": 2240,
+          "expected": 910.291984
+        },
+        "most": {
+          "matches": 4299,
+          "expected": 963.049984
+        },
+        "last": {
+          "matches": 6236,
+          "expected": 1064.12384
+        }
+      },
+      "paired": {
+        "first_last": {
+          "agree": 4391,
+          "agree_right": 1909,
+          "left_only": 331,
+          "right_only": 4327,
+          "disagree_wrong": 2279,
+          "ci": [
+            0.22575744,
+            0.29197473
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.26680721
+          }
+        },
+        "first_most": {
+          "agree": 6639,
+          "agree_right": 2032,
+          "left_only": 208,
+          "right_only": 2267,
+          "disagree_wrong": 2214,
+          "ci": [
+            0.1107545,
+            0.15703636
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.14076763
+          }
+        },
+        "most_last": {
+          "agree": 7148,
+          "agree_right": 3920,
+          "left_only": 379,
+          "right_only": 2316,
+          "disagree_wrong": 1485,
+          "ci": [
+            0.11178618,
+            0.13814116
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.12603958
+          }
+        }
+      }
+    },
+    {
+      "lead_ms": 1000,
+      "minimum_ms": 100,
+      "n": 15516,
+      "people": 48,
+      "trials": 1053,
+      "answered": 8144,
+      "methods": {
+        "first": {
+          "matches": 936,
+          "expected": 634.326074
+        },
+        "most": {
+          "matches": 1708,
+          "expected": 640.977847
+        },
+        "last": {
+          "matches": 2526,
+          "expected": 700.706557
+        }
+      },
+      "paired": {
+        "first_last": {
+          "agree": 2761,
+          "agree_right": 599,
+          "left_only": 337,
+          "right_only": 1927,
+          "disagree_wrong": 3119,
+          "ci": [
+            0.08597861,
+            0.12043237
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.10696711
+          }
+        },
+        "first_most": {
+          "agree": 4728,
+          "agree_right": 754,
+          "left_only": 182,
+          "right_only": 954,
+          "disagree_wrong": 2280,
+          "ci": [
+            0.0397475,
+            0.06078696
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.05264314
+          }
+        },
+        "most_last": {
+          "agree": 4346,
+          "agree_right": 1319,
+          "left_only": 389,
+          "right_only": 1207,
+          "disagree_wrong": 2202,
+          "ci": [
+            0.04442669,
+            0.06175876
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.05432397
+          }
+        }
+      }
+    },
+    {
+      "lead_ms": 250,
+      "minimum_ms": 50,
+      "n": 15516,
+      "people": 48,
+      "trials": 1053,
+      "answered": 14451,
+      "methods": {
+        "first": {
+          "matches": 3699,
+          "expected": 1177.975247
+        },
+        "most": {
+          "matches": 8171,
+          "expected": 1258.380277
+        },
+        "last": {
+          "matches": 11186,
+          "expected": 1377.958006
+        }
+      },
+      "paired": {
+        "first_last": {
+          "agree": 4825,
+          "agree_right": 3422,
+          "left_only": 277,
+          "right_only": 7764,
+          "disagree_wrong": 1585,
+          "ci": [
+            0.4488822,
+            0.51855528
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.49280397
+          }
+        },
+        "first_most": {
+          "agree": 7374,
+          "agree_right": 3494,
+          "left_only": 205,
+          "right_only": 4677,
+          "disagree_wrong": 2195,
+          "ci": [
+            0.257688,
+            0.32170779
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.29846669
+          }
+        },
+        "most_last": {
+          "agree": 9668,
+          "agree_right": 7755,
+          "left_only": 416,
+          "right_only": 3431,
+          "disagree_wrong": 936,
+          "ci": [
+            0.1788429,
+            0.21066778
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.19433728
+          }
+        }
+      }
+    },
+    {
+      "lead_ms": 250,
+      "minimum_ms": 200,
+      "n": 15516,
+      "people": 48,
+      "trials": 1053,
+      "answered": 10814,
+      "methods": {
+        "first": {
+          "matches": 3771,
+          "expected": 959.502926
+        },
+        "most": {
+          "matches": 5810,
+          "expected": 1041.231181
+        },
+        "last": {
+          "matches": 7285,
+          "expected": 1135.449647
+        }
+      },
+      "paired": {
+        "first_last": {
+          "agree": 5494,
+          "agree_right": 3551,
+          "left_only": 220,
+          "right_only": 3734,
+          "disagree_wrong": 1366,
+          "ci": [
+            0.1974592,
+            0.25790119
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.23596046
+          }
+        },
+        "first_most": {
+          "agree": 7097,
+          "agree_right": 3633,
+          "left_only": 138,
+          "right_only": 2177,
+          "disagree_wrong": 1402,
+          "ci": [
+            0.11021519,
+            0.15491742
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.14015011
+          }
+        },
+        "most_last": {
+          "agree": 8092,
+          "agree_right": 5615,
+          "left_only": 195,
+          "right_only": 1670,
+          "disagree_wrong": 857,
+          "ci": [
+            0.08398353,
+            0.10643518
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.09581035
+          }
+        }
+      }
+    }
+  ],
+  "groups": {
+    "opening": {
+      "n": 1053,
+      "people": 48,
+      "trials": 1053,
+      "answered": 1052,
+      "methods": {
+        "first": {
+          "matches": 176,
+          "expected": 176.0
+        },
+        "most": {
+          "matches": 441,
+          "expected": 441.0
+        },
+        "last": {
+          "matches": 879,
+          "expected": 879.0
+        }
+      },
+      "paired": {
+        "first_last": {
+          "agree": 177,
+          "agree_right": 154,
+          "left_only": 22,
+          "right_only": 725,
+          "disagree_wrong": 128,
+          "ci": [
+            0.63068182,
+            0.70398482
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.66809614
+          }
+        },
+        "first_most": {
+          "agree": 569,
+          "agree_right": 155,
+          "left_only": 21,
+          "right_only": 286,
+          "disagree_wrong": 176,
+          "ci": [
+            0.21042654,
+            0.29372624
+          ],
+          "by_person": {
+            "higher": 44,
+            "lower": 1,
+            "equal": 3,
+            "mean": 0.25192551
+          }
+        },
+        "most_last": {
+          "agree": 471,
+          "agree_right": 421,
+          "left_only": 20,
+          "right_only": 458,
+          "disagree_wrong": 103,
+          "ci": [
+            0.375,
+            0.45809524
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.41617063
+          }
+        }
+      }
+    },
+    "later": {
+      "n": 14463,
+      "people": 48,
+      "trials": 1053,
+      "answered": 12507,
+      "methods": {
+        "first": {
+          "matches": 3721,
+          "expected": 1077.506147
+        },
+        "most": {
+          "matches": 7024,
+          "expected": 1182.223152
+        },
+        "last": {
+          "matches": 9072,
+          "expected": 1277.551742
+        }
+      },
+      "paired": {
+        "first_last": {
+          "agree": 5162,
+          "agree_right": 3448,
+          "left_only": 273,
+          "right_only": 5624,
+          "disagree_wrong": 1448,
+          "ci": [
+            0.33496356,
+            0.40699195
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.38042715
+          }
+        },
+        "first_most": {
+          "agree": 7074,
+          "agree_right": 3549,
+          "left_only": 172,
+          "right_only": 3475,
+          "disagree_wrong": 1786,
+          "ci": [
+            0.19851622,
+            0.26127204
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.24018395
+          }
+        },
+        "most_last": {
+          "agree": 8962,
+          "agree_right": 6710,
+          "left_only": 314,
+          "right_only": 2362,
+          "disagree_wrong": 869,
+          "ci": [
+            0.1276852,
+            0.15585211
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.14024321
+          }
+        }
+      }
+    },
+    "easy": {
+      "n": 7882,
+      "people": 48,
+      "trials": 699,
+      "answered": 6826,
+      "methods": {
+        "first": {
+          "matches": 2191,
+          "expected": 594.133554
+        },
+        "most": {
+          "matches": 4073,
+          "expected": 646.208501
+        },
+        "last": {
+          "matches": 5133,
+          "expected": 702.938551
+        }
+      },
+      "paired": {
+        "first_last": {
+          "agree": 2941,
+          "agree_right": 2041,
+          "left_only": 150,
+          "right_only": 3092,
+          "disagree_wrong": 643,
+          "ci": [
+            0.33353314,
+            0.41535761
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.38484231
+          }
+        },
+        "first_most": {
+          "agree": 4057,
+          "agree_right": 2093,
+          "left_only": 98,
+          "right_only": 1980,
+          "disagree_wrong": 691,
+          "ci": [
+            0.20467083,
+            0.27681237
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.25036095
+          }
+        },
+        "most_last": {
+          "agree": 5100,
+          "agree_right": 3923,
+          "left_only": 150,
+          "right_only": 1210,
+          "disagree_wrong": 366,
+          "ci": [
+            0.12149768,
+            0.14846155
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.13448136
+          }
+        }
+      }
+    },
+    "hard": {
+      "n": 7634,
+      "people": 48,
+      "trials": 354,
+      "answered": 6733,
+      "methods": {
+        "first": {
+          "matches": 1706,
+          "expected": 524.955352
+        },
+        "most": {
+          "matches": 3392,
+          "expected": 555.965528
+        },
+        "last": {
+          "matches": 4818,
+          "expected": 609.007421
+        }
+      },
+      "paired": {
+        "first_last": {
+          "agree": 2398,
+          "agree_right": 1561,
+          "left_only": 145,
+          "right_only": 3257,
+          "disagree_wrong": 933,
+          "ci": [
+            0.37384708,
+            0.44249633
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.41448729
+          }
+        },
+        "first_most": {
+          "agree": 3586,
+          "agree_right": 1611,
+          "left_only": 95,
+          "right_only": 1781,
+          "disagree_wrong": 1271,
+          "ci": [
+            0.19484225,
+            0.24875629
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.2305362
+          }
+        },
+        "most_last": {
+          "agree": 4333,
+          "agree_right": 3208,
+          "left_only": 184,
+          "right_only": 1610,
+          "disagree_wrong": 606,
+          "ci": [
+            0.16868357,
+            0.20532644
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.18395109
+          }
+        }
+      }
+    },
+    "same_cell": {
+      "n": 702,
+      "people": 48,
+      "trials": 417,
+      "answered": 606,
+      "methods": {
+        "first": {
+          "matches": 181,
+          "expected": 145.904762
+        },
+        "most": {
+          "matches": 303,
+          "expected": 219.836508
+        },
+        "last": {
+          "matches": 370,
+          "expected": 258.298413
+        }
+      },
+      "paired": {
+        "first_last": {
+          "agree": 224,
+          "agree_right": 145,
+          "left_only": 36,
+          "right_only": 225,
+          "disagree_wrong": 121,
+          "ci": [
+            0.22156551,
+            0.31964869
+          ],
+          "by_person": {
+            "higher": 42,
+            "lower": 1,
+            "equal": 5,
+            "mean": 0.27137594
+          }
+        },
+        "first_most": {
+          "agree": 335,
+          "agree_right": 163,
+          "left_only": 18,
+          "right_only": 140,
+          "disagree_wrong": 113,
+          "ci": [
+            0.13573381,
+            0.21555979
+          ],
+          "by_person": {
+            "higher": 41,
+            "lower": 3,
+            "equal": 4,
+            "mean": 0.18087999
+          }
+        },
+        "most_last": {
+          "agree": 393,
+          "agree_right": 266,
+          "left_only": 37,
+          "right_only": 104,
+          "disagree_wrong": 72,
+          "ci": [
+            0.06146927,
+            0.12903226
+          ],
+          "by_person": {
+            "higher": 29,
+            "lower": 8,
+            "equal": 11,
+            "mean": 0.09049595
+          }
+        }
+      }
+    },
+    "moved": {
+      "n": 14814,
+      "people": 48,
+      "trials": 1053,
+      "answered": 12953,
+      "methods": {
+        "first": {
+          "matches": 3716,
+          "expected": 1065.233842
+        },
+        "most": {
+          "matches": 7162,
+          "expected": 1152.349966
+        },
+        "last": {
+          "matches": 9581,
+          "expected": 1262.868305
+        }
+      },
+      "paired": {
+        "first_last": {
+          "agree": 5115,
+          "agree_right": 3457,
+          "left_only": 259,
+          "right_only": 6124,
+          "disagree_wrong": 1455,
+          "ci": [
+            0.36105148,
+            0.43287001
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.40574425
+          }
+        },
+        "first_most": {
+          "agree": 7308,
+          "agree_right": 3541,
+          "left_only": 175,
+          "right_only": 3621,
+          "disagree_wrong": 1849,
+          "ci": [
+            0.2029655,
+            0.26492956
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.24331199
+          }
+        },
+        "most_last": {
+          "agree": 9040,
+          "agree_right": 6865,
+          "left_only": 297,
+          "right_only": 2716,
+          "disagree_wrong": 900,
+          "ci": [
+            0.14965329,
+            0.17727732
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.16243226
+          }
+        }
+      }
+    },
+    "new_first": {
+      "n": 7992,
+      "people": 48,
+      "trials": 1048,
+      "answered": 7992,
+      "methods": {
+        "first": {
+          "matches": 3473,
+          "expected": 784.623891
+        },
+        "most": {
+          "matches": 5034,
+          "expected": 975.459557
+        },
+        "last": {
+          "matches": 6063,
+          "expected": 1079.139727
+        }
+      },
+      "paired": {
+        "first_last": {
+          "agree": 4014,
+          "agree_right": 3225,
+          "left_only": 248,
+          "right_only": 2838,
+          "disagree_wrong": 892,
+          "ci": [
+            0.29920617,
+            0.34931335
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.32923234
+          }
+        },
+        "first_most": {
+          "agree": 5054,
+          "agree_right": 3320,
+          "left_only": 153,
+          "right_only": 1714,
+          "disagree_wrong": 1071,
+          "ci": [
+            0.17502007,
+            0.21730223
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.20245177
+          }
+        },
+        "most_last": {
+          "agree": 5959,
+          "agree_right": 4804,
+          "left_only": 230,
+          "right_only": 1259,
+          "disagree_wrong": 544,
+          "ci": [
+            0.11362387,
+            0.14352209
+          ],
+          "by_person": {
+            "higher": 48,
+            "lower": 0,
+            "equal": 0,
+            "mean": 0.12678057
+          }
+        }
+      }
+    }
+  }
+}

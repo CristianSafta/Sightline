@@ -1,0 +1,492 @@
+.workspace .meta {
+  flex-wrap: wrap;
+  row-gap: 5px;
+}
+.workspace .meta .text-btn {
+  font-size: inherit;
+  gap: 5px;
+}
+dialog.spatial {
+  width: min(1120px, 95vw);
+}
+.photo-shelf-link {
+  justify-self: start;
+  align-self: flex-start;
+}
+.sp-flat {
+  background: var(--soft);
+  padding: 18px;
+  border-radius: 12px;
+}
+.sp-flat p {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.sp-flat > div {
+  display: grid;
+  gap: 5px;
+}
+.sp-flat button {
+  display: grid;
+  gap: 4px;
+  font-size: 18px;
+  min-height: 72px;
+  place-content: center;
+  border-radius: 6px;
+}
+.sp-flat button b {
+  font-size: 12px;
+}
+.sp-flat button[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 3px var(--blue),
+    inset 0 0 0 5px white;
+}
+.sp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(298px, 32%);
+  gap: 24px;
+}
+.sp-model,
+.sp-options {
+  min-width: 0;
+}
+.sp-model > .section-top {
+  margin-bottom: 15px;
+}
+.sp-model .switcher button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.sp-model .switcher button svg.lucide,
+.sp-pick svg.lucide {
+  width: 15px;
+  height: 15px;
+}
+.shelf-orbit,
+.sp-image {
+  overflow: hidden;
+  position: relative;
+  border-radius: 13px;
+  background: radial-gradient(ellipse at 43% 32%, #1b3555, #09152b 90%);
+  color: #fff;
+}
+.shelf-orbit > svg {
+  display: block;
+  width: 100%;
+  user-select: none;
+  text-anchor: middle;
+  touch-action: none;
+  cursor: grab;
+}
+.shelf-orbit.face > svg {
+  cursor: default;
+  touch-action: pan-y;
+}
+.shelf-orbit:not(.face) > svg:active {
+  cursor: grabbing;
+}
+.shelf-orbit g[data-zone] {
+  cursor: pointer;
+}
+.shelf-orbit g[data-zone]:is(:focus-visible, :hover) > polygon {
+  stroke: #fff;
+  stroke-width: 3.5;
+  filter: brightness(1.15);
+}
+.shelf-orbit text {
+  pointer-events: none;
+}
+.sp-image > div {
+  position: relative;
+  overflow: hidden;
+  max-height: 410px;
+  max-width: 100%;
+  margin: auto;
+}
+.sp-image img,
+.sp-image svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.sp-image polygon[stroke-dasharray],
+.sp-image circle {
+  pointer-events: none;
+}
+.sp-image svg polygon[stroke-width='1.6'] {
+  cursor: pointer;
+}
+.sp-texture {
+  position: absolute;
+  transform-origin: 0 0;
+  inset: 0;
+  opacity: 0.91;
+  pointer-events: none;
+}
+.sp-texture canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.spatial .sp-image p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 8px 6px;
+  color: #edf4ff;
+  font-size: 12px;
+}
+.sp-image p button {
+  border: 1px solid #456080;
+  background: #1e3457;
+  border-radius: 6px;
+  padding: 4px 9px;
+}
+.sp-image p button:hover {
+  background: #34537e;
+}
+.sp-image p span:before {
+  content: '';
+  display: inline-block;
+  margin-right: 6px;
+  width: 9px;
+  height: 9px;
+  background: #ffaf59;
+  border-radius: 50%;
+}
+.sp-image p span + span:before {
+  background: #76fbff;
+}
+.orbit-tools {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  color: #d7e3f4;
+  font-size: 12px;
+  gap: 12px;
+  pointer-events: none;
+}
+.orbit-tools button,
+.orbit-tools span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+.orbit-tools svg.lucide {
+  width: 15px;
+  height: 15px;
+}
+.orbit-tools button {
+  width: 29px;
+  height: 29px;
+  border: 1px solid #506480;
+  border-radius: 7px;
+  pointer-events: auto;
+}
+.orbit-tools button:hover {
+  background: #3f597b;
+}
+.sp-map-info {
+  margin-top: 14px;
+}
+.sp-map-info .section-top {
+  gap: 8px;
+}
+.sp-map-info .section-top > b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sp-map-info p,
+.sp-options p {
+  font-size: 13px;
+  line-height: 1.55;
+}
+.sp-map-info p {
+  margin-top: 9px;
+}
+.sp-pick {
+  display: flex;
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+  align-items: center;
+}
+.sp-pick select {
+  appearance: none;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 550;
+  max-width: 100%;
+  width: max-content;
+  min-width: 0;
+  height: 35px;
+  padding: 5px 32px 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: white;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sp-pick svg {
+  position: absolute;
+  right: 9px;
+  pointer-events: none;
+}
+.sp-scale {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.sp-scale i {
+  flex: 1;
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #0c234b, #4ee7f8);
+}
+.sp-options {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.sp-solver {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #edf4ff;
+}
+.sp-solver svg.lucide {
+  width: 25px;
+  height: 25px;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+.sp-solver p {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #486187;
+}
+.sp-position dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 14px 0;
+  gap: 10px;
+}
+.sp-position dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.sp-position dd {
+  font-weight: 610;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  margin: 3px 0 0;
+  overflow-wrap: anywhere;
+}
+.sp-compare {
+  width: 100%;
+  margin-bottom: 12px;
+  border-block: 1px solid var(--border);
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.sp-compare td,
+.sp-compare th {
+  text-align: right;
+  padding: 5px;
+  font-weight: 600;
+}
+.sp-compare thead th {
+  color: var(--muted);
+  font-weight: 540;
+}
+.sp-compare th:first-child {
+  text-align: left;
+  padding-left: 0;
+  color: var(--muted);
+  font-weight: 460;
+}
+.sp-compare[data-current='large'] :is(th, td):last-child,
+.sp-compare[data-current='measured'] :is(th, td):nth-child(2) {
+  background: var(--pale);
+  color: var(--blue-dark);
+}
+.sp-errors {
+  display: grid;
+  gap: 6px;
+  padding: 11px 0;
+  margin-bottom: 12px;
+  border-block: 1px solid var(--border);
+}
+.sp-errors span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+}
+.sp-errors b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.sp-trials [role='group'],
+.sp-inputs {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.sp-trials [role='group'] {
+  margin: 10px 0 18px;
+}
+.sp-trials .btn.small-btn {
+  padding: 0 5px;
+  font-size: 12px;
+}
+.sp-trials .btn[aria-pressed='true'] {
+  color: var(--blue-dark);
+  border-color: var(--blue);
+  background: var(--pale);
+}
+.sp-options details {
+  border-top: 1px solid var(--border);
+  padding-top: 13px;
+}
+.sp-options details summary {
+  cursor: pointer;
+  color: var(--blue-dark);
+  font-size: 13px;
+  font-weight: 540;
+}
+.sp-options details[open] p,
+.sp-options details .text-btn {
+  margin-top: 10px;
+}
+.sp-options .check {
+  font-size: 13px;
+}
+.sp-inputs label {
+  min-width: 0;
+}
+.sp-inputs input {
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+}
+.spatial .dialog-footer p {
+  margin-right: auto;
+  font-size: 12px;
+  max-width: 560px;
+}
+@media (max-width: 930px) {
+  .sp-grid {
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+  .sp-position dl {
+    gap: 6px;
+  }
+  .sp-position dd {
+    font-size: 13px;
+  }
+  .orbit-tools {
+    font-size: 11px;
+    gap: 8px;
+    bottom: 7px;
+    right: 8px;
+  }
+}
+@media (max-width: 790px) {
+  .sp-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 19px;
+  }
+  .sp-options {
+    gap: 14px;
+  }
+  .spatial .dialog-footer {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .spatial .dialog-footer p {
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 510px) {
+  .spatial .dialog-body,
+  .spatial .dialog-footer {
+    padding: 13px;
+  }
+  .sp-model > .section-top {
+    gap: 9px;
+    margin-bottom: 11px;
+  }
+  .sp-model .switcher button {
+    padding-inline: 8px;
+  }
+  .sp-model .switcher button svg.lucide {
+    display: none;
+  }
+  .orbit-tools {
+    bottom: 4px;
+    right: 6px;
+  }
+  .orbit-tools span {
+    display: none;
+  }
+  .orbit-tools button {
+    width: 26px;
+    height: 26px;
+    background: #223759;
+  }
+  .spatial .dialog-footer p {
+    font-size: 11px;
+  }
+  .spatial .dialog-footer .btn {
+    height: 35px;
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .spatial .dialog-footer svg.lucide {
+    width: 15px;
+    height: 15px;
+  }
+  .spatial .sp-image p {
+    font-size: 11px;
+    gap: 8px;
+  }
+}
+.sp-quick-error {
+  display: none;
+}
+@media (max-height: 560px) {
+  dialog.spatial {
+    scroll-padding-block: 10px;
+  }
+  .spatial .dialog-head,
+  .spatial .dialog-footer {
+    position: static;
+  }
+}
+@media (max-width: 720px) {
+  .sp-quick-error {
+    display: block;
+  }
+}

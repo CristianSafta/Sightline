@@ -1,0 +1,339 @@
+.pack-stage {
+  scroll-margin-top: 18px;
+  min-width: 0;
+  outline: none;
+}
+.pack-top h2 {
+  font-size: 22px;
+}
+.pack-buttons,
+.pack-picker,
+.pack-target {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pack-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pack-main {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr);
+  align-items: start;
+}
+.pack-main.practice {
+  grid-template-columns: minmax(340px, 1fr) minmax(0, 1.3fr);
+}
+.pack-reader {
+  scroll-margin-top: 20px;
+}
+.pack-reader :is(h2, .pack-entry) {
+  scroll-margin-top: 70px;
+}
+.pack-reader h2:focus:not(:focus-visible) {
+  outline: none;
+}
+.pack-reader h2:focus-visible {
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+.pack-target {
+  gap: 10px;
+}
+.pack-target span {
+  color: #1744c9;
+  padding: 6px 10px;
+  background: var(--pale);
+  font-weight: 620;
+  border-radius: 9px;
+  max-width: 100%;
+}
+.pack-target p {
+  flex: 1 0 140px;
+}
+.pack-photo.panel {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  grid-row: 1;
+  grid-column: 1;
+  align-self: stretch;
+}
+.pack-photo > div {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #102033;
+  min-height: 270px;
+}
+.pack-photo img {
+  display: block;
+  width: 100%;
+  max-height: clamp(320px, 48vh, 550px);
+  object-fit: contain;
+}
+.pack-photo figcaption {
+  padding: 18px var(--pad);
+}
+.pack-photo p,
+.pack-setup h2 + p {
+  margin-top: 4px;
+}
+.pack-example {
+  background: var(--soft);
+  display: grid;
+  place-items: center;
+  padding: 15px 16px 9px;
+  border-radius: 10px;
+  gap: 8px;
+}
+.pack-example canvas {
+  width: min(100%, 260px);
+  min-width: 0;
+  max-width: 100%;
+  background: white;
+  border-radius: 5px;
+}
+.pack-example button {
+  min-height: 32px;
+  font-size: 13px;
+}
+.pack-main.practice .pack-reader {
+  align-self: stretch;
+}
+.pack-reader > .tiny {
+  margin-top: auto;
+}
+.pack-picker .btn {
+  flex: 1;
+}
+.pack-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+.pack-reader .btn,
+.pack-setup .btn {
+  min-height: 42px;
+  height: auto;
+  padding-block: 8px;
+}
+.pack-entry input {
+  min-height: 42px;
+}
+.pack-confirm {
+  padding: 16px;
+  text-align: center;
+  background: var(--pale);
+  border-radius: 10px;
+}
+.pack-confirm b {
+  font:
+    620 clamp(19px, 2vw, 25px)/1.5 Jet,
+    monospace;
+  letter-spacing: 0.045em;
+}
+.pack-confirm p {
+  max-width: 36ch;
+  margin: 6px auto 0;
+}
+.pack-receipt {
+  display: grid;
+  padding: 18px;
+  gap: 16px;
+  border-radius: 10px;
+  background: #fff2d9;
+  color: #834301;
+}
+.pack-receipt[data-state='match'],
+.pack-queue [data-state='match'] {
+  color: #00624f;
+  background: #def8f1;
+}
+.pack-receipt[data-state='conflict'],
+.pack-queue [data-state='conflict'] {
+  color: #9f2528;
+  background: #fff0eb;
+}
+.pack-receipt > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+.pack-receipt b {
+  font:
+    600 16px/1.4 Jet,
+    monospace;
+}
+.pack-queue h2 {
+  gap: 9px;
+}
+.pack-queue .lucide {
+  width: 20px;
+  height: 20px;
+}
+.pack-queue button {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+}
+.pack-queue button + button {
+  margin-top: 8px;
+}
+.pack-queue button[aria-current='true'] {
+  background: var(--pale);
+  border-color: var(--blue);
+}
+.pack-queue span {
+  background: #fff2d9;
+  color: #834301;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.pack-queue span[data-state='pending'] {
+  color: var(--muted);
+  background: var(--soft);
+}
+.pack-setup fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.pack-location {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.pack-slot-line {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) minmax(160px, 2fr) minmax(200px, 1.25fr) 36px;
+  gap: 10px 12px;
+  align-items: end;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+.pack-slot-line label {
+  min-width: 0;
+}
+.pack-slot-line + .pack-slot-line {
+  margin-top: 14px;
+}
+.pack-slot-line p {
+  grid-column: 1/-1;
+}
+.pack-slot-line input:read-only {
+  background: var(--soft);
+  color: var(--muted);
+}
+.pack-log {
+  display: grid;
+  max-height: 25rem;
+  overflow: auto;
+}
+.pack-log > div {
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 10px;
+  padding-block: 13px;
+  align-items: center;
+  grid-template-columns: minmax(100px, 1fr) minmax(90px, 1fr) 142px 150px;
+}
+.pack-log time {
+  color: var(--muted);
+  font-size: 12px;
+}
+.pack-notes {
+  max-width: 104ch;
+}
+.pack-study p {
+  max-width: 90ch;
+}
+@media (max-width: 820px) {
+  .pack-main,
+  .pack-main.practice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pack-photo.panel {
+    grid-row: 2;
+  }
+  .pack-photo img {
+    max-height: 330px;
+  }
+  .pack-slot-line {
+    grid-template-columns: minmax(72px, 0.62fr) minmax(0, 1fr) 36px;
+  }
+  .pack-slot-line label:nth-child(3) {
+    grid-column: 1/3;
+    grid-row: 2;
+  }
+  .pack-slot-line label:nth-child(2) {
+    grid-column: 2/-1;
+  }
+  .pack-log > div {
+    grid-template-columns: minmax(80px, 1fr) minmax(120px, 1.3fr);
+    gap: 6px;
+  }
+  .pack-main .text-btn,
+  .pack-reader input,
+  .pack-buttons .btn,
+  .pack-buttons .switcher button,
+  .pack-setup .text-btn,
+  .pack-setup input {
+    min-height: 42px;
+  }
+  .pack-reader input,
+  .pack-setup input {
+    font-size: 16px;
+  }
+  .pack-buttons {
+    width: 100%;
+  }
+  .pack-buttons .btn {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 510px) {
+  .pack-location {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pack-buttons .switcher {
+    width: 100%;
+  }
+  .pack-buttons button {
+    flex: 1;
+  }
+  .pack-main .btn {
+    padding-inline: 10px;
+  }
+  .pack-receipt,
+  .pack-confirm,
+  .pack-example {
+    padding: 12px;
+  }
+  .pack-setup .btn {
+    width: 100%;
+  }
+}

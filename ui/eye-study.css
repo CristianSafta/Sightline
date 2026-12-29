@@ -1,0 +1,79 @@
+.eye-series {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.eye-series button {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+.eye-series button:hover {
+  background: var(--pale);
+  border-color: #afc1fb;
+}
+.eye-series .example-detail {
+  width: 100%;
+  max-width: none;
+}
+.eye-series .example-detail > div {
+  outline: 1px solid var(--border);
+}
+.eye-series strong {
+  font-size: 14px;
+}
+.eye-series span:not(.text-btn) {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--muted);
+  font-size: 13px;
+}
+.eye-series b {
+  color: var(--ink);
+}
+.eye-series .text-btn {
+  margin-top: auto;
+}
+.eye-legend {
+  padding: 16px;
+  background: var(--soft);
+  display: grid;
+  gap: 5px;
+  border-radius: 10px;
+}
+.meta .text-btn {
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .eye-series {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .eye-series button {
+    padding: 9px;
+    gap: 6px;
+  }
+  .eye-series strong {
+    font-size: 12px;
+  }
+  .eye-series span:not(.text-btn) {
+    font-size: 11.5px;
+  }
+  .workspace .meta {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+}
+@media (max-width: 440px) {
+  .eye-study .dialog-head h2 {
+    font-size: 17px;
+  }
+  .eye-series span:not(.text-btn) {
+    flex-direction: column;
+    gap: 1px;
+  }
+}

@@ -1,0 +1,5113 @@
+{
+  "schema": "sightline-elevation/1",
+  "source": "Gaze4HRI, Sezer et al., CC BY 4.0, https://gazeforhri.github.io/",
+  "sha256": {
+    "protocol": "44c0f1e243126caa1ef54ef2640e303347f766c24747458161da0b79afd9e3e3",
+    "masks": "5c6b43e79dbfe23e8615d5e8ea4057bcc611f24d6e8d1f074b49429015d24f3c",
+    "source": "8c4a39eb2ecd90bfdd2736dc52720e0fb819d500f7eefe7488d68255d961180d",
+    "order": "069042d93c57ebcab2a9d9438846f787e20f66b5f95f423d8b003720c7532710",
+    "records": "5b2b0c1ef51bbcddd5f1fb0c3df979055f0a15d87072120ab283aa40f9931226",
+    "window": "20726d651f7103b39e172c393d23b87bce6da117b4c219ef9600b798cf0b01a3"
+  },
+  "receiptAudit": {
+    "attempts": 550,
+    "failed": [],
+    "malformed": []
+  },
+  "localFailuresByFrame": {
+    "changed": {
+      "face_out_of_bounds": 10
+    },
+    "same": {
+      "face_out_of_bounds": 4
+    }
+  },
+  "minMedianMax": {
+    "changed": {
+      "target_elevation_delta_deg": [
+        8.31724,
+        10.26107,
+        13.44482
+      ],
+      "target_yaw_delta_deg": [
+        -4.66259,
+        -0.78873,
+        2.86929
+      ],
+      "target_depth_delta_m": [
+        -0.26785,
+        -0.25221,
+        -0.24178
+      ],
+      "target_in_head_elevation_delta_deg": [
+        3.00879,
+        9.4097,
+        13.25363
+      ],
+      "camera_elevation_delta_deg": [
+        8.36266,
+        10.29154,
+        13.45432
+      ],
+      "head_elevation_delta_deg": [
+        -1.51248,
+        0.81926,
+        6.10561
+      ],
+      "head_rotation_deg": [
+        0.14106,
+        1.39381,
+        6.18448
+      ],
+      "head_shift_mm": [
+        0.40457,
+        4.83616,
+        32.07541
+      ],
+      "camera_shift_mm": [
+        0.00408,
+        0.01404,
+        16.29404
+      ],
+      "camera_rotation_deg": [
+        0.00038,
+        0.00246,
+        1.27813
+      ],
+      "elapsed_ms": [
+        -39613.54468,
+        24296.18701,
+        94795.90576
+      ],
+      "max_sync_ms": [
+        0.15308,
+        3.54456,
+        5.02441
+      ],
+      "absolute_target_elevation_delta_deg": [
+        8.31724,
+        10.26107,
+        13.44482
+      ]
+    },
+    "same": {
+      "target_elevation_delta_deg": [
+        -0.28423,
+        -0.00552,
+        0.13979
+      ],
+      "target_yaw_delta_deg": [
+        -1.08729,
+        -0.01196,
+        1.00122
+      ],
+      "target_depth_delta_m": [
+        -0.00563,
+        -8e-05,
+        0.00671
+      ],
+      "target_in_head_elevation_delta_deg": [
+        -3.52598,
+        -0.00904,
+        0.90319
+      ],
+      "camera_elevation_delta_deg": [
+        -0.292,
+        -0.00458,
+        0.14116
+      ],
+      "head_elevation_delta_deg": [
+        -1.1035,
+        0.01793,
+        2.04559
+      ],
+      "head_rotation_deg": [
+        0.0146,
+        0.34753,
+        5.05353
+      ],
+      "head_shift_mm": [
+        0.17118,
+        1.03546,
+        9.67298
+      ],
+      "camera_shift_mm": [
+        0.00311,
+        0.01605,
+        0.03396
+      ],
+      "camera_rotation_deg": [
+        0.0006,
+        0.00255,
+        0.00595
+      ],
+      "elapsed_ms": [
+        1300.75879,
+        1500.64075,
+        1533.87598
+      ],
+      "max_sync_ms": [
+        0.68359,
+        3.2677,
+        4.9895
+      ],
+      "absolute_target_elevation_delta_deg": [
+        0.00076,
+        0.02524,
+        0.28423
+      ]
+    }
+  },
+  "rows": [
+    {
+      "group": "01",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "B",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h5",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "01",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "A",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "01",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "02",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "02",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "U",
+        "eyes": "U",
+        "lower": "U",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "opposed",
+      "audit": {
+        "marker": "h2",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "02",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "03",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "U",
+        "pose_only": "U",
+        "shared_pose": "U",
+        "unaligned": "U",
+        "gaze2": "U",
+        "gaze5": "U"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": true
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "03",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "A",
+        "lower": "A",
+        "head": "A",
+        "gaze": "U",
+        "pose_only": "U",
+        "shared_pose": "U",
+        "unaligned": "U",
+        "gaze2": "U",
+        "gaze5": "U"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": true
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "03",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "U",
+        "pose_only": "U",
+        "shared_pose": "U",
+        "unaligned": "U",
+        "gaze2": "U",
+        "gaze5": "U"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": true
+      },
+      "stability": "variable",
+      "audit": {
+        "marker": "h2",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "U",
+          "pose_only": "U",
+          "shared_pose": "U",
+          "unaligned": "U",
+          "gaze2": "U",
+          "gaze5": "U"
+        }
+      }
+    },
+    {
+      "group": "04",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "B",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable",
+      "audit": {
+        "marker": "h5",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "04",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "04",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "U",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "opposed"
+    },
+    {
+      "group": "05",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "B",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "05",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "A",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h5",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "05",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "06",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "06",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "06",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "B",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable",
+      "audit": {
+        "marker": "h2",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "07",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "U",
+        "pose_only": "U",
+        "shared_pose": "U",
+        "unaligned": "U",
+        "gaze2": "U",
+        "gaze5": "U"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": true
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h2",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "U",
+          "pose_only": "U",
+          "shared_pose": "U",
+          "unaligned": "U",
+          "gaze2": "U",
+          "gaze5": "U"
+        }
+      }
+    },
+    {
+      "group": "07",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "A",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "07",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "U",
+        "pose_only": "U",
+        "shared_pose": "U",
+        "unaligned": "U",
+        "gaze2": "U",
+        "gaze5": "U"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": true
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "08",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "opposed"
+    },
+    {
+      "group": "08",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "B",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "opposed",
+      "audit": {
+        "marker": "h2",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "08",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "09",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "09",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "09",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h5",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "10",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "A",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h2",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "10",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "10",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "11",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "A",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "11",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "B",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "opposed",
+      "audit": {
+        "marker": "h5",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "11",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "12",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "B",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "12",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "A",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "A",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "12",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h5",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "A",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "13",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable",
+      "audit": {
+        "marker": "h5",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "13",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "U",
+        "eyes": "U",
+        "lower": "U",
+        "head": "B",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "13",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "U",
+        "eyes": "U",
+        "lower": "A",
+        "head": "B",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "opposed"
+    },
+    {
+      "group": "14",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "B",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "opposed"
+    },
+    {
+      "group": "14",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable",
+      "audit": {
+        "marker": "h5",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "14",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "B",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "opposed"
+    },
+    {
+      "group": "15",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "B",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "15",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "A",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "15",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "A",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h2",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "16",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "A",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h2",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "16",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "16",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "17",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "17",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h5",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "17",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "U",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "opposed"
+    },
+    {
+      "group": "18",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "B",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": false,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "18",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "18",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "U",
+        "eyes": "U",
+        "lower": "U",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": false,
+        "cameraMoved": true,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable",
+      "audit": {
+        "marker": "h2",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "U",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "19",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h2",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "A",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "19",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "19",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "20",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "20",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "A",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h5",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "20",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "21",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "A",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "21",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "B",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "21",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "B",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable",
+      "audit": {
+        "marker": "h5",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "22",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h5",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "22",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "B",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "opposed"
+    },
+    {
+      "group": "22",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "23",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "23",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h2",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "23",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "24",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "B",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "24",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "24",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "opposed",
+      "audit": {
+        "marker": "h2",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "25",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "B",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h5",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "25",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "25",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "A",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "26",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "26",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "B",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable",
+      "audit": {
+        "marker": "h5",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "26",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "B",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "27",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "27",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "27",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h5",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "28",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "B",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": true,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h5",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "28",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "B",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": true,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "28",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "A",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": true,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "29",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "U",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "29",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "U",
+        "eyes": "U",
+        "lower": "U",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h2",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "U",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "29",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "U",
+        "eyes": "U",
+        "lower": "U",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "30",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "A",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "30",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "B",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "30",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "A",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h5",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "31",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable",
+      "audit": {
+        "marker": "h5",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "31",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "31",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "32",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "32",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "B",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h5",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "32",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "33",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "33",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "33",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h2",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "34",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable",
+      "audit": {
+        "marker": "h2",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "34",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "34",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "35",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "35",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "B",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h2",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "35",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "36",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "36",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "36",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "U",
+        "eyes": "U",
+        "lower": "U",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h2",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "37",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable",
+      "audit": {
+        "marker": "h5",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "37",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "37",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "38",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "B",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "38",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h2",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "38",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "B",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "39",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "B",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "39",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "A",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "39",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "opposed",
+      "audit": {
+        "marker": "h2",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "B",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "40",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable",
+      "audit": {
+        "marker": "h2",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "40",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "40",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "41",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "41",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable",
+      "audit": {
+        "marker": "h5",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "41",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "42",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "42",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "42",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h2",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "43",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable",
+      "audit": {
+        "marker": "h5",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "43",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "43",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "44",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "A",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "44",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h5",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "44",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "B",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "opposed"
+    },
+    {
+      "group": "45",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "A",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "A",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "45",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "B",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "B",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "45",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "B",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "B",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h5",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "B",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "46",
+      "pose": "left",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "B",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h2",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "46",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "A",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "46",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "47",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "47",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "opposed",
+      "audit": {
+        "marker": "h2",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "A",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "47",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "48",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "B",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "opposed"
+    },
+    {
+      "group": "48",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "48",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable",
+      "audit": {
+        "marker": "h5",
+        "later": "B",
+        "withinDegree": true,
+        "swapped": "A",
+        "same": "U",
+        "localSame": {
+          "gaze": "B",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "B",
+          "unaligned": "B"
+        }
+      }
+    },
+    {
+      "group": "49",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "U",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h2",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "B",
+          "shared_pose": "A",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "49",
+      "pose": "middle",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "B",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "49",
+      "pose": "right",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "A",
+        "lower": "A",
+        "head": "A",
+        "gaze": "A",
+        "gaze2": "A",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "A",
+        "unaligned": "A"
+      },
+      "flags": {
+        "smallPitch": false,
+        "smallRotation": false,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned"
+    },
+    {
+      "group": "50",
+      "pose": "left",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "A",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    },
+    {
+      "group": "50",
+      "pose": "middle",
+      "answer": "A",
+      "methods": {
+        "visible": "A",
+        "eyes": "U",
+        "lower": "A",
+        "head": "A",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "A",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "aligned",
+      "audit": {
+        "marker": "h2",
+        "later": "A",
+        "withinDegree": true,
+        "swapped": "B",
+        "same": "U",
+        "localSame": {
+          "gaze": "A",
+          "gaze2": "U",
+          "gaze5": "U",
+          "pose_only": "A",
+          "shared_pose": "B",
+          "unaligned": "A"
+        }
+      }
+    },
+    {
+      "group": "50",
+      "pose": "right",
+      "answer": "B",
+      "methods": {
+        "visible": "B",
+        "eyes": "U",
+        "lower": "B",
+        "head": "B",
+        "gaze": "B",
+        "gaze2": "U",
+        "gaze5": "U",
+        "pose_only": "B",
+        "shared_pose": "B",
+        "unaligned": "B"
+      },
+      "flags": {
+        "smallPitch": true,
+        "smallRotation": true,
+        "cameraMoved": false,
+        "cameraAgrees": true,
+        "relativeAgrees": true,
+        "steeperLater": true,
+        "pilot": false,
+        "fallback": false
+      },
+      "stability": "variable"
+    }
+  ]
+}

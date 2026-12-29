@@ -1,0 +1,923 @@
+{
+  "schema": "visit-replies/1",
+  "protocol": "49e8fcc76211dbdba9bf5dd9349844e96789d4fee6309855c7e9ca042e64792e",
+  "model": "gpt-6.3-astra",
+  "manifest": {
+    "browser": "159.0.8154.113",
+    "tasks": {
+      "61ad8e0934b7ddb9ed75": {
+        "prompt": "One image shows a person by two marked openings on a shelf. A is the upper opening and B is the lower one. From the eyes, head and perspective, where does the person appear to be looking in this picture? Use A or B for those openings, X for clearly elsewhere or U for unclear. Do not infer intent or identify anyone.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of A, B, X, U. Set \"check\" to \"61ad8e0934b7ddb9ed75\". No other text.\n",
+        "images": [
+          "87b59a8e9ee12fa0edfc58074182c8f19b965c446d94c88f04c136d33e4498e8"
+        ]
+      },
+      "88952efe5cb292915d9d": {
+        "prompt": "Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of AR, AH, AS, AU, BR, BH, BS, BU, NR, NH, NS, NU, UR, UH, US, UU. Set \"check\" to \"88952efe5cb292915d9d\". No other text.\n",
+        "images": [
+          "29634b46f6a83a32c02fd95651d312d3c42af1325df46dea952c18c2b29f8554",
+          "18ac4187174eb0931887fe581a05f87ee6b32a8d0e5ebcc632457f988e4935a0",
+          "b0c46a14e6c6a814ee00bbcf4538824a2266935d679852bf077c20c68b6e6362",
+          "413a497562a511823be70d4a438abed1204b398fe9c32e41ede82dfec8aa5970"
+        ]
+      },
+      "6e4ddb782be58e83dadc": {
+        "prompt": "Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of AR, AH, AS, AU, BR, BH, BS, BU, NR, NH, NS, NU, UR, UH, US, UU. Set \"check\" to \"6e4ddb782be58e83dadc\". No other text.\n",
+        "images": [
+          "2d0f35083a6498d32e947567a5f026a701bad130b0fa6c3965679825d6bbbb07",
+          "4229167a142f9b5c59da56690b1562c154672929a24ba765149e2e7d850ffa00",
+          "1d3440afce89e62f4bf994e2368eae84ef618cc0700afe77729792a575d27ffe",
+          "413a497562a511823be70d4a438abed1204b398fe9c32e41ede82dfec8aa5970"
+        ]
+      },
+      "1887dfafafca70aab324": {
+        "prompt": "One image shows a person by two marked openings on a shelf. A is the upper opening and B is the lower one. From the eyes, head and perspective, where does the person appear to be looking in this picture? Use A or B for those openings, X for clearly elsewhere or U for unclear. Do not infer intent or identify anyone.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of A, B, X, U. Set \"check\" to \"1887dfafafca70aab324\". No other text.\n",
+        "images": [
+          "ad1efafe578b227a95bbf7b811c997a7d6a13651122c987d127045fb913c8f01"
+        ]
+      },
+      "3475ccd90290a3f32bd0": {
+        "prompt": "Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of AR, AH, AS, AU, BR, BH, BS, BU, NR, NH, NS, NU, UR, UH, US, UU. Set \"check\" to \"3475ccd90290a3f32bd0\". No other text.\n",
+        "images": [
+          "f30de43a74442c7ca31b2f1ffcce4395670870512c7e9dfbb8b2d77a14da0876",
+          "faf94ecd67cadd3099b4d106b26738e20a8bd0c2c0657819cabd3f7d96c1a8bb",
+          "665efe9690ce20bfaffcf4be58acbeb42066c6ddcf744db80af8d6754020381f",
+          "0520690f03ef2c6afb7d54a52f25146cfc25548a2a653ed1abcfa8a19af6f4fa"
+        ]
+      },
+      "4331a899226b946ec82e": {
+        "prompt": "Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of AR, AH, AS, AU, BR, BH, BS, BU, NR, NH, NS, NU, UR, UH, US, UU. Set \"check\" to \"4331a899226b946ec82e\". No other text.\n",
+        "images": [
+          "575fef26fc85eb1842e5831a6d9754bde824fa55f828b603df581239faeb3592",
+          "37d886255f1204387fa46eac155a99c627f9c002b0c639925a2b25bf699ea78e",
+          "b89b01f6b7357c0098e9a0266f3a06d3406618d7f48163a3245d77f61adf75eb",
+          "0520690f03ef2c6afb7d54a52f25146cfc25548a2a653ed1abcfa8a19af6f4fa"
+        ]
+      },
+      "2ec6fafd8df749bc2e16": {
+        "prompt": "Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of AR, AH, AS, AU, BR, BH, BS, BU, NR, NH, NS, NU, UR, UH, US, UU. Set \"check\" to \"2ec6fafd8df749bc2e16\". No other text.\n",
+        "images": [
+          "57122f16d9b62d256146d6347ebde4030173acf88ddae31ebb554da690f4a26e",
+          "54a09c36916697dfaf5bc1e375c9d36938d6b3a1ac4af2045cad2d9f0753e1aa",
+          "2f7f8243b9df9fb53ff4fef15c99448d4748773557e251a6dfc8e1424f5fc692",
+          "413a497562a511823be70d4a438abed1204b398fe9c32e41ede82dfec8aa5970"
+        ]
+      },
+      "ca6743f4ba4a9821f680": {
+        "prompt": "Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of AR, AH, AS, AU, BR, BH, BS, BU, NR, NH, NS, NU, UR, UH, US, UU. Set \"check\" to \"ca6743f4ba4a9821f680\". No other text.\n",
+        "images": [
+          "57122f16d9b62d256146d6347ebde4030173acf88ddae31ebb554da690f4a26e",
+          "c20f98842a239e5ce125cfbcee35018f7bad84dac3bfa6531a42f6c75820cc80",
+          "9ac149488e97fd2e0b86bf378a2fdb43bd1587524f47e181abd23ee454ce81df",
+          "413a497562a511823be70d4a438abed1204b398fe9c32e41ede82dfec8aa5970"
+        ]
+      },
+      "1524416a048575cd226f": {
+        "prompt": "Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of AR, AH, AS, AU, BR, BH, BS, BU, NR, NH, NS, NU, UR, UH, US, UU. Set \"check\" to \"1524416a048575cd226f\". No other text.\n",
+        "images": [
+          "ca9b3739e6917e520d9fe84859c1ce29cc9f2ff865e0ea9855e610254a36e9e3",
+          "5d8885c42949c9bbf271e62de4f08d2483c47c835ebc92089619759afea43bf2",
+          "0133380b9a7d4198f19865844d4ddf91de8c857699eda99aeb2325ab1bfec0dc",
+          "0520690f03ef2c6afb7d54a52f25146cfc25548a2a653ed1abcfa8a19af6f4fa"
+        ]
+      },
+      "e50a9241aec1579ad01d": {
+        "prompt": "Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of AR, AH, AS, AU, BR, BH, BS, BU, NR, NH, NS, NU, UR, UH, US, UU. Set \"check\" to \"e50a9241aec1579ad01d\". No other text.\n",
+        "images": [
+          "d74bbe60a8049f5d1df929635ad5a0585fa5dd7da2cba3d515d6a18d08bc277f",
+          "9ee6608e9ea37cf7c1805776f726d397929d66ea2935b22072eba0ce215d16cd",
+          "0c8830a4b348b141ec6fdfaa58b54da41b0cd9c4502044e944af3b145a857b01",
+          "0520690f03ef2c6afb7d54a52f25146cfc25548a2a653ed1abcfa8a19af6f4fa"
+        ]
+      },
+      "2e34d355ccbc9338695c": {
+        "prompt": "Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of AR, AH, AS, AU, BR, BH, BS, BU, NR, NH, NS, NU, UR, UH, US, UU. Set \"check\" to \"2e34d355ccbc9338695c\". No other text.\n",
+        "images": [
+          "065955eb5d6b01758f3314bf499ec506b3941b0478e077f5bd26b3287d8f911d",
+          "5d8885c42949c9bbf271e62de4f08d2483c47c835ebc92089619759afea43bf2",
+          "0133380b9a7d4198f19865844d4ddf91de8c857699eda99aeb2325ab1bfec0dc",
+          "0520690f03ef2c6afb7d54a52f25146cfc25548a2a653ed1abcfa8a19af6f4fa"
+        ]
+      },
+      "ee1eda5a5e7b10eed612": {
+        "prompt": "Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of AR, AH, AS, AU, BR, BH, BS, BU, NR, NH, NS, NU, UR, UH, US, UU. Set \"check\" to \"ee1eda5a5e7b10eed612\". No other text.\n",
+        "images": [
+          "29196edfd68d268b9dd3e3b244bfaad24a636afb52da7a9b0a32ae61b4849f1c",
+          "ddd72e7d2dc7f65467b55300c36281e7b68fbea7fe41bcc93f023ed10c9723e2",
+          "b28c7cd9730d5e33cda3bd5d8b67506a65ce42f0f85378a66254f732c33f5baa",
+          "413a497562a511823be70d4a438abed1204b398fe9c32e41ede82dfec8aa5970"
+        ]
+      },
+      "90d6283f89078d4df5da": {
+        "prompt": "Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of AR, AH, AS, AU, BR, BH, BS, BU, NR, NH, NS, NU, UR, UH, US, UU. Set \"check\" to \"90d6283f89078d4df5da\". No other text.\n",
+        "images": [
+          "29196edfd68d268b9dd3e3b244bfaad24a636afb52da7a9b0a32ae61b4849f1c",
+          "2a3f3ef02160dee26e6367dcb1ad08ab87847efbd7be2dfcd7152d9c920d6b8c",
+          "352eee42e240cac0e034c01f0f0601c5ab9e95f620cf89c37d4cde17e160c5c1",
+          "413a497562a511823be70d4a438abed1204b398fe9c32e41ede82dfec8aa5970"
+        ]
+      },
+      "78d41a1f9fb419f95452": {
+        "prompt": "Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of AR, AH, AS, AU, BR, BH, BS, BU, NR, NH, NS, NU, UR, UH, US, UU. Set \"check\" to \"78d41a1f9fb419f95452\". No other text.\n",
+        "images": [
+          "021f94594a2cfe27d9aee6e00e7dba776f18d6bd729c9def131b7c879c3e1c30",
+          "77bbfaa7a5b7d41980c5e461b7c273d0062f4f2bf6878f004c7907ea78412831",
+          "75f7ac934e4ab04557b1f420fcdf171723feaa1cb4a32311a6c152bbc8795b48",
+          "0520690f03ef2c6afb7d54a52f25146cfc25548a2a653ed1abcfa8a19af6f4fa"
+        ]
+      },
+      "357141de5294f1b2a99a": {
+        "prompt": "Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of AR, AH, AS, AU, BR, BH, BS, BU, NR, NH, NS, NU, UR, UH, US, UU. Set \"check\" to \"357141de5294f1b2a99a\". No other text.\n",
+        "images": [
+          "021f94594a2cfe27d9aee6e00e7dba776f18d6bd729c9def131b7c879c3e1c30",
+          "56ae43ebda41d6db1a94d8c62ccdbf8253b52a2f562e250b8549cfc0fe246983",
+          "52db02e87c5efad37ac49ff5efbbecc6923719fa039076d9e2aa914d237f9c70",
+          "0520690f03ef2c6afb7d54a52f25146cfc25548a2a653ed1abcfa8a19af6f4fa"
+        ]
+      },
+      "efb6a27a1503f3d7f31b": {
+        "prompt": "Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of AR, AH, AS, AU, BR, BH, BS, BU, NR, NH, NS, NU, UR, UH, US, UU. Set \"check\" to \"efb6a27a1503f3d7f31b\". No other text.\n",
+        "images": [
+          "746bacfded6aab1a648bcd37199b121ccb18ccd8539a9bd70e934f153b089ceb",
+          "77bbfaa7a5b7d41980c5e461b7c273d0062f4f2bf6878f004c7907ea78412831",
+          "75f7ac934e4ab04557b1f420fcdf171723feaa1cb4a32311a6c152bbc8795b48",
+          "0520690f03ef2c6afb7d54a52f25146cfc25548a2a653ed1abcfa8a19af6f4fa"
+        ]
+      },
+      "fd7361edd7b91bf28dd7": {
+        "prompt": "Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of AR, AH, AS, AU, BR, BH, BS, BU, NR, NH, NS, NU, UR, UH, US, UU. Set \"check\" to \"fd7361edd7b91bf28dd7\". No other text.\n",
+        "images": [
+          "cc7ff74542701105079be1bf2e4877e73294d3fe07a6cd5a96c6ece4d298d4fb",
+          "fbe22280a3b4cc56196375138192a27042a91631cbbf0432712a2df835e60b4e",
+          "7463d9482d020e6ab46aa754dc1255aebe290721feceb8787a9cf217f707b6be",
+          "88d6b0135904bc444d1cd22b6e5d4d5f05f428d258eede5e7673c380288197e4"
+        ]
+      },
+      "3bec3c70a86848b10dd1": {
+        "prompt": "Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of AR, AH, AS, AU, BR, BH, BS, BU, NR, NH, NS, NU, UR, UH, US, UU. Set \"check\" to \"3bec3c70a86848b10dd1\". No other text.\n",
+        "images": [
+          "fbe22280a3b4cc56196375138192a27042a91631cbbf0432712a2df835e60b4e",
+          "38094ca374b37f3e4e3cfd7723f930e6a72cec4c1bc522a1643d88e8bbe38d53",
+          "478319f4dd9d94a1b46849743ac1ba13443f9fc04a9c37e61dc75c5b211eba71",
+          "88d6b0135904bc444d1cd22b6e5d4d5f05f428d258eede5e7673c380288197e4"
+        ]
+      },
+      "d9cd240e525d5bba151a": {
+        "prompt": "Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity.\n\nReturn only a JSON object with exactly two string fields. Set \"choice\" to one of AR, AH, AS, AU, BR, BH, BS, BU, NR, NH, NS, NU, UR, UH, US, UU. Set \"check\" to \"d9cd240e525d5bba151a\". No other text.\n",
+        "images": [
+          "82d291ae4086af62be29c2538e3b0a8df0e706c97f7dbd29981f47356aa3a3c1",
+          "77e669a71778b9fdbb76ee494eeba44bc9536cecb31063472783af328ea2bba2",
+          "cf72e45b8fb69a869263f86d4002738f10ac71f294d06579bb863aa55993063d",
+          "88d6b0135904bc444d1cd22b6e5d4d5f05f428d258eede5e7673c380288197e4"
+        ]
+      }
+    },
+    "index": {
+      "A-reachA": {
+        "poses": {
+          "frames": [
+            0,
+            46,
+            102,
+            136,
+            167
+          ],
+          "keys": [
+            "61ad8e0934b7ddb9ed75",
+            "88952efe5cb292915d9d"
+          ]
+        },
+        "even": {
+          "frames": [
+            0,
+            42,
+            84,
+            124,
+            167
+          ],
+          "keys": [
+            "61ad8e0934b7ddb9ed75",
+            "6e4ddb782be58e83dadc"
+          ]
+        }
+      },
+      "B-reachA": {
+        "poses": {
+          "frames": [
+            0,
+            46,
+            102,
+            136,
+            167
+          ],
+          "keys": [
+            "1887dfafafca70aab324",
+            "88952efe5cb292915d9d"
+          ]
+        },
+        "even": {
+          "frames": [
+            0,
+            42,
+            84,
+            124,
+            167
+          ],
+          "keys": [
+            "1887dfafafca70aab324",
+            "6e4ddb782be58e83dadc"
+          ]
+        }
+      },
+      "A-reachB": {
+        "poses": {
+          "frames": [
+            0,
+            50,
+            98,
+            136,
+            167
+          ],
+          "keys": [
+            "61ad8e0934b7ddb9ed75",
+            "3475ccd90290a3f32bd0"
+          ]
+        },
+        "even": {
+          "frames": [
+            0,
+            42,
+            84,
+            124,
+            167
+          ],
+          "keys": [
+            "61ad8e0934b7ddb9ed75",
+            "4331a899226b946ec82e"
+          ]
+        }
+      },
+      "B-reachB": {
+        "poses": {
+          "frames": [
+            0,
+            50,
+            98,
+            136,
+            167
+          ],
+          "keys": [
+            "1887dfafafca70aab324",
+            "3475ccd90290a3f32bd0"
+          ]
+        },
+        "even": {
+          "frames": [
+            0,
+            42,
+            84,
+            124,
+            167
+          ],
+          "keys": [
+            "1887dfafafca70aab324",
+            "4331a899226b946ec82e"
+          ]
+        }
+      },
+      "A-gripA": {
+        "poses": {
+          "frames": [
+            0,
+            42,
+            50,
+            134,
+            167
+          ],
+          "keys": [
+            "61ad8e0934b7ddb9ed75",
+            "2ec6fafd8df749bc2e16"
+          ]
+        },
+        "even": {
+          "frames": [
+            0,
+            42,
+            84,
+            124,
+            167
+          ],
+          "keys": [
+            "61ad8e0934b7ddb9ed75",
+            "ca6743f4ba4a9821f680"
+          ]
+        }
+      },
+      "B-gripA": {
+        "poses": {
+          "frames": [
+            0,
+            42,
+            50,
+            134,
+            167
+          ],
+          "keys": [
+            "1887dfafafca70aab324",
+            "2ec6fafd8df749bc2e16"
+          ]
+        },
+        "even": {
+          "frames": [
+            0,
+            42,
+            84,
+            124,
+            167
+          ],
+          "keys": [
+            "1887dfafafca70aab324",
+            "ca6743f4ba4a9821f680"
+          ]
+        }
+      },
+      "A-gripB": {
+        "poses": {
+          "frames": [
+            0,
+            44,
+            102,
+            154,
+            167
+          ],
+          "keys": [
+            "61ad8e0934b7ddb9ed75",
+            "1524416a048575cd226f"
+          ]
+        },
+        "even": {
+          "frames": [
+            0,
+            42,
+            84,
+            124,
+            167
+          ],
+          "keys": [
+            "61ad8e0934b7ddb9ed75",
+            "e50a9241aec1579ad01d"
+          ]
+        }
+      },
+      "B-gripB": {
+        "poses": {
+          "frames": [
+            0,
+            46,
+            102,
+            154,
+            167
+          ],
+          "keys": [
+            "1887dfafafca70aab324",
+            "2e34d355ccbc9338695c"
+          ]
+        },
+        "even": {
+          "frames": [
+            0,
+            42,
+            84,
+            124,
+            167
+          ],
+          "keys": [
+            "1887dfafafca70aab324",
+            "e50a9241aec1579ad01d"
+          ]
+        }
+      },
+      "A-approachA": {
+        "poses": {
+          "frames": [
+            0,
+            42,
+            50,
+            62,
+            167
+          ],
+          "keys": [
+            "61ad8e0934b7ddb9ed75",
+            "ee1eda5a5e7b10eed612"
+          ]
+        },
+        "even": {
+          "frames": [
+            0,
+            42,
+            84,
+            124,
+            167
+          ],
+          "keys": [
+            "61ad8e0934b7ddb9ed75",
+            "90d6283f89078d4df5da"
+          ]
+        }
+      },
+      "B-approachA": {
+        "poses": {
+          "frames": [
+            0,
+            42,
+            50,
+            62,
+            167
+          ],
+          "keys": [
+            "1887dfafafca70aab324",
+            "ee1eda5a5e7b10eed612"
+          ]
+        },
+        "even": {
+          "frames": [
+            0,
+            42,
+            84,
+            124,
+            167
+          ],
+          "keys": [
+            "1887dfafafca70aab324",
+            "90d6283f89078d4df5da"
+          ]
+        }
+      },
+      "A-approachB": {
+        "poses": {
+          "frames": [
+            0,
+            42,
+            62,
+            154,
+            167
+          ],
+          "keys": [
+            "61ad8e0934b7ddb9ed75",
+            "78d41a1f9fb419f95452"
+          ]
+        },
+        "even": {
+          "frames": [
+            0,
+            42,
+            84,
+            124,
+            167
+          ],
+          "keys": [
+            "61ad8e0934b7ddb9ed75",
+            "357141de5294f1b2a99a"
+          ]
+        }
+      },
+      "B-approachB": {
+        "poses": {
+          "frames": [
+            0,
+            44,
+            62,
+            154,
+            167
+          ],
+          "keys": [
+            "1887dfafafca70aab324",
+            "efb6a27a1503f3d7f31b"
+          ]
+        },
+        "even": {
+          "frames": [
+            0,
+            42,
+            84,
+            124,
+            167
+          ],
+          "keys": [
+            "1887dfafafca70aab324",
+            "357141de5294f1b2a99a"
+          ]
+        }
+      },
+      "A-idle": {
+        "poses": {
+          "frames": [
+            0,
+            30,
+            42,
+            138,
+            167
+          ],
+          "keys": [
+            "61ad8e0934b7ddb9ed75",
+            "fd7361edd7b91bf28dd7"
+          ]
+        },
+        "even": {
+          "frames": [
+            0,
+            42,
+            84,
+            124,
+            167
+          ],
+          "keys": [
+            "61ad8e0934b7ddb9ed75",
+            "3bec3c70a86848b10dd1"
+          ]
+        }
+      },
+      "B-idle": {
+        "poses": {
+          "frames": [
+            0,
+            38,
+            58,
+            108,
+            167
+          ],
+          "keys": [
+            "1887dfafafca70aab324",
+            "d9cd240e525d5bba151a"
+          ]
+        },
+        "even": {
+          "frames": [
+            0,
+            42,
+            84,
+            124,
+            167
+          ],
+          "keys": [
+            "1887dfafafca70aab324",
+            "3bec3c70a86848b10dd1"
+          ]
+        }
+      }
+    }
+  },
+  "replies": [
+    {
+      "k": "e50a9241aec1579ad01d",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"BS\",\"check\":\"e50a9241aec1579ad01d\"}",
+      "views": 4
+    },
+    {
+      "k": "efb6a27a1503f3d7f31b",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"BS\",\"check\":\"efb6a27a1503f3d7f31b\"}",
+      "views": 4
+    },
+    {
+      "k": "1524416a048575cd226f",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"BS\",\"check\":\"1524416a048575cd226f\"}",
+      "views": 4
+    },
+    {
+      "k": "61ad8e0934b7ddb9ed75",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"A\",\"check\":\"61ad8e0934b7ddb9ed75\"}",
+      "views": 1
+    },
+    {
+      "k": "3475ccd90290a3f32bd0",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"BR\",\"check\":\"3475ccd90290a3f32bd0\"}",
+      "views": 4
+    },
+    {
+      "k": "1887dfafafca70aab324",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"B\",\"check\":\"1887dfafafca70aab324\"}",
+      "views": 1
+    },
+    {
+      "k": "2ec6fafd8df749bc2e16",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"AS\",\"check\":\"2ec6fafd8df749bc2e16\"}",
+      "views": 4
+    },
+    {
+      "k": "ee1eda5a5e7b10eed612",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"AS\",\"check\":\"ee1eda5a5e7b10eed612\"}",
+      "views": 4
+    },
+    {
+      "k": "78d41a1f9fb419f95452",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"BS\",\"check\":\"78d41a1f9fb419f95452\"}",
+      "views": 4
+    },
+    {
+      "k": "88952efe5cb292915d9d",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"AR\",\"check\":\"88952efe5cb292915d9d\"}",
+      "views": 4
+    },
+    {
+      "k": "3bec3c70a86848b10dd1",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"NS\",\"check\":\"3bec3c70a86848b10dd1\"}",
+      "views": 4
+    },
+    {
+      "k": "4331a899226b946ec82e",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"BR\",\"check\":\"4331a899226b946ec82e\"}",
+      "views": 4
+    },
+    {
+      "k": "357141de5294f1b2a99a",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"BS\",\"check\":\"357141de5294f1b2a99a\"}",
+      "views": 4
+    },
+    {
+      "k": "2e34d355ccbc9338695c",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"BS\",\"check\":\"2e34d355ccbc9338695c\"}",
+      "views": 4
+    },
+    {
+      "k": "fd7361edd7b91bf28dd7",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"NS\",\"check\":\"fd7361edd7b91bf28dd7\"}",
+      "views": 4
+    },
+    {
+      "k": "6e4ddb782be58e83dadc",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"AR\",\"check\":\"6e4ddb782be58e83dadc\"}",
+      "views": 4
+    },
+    {
+      "k": "d9cd240e525d5bba151a",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"NS\",\"check\":\"d9cd240e525d5bba151a\"}",
+      "views": 4
+    },
+    {
+      "k": "90d6283f89078d4df5da",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"AS\",\"check\":\"90d6283f89078d4df5da\"}",
+      "views": 4
+    },
+    {
+      "k": "ca6743f4ba4a9821f680",
+      "flags": {
+        "single": true,
+        "model": true,
+        "tools": true,
+        "prompt": true,
+        "paths": true,
+        "final": true
+      },
+      "first": "{\"choice\":\"AS\",\"check\":\"ca6743f4ba4a9821f680\"}",
+      "views": 4
+    }
+  ],
+  "rows": [
+    {
+      "id": "A-reachA",
+      "reference": "AAR",
+      "poses": "AAR",
+      "even": "AAR"
+    },
+    {
+      "id": "B-reachA",
+      "reference": "BAR",
+      "poses": "BAR",
+      "even": "BAR"
+    },
+    {
+      "id": "A-reachB",
+      "reference": "ABR",
+      "poses": "ABR",
+      "even": "ABR"
+    },
+    {
+      "id": "B-reachB",
+      "reference": "BBR",
+      "poses": "BBR",
+      "even": "BBR"
+    },
+    {
+      "id": "A-gripA",
+      "reference": "AAS",
+      "poses": "AAS",
+      "even": "AAS"
+    },
+    {
+      "id": "B-gripA",
+      "reference": "BAS",
+      "poses": "BAS",
+      "even": "BAS"
+    },
+    {
+      "id": "A-gripB",
+      "reference": "ABS",
+      "poses": "ABS",
+      "even": "ABS"
+    },
+    {
+      "id": "B-gripB",
+      "reference": "BBS",
+      "poses": "BBS",
+      "even": "BBS"
+    },
+    {
+      "id": "A-approachA",
+      "reference": "AAS",
+      "poses": "AAS",
+      "even": "AAS"
+    },
+    {
+      "id": "B-approachA",
+      "reference": "BAS",
+      "poses": "BAS",
+      "even": "BAS"
+    },
+    {
+      "id": "A-approachB",
+      "reference": "ABS",
+      "poses": "ABS",
+      "even": "ABS"
+    },
+    {
+      "id": "B-approachB",
+      "reference": "BBS",
+      "poses": "BBS",
+      "even": "BBS"
+    },
+    {
+      "id": "A-idle",
+      "reference": "ANS",
+      "poses": "ANS",
+      "even": "ANS"
+    },
+    {
+      "id": "B-idle",
+      "reference": "BNS",
+      "poses": "BNS",
+      "even": "BNS"
+    }
+  ],
+  "views": 70,
+  "summary": {
+    "poses": {
+      "exact": 14,
+      "exact_pull": 4,
+      "supported_pull": 4,
+      "false_lift": 0,
+      "unknown_control": 0,
+      "unknown_fields": 0
+    },
+    "even": {
+      "exact": 14,
+      "exact_pull": 4,
+      "supported_pull": 0,
+      "false_lift": 0,
+      "unknown_control": 0,
+      "unknown_fields": 0
+    }
+  }
+}

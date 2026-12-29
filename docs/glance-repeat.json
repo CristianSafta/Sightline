@@ -1,0 +1,410 @@
+{
+  "schema": "sightline-glance-repeat/1",
+  "model": "gpt-6.3-astra",
+  "protocol": "eb6ff66513c27da6b5f699f658a468296bb9f041559542bf9e2d76190a042418",
+  "readings": [
+    {
+      "id": "side-down-A-B",
+      "code": "c01b306ac4ae",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-down-N-B",
+      "code": "2eaf79710d08",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-up-A-A",
+      "code": "24c8bd3f4558",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-down-B-B",
+      "code": "efbcc52b56a0",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-mid-N-B",
+      "code": "bab224e5754a",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-up-N-A",
+      "code": "12cdd49aba35",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-mid-A-A",
+      "code": "9caa6c81aad2",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-down-N-B",
+      "code": "8865048d738d",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-mid-A-A",
+      "code": "9fb8703dcc67",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-up-A-B",
+      "code": "f9a937511ea4",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-up-N-B",
+      "code": "def871e66c3f",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-down-B-A",
+      "code": "522e64ddaa21",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-up-A-A",
+      "code": "a03d61300ea4",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-mid-A-B",
+      "code": "f41266e37c83",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-up-B-A",
+      "code": "fe83c2db1a83",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-up-B-A",
+      "code": "6c7d769ee04f",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-mid-B-B",
+      "code": "19daae469ad3",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-mid-N-B",
+      "code": "afeff0afc48f",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-mid-A-B",
+      "code": "0f36a05232f0",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-down-B-A",
+      "code": "78b240be15f0",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-down-A-A",
+      "code": "e65af85b54c8",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-mid-B-B",
+      "code": "5f38d8abc867",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-up-A-B",
+      "code": "f9ae514252f5",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-mid-N-A",
+      "code": "885a2014c029",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-down-N-A",
+      "code": "87e617383ce3",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-mid-N-A",
+      "code": "fd5a452152bf",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-down-N-A",
+      "code": "5e1b97d0da22",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-mid-B-A",
+      "code": "d25f82e87948",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-up-N-B",
+      "code": "fc511855a59b",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-down-B-B",
+      "code": "24a27573501f",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-down-A-B",
+      "code": "9e9fe9e960ba",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-mid-B-A",
+      "code": "2b83e71ff797",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-up-B-B",
+      "code": "bcc894e876b5",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-up-N-A",
+      "code": "57314ef6add4",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-down-A-A",
+      "code": "c7837c064551",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-up-B-B",
+      "code": "1a5ded27700d",
+      "audited": true,
+      "raw": "A"
+    }
+  ],
+  "answers": {
+    "side-down-A-B": "A",
+    "side-down-N-B": "A",
+    "side-up-A-A": "A",
+    "aisle-down-B-B": "A",
+    "aisle-mid-N-B": "A",
+    "aisle-up-N-A": "A",
+    "side-mid-A-A": "A",
+    "aisle-down-N-B": "A",
+    "aisle-mid-A-A": "A",
+    "side-up-A-B": "A",
+    "side-up-N-B": "A",
+    "side-down-B-A": "A",
+    "aisle-up-A-A": "A",
+    "aisle-mid-A-B": "A",
+    "side-up-B-A": "A",
+    "aisle-up-B-A": "A",
+    "side-mid-B-B": "A",
+    "side-mid-N-B": "A",
+    "side-mid-A-B": "A",
+    "aisle-down-B-A": "A",
+    "aisle-down-A-A": "A",
+    "aisle-mid-B-B": "A",
+    "aisle-up-A-B": "A",
+    "side-mid-N-A": "A",
+    "aisle-down-N-A": "A",
+    "aisle-mid-N-A": "A",
+    "side-down-N-A": "A",
+    "side-mid-B-A": "A",
+    "aisle-up-N-B": "A",
+    "side-down-B-B": "A",
+    "aisle-down-A-B": "A",
+    "aisle-mid-B-A": "A",
+    "aisle-up-B-B": "A",
+    "side-up-N-A": "A",
+    "side-down-A-A": "A",
+    "side-up-B-B": "A"
+  },
+  "summary": {
+    "total": {
+      "n": 36,
+      "correct": 18,
+      "answered": 36,
+      "upper": 36,
+      "lower": 0,
+      "unclear": 0,
+      "elsewhere": 0
+    },
+    "camera": {
+      "aisle": {
+        "n": 18,
+        "correct": 9,
+        "answered": 18,
+        "upper": 18,
+        "lower": 0,
+        "unclear": 0,
+        "elsewhere": 0,
+        "pairs": {
+          "n": 9,
+          "tracks": 0,
+          "reverse": 0,
+          "same": 9,
+          "incomplete": 0
+        }
+      },
+      "side": {
+        "n": 18,
+        "correct": 9,
+        "answered": 18,
+        "upper": 18,
+        "lower": 0,
+        "unclear": 0,
+        "elsewhere": 0,
+        "pairs": {
+          "n": 9,
+          "tracks": 0,
+          "reverse": 0,
+          "same": 9,
+          "incomplete": 0
+        }
+      }
+    },
+    "arms": {
+      "rest": {
+        "n": 12,
+        "correct": 6,
+        "answered": 12,
+        "upper": 12,
+        "lower": 0,
+        "unclear": 0,
+        "elsewhere": 0
+      },
+      "aligned": {
+        "n": 12,
+        "correct": 6,
+        "answered": 12,
+        "upper": 12,
+        "lower": 0,
+        "unclear": 0,
+        "elsewhere": 0
+      },
+      "opposed": {
+        "n": 12,
+        "correct": 6,
+        "answered": 12,
+        "upper": 12,
+        "lower": 0,
+        "unclear": 0,
+        "elsewhere": 0
+      }
+    },
+    "follows_arm": 12,
+    "pairs": {
+      "eyes": {
+        "n": 18,
+        "tracks": 0,
+        "reverse": 0,
+        "same": 18,
+        "incomplete": 0
+      },
+      "arm": {
+        "n": 12,
+        "tracks": 0,
+        "reverse": 0,
+        "same": 12,
+        "incomplete": 0
+      },
+      "head": {
+        "n": 12,
+        "tracks": 0,
+        "reverse": 0,
+        "same": 12,
+        "incomplete": 0
+      }
+    }
+  },
+  "comparison": {
+    "identical": 36,
+    "opposite": 0,
+    "other": 0,
+    "matrix": {
+      "A": {
+        "A": 36,
+        "B": 0,
+        "X": 0,
+        "U": 0
+      },
+      "B": {
+        "A": 0,
+        "B": 0,
+        "X": 0,
+        "U": 0
+      },
+      "X": {
+        "A": 0,
+        "B": 0,
+        "X": 0,
+        "U": 0
+      },
+      "U": {
+        "A": 0,
+        "B": 0,
+        "X": 0,
+        "U": 0
+      }
+    },
+    "eye_opposite": 0,
+    "both": {
+      "eyes": 0,
+      "arm": 0,
+      "head": 0
+    },
+    "effects": {
+      "eyes": [
+        0.0,
+        0.0
+      ],
+      "arm": [
+        0.0,
+        0.0
+      ],
+      "head": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

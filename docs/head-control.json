@@ -1,0 +1,557 @@
+{
+  "schema": "sightline-head-control/1",
+  "protocol": "773f3a98059c4543d1fbe15e8336f7e3a99d620a023008f3889fe5f90c404b92",
+  "revision": "f789cad755533aeaab236350e94fa9bcd5308b27",
+  "attribution": "Argus Science (2026). ET3Space workcell: gaze during targets, head movement and pick and place. © 2026 Argus Science LLC.",
+  "source": "https://huggingface.co/datasets/argus-science/et3space-workcell/tree/f789cad755533aeaab236350e94fa9bcd5308b27",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Sightline computed timing exclusions, pose checks and aggregate direction errors from numeric records.",
+  "rms_mm": {
+    "eye_baseline": {
+      "sensor": 0.4868,
+      "reversed": 11.43867,
+      "world": 9.85147
+    },
+    "sensor_to_midpoint": {
+      "sensor": 0.5084,
+      "reversed": 7.30864,
+      "world": 5.1486
+    }
+  },
+  "steady": {
+    "frames": 803,
+    "calibration": {
+      "frames": 30,
+      "duplicate": 0,
+      "time": 0,
+      "pose": 0,
+      "stale": 0,
+      "eyes": 0,
+      "direction": 0,
+      "used": 30
+    },
+    "test": {
+      "frames": 773,
+      "duplicate": 23,
+      "time": 17,
+      "pose": 0,
+      "stale": 24,
+      "eyes": 2,
+      "direction": 0,
+      "used": 707
+    },
+    "max_gap_ms": 211.0,
+    "available": true,
+    "head": {
+      "median": 4.62,
+      "p90": 11.26,
+      "within5": 388,
+      "within10": 615
+    },
+    "world": {
+      "median": 4.19,
+      "p90": 13.03,
+      "within5": 411,
+      "within10": 596
+    },
+    "seconds": [
+      {
+        "second": 1,
+        "frames": 30,
+        "n": 26,
+        "head": 1.18,
+        "world": 2.87
+      },
+      {
+        "second": 2,
+        "frames": 30,
+        "n": 27,
+        "head": 0.61,
+        "world": 2.56
+      },
+      {
+        "second": 3,
+        "frames": 30,
+        "n": 28,
+        "head": 2.79,
+        "world": 9.12
+      },
+      {
+        "second": 4,
+        "frames": 30,
+        "n": 29,
+        "head": 6.16,
+        "world": 15.88
+      },
+      {
+        "second": 5,
+        "frames": 30,
+        "n": 26,
+        "head": 6.95,
+        "world": 15.8
+      },
+      {
+        "second": 6,
+        "frames": 30,
+        "n": 29,
+        "head": 1.92,
+        "world": 2.17
+      },
+      {
+        "second": 7,
+        "frames": 30,
+        "n": 30,
+        "head": 4.21,
+        "world": 8.05
+      },
+      {
+        "second": 8,
+        "frames": 30,
+        "n": 30,
+        "head": 3.74,
+        "world": 7.06
+      },
+      {
+        "second": 9,
+        "frames": 30,
+        "n": 30,
+        "head": 4.45,
+        "world": 7.17
+      },
+      {
+        "second": 10,
+        "frames": 30,
+        "n": 28,
+        "head": 10.46,
+        "world": 17.4
+      },
+      {
+        "second": 11,
+        "frames": 30,
+        "n": 17,
+        "head": 7.7,
+        "world": 8.66
+      },
+      {
+        "second": 12,
+        "frames": 30,
+        "n": 28,
+        "head": 4.26,
+        "world": 1.62
+      },
+      {
+        "second": 13,
+        "frames": 30,
+        "n": 30,
+        "head": 5.24,
+        "world": 5.53
+      },
+      {
+        "second": 14,
+        "frames": 30,
+        "n": 30,
+        "head": 5.02,
+        "world": 6.44
+      },
+      {
+        "second": 15,
+        "frames": 30,
+        "n": 30,
+        "head": 3.37,
+        "world": 4.25
+      },
+      {
+        "second": 16,
+        "frames": 30,
+        "n": 30,
+        "head": 8.21,
+        "world": 3.47
+      },
+      {
+        "second": 17,
+        "frames": 30,
+        "n": 26,
+        "head": 9.63,
+        "world": 7.89
+      },
+      {
+        "second": 18,
+        "frames": 30,
+        "n": 25,
+        "head": 6.62,
+        "world": 3.48
+      },
+      {
+        "second": 19,
+        "frames": 30,
+        "n": 28,
+        "head": 15.96,
+        "world": 3.49
+      },
+      {
+        "second": 20,
+        "frames": 30,
+        "n": 23,
+        "head": 18.62,
+        "world": 3.33
+      },
+      {
+        "second": 21,
+        "frames": 30,
+        "n": 25,
+        "head": 11.87,
+        "world": 3.72
+      },
+      {
+        "second": 22,
+        "frames": 30,
+        "n": 27,
+        "head": 4.07,
+        "world": 4.17
+      },
+      {
+        "second": 23,
+        "frames": 30,
+        "n": 26,
+        "head": 6.14,
+        "world": 2.37
+      },
+      {
+        "second": 24,
+        "frames": 30,
+        "n": 26,
+        "head": 5.01,
+        "world": 1.78
+      },
+      {
+        "second": 25,
+        "frames": 30,
+        "n": 30,
+        "head": 3.3,
+        "world": 0.52
+      },
+      {
+        "second": 26,
+        "frames": 23,
+        "n": 23,
+        "head": 3.64,
+        "world": 0.75
+      }
+    ],
+    "under10": {
+      "n": 438,
+      "head": {
+        "median": 3.68,
+        "p90": 7.81,
+        "within5": 321,
+        "within10": 416
+      },
+      "world": {
+        "median": 3.57,
+        "p90": 11.14,
+        "within5": 284,
+        "within10": 376
+      }
+    },
+    "at_least10": {
+      "n": 269,
+      "head": {
+        "median": 7.04,
+        "p90": 17.0,
+        "within5": 67,
+        "within10": 199
+      },
+      "world": {
+        "median": 5.17,
+        "p90": 15.49,
+        "within5": 127,
+        "within10": 220
+      }
+    },
+    "centre": {
+      "n": 672,
+      "head": {
+        "median": 4.46,
+        "p90": 10.93,
+        "within5": 385,
+        "within10": 593
+      },
+      "world": {
+        "median": 4.08,
+        "p90": 12.57,
+        "within5": 403,
+        "within10": 572
+      }
+    }
+  },
+  "changing": {
+    "frames": 1011,
+    "calibration": {
+      "frames": 30,
+      "duplicate": 0,
+      "time": 0,
+      "pose": 0,
+      "stale": 0,
+      "eyes": 0,
+      "direction": 0,
+      "used": 30
+    },
+    "test": {
+      "frames": 981,
+      "duplicate": 0,
+      "time": 1,
+      "pose": 0,
+      "stale": 0,
+      "eyes": 28,
+      "direction": 0,
+      "used": 952
+    },
+    "max_gap_ms": 55.0,
+    "available": true,
+    "head": {
+      "median": 9.26,
+      "p90": 23.52,
+      "within5": 128,
+      "within10": 519
+    },
+    "world": {
+      "median": 16.4,
+      "p90": 35.99,
+      "within5": 128,
+      "within10": 129
+    },
+    "seconds": [
+      {
+        "second": 1,
+        "frames": 30,
+        "n": 30,
+        "head": 0.15,
+        "world": 0.16
+      },
+      {
+        "second": 2,
+        "frames": 30,
+        "n": 30,
+        "head": 0.13,
+        "world": 0.11
+      },
+      {
+        "second": 3,
+        "frames": 30,
+        "n": 30,
+        "head": 0.21,
+        "world": 0.15
+      },
+      {
+        "second": 4,
+        "frames": 30,
+        "n": 30,
+        "head": 0.59,
+        "world": 0.32
+      },
+      {
+        "second": 5,
+        "frames": 30,
+        "n": 30,
+        "head": 22.73,
+        "world": 24.58
+      },
+      {
+        "second": 6,
+        "frames": 30,
+        "n": 30,
+        "head": 22.19,
+        "world": 24.58
+      },
+      {
+        "second": 7,
+        "frames": 30,
+        "n": 30,
+        "head": 21.73,
+        "world": 24.51
+      },
+      {
+        "second": 8,
+        "frames": 30,
+        "n": 30,
+        "head": 21.74,
+        "world": 24.62
+      },
+      {
+        "second": 9,
+        "frames": 30,
+        "n": 30,
+        "head": 24.41,
+        "world": 37.78
+      },
+      {
+        "second": 10,
+        "frames": 30,
+        "n": 30,
+        "head": 23.77,
+        "world": 36.57
+      },
+      {
+        "second": 11,
+        "frames": 30,
+        "n": 29,
+        "head": 23.53,
+        "world": 36.11
+      },
+      {
+        "second": 12,
+        "frames": 30,
+        "n": 30,
+        "head": 10.78,
+        "world": 16.26
+      },
+      {
+        "second": 13,
+        "frames": 30,
+        "n": 30,
+        "head": 9.66,
+        "world": 14.52
+      },
+      {
+        "second": 14,
+        "frames": 30,
+        "n": 30,
+        "head": 9.02,
+        "world": 14.31
+      },
+      {
+        "second": 15,
+        "frames": 30,
+        "n": 30,
+        "head": 14.8,
+        "world": 19.52
+      },
+      {
+        "second": 16,
+        "frames": 30,
+        "n": 30,
+        "head": 14.12,
+        "world": 20.19
+      },
+      {
+        "second": 17,
+        "frames": 30,
+        "n": 30,
+        "head": 13.57,
+        "world": 19.28
+      },
+      {
+        "second": 18,
+        "frames": 30,
+        "n": 16,
+        "head": 13.48,
+        "world": 18.56
+      },
+      {
+        "second": 19,
+        "frames": 30,
+        "n": 17,
+        "head": 9.1,
+        "world": 23.55
+      },
+      {
+        "second": 20,
+        "frames": 30,
+        "n": 30,
+        "head": 7.45,
+        "world": 23.47
+      },
+      {
+        "second": 21,
+        "frames": 30,
+        "n": 30,
+        "head": 7.22,
+        "world": 23.49
+      },
+      {
+        "second": 22,
+        "frames": 30,
+        "n": 30,
+        "head": 9.27,
+        "world": 12.67
+      },
+      {
+        "second": 23,
+        "frames": 30,
+        "n": 30,
+        "head": 7.79,
+        "world": 12.79
+      },
+      {
+        "second": 24,
+        "frames": 30,
+        "n": 30,
+        "head": 6.49,
+        "world": 13.2
+      },
+      {
+        "second": 25,
+        "frames": 30,
+        "n": 30,
+        "head": 6.26,
+        "world": 13.95
+      },
+      {
+        "second": 26,
+        "frames": 30,
+        "n": 30,
+        "head": 5.94,
+        "world": 14.15
+      },
+      {
+        "second": 27,
+        "frames": 30,
+        "n": 30,
+        "head": 5.78,
+        "world": 14.13
+      },
+      {
+        "second": 28,
+        "frames": 30,
+        "n": 29,
+        "head": 12.07,
+        "world": 20.96
+      },
+      {
+        "second": 29,
+        "frames": 30,
+        "n": 30,
+        "head": 11.87,
+        "world": 20.94
+      },
+      {
+        "second": 30,
+        "frames": 30,
+        "n": 30,
+        "head": 11.63,
+        "world": 20.71
+      },
+      {
+        "second": 31,
+        "frames": 30,
+        "n": 30,
+        "head": 15.91,
+        "world": 15.96
+      },
+      {
+        "second": 32,
+        "frames": 30,
+        "n": 30,
+        "head": 8.99,
+        "world": 14.73
+      },
+      {
+        "second": 33,
+        "frames": 21,
+        "n": 21,
+        "head": 8.71,
+        "world": 14.62
+      }
+    ]
+  }
+}

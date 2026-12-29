@@ -1,0 +1,247 @@
+.act-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+.act-lab > .act-row p {
+  margin-top: 4px;
+}
+.act-start,
+.act-video {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+  gap: var(--gap);
+  align-items: center;
+}
+.act-start > div:first-child {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: clamp(0px, 2vw, 30px);
+}
+.act-start h2 {
+  font-size: clamp(19px, 1.8vw, 26px);
+}
+.act-start p {
+  max-width: 62ch;
+}
+.act-start-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+.act-symbol {
+  height: 48px;
+  width: 48px;
+  background: var(--pale);
+  color: var(--blue-dark);
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+.act-symbol svg.lucide {
+  width: 25px;
+  height: 25px;
+}
+.act-steps {
+  padding: clamp(15px, 2vw, 28px);
+  display: grid;
+  gap: 12px;
+  background: var(--soft);
+  border-radius: 12px;
+}
+.act-steps strong {
+  color: var(--ink);
+}
+.act-steps hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #dce3ec;
+  margin: 6px 0;
+}
+.act-video video,
+.lab-current {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #131c2c;
+  border-radius: 11px;
+  object-fit: contain;
+  min-height: 0;
+}
+.act-video-side,
+.lab-packet,
+.lab-frames,
+.lab-record {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.act-video-side {
+  padding: 10px;
+}
+.act-video-side .act-row .btn {
+  padding: 8px;
+}
+.lab-packet .act-segments {
+  margin-top: 0;
+}
+.lab-packet .act-segments button {
+  font-size: 12px;
+}
+.lab-packet textarea {
+  min-height: 78px;
+  font:
+    12px/1.5 Jet,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.lab-packet pre {
+  font-size: 11px;
+}
+.lab-result {
+  background: var(--pale);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.lab-result p {
+  margin-top: 4px;
+  color: #3d5477;
+}
+.lab-result strong {
+  color: #16409f;
+}
+.lab-current {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.lab-current img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+}
+.lab-current {
+  position: relative;
+}
+.lab-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+}
+.lab-strip button {
+  display: grid;
+  gap: 5px;
+  padding: 4px;
+  min-width: 0;
+  border-radius: 9px;
+  text-align: center;
+  background: var(--soft);
+  color: var(--muted);
+  font:
+    11px Jet,
+    monospace;
+  border: 2px solid transparent;
+}
+.lab-strip button[aria-pressed='true'],
+.lab-reads button[aria-pressed='true'] {
+  border-color: var(--blue);
+  background: var(--pale);
+  color: var(--blue-dark);
+}
+.lab-strip img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: block;
+  object-fit: contain;
+  background: #131c2c;
+  border-radius: 4px;
+}
+.lab-strip button[data-dim='true'] img {
+  opacity: 0.5;
+}
+.lab-clock .mono {
+  font-size: 11px;
+  border-bottom: 1px solid var(--border);
+  padding: 6px 0;
+}
+.lab-clock p {
+  margin-top: 10px;
+}
+.lab-exit {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.lab-reads {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.lab-reads button {
+  background: #f6f8fb;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.lab-reads span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.lab-reads b {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 13px;
+}
+@media (max-width: 850px) {
+  .act-start,
+  .act-video {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .act-start > div:first-child,
+  .act-video-side {
+    padding: 0;
+  }
+}
+@media (max-width: 640px) {
+  .lab-reads {
+    grid-template-columns: 1fr;
+  }
+  .lab-reads button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+    flex-wrap: wrap;
+  }
+  .lab-reads b {
+    margin-top: 0;
+  }
+  .lab-strip {
+    gap: 4px;
+  }
+  .lab-strip button {
+    font-size: 9px;
+    padding: 2px;
+  }
+  .lab-strip button span {
+    font-size: clamp(8px, 2vw, 11px);
+  }
+  .lab-frames .act-row {
+    gap: 7px;
+  }
+  .lab-frames .act-row .mono {
+    font-size: 11px;
+  }
+  .lab-reorder .btn {
+    font-size: 12px;
+  }
+  .act-start-buttons {
+    display: grid;
+    width: 100%;
+  }
+}

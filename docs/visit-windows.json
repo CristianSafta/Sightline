@@ -1,0 +1,402 @@
+{
+  "schema": "sightline-visit-windows/1",
+  "protocol": "766d07cc87ad6783169de987335a5ac9bd51188c4b7d97760d4e46b1ca297883",
+  "labels": "2c9e582e87b991da2d459fb108a681318c917bc723d8ce7fb16b84a68cf70041",
+  "sources": {
+    "ui/visitMoments.ts": "17e4b7061a6ce0750aab880a0da6572754fb85203cdcec9b06bb15db6af392e2",
+    "ui/visitSelection.ts": "83fce0452230317f6c6dbaa58f552456637dc404c8ba57e0212d436d74ba6e12",
+    "tools/customer/measure.mjs": "144a14f1a441f5c8b894396ef018561bc1df7097a9c084f73f8b9e007cab6c5b",
+    "tools/customer/select.mjs": "bf8ea9239b574d209dc54e8deda6c0c2cf34b713e7d3881e09f61d901c2e01a1",
+    "tools/merl/windows.mjs": "36320a701ddd08c3346ee06f4b04e99b98893146b1573e1ca788974e1bd11ef3"
+  },
+  "people": 15,
+  "recordings": 28,
+  "selection": {
+    "reaches": 425,
+    "no_shelf": 239,
+    "no_withdrawal": 10,
+    "join": 37,
+    "long": 1,
+    "events": 138
+  },
+  "pooled": {
+    "n": 552,
+    "inside": 200,
+    "following": 404,
+    "clipped": 0,
+    "warnings": {
+      "unstable": 0,
+      "too-short": 0,
+      "low-motion": 2
+    },
+    "even": {
+      "reach": 355,
+      "withdraw": 408,
+      "both": 302,
+      "prior": 464,
+      "prior_both": 268,
+      "both_inside": 47,
+      "both_following": 210
+    },
+    "motion": {
+      "reach": 351,
+      "withdraw": 223,
+      "both": 124,
+      "prior": 409,
+      "prior_both": 92,
+      "both_inside": 20,
+      "both_following": 94
+    },
+    "poses": {
+      "reach": 313,
+      "withdraw": 239,
+      "both": 142,
+      "prior": 464,
+      "prior_both": 137,
+      "both_inside": 16,
+      "both_following": 107
+    },
+    "grid": {
+      "reach": 552,
+      "withdraw": 552,
+      "both": 552,
+      "prior": 552,
+      "prior_both": 552,
+      "both_inside": 200,
+      "both_following": 404
+    }
+  },
+  "edits": {
+    "short_short": {
+      "n": 138,
+      "inside": 50,
+      "following": 101,
+      "clipped": 0,
+      "warnings": {
+        "unstable": 0,
+        "too-short": 0,
+        "low-motion": 1
+      },
+      "even": {
+        "reach": 132,
+        "withdraw": 129,
+        "both": 128,
+        "prior": 138,
+        "prior_both": 128,
+        "both_inside": 36,
+        "both_following": 92
+      },
+      "motion": {
+        "reach": 116,
+        "withdraw": 73,
+        "both": 53,
+        "prior": 110,
+        "prior_both": 39,
+        "both_inside": 10,
+        "both_following": 44
+      },
+      "poses": {
+        "reach": 121,
+        "withdraw": 80,
+        "both": 71,
+        "prior": 138,
+        "prior_both": 71,
+        "both_inside": 10,
+        "both_following": 55
+      },
+      "grid": {
+        "reach": 138,
+        "withdraw": 138,
+        "both": 138,
+        "prior": 138,
+        "prior_both": 138,
+        "both_inside": 50,
+        "both_following": 101
+      }
+    },
+    "short_long": {
+      "n": 138,
+      "inside": 50,
+      "following": 101,
+      "clipped": 0,
+      "warnings": {
+        "unstable": 0,
+        "too-short": 0,
+        "low-motion": 1
+      },
+      "even": {
+        "reach": 87,
+        "withdraw": 109,
+        "both": 73,
+        "prior": 138,
+        "prior_both": 73,
+        "both_inside": 0,
+        "both_following": 47
+      },
+      "motion": {
+        "reach": 100,
+        "withdraw": 69,
+        "both": 41,
+        "prior": 104,
+        "prior_both": 31,
+        "both_inside": 6,
+        "both_following": 28
+      },
+      "poses": {
+        "reach": 122,
+        "withdraw": 59,
+        "both": 53,
+        "prior": 138,
+        "prior_both": 53,
+        "both_inside": 5,
+        "both_following": 37
+      },
+      "grid": {
+        "reach": 138,
+        "withdraw": 138,
+        "both": 138,
+        "prior": 138,
+        "prior_both": 138,
+        "both_inside": 50,
+        "both_following": 101
+      }
+    },
+    "long_short": {
+      "n": 138,
+      "inside": 50,
+      "following": 101,
+      "clipped": 0,
+      "warnings": {
+        "unstable": 0,
+        "too-short": 0,
+        "low-motion": 0
+      },
+      "even": {
+        "reach": 111,
+        "withdraw": 106,
+        "both": 90,
+        "prior": 94,
+        "prior_both": 60,
+        "both_inside": 1,
+        "both_following": 64
+      },
+      "motion": {
+        "reach": 67,
+        "withdraw": 40,
+        "both": 16,
+        "prior": 98,
+        "prior_both": 13,
+        "both_inside": 3,
+        "both_following": 13
+      },
+      "poses": {
+        "reach": 35,
+        "withdraw": 48,
+        "both": 5,
+        "prior": 94,
+        "prior_both": 4,
+        "both_inside": 0,
+        "both_following": 4
+      },
+      "grid": {
+        "reach": 138,
+        "withdraw": 138,
+        "both": 138,
+        "prior": 138,
+        "prior_both": 138,
+        "both_inside": 50,
+        "both_following": 101
+      }
+    },
+    "long_long": {
+      "n": 138,
+      "inside": 50,
+      "following": 101,
+      "clipped": 0,
+      "warnings": {
+        "unstable": 0,
+        "too-short": 0,
+        "low-motion": 0
+      },
+      "even": {
+        "reach": 25,
+        "withdraw": 64,
+        "both": 11,
+        "prior": 94,
+        "prior_both": 7,
+        "both_inside": 10,
+        "both_following": 7
+      },
+      "motion": {
+        "reach": 68,
+        "withdraw": 41,
+        "both": 14,
+        "prior": 97,
+        "prior_both": 9,
+        "both_inside": 1,
+        "both_following": 9
+      },
+      "poses": {
+        "reach": 35,
+        "withdraw": 52,
+        "both": 13,
+        "prior": 94,
+        "prior_both": 9,
+        "both_inside": 1,
+        "both_following": 11
+      },
+      "grid": {
+        "reach": 138,
+        "withdraw": 138,
+        "both": 138,
+        "prior": 138,
+        "prior_both": 138,
+        "both_inside": 50,
+        "both_following": 101
+      }
+    }
+  },
+  "contexts": {
+    "isolated": {
+      "n": 362,
+      "inside": 125,
+      "following": 308,
+      "clipped": 0,
+      "warnings": {
+        "unstable": 0,
+        "too-short": 0,
+        "low-motion": 2
+      },
+      "even": {
+        "reach": 250,
+        "withdraw": 288,
+        "both": 223,
+        "prior": 344,
+        "prior_both": 217,
+        "both_inside": 36,
+        "both_following": 183
+      },
+      "motion": {
+        "reach": 233,
+        "withdraw": 168,
+        "both": 96,
+        "prior": 287,
+        "prior_both": 69,
+        "both_inside": 13,
+        "both_following": 88
+      },
+      "poses": {
+        "reach": 221,
+        "withdraw": 175,
+        "both": 114,
+        "prior": 344,
+        "prior_both": 114,
+        "both_inside": 10,
+        "both_following": 99
+      },
+      "grid": {
+        "reach": 362,
+        "withdraw": 362,
+        "both": 362,
+        "prior": 362,
+        "prior_both": 362,
+        "both_inside": 125,
+        "both_following": 308
+      }
+    },
+    "neighbour": {
+      "n": 190,
+      "inside": 75,
+      "following": 96,
+      "clipped": 0,
+      "warnings": {
+        "unstable": 0,
+        "too-short": 0,
+        "low-motion": 0
+      },
+      "even": {
+        "reach": 105,
+        "withdraw": 120,
+        "both": 79,
+        "prior": 120,
+        "prior_both": 51,
+        "both_inside": 11,
+        "both_following": 27
+      },
+      "motion": {
+        "reach": 118,
+        "withdraw": 55,
+        "both": 28,
+        "prior": 122,
+        "prior_both": 23,
+        "both_inside": 7,
+        "both_following": 6
+      },
+      "poses": {
+        "reach": 92,
+        "withdraw": 64,
+        "both": 28,
+        "prior": 120,
+        "prior_both": 23,
+        "both_inside": 6,
+        "both_following": 8
+      },
+      "grid": {
+        "reach": 190,
+        "withdraw": 190,
+        "both": 190,
+        "prior": 190,
+        "prior_both": 190,
+        "both_inside": 75,
+        "both_following": 96
+      }
+    }
+  },
+  "every_edit": {
+    "even": 0,
+    "motion": 6,
+    "poses": 4,
+    "grid": 138
+  },
+  "comparison": {
+    "poses_minus_even": {
+      "counts": {
+        "both": 109,
+        "poses": 33,
+        "even": 193,
+        "neither": 217
+      },
+      "pp": -28.9855,
+      "ci_pp": [
+        -35.3211,
+        -22.2656
+      ]
+    },
+    "poses_minus_motion": {
+      "counts": {
+        "both": 58,
+        "poses": 84,
+        "motion": 66,
+        "neither": 344
+      },
+      "pp": 3.2609,
+      "ci_pp": [
+        -2.6786,
+        10.0
+      ]
+    },
+    "motion_minus_even": {
+      "counts": {
+        "both": 88,
+        "motion": 36,
+        "even": 214,
+        "neither": 214
+      },
+      "pp": -32.2464,
+      "ci_pp": [
+        -36.7754,
+        -27.2723
+      ]
+    }
+  }
+}

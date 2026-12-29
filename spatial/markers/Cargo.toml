@@ -1,0 +1,18 @@
+[package]
+name = "sightline-marks"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+qr-lab = { git = "https://github.com/aukilabs/qr-lab", rev = "c99d6ca46657c0995b3a323138794f56db549a9e" }
+
+[profile.release]
+lto = true
+opt-level = 3
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"

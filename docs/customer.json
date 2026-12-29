@@ -1,0 +1,1341 @@
+{
+  "protocol": "9ae67277055e7254427896795389704e8c0e809d12f938ee3e827f33f6a20edc",
+  "model": "gpt-6.3-astra",
+  "frames": [
+    12,
+    55,
+    68,
+    100,
+    162
+  ],
+  "openings": {
+    "A": [
+      [
+        661.509,
+        196.859
+      ],
+      [
+        853.854,
+        216.024
+      ],
+      [
+        851.515,
+        364.248
+      ],
+      [
+        661.294,
+        332.735
+      ]
+    ],
+    "B": [
+      [
+        661.256,
+        356.92
+      ],
+      [
+        851.099,
+        390.602
+      ],
+      [
+        848.82,
+        535.053
+      ],
+      [
+        661.045,
+        489.626
+      ]
+    ]
+  },
+  "views": {
+    "frames/lookA/0003.png": {
+      "file": "moment-01.webp",
+      "sha256": "a65f301c3334ea2ee6bd33da7a0f1c4facb80eaaa4d703f202261ed6005c0a0e",
+      "png": "17faec8380bb20079b38a21fdfe837aaf536a85d193318bace61ea2f3bc86972",
+      "rgb": "87bf40185020afd3529535e6c44fbdf707992939b3aa1356095f87019b957e22",
+      "hand": [
+        509.95,
+        582.21,
+        630.1,
+        691.58
+      ],
+      "head": [
+        232.65,
+        71.13,
+        503.23,
+        299.41
+      ],
+      "eye": [
+        485.0,
+        202.81
+      ],
+      "point": [
+        759.183,
+        249.952
+      ],
+      "boxes": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "frames/lookA/0012.png": {
+      "file": "moment-02.webp",
+      "sha256": "7401bc4662b6ee26e4ba18dd59d9815271c6843f1fbc02bc9822e611e841119c",
+      "png": "c9d1b5cc860e708aba526764b83e5376b350474d9a957e8abb7b7e6e3d5d481d",
+      "rgb": "6a2a81a364206e89975215769abe729dc2cc4220035ea7719fcd5c0b3e01c6ba",
+      "hand": [
+        509.95,
+        582.21,
+        630.1,
+        691.58
+      ],
+      "head": [
+        232.87,
+        70.96,
+        503.34,
+        299.45
+      ],
+      "eye": [
+        485.23,
+        203.53
+      ],
+      "point": [
+        759.184,
+        249.958
+      ],
+      "boxes": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "frames/lookA/0016.png": {
+      "file": "moment-03.webp",
+      "sha256": "041b20fbd9efae5d95e5e4885547960f2cf00be89d8c3fd18766e523a7caa87e",
+      "png": "2dd713d7968ae15e8180094c3db897969a18c798201eca96bc72f9ec8dae717b",
+      "rgb": "a9b73faa3577c9c9d391c930a84ee84e6328df7a6a0357b5dcac99b85363298d",
+      "hand": [
+        509.95,
+        582.21,
+        630.1,
+        691.58
+      ],
+      "head": [
+        232.79,
+        71.02,
+        503.3,
+        299.44
+      ],
+      "eye": [
+        485.15,
+        203.27
+      ],
+      "point": [
+        759.183,
+        249.956
+      ],
+      "boxes": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "frames/lookA/0034.png": {
+      "file": "moment-04.webp",
+      "sha256": "26a948d8507777c27d2fc9559342067fe3a12f903c27c592d05a0ce57a0f9046",
+      "png": "998e1f60a4dafb6ea4c34d7df2c964fa3ab82f230666eb64e85c710ae5f63301",
+      "rgb": "0f8254944171f8dacd600fadaf35d04f7cf08a32f5a2cfc925de5781ee3af812",
+      "hand": [
+        509.95,
+        582.21,
+        630.1,
+        691.58
+      ],
+      "head": [
+        260.7,
+        56.66,
+        519.47,
+        304.65
+      ],
+      "eye": [
+        491.77,
+        230.99
+      ],
+      "point": [
+        741.026,
+        345.295
+      ],
+      "boxes": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "frames/lookB/0012.png": {
+      "file": "moment-05.webp",
+      "sha256": "d70a742f7866bb00ec1111057f125852799488b65e29efb8aafc8a2f3c0e1276",
+      "png": "6bae2d0241632a3906db220aa0be1ad68b092d1a927aa6ad294c9c4e0b782c46",
+      "rgb": "1685c314663d6294e5b057313130550be5418bc71fd7b730d65f81fd719d5aef",
+      "hand": [
+        509.95,
+        582.21,
+        630.1,
+        691.58
+      ],
+      "head": [
+        281.69,
+        51.84,
+        535.78,
+        315.05
+      ],
+      "eye": [
+        501.75,
+        248.98
+      ],
+      "point": [
+        757.718,
+        413.377
+      ],
+      "boxes": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "frames/lookB/0030.png": {
+      "file": "moment-06.webp",
+      "sha256": "efa289ab8a1062e488654c22b0873a9188585ea40991fbef7a87d8a7fef7c37c",
+      "png": "947749b7a79b6706cdabb34396464f2bdd7788aeef65614a679fe90771dc69ac",
+      "rgb": "886670d6ed2a803e5b039ee81a3c851ca40bf1b3cd1b0b92b388857ff69f50b4",
+      "hand": [
+        509.95,
+        582.21,
+        630.1,
+        691.58
+      ],
+      "head": [
+        267.93,
+        54.48,
+        526.01,
+        308.6
+      ],
+      "eye": [
+        495.92,
+        237.54
+      ],
+      "point": [
+        746.831,
+        369.636
+      ],
+      "boxes": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "frames/reachA/0005.png": {
+      "file": "moment-07.webp",
+      "sha256": "8aa5b5114369b8eceb9cae13718dd47cdcd2db3b8edf35f16c75eb07c86fb0e9",
+      "png": "f0bb8a65f4dbe3b94571864e820abbbc58cc3f727032cf214ead8f72f7a2a4e8",
+      "rgb": "2b05015f431a51942fe82ca9cb056043c0457bd22e5ea3de4fa9bd78951c9437",
+      "hand": [
+        564.43,
+        490.67,
+        684.84,
+        598.75
+      ],
+      "head": [
+        246.24,
+        62.72,
+        509.02,
+        301.0
+      ],
+      "eye": [
+        489.54,
+        216.58
+      ],
+      "point": [
+        750.118,
+        297.601
+      ],
+      "boxes": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "frames/reachA/0019.png": {
+      "file": "moment-08.webp",
+      "sha256": "e74ba0f2269855ecd19a7e07dbede2175c13cd9aefeaab7eb96b2bd329f37be4",
+      "png": "c98bc5f3f4f8cc518075fb44c1c214688956dd888c0a5c4433c66197100070ee",
+      "rgb": "06279f7f084a2b5ce094f640a3c8fe09b8b997a0ad7db64ae17a5703961610f1",
+      "hand": [
+        695.74,
+        257.59,
+        816.7,
+        356.64
+      ],
+      "head": [
+        232.61,
+        71.17,
+        503.2,
+        299.41
+      ],
+      "eye": [
+        484.95,
+        202.67
+      ],
+      "point": [
+        759.183,
+        249.951
+      ],
+      "boxes": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "frames/reachA/0032.png": {
+      "file": "moment-09.webp",
+      "sha256": "e64a3078fbb2cb842212d00341e7e080c883a64c604efe795d73024be633c392",
+      "png": "96d21c5d53b144d66b5853ff384cddaf6817326b96a2b9ccff30d66750d73fa5",
+      "rgb": "edbe0400309998ccd1aafad587d239c299c48dcf32bf335ec1a0da8e1ad476ba",
+      "hand": [
+        725.27,
+        254.55,
+        826.33,
+        338.77
+      ],
+      "head": [
+        232.61,
+        71.17,
+        503.2,
+        299.41
+      ],
+      "eye": [
+        484.95,
+        202.67
+      ],
+      "point": [
+        759.183,
+        249.951
+      ],
+      "boxes": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "frames/reachA/0035.png": {
+      "file": "moment-10.webp",
+      "sha256": "e64a3078fbb2cb842212d00341e7e080c883a64c604efe795d73024be633c392",
+      "png": "96d21c5d53b144d66b5853ff384cddaf6817326b96a2b9ccff30d66750d73fa5",
+      "rgb": "edbe0400309998ccd1aafad587d239c299c48dcf32bf335ec1a0da8e1ad476ba",
+      "hand": [
+        725.27,
+        254.55,
+        826.33,
+        338.77
+      ],
+      "head": [
+        232.61,
+        71.17,
+        503.2,
+        299.41
+      ],
+      "eye": [
+        484.95,
+        202.67
+      ],
+      "point": [
+        759.183,
+        249.951
+      ],
+      "boxes": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "frames/reachA/0056.png": {
+      "file": "moment-11.webp",
+      "sha256": "79aa71cb1413446aa6226abd51db2c45853bde3da6bec02690753118e1806293",
+      "png": "d1c4efc71ccbf83db3a5eb2d61537ea64954d72cda43e1270ac609193fea2160",
+      "rgb": "e8976cf5fce4e7c270c05464f6045ab5abcfea75abe80989a8f03974d8dea065",
+      "hand": [
+        646.36,
+        259.65,
+        740.4,
+        346.15
+      ],
+      "head": [
+        239.68,
+        68.63,
+        499.9,
+        300.18
+      ],
+      "eye": [
+        472.56,
+        207.68
+      ],
+      "point": [
+        670.68,
+        253.001
+      ],
+      "boxes": {
+        "A": [
+          669.08,
+          213.62,
+          724.92,
+          353.75
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "frames/reachB/0005.png": {
+      "file": "moment-12.webp",
+      "sha256": "689495e37d738c3b226df73a0bfaebe1521bd175b183422035f380047d7e1692",
+      "png": "6d709e341c9af5ac1e8811c34ff2c3e8a89d02a2eb2648651895f4d6f3e53718",
+      "rgb": "04b9a2f7f186f6076bdd12ad8c56bbf0043402b4f71dc5772f052b78a648cb03",
+      "hand": [
+        544.49,
+        537.45,
+        666.41,
+        646.1
+      ],
+      "head": [
+        271.14,
+        53.74,
+        528.48,
+        310.15
+      ],
+      "eye": [
+        497.52,
+        240.19
+      ],
+      "point": [
+        749.414,
+        380.045
+      ],
+      "boxes": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "frames/reachB/0019.png": {
+      "file": "moment-13.webp",
+      "sha256": "95ca21c54fccf804671b2e3ea75642c3983a4528eb25e57efb6b6a46b6b8124b",
+      "png": "ee1e361e626d5073077d99a36306ea9f270a214b24e3c131e107acd3866d8905",
+      "rgb": "ce21d2686683dba19e6b011bd7cec5d622c26dbacbd81acee3d33febd1bf34e1",
+      "hand": [
+        677.04,
+        426.68,
+        805.11,
+        530.62
+      ],
+      "head": [
+        281.34,
+        52.09,
+        535.41,
+        314.64
+      ],
+      "eye": [
+        501.8,
+        248.04
+      ],
+      "point": [
+        757.722,
+        413.365
+      ],
+      "boxes": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "frames/reachB/0032.png": {
+      "file": "moment-14.webp",
+      "sha256": "26feaeb464a89432a70e0e5ae8352d079a91bf515a73bcd231d471d72e1d8841",
+      "png": "05028bbdb78f0f6218829729f530adb5723510b0c15460a8c9f5129c2317836e",
+      "rgb": "34c60db384bfe5838b8dfd4c632fc1b16ed2e4d600e089bb1af4af442489cbb9",
+      "hand": [
+        721.37,
+        416.67,
+        824.01,
+        505.46
+      ],
+      "head": [
+        281.34,
+        52.09,
+        535.41,
+        314.64
+      ],
+      "eye": [
+        501.8,
+        248.04
+      ],
+      "point": [
+        757.722,
+        413.365
+      ],
+      "boxes": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "frames/reachB/0035.png": {
+      "file": "moment-15.webp",
+      "sha256": "26feaeb464a89432a70e0e5ae8352d079a91bf515a73bcd231d471d72e1d8841",
+      "png": "05028bbdb78f0f6218829729f530adb5723510b0c15460a8c9f5129c2317836e",
+      "rgb": "34c60db384bfe5838b8dfd4c632fc1b16ed2e4d600e089bb1af4af442489cbb9",
+      "hand": [
+        721.37,
+        416.67,
+        824.01,
+        505.46
+      ],
+      "head": [
+        281.34,
+        52.09,
+        535.41,
+        314.64
+      ],
+      "eye": [
+        501.8,
+        248.04
+      ],
+      "point": [
+        757.722,
+        413.365
+      ],
+      "boxes": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "frames/reachB/0056.png": {
+      "file": "moment-16.webp",
+      "sha256": "6e34a51e43ec980e1ec27ac380f4d7d94b45d38667218b95b2e90a8f47c155e0",
+      "png": "2e757a8637b97112a703992fce8b13e9812dfa4b831e2e902c9c60d0e528441c",
+      "rgb": "65dbbe03d6aa55d9733d288dc67178ef43068ca2bdce36b764f66fa0ef52dfb3",
+      "hand": [
+        639.57,
+        427.8,
+        738.04,
+        520.79
+      ],
+      "head": [
+        294.29,
+        50.98,
+        539.88,
+        324.35
+      ],
+      "eye": [
+        488.16,
+        264.57
+      ],
+      "point": [
+        670.321,
+        422.016
+      ],
+      "boxes": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          668.72,
+          382.52,
+          723.83,
+          522.66
+        ]
+      }
+    }
+  },
+  "readings": [
+    {
+      "id": "reachB",
+      "code": "a166a2a7192b",
+      "n": 4,
+      "audited": true,
+      "viewed": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "raw": "BR"
+    },
+    {
+      "id": "A-reachB",
+      "code": "334f9e7712d5",
+      "n": 5,
+      "audited": false,
+      "viewed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        5
+      ],
+      "raw": "ABR"
+    },
+    {
+      "id": "approachB",
+      "code": "e079b0597928",
+      "n": 4,
+      "audited": true,
+      "viewed": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "raw": "BS"
+    },
+    {
+      "id": "reachA",
+      "code": "66e77b6fad55",
+      "n": 4,
+      "audited": true,
+      "viewed": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "raw": "AR"
+    },
+    {
+      "id": "gripB",
+      "code": "3a2f14b694d6",
+      "n": 4,
+      "audited": true,
+      "viewed": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "raw": "BS"
+    },
+    {
+      "id": "A",
+      "code": "036b347e5eef",
+      "n": 1,
+      "audited": true,
+      "viewed": [
+        1
+      ],
+      "raw": "A"
+    },
+    {
+      "id": "idle",
+      "code": "0fc5bb4286fc",
+      "n": 4,
+      "audited": true,
+      "viewed": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "raw": "NS"
+    },
+    {
+      "id": "A-gripA",
+      "code": "a6faf2d23d70",
+      "n": 5,
+      "audited": true,
+      "viewed": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "raw": "AAS"
+    },
+    {
+      "id": "A-idle",
+      "code": "e8c0377a6281",
+      "n": 5,
+      "audited": true,
+      "viewed": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "raw": "ANS"
+    },
+    {
+      "id": "B-approachB",
+      "code": "cd59279564da",
+      "n": 5,
+      "audited": true,
+      "viewed": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "raw": "BBS"
+    },
+    {
+      "id": "B-reachA",
+      "code": "0be1c95ea8d2",
+      "n": 5,
+      "audited": true,
+      "viewed": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "raw": "BAR"
+    },
+    {
+      "id": "B-approachA",
+      "code": "f9c0cb9719c2",
+      "n": 5,
+      "audited": true,
+      "viewed": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "raw": "BAS"
+    },
+    {
+      "id": "B-gripB",
+      "code": "07e162451dd5",
+      "n": 5,
+      "audited": true,
+      "viewed": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "raw": "BBS"
+    },
+    {
+      "id": "B",
+      "code": "5c332f18690e",
+      "n": 1,
+      "audited": true,
+      "viewed": [
+        1
+      ],
+      "raw": "B"
+    },
+    {
+      "id": "A-gripB",
+      "code": "72f61c4fd459",
+      "n": 5,
+      "audited": true,
+      "viewed": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "raw": "ABS"
+    },
+    {
+      "id": "A-approachA",
+      "code": "91500c0c08f2",
+      "n": 5,
+      "audited": true,
+      "viewed": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "raw": "AAS"
+    },
+    {
+      "id": "B-reachB",
+      "code": "5d7bd8d3903d",
+      "n": 5,
+      "audited": false,
+      "viewed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        5
+      ],
+      "raw": "BBR"
+    },
+    {
+      "id": "A-reachA",
+      "code": "79ea529c522d",
+      "n": 5,
+      "audited": false,
+      "viewed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        5
+      ],
+      "raw": "AAR"
+    },
+    {
+      "id": "A-approachB",
+      "code": "fd6a3b75457b",
+      "n": 5,
+      "audited": true,
+      "viewed": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "raw": "ABS"
+    },
+    {
+      "id": "approachA",
+      "code": "da25ce90b98a",
+      "n": 4,
+      "audited": true,
+      "viewed": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "raw": "AS"
+    },
+    {
+      "id": "B-idle",
+      "code": "7e5e7a877fe9",
+      "n": 5,
+      "audited": true,
+      "viewed": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "raw": "BNS"
+    },
+    {
+      "id": "B-gripA",
+      "code": "d7095b8142a5",
+      "n": 5,
+      "audited": true,
+      "viewed": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "raw": "BAS"
+    },
+    {
+      "id": "gripA",
+      "code": "babe732f9575",
+      "n": 4,
+      "audited": true,
+      "viewed": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "raw": "AS"
+    }
+  ],
+  "answers": {
+    "reachB": "BR",
+    "A-reachB": "UUU",
+    "approachB": "BS",
+    "reachA": "AR",
+    "gripB": "BS",
+    "A": "A",
+    "idle": "NS",
+    "A-gripA": "AAS",
+    "A-idle": "ANS",
+    "B-approachB": "BBS",
+    "B-reachA": "BAR",
+    "B-approachA": "BAS",
+    "B-gripB": "BBS",
+    "B": "B",
+    "A-gripB": "ABS",
+    "A-approachA": "AAS",
+    "B-reachB": "UUU",
+    "A-reachA": "UUU",
+    "A-approachB": "ABS",
+    "approachA": "AS",
+    "B-idle": "BNS",
+    "B-gripA": "BAS",
+    "gripA": "AS"
+  },
+  "episodes": [
+    {
+      "id": "A-reachA",
+      "start": "A",
+      "ending": "reachA",
+      "reference": "AAR",
+      "split": "AAR",
+      "joint": "UUU"
+    },
+    {
+      "id": "A-reachB",
+      "start": "A",
+      "ending": "reachB",
+      "reference": "ABR",
+      "split": "ABR",
+      "joint": "UUU"
+    },
+    {
+      "id": "A-gripA",
+      "start": "A",
+      "ending": "gripA",
+      "reference": "AAS",
+      "split": "AAS",
+      "joint": "AAS"
+    },
+    {
+      "id": "A-gripB",
+      "start": "A",
+      "ending": "gripB",
+      "reference": "ABS",
+      "split": "ABS",
+      "joint": "ABS"
+    },
+    {
+      "id": "A-approachA",
+      "start": "A",
+      "ending": "approachA",
+      "reference": "AAS",
+      "split": "AAS",
+      "joint": "AAS"
+    },
+    {
+      "id": "A-approachB",
+      "start": "A",
+      "ending": "approachB",
+      "reference": "ABS",
+      "split": "ABS",
+      "joint": "ABS"
+    },
+    {
+      "id": "A-idle",
+      "start": "A",
+      "ending": "idle",
+      "reference": "ANS",
+      "split": "ANS",
+      "joint": "ANS"
+    },
+    {
+      "id": "B-reachA",
+      "start": "B",
+      "ending": "reachA",
+      "reference": "BAR",
+      "split": "BAR",
+      "joint": "BAR"
+    },
+    {
+      "id": "B-reachB",
+      "start": "B",
+      "ending": "reachB",
+      "reference": "BBR",
+      "split": "BBR",
+      "joint": "UUU"
+    },
+    {
+      "id": "B-gripA",
+      "start": "B",
+      "ending": "gripA",
+      "reference": "BAS",
+      "split": "BAS",
+      "joint": "BAS"
+    },
+    {
+      "id": "B-gripB",
+      "start": "B",
+      "ending": "gripB",
+      "reference": "BBS",
+      "split": "BBS",
+      "joint": "BBS"
+    },
+    {
+      "id": "B-approachA",
+      "start": "B",
+      "ending": "approachA",
+      "reference": "BAS",
+      "split": "BAS",
+      "joint": "BAS"
+    },
+    {
+      "id": "B-approachB",
+      "start": "B",
+      "ending": "approachB",
+      "reference": "BBS",
+      "split": "BBS",
+      "joint": "BBS"
+    },
+    {
+      "id": "B-idle",
+      "start": "B",
+      "ending": "idle",
+      "reference": "BNS",
+      "split": "BNS",
+      "joint": "BNS"
+    }
+  ],
+  "summary": {
+    "split": {
+      "alignedLinks": 2,
+      "crossedLinks": 2,
+      "aligned": 2,
+      "crossed": 2,
+      "links": 4,
+      "pulls": 4,
+      "look": 14,
+      "reach": 14,
+      "item": 14,
+      "linksAll": 14,
+      "all": 14,
+      "unresolved": 0,
+      "falsePulls": 0,
+      "falseReturns": 0
+    },
+    "joint": {
+      "alignedLinks": 0,
+      "crossedLinks": 1,
+      "aligned": 0,
+      "crossed": 1,
+      "links": 1,
+      "pulls": 1,
+      "look": 11,
+      "reach": 11,
+      "item": 11,
+      "linksAll": 11,
+      "all": 11,
+      "unresolved": 3,
+      "falsePulls": 0,
+      "falseReturns": 0
+    },
+    "different": 3,
+    "lookDifferent": 3,
+    "variedOpenings": 2,
+    "unique": {
+      "look": 2,
+      "action": 7,
+      "hand": 7,
+      "returns": 2,
+      "noPull": 5,
+      "falsePulls": 0,
+      "falseReturns": 0
+    }
+  },
+  "inputs": {
+    "A": [
+      "frames/lookA/0012.png"
+    ],
+    "B": [
+      "frames/lookB/0012.png"
+    ],
+    "reachA": [
+      "frames/reachA/0019.png",
+      "frames/reachA/0032.png",
+      "frames/reachA/0056.png",
+      "frames/reachA/0005.png"
+    ],
+    "reachB": [
+      "frames/reachB/0019.png",
+      "frames/reachB/0032.png",
+      "frames/reachB/0056.png",
+      "frames/reachB/0005.png"
+    ],
+    "gripA": [
+      "frames/reachA/0019.png",
+      "frames/reachA/0032.png",
+      "frames/reachA/0035.png",
+      "frames/reachA/0005.png"
+    ],
+    "gripB": [
+      "frames/reachB/0019.png",
+      "frames/reachB/0032.png",
+      "frames/reachB/0035.png",
+      "frames/reachB/0005.png"
+    ],
+    "approachA": [
+      "frames/reachA/0019.png",
+      "frames/reachA/0019.png",
+      "frames/reachA/0019.png",
+      "frames/reachA/0005.png"
+    ],
+    "approachB": [
+      "frames/reachB/0019.png",
+      "frames/reachB/0019.png",
+      "frames/reachB/0019.png",
+      "frames/reachB/0005.png"
+    ],
+    "idle": [
+      "frames/lookA/0016.png",
+      "frames/lookA/0003.png",
+      "frames/lookA/0034.png",
+      "frames/lookB/0030.png"
+    ],
+    "A-reachA": [
+      "frames/lookA/0012.png",
+      "frames/reachA/0019.png",
+      "frames/reachA/0032.png",
+      "frames/reachA/0056.png",
+      "frames/reachA/0005.png"
+    ],
+    "A-reachB": [
+      "frames/lookA/0012.png",
+      "frames/reachB/0019.png",
+      "frames/reachB/0032.png",
+      "frames/reachB/0056.png",
+      "frames/reachB/0005.png"
+    ],
+    "A-gripA": [
+      "frames/lookA/0012.png",
+      "frames/reachA/0019.png",
+      "frames/reachA/0032.png",
+      "frames/reachA/0035.png",
+      "frames/reachA/0005.png"
+    ],
+    "A-gripB": [
+      "frames/lookA/0012.png",
+      "frames/reachB/0019.png",
+      "frames/reachB/0032.png",
+      "frames/reachB/0035.png",
+      "frames/reachB/0005.png"
+    ],
+    "A-approachA": [
+      "frames/lookA/0012.png",
+      "frames/reachA/0019.png",
+      "frames/reachA/0019.png",
+      "frames/reachA/0019.png",
+      "frames/reachA/0005.png"
+    ],
+    "A-approachB": [
+      "frames/lookA/0012.png",
+      "frames/reachB/0019.png",
+      "frames/reachB/0019.png",
+      "frames/reachB/0019.png",
+      "frames/reachB/0005.png"
+    ],
+    "A-idle": [
+      "frames/lookA/0012.png",
+      "frames/lookA/0016.png",
+      "frames/lookA/0003.png",
+      "frames/lookA/0034.png",
+      "frames/lookB/0030.png"
+    ],
+    "B-reachA": [
+      "frames/lookB/0012.png",
+      "frames/reachA/0019.png",
+      "frames/reachA/0032.png",
+      "frames/reachA/0056.png",
+      "frames/reachA/0005.png"
+    ],
+    "B-reachB": [
+      "frames/lookB/0012.png",
+      "frames/reachB/0019.png",
+      "frames/reachB/0032.png",
+      "frames/reachB/0056.png",
+      "frames/reachB/0005.png"
+    ],
+    "B-gripA": [
+      "frames/lookB/0012.png",
+      "frames/reachA/0019.png",
+      "frames/reachA/0032.png",
+      "frames/reachA/0035.png",
+      "frames/reachA/0005.png"
+    ],
+    "B-gripB": [
+      "frames/lookB/0012.png",
+      "frames/reachB/0019.png",
+      "frames/reachB/0032.png",
+      "frames/reachB/0035.png",
+      "frames/reachB/0005.png"
+    ],
+    "B-approachA": [
+      "frames/lookB/0012.png",
+      "frames/reachA/0019.png",
+      "frames/reachA/0019.png",
+      "frames/reachA/0019.png",
+      "frames/reachA/0005.png"
+    ],
+    "B-approachB": [
+      "frames/lookB/0012.png",
+      "frames/reachB/0019.png",
+      "frames/reachB/0019.png",
+      "frames/reachB/0019.png",
+      "frames/reachB/0005.png"
+    ],
+    "B-idle": [
+      "frames/lookB/0012.png",
+      "frames/lookA/0016.png",
+      "frames/lookA/0003.png",
+      "frames/lookA/0034.png",
+      "frames/lookB/0030.png"
+    ]
+  },
+  "prompts": {
+    "1": "One image shows a person by two marked openings on a shelf. A is the upper opening and B is the lower one. From the eyes, head and perspective, where does the person appear to be looking in this picture? Use A or B for those openings, X for clearly elsewhere or U for unclear. Do not infer intent or identify anyone. Return exactly one capital letter.\n",
+    "4": "Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity. Return exactly two capital letters in order, with no separator.\n",
+    "5": "Five images in time order show a person at two marked openings on a shelf, A above B. First, using only picture 1, estimate where the person appears to look from the eyes, head and perspective. Use A or B for those openings, X for clearly elsewhere or U for unclear. Second, in pictures 2 to 5 which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Third, decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity. Return exactly three capital letters in order, with no separator.\n"
+  }
+}

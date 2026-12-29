@@ -1,0 +1,73 @@
+{
+  "schema": "sightline-action-chains/1",
+  "labels_sha256": "2c9e582e87b991da2d459fb108a681318c917bc723d8ce7fb16b84a68cf70041",
+  "participants": 20,
+  "recordings": 60,
+  "inspections": 463,
+  "reaches": 1023,
+  "shared": 415,
+  "overlap": 81,
+  "excluded_1_30": {
+    "other": 20,
+    "overlap": 26,
+    "shared": 43,
+    "late": 16
+  },
+  "windows": [
+    {
+      "min": 1,
+      "max": 5,
+      "linked": 286,
+      "product": 71,
+      "shelf": 36,
+      "other": 179,
+      "all_product": 194,
+      "all_shelf": 128,
+      "all_other": 701
+    },
+    {
+      "min": 1,
+      "max": 15,
+      "linked": 350,
+      "product": 107,
+      "shelf": 65,
+      "other": 178,
+      "all_product": 251,
+      "all_shelf": 179,
+      "all_other": 593
+    },
+    {
+      "min": 1,
+      "max": 30,
+      "linked": 358,
+      "product": 111,
+      "shelf": 70,
+      "other": 177,
+      "all_product": 259,
+      "all_shelf": 197,
+      "all_other": 567
+    },
+    {
+      "min": 1,
+      "max": 60,
+      "linked": 361,
+      "product": 115,
+      "shelf": 74,
+      "other": 172,
+      "all_product": 263,
+      "all_shelf": 205,
+      "all_other": 555
+    },
+    {
+      "min": 0,
+      "max": 30,
+      "linked": 401,
+      "product": 175,
+      "shelf": 103,
+      "other": 123,
+      "all_product": 360,
+      "all_shelf": 280,
+      "all_other": 383
+    }
+  ]
+}

@@ -1,0 +1,1644 @@
+{
+  "diagnostic_sha256": "2d38dc32d5b6fa9d1ae3591c2701c29ab4824483c46346a0cbe2d7d5c18a255b",
+  "observations_sha256": "b051f24f9206aa75f7a5a4abeb83a270cf7c2b7c254d1bd50d6d6a494e5f0645",
+  "panels": {
+    "large_workcell/camera2": {
+      "largest_single_disagreement_under_one_pixel": null,
+      "overall": {
+        "attempts": 36,
+        "detected_ids_per_photo": {
+          "0": 63,
+          "2": 2,
+          "3": 1,
+          "4": 2,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "methods": {
+          "fixed": {
+            "eligible": 0,
+            "frames": {
+              "missing": 71,
+              "ok": 1
+            },
+            "median_deg": null,
+            "missing": 36,
+            "one_pixel_gate": {
+              "eligible": 0,
+              "over_10": 0
+            },
+            "over_10": 0,
+            "over_5_through_10": 0,
+            "p90_deg": null,
+            "within_5": 0
+          },
+          "single": {
+            "eligible": 0,
+            "frames": {
+              "missing": 63,
+              "ok": 9
+            },
+            "median_deg": null,
+            "missing": 36,
+            "one_pixel_gate": {
+              "eligible": 0,
+              "over_10": 0
+            },
+            "over_10": 0,
+            "over_5_through_10": 0,
+            "p90_deg": null,
+            "within_5": 0
+          },
+          "spread": {
+            "eligible": 0,
+            "frames": {
+              "missing": 67,
+              "ok": 5
+            },
+            "median_deg": null,
+            "missing": 36,
+            "one_pixel_gate": {
+              "eligible": 0,
+              "over_10": 0
+            },
+            "over_10": 0,
+            "over_5_through_10": 0,
+            "p90_deg": null,
+            "within_5": 0
+          }
+        },
+        "off_board_detections": 0,
+        "paired": {
+          "fixed": {
+            "common": 0,
+            "fixed": {
+              "median_deg": null,
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": null,
+              "within_5": 0
+            },
+            "gains": 0,
+            "losses": 0,
+            "single": {
+              "median_deg": null,
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": null,
+              "within_5": 0
+            }
+          },
+          "spread": {
+            "common": 0,
+            "gains": 0,
+            "losses": 0,
+            "single": {
+              "median_deg": null,
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": null,
+              "within_5": 0
+            },
+            "spread": {
+              "median_deg": null,
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": null,
+              "within_5": 0
+            }
+          }
+        },
+        "photos": 72
+      },
+      "readable_diagnostic": {
+        "DepthD455": {
+          "fixed": {
+            "all": {
+              "common": 0,
+              "contributing_photos": 0,
+              "fixed": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            },
+            "same_single_id": {
+              "common": 0,
+              "contributing_photos": 0,
+              "fixed": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            }
+          },
+          "spread": {
+            "all": {
+              "common": 0,
+              "contributing_photos": 0,
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "spread": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            },
+            "same_single_id": {
+              "common": 0,
+              "contributing_photos": 0,
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "spread": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            }
+          }
+        },
+        "LiDARL515": {
+          "fixed": {
+            "all": {
+              "common": 0,
+              "contributing_photos": 0,
+              "fixed": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            },
+            "same_single_id": {
+              "common": 0,
+              "contributing_photos": 0,
+              "fixed": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            }
+          },
+          "spread": {
+            "all": {
+              "common": 3,
+              "contributing_photos": 3,
+              "gains": 2,
+              "losses": 0,
+              "single": {
+                "median_deg": 10.787,
+                "one_pixel_gate": {
+                  "eligible": 3,
+                  "over_10": 2
+                },
+                "over_10": 2,
+                "over_5_through_10": 0,
+                "p90_deg": 14.348,
+                "within_5": 1
+              },
+              "spread": {
+                "median_deg": 2.58,
+                "one_pixel_gate": {
+                  "eligible": 3,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": 3.026,
+                "within_5": 3
+              }
+            },
+            "same_single_id": {
+              "common": 0,
+              "contributing_photos": 0,
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "spread": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            }
+          }
+        },
+        "kinectV2": {
+          "fixed": {
+            "all": {
+              "common": 0,
+              "contributing_photos": 0,
+              "fixed": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            },
+            "same_single_id": {
+              "common": 0,
+              "contributing_photos": 0,
+              "fixed": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            }
+          },
+          "spread": {
+            "all": {
+              "common": 1,
+              "contributing_photos": 2,
+              "gains": 1,
+              "losses": 0,
+              "single": {
+                "median_deg": 20.076,
+                "one_pixel_gate": {
+                  "eligible": 1,
+                  "over_10": 1
+                },
+                "over_10": 1,
+                "over_5_through_10": 0,
+                "p90_deg": 20.076,
+                "within_5": 0
+              },
+              "spread": {
+                "median_deg": 0.918,
+                "one_pixel_gate": {
+                  "eligible": 1,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": 0.918,
+                "within_5": 1
+              }
+            },
+            "same_single_id": {
+              "common": 0,
+              "contributing_photos": 0,
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "spread": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            }
+          }
+        }
+      },
+      "sensors": {
+        "DepthD455": {
+          "attempts": 12,
+          "detected_ids_per_photo": {
+            "0": 24
+          },
+          "methods": {
+            "fixed": {
+              "eligible": 0,
+              "frames": {
+                "missing": 24
+              },
+              "median_deg": null,
+              "missing": 12,
+              "one_pixel_gate": {
+                "eligible": 0,
+                "over_10": 0
+              },
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": null,
+              "within_5": 0
+            },
+            "single": {
+              "eligible": 0,
+              "frames": {
+                "missing": 24
+              },
+              "median_deg": null,
+              "missing": 12,
+              "one_pixel_gate": {
+                "eligible": 0,
+                "over_10": 0
+              },
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": null,
+              "within_5": 0
+            },
+            "spread": {
+              "eligible": 0,
+              "frames": {
+                "missing": 24
+              },
+              "median_deg": null,
+              "missing": 12,
+              "one_pixel_gate": {
+                "eligible": 0,
+                "over_10": 0
+              },
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": null,
+              "within_5": 0
+            }
+          },
+          "off_board_detections": 0,
+          "paired": {
+            "fixed": {
+              "common": 0,
+              "fixed": {
+                "median_deg": null,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            },
+            "spread": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "spread": {
+                "median_deg": null,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            }
+          },
+          "photos": 24
+        },
+        "LiDARL515": {
+          "attempts": 12,
+          "detected_ids_per_photo": {
+            "0": 19,
+            "2": 1,
+            "3": 1,
+            "4": 1,
+            "8": 1,
+            "9": 1
+          },
+          "methods": {
+            "fixed": {
+              "eligible": 0,
+              "frames": {
+                "missing": 23,
+                "ok": 1
+              },
+              "median_deg": null,
+              "missing": 12,
+              "one_pixel_gate": {
+                "eligible": 0,
+                "over_10": 0
+              },
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": null,
+              "within_5": 0
+            },
+            "single": {
+              "eligible": 0,
+              "frames": {
+                "missing": 19,
+                "ok": 5
+              },
+              "median_deg": null,
+              "missing": 12,
+              "one_pixel_gate": {
+                "eligible": 0,
+                "over_10": 0
+              },
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": null,
+              "within_5": 0
+            },
+            "spread": {
+              "eligible": 0,
+              "frames": {
+                "missing": 21,
+                "ok": 3
+              },
+              "median_deg": null,
+              "missing": 12,
+              "one_pixel_gate": {
+                "eligible": 0,
+                "over_10": 0
+              },
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": null,
+              "within_5": 0
+            }
+          },
+          "off_board_detections": 0,
+          "paired": {
+            "fixed": {
+              "common": 0,
+              "fixed": {
+                "median_deg": null,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            },
+            "spread": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "spread": {
+                "median_deg": null,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            }
+          },
+          "photos": 24
+        },
+        "kinectV2": {
+          "attempts": 12,
+          "detected_ids_per_photo": {
+            "0": 20,
+            "2": 1,
+            "4": 1,
+            "6": 1,
+            "7": 1
+          },
+          "methods": {
+            "fixed": {
+              "eligible": 0,
+              "frames": {
+                "missing": 24
+              },
+              "median_deg": null,
+              "missing": 12,
+              "one_pixel_gate": {
+                "eligible": 0,
+                "over_10": 0
+              },
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": null,
+              "within_5": 0
+            },
+            "single": {
+              "eligible": 0,
+              "frames": {
+                "missing": 20,
+                "ok": 4
+              },
+              "median_deg": null,
+              "missing": 12,
+              "one_pixel_gate": {
+                "eligible": 0,
+                "over_10": 0
+              },
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": null,
+              "within_5": 0
+            },
+            "spread": {
+              "eligible": 0,
+              "frames": {
+                "missing": 22,
+                "ok": 2
+              },
+              "median_deg": null,
+              "missing": 12,
+              "one_pixel_gate": {
+                "eligible": 0,
+                "over_10": 0
+              },
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": null,
+              "within_5": 0
+            }
+          },
+          "off_board_detections": 0,
+          "paired": {
+            "fixed": {
+              "common": 0,
+              "fixed": {
+                "median_deg": null,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            },
+            "spread": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "spread": {
+                "median_deg": null,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            }
+          },
+          "photos": 24
+        }
+      }
+    },
+    "small_workcell/camera1": {
+      "largest_single_disagreement_under_one_pixel": {
+        "encoder_deg": 10.015,
+        "fixed": {
+          "error_deg": 0.366,
+          "ids": [
+            [
+              0,
+              2,
+              5,
+              7
+            ],
+            [
+              0,
+              2,
+              5,
+              7
+            ]
+          ],
+          "residual_px": 0.601,
+          "visual_deg": 10.38
+        },
+        "frames": [
+          12,
+          157
+        ],
+        "rig": "LiDARL515",
+        "single": {
+          "error_deg": 68.786,
+          "ids": [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "residual_px": 0.22,
+          "visual_deg": 78.801
+        },
+        "spread": {
+          "error_deg": 0.642,
+          "ids": [
+            [
+              0,
+              2,
+              5,
+              9
+            ],
+            [
+              0,
+              2,
+              5,
+              9
+            ]
+          ],
+          "residual_px": 0.831,
+          "visual_deg": 10.656
+        }
+      },
+      "overall": {
+        "attempts": 150,
+        "detected_ids_per_photo": {
+          "0": 239,
+          "1": 5,
+          "10": 30,
+          "2": 7,
+          "3": 8,
+          "5": 5,
+          "6": 1,
+          "8": 1,
+          "9": 4
+        },
+        "methods": {
+          "fixed": {
+            "eligible": 1,
+            "frames": {
+              "missing": 269,
+              "ok": 31
+            },
+            "median_deg": 1.063,
+            "missing": 149,
+            "one_pixel_gate": {
+              "eligible": 1,
+              "over_10": 0
+            },
+            "over_10": 0,
+            "over_5_through_10": 0,
+            "p90_deg": 1.063,
+            "within_5": 1
+          },
+          "single": {
+            "eligible": 7,
+            "frames": {
+              "missing": 239,
+              "ok": 61
+            },
+            "median_deg": 5.434,
+            "missing": 143,
+            "one_pixel_gate": {
+              "eligible": 7,
+              "over_10": 3
+            },
+            "over_10": 3,
+            "over_5_through_10": 1,
+            "p90_deg": 58.569,
+            "within_5": 3
+          },
+          "spread": {
+            "eligible": 5,
+            "frames": {
+              "missing": 260,
+              "ok": 40
+            },
+            "median_deg": 0.588,
+            "missing": 145,
+            "one_pixel_gate": {
+              "eligible": 4,
+              "over_10": 0
+            },
+            "over_10": 0,
+            "over_5_through_10": 0,
+            "p90_deg": 0.882,
+            "within_5": 5
+          }
+        },
+        "off_board_detections": 0,
+        "paired": {
+          "fixed": {
+            "common": 1,
+            "fixed": {
+              "median_deg": 1.063,
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": 1.063,
+              "within_5": 1
+            },
+            "gains": 1,
+            "losses": 0,
+            "single": {
+              "median_deg": 62.847,
+              "over_10": 1,
+              "over_5_through_10": 0,
+              "p90_deg": 62.847,
+              "within_5": 0
+            }
+          },
+          "spread": {
+            "common": 5,
+            "gains": 2,
+            "losses": 0,
+            "single": {
+              "median_deg": 1.875,
+              "over_10": 2,
+              "over_5_through_10": 0,
+              "p90_deg": 59.995,
+              "within_5": 3
+            },
+            "spread": {
+              "median_deg": 0.588,
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": 0.882,
+              "within_5": 5
+            }
+          }
+        },
+        "photos": 300
+      },
+      "readable_diagnostic": {
+        "DepthD455": {
+          "fixed": {
+            "all": {
+              "common": 0,
+              "contributing_photos": 0,
+              "fixed": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            },
+            "same_single_id": {
+              "common": 0,
+              "contributing_photos": 0,
+              "fixed": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            }
+          },
+          "spread": {
+            "all": {
+              "common": 1,
+              "contributing_photos": 2,
+              "gains": 1,
+              "losses": 0,
+              "single": {
+                "median_deg": 6.991,
+                "one_pixel_gate": {
+                  "eligible": 1,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 1,
+                "p90_deg": 6.991,
+                "within_5": 0
+              },
+              "spread": {
+                "median_deg": 1.142,
+                "one_pixel_gate": {
+                  "eligible": 1,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": 1.142,
+                "within_5": 1
+              }
+            },
+            "same_single_id": {
+              "common": 0,
+              "contributing_photos": 0,
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "spread": {
+                "median_deg": null,
+                "one_pixel_gate": {
+                  "eligible": 0,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            }
+          }
+        },
+        "LiDARL515": {
+          "fixed": {
+            "all": {
+              "common": 105,
+              "contributing_photos": 15,
+              "fixed": {
+                "median_deg": 0.751,
+                "one_pixel_gate": {
+                  "eligible": 105,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": 1.711,
+                "within_5": 105
+              },
+              "gains": 55,
+              "losses": 0,
+              "single": {
+                "median_deg": 5.535,
+                "one_pixel_gate": {
+                  "eligible": 105,
+                  "over_10": 42
+                },
+                "over_10": 42,
+                "over_5_through_10": 13,
+                "p90_deg": 48.725,
+                "within_5": 50
+              }
+            },
+            "same_single_id": {
+              "common": 34,
+              "contributing_photos": 15,
+              "fixed": {
+                "median_deg": 0.445,
+                "one_pixel_gate": {
+                  "eligible": 34,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": 1.235,
+                "within_5": 34
+              },
+              "gains": 17,
+              "losses": 0,
+              "single": {
+                "median_deg": 4.675,
+                "one_pixel_gate": {
+                  "eligible": 34,
+                  "over_10": 13
+                },
+                "over_10": 13,
+                "over_5_through_10": 4,
+                "p90_deg": 53.565,
+                "within_5": 17
+              }
+            }
+          },
+          "spread": {
+            "all": {
+              "common": 171,
+              "contributing_photos": 19,
+              "gains": 96,
+              "losses": 0,
+              "single": {
+                "median_deg": 7.138,
+                "one_pixel_gate": {
+                  "eligible": 171,
+                  "over_10": 79
+                },
+                "over_10": 79,
+                "over_5_through_10": 17,
+                "p90_deg": 57.575,
+                "within_5": 75
+              },
+              "spread": {
+                "median_deg": 0.646,
+                "one_pixel_gate": {
+                  "eligible": 136,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": 1.651,
+                "within_5": 171
+              }
+            },
+            "same_single_id": {
+              "common": 60,
+              "contributing_photos": 19,
+              "gains": 37,
+              "losses": 0,
+              "single": {
+                "median_deg": 11.714,
+                "one_pixel_gate": {
+                  "eligible": 60,
+                  "over_10": 31
+                },
+                "over_10": 31,
+                "over_5_through_10": 6,
+                "p90_deg": 66.733,
+                "within_5": 23
+              },
+              "spread": {
+                "median_deg": 0.617,
+                "one_pixel_gate": {
+                  "eligible": 49,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": 1.706,
+                "within_5": 60
+              }
+            }
+          }
+        },
+        "kinectV2": {
+          "fixed": {
+            "all": {
+              "common": 120,
+              "contributing_photos": 16,
+              "fixed": {
+                "median_deg": 0.751,
+                "one_pixel_gate": {
+                  "eligible": 120,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 5,
+                "p90_deg": 2.749,
+                "within_5": 115
+              },
+              "gains": 18,
+              "losses": 4,
+              "single": {
+                "median_deg": 1.756,
+                "one_pixel_gate": {
+                  "eligible": 120,
+                  "over_10": 15
+                },
+                "over_10": 15,
+                "over_5_through_10": 4,
+                "p90_deg": 23.802,
+                "within_5": 101
+              }
+            },
+            "same_single_id": {
+              "common": 72,
+              "contributing_photos": 16,
+              "fixed": {
+                "median_deg": 0.767,
+                "one_pixel_gate": {
+                  "eligible": 72,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 5,
+                "p90_deg": 3.078,
+                "within_5": 67
+              },
+              "gains": 12,
+              "losses": 4,
+              "single": {
+                "median_deg": 1.794,
+                "one_pixel_gate": {
+                  "eligible": 72,
+                  "over_10": 11
+                },
+                "over_10": 11,
+                "over_5_through_10": 2,
+                "p90_deg": 24.445,
+                "within_5": 59
+              }
+            }
+          },
+          "spread": {
+            "all": {
+              "common": 171,
+              "contributing_photos": 19,
+              "gains": 39,
+              "losses": 5,
+              "single": {
+                "median_deg": 1.923,
+                "one_pixel_gate": {
+                  "eligible": 171,
+                  "over_10": 31
+                },
+                "over_10": 31,
+                "over_5_through_10": 9,
+                "p90_deg": 41.885,
+                "within_5": 131
+              },
+              "spread": {
+                "median_deg": 0.77,
+                "one_pixel_gate": {
+                  "eligible": 136,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 6,
+                "p90_deg": 2.447,
+                "within_5": 165
+              }
+            },
+            "same_single_id": {
+              "common": 101,
+              "contributing_photos": 19,
+              "gains": 18,
+              "losses": 5,
+              "single": {
+                "median_deg": 1.89,
+                "one_pixel_gate": {
+                  "eligible": 101,
+                  "over_10": 17
+                },
+                "over_10": 17,
+                "over_5_through_10": 2,
+                "p90_deg": 42.812,
+                "within_5": 82
+              },
+              "spread": {
+                "median_deg": 0.834,
+                "one_pixel_gate": {
+                  "eligible": 94,
+                  "over_10": 0
+                },
+                "over_10": 0,
+                "over_5_through_10": 6,
+                "p90_deg": 2.711,
+                "within_5": 95
+              }
+            }
+          }
+        }
+      },
+      "sensors": {
+        "DepthD455": {
+          "attempts": 50,
+          "detected_ids_per_photo": {
+            "0": 83,
+            "1": 4,
+            "2": 5,
+            "3": 5,
+            "5": 3
+          },
+          "methods": {
+            "fixed": {
+              "eligible": 0,
+              "frames": {
+                "missing": 100
+              },
+              "median_deg": null,
+              "missing": 50,
+              "one_pixel_gate": {
+                "eligible": 0,
+                "over_10": 0
+              },
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": null,
+              "within_5": 0
+            },
+            "single": {
+              "eligible": 1,
+              "frames": {
+                "missing": 83,
+                "ok": 17
+              },
+              "median_deg": 5.434,
+              "missing": 49,
+              "one_pixel_gate": {
+                "eligible": 1,
+                "over_10": 0
+              },
+              "over_10": 0,
+              "over_5_through_10": 1,
+              "p90_deg": 5.434,
+              "within_5": 0
+            },
+            "spread": {
+              "eligible": 0,
+              "frames": {
+                "missing": 98,
+                "ok": 2
+              },
+              "median_deg": null,
+              "missing": 50,
+              "one_pixel_gate": {
+                "eligible": 0,
+                "over_10": 0
+              },
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": null,
+              "within_5": 0
+            }
+          },
+          "off_board_detections": 0,
+          "paired": {
+            "fixed": {
+              "common": 0,
+              "fixed": {
+                "median_deg": null,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            },
+            "spread": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "spread": {
+                "median_deg": null,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            }
+          },
+          "photos": 100
+        },
+        "LiDARL515": {
+          "attempts": 50,
+          "detected_ids_per_photo": {
+            "0": 79,
+            "1": 1,
+            "10": 14,
+            "3": 1,
+            "5": 2,
+            "8": 1,
+            "9": 2
+          },
+          "methods": {
+            "fixed": {
+              "eligible": 1,
+              "frames": {
+                "missing": 85,
+                "ok": 15
+              },
+              "median_deg": 1.063,
+              "missing": 49,
+              "one_pixel_gate": {
+                "eligible": 1,
+                "over_10": 0
+              },
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": 1.063,
+              "within_5": 1
+            },
+            "single": {
+              "eligible": 3,
+              "frames": {
+                "missing": 79,
+                "ok": 21
+              },
+              "median_deg": 55.717,
+              "missing": 47,
+              "one_pixel_gate": {
+                "eligible": 3,
+                "over_10": 2
+              },
+              "over_10": 2,
+              "over_5_through_10": 0,
+              "p90_deg": 61.421,
+              "within_5": 1
+            },
+            "spread": {
+              "eligible": 3,
+              "frames": {
+                "missing": 81,
+                "ok": 19
+              },
+              "median_deg": 0.702,
+              "missing": 47,
+              "one_pixel_gate": {
+                "eligible": 2,
+                "over_10": 0
+              },
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": 0.942,
+              "within_5": 3
+            }
+          },
+          "off_board_detections": 0,
+          "paired": {
+            "fixed": {
+              "common": 1,
+              "fixed": {
+                "median_deg": 1.063,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": 1.063,
+                "within_5": 1
+              },
+              "gains": 1,
+              "losses": 0,
+              "single": {
+                "median_deg": 62.847,
+                "over_10": 1,
+                "over_5_through_10": 0,
+                "p90_deg": 62.847,
+                "within_5": 0
+              }
+            },
+            "spread": {
+              "common": 3,
+              "gains": 2,
+              "losses": 0,
+              "single": {
+                "median_deg": 55.717,
+                "over_10": 2,
+                "over_5_through_10": 0,
+                "p90_deg": 61.421,
+                "within_5": 1
+              },
+              "spread": {
+                "median_deg": 0.702,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": 0.942,
+                "within_5": 3
+              }
+            }
+          },
+          "photos": 100
+        },
+        "kinectV2": {
+          "attempts": 50,
+          "detected_ids_per_photo": {
+            "0": 77,
+            "10": 16,
+            "2": 2,
+            "3": 2,
+            "6": 1,
+            "9": 2
+          },
+          "methods": {
+            "fixed": {
+              "eligible": 0,
+              "frames": {
+                "missing": 84,
+                "ok": 16
+              },
+              "median_deg": null,
+              "missing": 50,
+              "one_pixel_gate": {
+                "eligible": 0,
+                "over_10": 0
+              },
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": null,
+              "within_5": 0
+            },
+            "single": {
+              "eligible": 3,
+              "frames": {
+                "missing": 77,
+                "ok": 23
+              },
+              "median_deg": 1.875,
+              "missing": 47,
+              "one_pixel_gate": {
+                "eligible": 3,
+                "over_10": 1
+              },
+              "over_10": 1,
+              "over_5_through_10": 0,
+              "p90_deg": 12.337,
+              "within_5": 2
+            },
+            "spread": {
+              "eligible": 2,
+              "frames": {
+                "missing": 81,
+                "ok": 19
+              },
+              "median_deg": 0.33,
+              "missing": 48,
+              "one_pixel_gate": {
+                "eligible": 2,
+                "over_10": 0
+              },
+              "over_10": 0,
+              "over_5_through_10": 0,
+              "p90_deg": 0.536,
+              "within_5": 2
+            }
+          },
+          "off_board_detections": 0,
+          "paired": {
+            "fixed": {
+              "common": 0,
+              "fixed": {
+                "median_deg": null,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              },
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": null,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": null,
+                "within_5": 0
+              }
+            },
+            "spread": {
+              "common": 2,
+              "gains": 0,
+              "losses": 0,
+              "single": {
+                "median_deg": 1.381,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": 1.776,
+                "within_5": 2
+              },
+              "spread": {
+                "median_deg": 0.33,
+                "over_10": 0,
+                "over_5_through_10": 0,
+                "p90_deg": 0.536,
+                "within_5": 2
+              }
+            }
+          },
+          "photos": 100
+        }
+      }
+    }
+  },
+  "protocol_sha256": "b9145b7df7f70ef7e2f943017b92ccc707069fe92598471108056f628ed1a4bd",
+  "source": {
+    "archive": "https://zenodo.org/api/records/7976757/files/METRIC%20dataset.zip/content",
+    "archive_bytes": 25944578404,
+    "authors": [
+      "Davide Allegro",
+      "Matteo Terreran",
+      "Stefano Ghidoni"
+    ],
+    "changes": "Subset, camera parameters, encoder rotations and ArUco detections. No photos included.",
+    "doi": "https://doi.org/10.5281/zenodo.7976757",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "published_archive_md5": "a319a7549bc2246bcb97f53b59d7526b",
+    "tail_sha256": "30d3b43b542a2cd0b369975b3a65d83c24751903ef3327984f6294e4998e03ec",
+    "title": "METRIC - Multi-Eye To Robot Indoor Calibration Dataset"
+  }
+}

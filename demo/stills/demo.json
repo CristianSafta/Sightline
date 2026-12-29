@@ -1,0 +1,223 @@
+{
+  "schema": "sightline-stills-v1",
+  "key": "ef9ba13ea8ec28d71a57da1f8648ff48cc2dd6c4458fa42a452860203a8b7d8a",
+  "cases": [
+    {
+      "ms": 250,
+      "head": [
+        0.048193,
+        0.273935,
+        0.249458,
+        0.523504
+      ],
+      "check": "409441310b94cfde",
+      "jpeg_sha256": "26a4004cf4d744dbc56ca152fc38b667c984c6729fcf3665a72027f8409e175d",
+      "guide_sha256": "4ebfaf77705f8601dfa2a84e5083623bac485d72b3d1792c46cedd64ef5dcd1a",
+      "prompt_sha256": "5d14e80c7bb0e961f4ef9187aec7fec4f0178e59b9aca12933cd967d4c10f9c8",
+      "answer": {
+        "check": "409441310b94cfde",
+        "choice": "unknown.unclear"
+      },
+      "gaze": {
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14",
+        "zone": "unknown",
+        "reason": "No clear target in the camera view.",
+        "point": null,
+        "score": 0.10951,
+        "cost_usd": null
+      }
+    },
+    {
+      "ms": 2750,
+      "head": [
+        0.087745,
+        0.275517,
+        0.274518,
+        0.529612
+      ],
+      "check": "e6b89bedfe037b39",
+      "jpeg_sha256": "bd6f097185e4fd1ec8713891e97108cb6ca60ae2bbf7c1e76aad14f639112ca5",
+      "guide_sha256": "f59070fecd7a6b60443c6dd968fd4dfe8f9167ec8e060d96045fccd30abba7da",
+      "prompt_sha256": "38ed74bdd4770c96e2fe97801be8de8cf39b46f4f0fc04c013074c85a1eabf20",
+      "answer": {
+        "check": "e6b89bedfe037b39",
+        "choice": "unknown.unclear"
+      },
+      "gaze": {
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14",
+        "zone": "A2",
+        "reason": "The strongest target falls in A2.",
+        "point": [
+          0.5234375,
+          0.2421875
+        ],
+        "score": 0.3075,
+        "cost_usd": null
+      }
+    },
+    {
+      "ms": 5250,
+      "head": [
+        0.089076,
+        0.268057,
+        0.2692,
+        0.533633
+      ],
+      "check": "77955d7c3ebe6805",
+      "jpeg_sha256": "a35f3bc7ccf09ba23d76dd601c87a4b5668c80569302c0ffb8bee3944254d231",
+      "guide_sha256": "63991ab90dc9a21f00b1cc21aa4beab6630abc7ab84292ff4d208d220b258f5b",
+      "prompt_sha256": "9766bd2135dd71dbdcb08124925ddc1ac0d959c5e92bf97dfeef164dd41fa4ba",
+      "answer": {
+        "check": "77955d7c3ebe6805",
+        "choice": "unknown.unclear"
+      },
+      "gaze": {
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14",
+        "zone": "unknown",
+        "reason": "No clear target in the camera view.",
+        "point": null,
+        "score": 0.08736,
+        "cost_usd": null
+      }
+    },
+    {
+      "ms": 7750,
+      "head": [
+        0.106393,
+        0.266707,
+        0.293578,
+        0.534676
+      ],
+      "check": "6cac253f284096cd",
+      "jpeg_sha256": "6934586ebd05fb47b9577d4b13aa10b7bca470a97adb6c7ddfc7076ec0d59dfe",
+      "guide_sha256": "7d3ea5308135b22bb351caf7981ceb812e3ddf95d7ed925618af233ed8bb4bbb",
+      "prompt_sha256": "5ded36627ec00e56d7bd6c90664907809464c69438740366345608d41fb8203e",
+      "answer": {
+        "check": "6cac253f284096cd",
+        "choice": "unknown.unclear"
+      },
+      "gaze": {
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14",
+        "zone": "unknown",
+        "reason": "No clear target in the camera view.",
+        "point": null,
+        "score": 0.02604,
+        "cost_usd": null
+      }
+    },
+    {
+      "ms": 10250,
+      "head": [
+        0.177785,
+        0.246144,
+        0.335168,
+        0.571267
+      ],
+      "check": "71976b5cf4a084f8",
+      "jpeg_sha256": "8ef7371da2405f0798e03c36b0ff20866f2de78d230328503cecbe751ef1f739",
+      "guide_sha256": "ab78a85e857ed1a77c158e364f0f66fae8b054822db5833ca32fd801b4bb36f7",
+      "prompt_sha256": "17cc64e73315c5cbf98b11236f9b996b7b7b29498f146f67202665ea950780d8",
+      "answer": {
+        "check": "71976b5cf4a084f8",
+        "choice": "off"
+      },
+      "gaze": {
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14",
+        "zone": "off",
+        "reason": "The strongest target falls outside the shelf.",
+        "point": [
+          0.3984375,
+          0.7421875
+        ],
+        "score": 0.67546,
+        "cost_usd": null
+      }
+    },
+    {
+      "ms": 12750,
+      "head": [
+        0.043108,
+        0.275974,
+        0.234888,
+        0.520651
+      ],
+      "check": "6d50a027625c864e",
+      "jpeg_sha256": "3fe7a102504608a613b084886816394b19f26eaf330c799d6ae4153f2c0399e5",
+      "guide_sha256": "56eaf97dfa4cf1674a192b78383fed3e9758b3247dd71639bb339a8f3aab1c66",
+      "prompt_sha256": "57b846b884cca7bf369732acaf6f539462a6f5b3132c5d59f62b9f36360e2aad",
+      "answer": {
+        "check": "6d50a027625c864e",
+        "choice": "unknown.unclear"
+      },
+      "gaze": {
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14",
+        "zone": "A2",
+        "reason": "The strongest target falls in A2.",
+        "point": [
+          0.5703125,
+          0.2265625
+        ],
+        "score": 0.30472,
+        "cost_usd": null
+      }
+    },
+    {
+      "ms": 15250,
+      "head": [
+        0.101069,
+        0.274414,
+        0.265922,
+        0.524977
+      ],
+      "check": "a8d9553eb4e566dd",
+      "jpeg_sha256": "a44c91a5e1e5bcedea5c0efe7e52d7d9c6595be945a0c0f52ed42499f2edaad9",
+      "guide_sha256": "6bf56bd087fd2b2ad38f0c78935d270da5f34f7b9bc810055636627ac11a1e8c",
+      "prompt_sha256": "4c050c03b99b6efabf8d56021356ad262ce4578859e5799a2b5ddbf1b5ade00e",
+      "answer": {
+        "check": "a8d9553eb4e566dd",
+        "choice": "unknown.unclear"
+      },
+      "gaze": {
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14",
+        "zone": "unknown",
+        "reason": "No clear target in the camera view.",
+        "point": null,
+        "score": 0.16212,
+        "cost_usd": null
+      }
+    },
+    {
+      "ms": 17750,
+      "head": [
+        0.10339,
+        0.257985,
+        0.272731,
+        0.530985
+      ],
+      "check": "2099eb4783502d91",
+      "jpeg_sha256": "2ee209a3bf7af90483e5b0e7ff46464e22ac9059c0dcc343f1ff72be5daa7875",
+      "guide_sha256": "b95664b1c90add93c601307eb81d9a70016667159f37c6bc929dac6d738b05b4",
+      "prompt_sha256": "3baa192a86bebbc9e6f79dcfbd107b4e25992529404ba12229d2a3e2e033f790",
+      "answer": {
+        "check": "2099eb4783502d91",
+        "choice": "unknown.unclear"
+      },
+      "gaze": {
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14",
+        "zone": "unknown",
+        "reason": "No clear target in the camera view.",
+        "point": null,
+        "score": 0.02898,
+        "cost_usd": null
+      }
+    }
+  ]
+}

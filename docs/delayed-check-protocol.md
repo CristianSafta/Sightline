@@ -1,0 +1,41 @@
+# Does an occupied spot still identify the object that left?
+
+Freeze this secondary analysis before pairing movements with positions or scoring later checks. During design we inspected file hashes, schemas, timing, label counts, pose validity, fixed fixture drift, source publications and the earlier [gaze study](mogaze.md) and [timing replay](gaze-refresh.md). Kratzer et al. already studied state transitions between the three fixtures in [section IV-C](https://arxiv.org/pdf/2011.11552#page=6). Our question concerns the identity information lost in a delayed observation of a spot.
+
+## Inputs and clock
+
+Use the [same 44 pinned files](mogaze-protocol.md) from [MoGaze revision 31f3906](https://github.com/humans-to-robots-motion/mogaze/tree/31f390670021b6520d8ada830ec6f5e81c008fd3). The manifest SHA-256 is `b1bd49f66839fe39f29ee116f06be93742e8da60e971187e4881bd4647bee2fa`. Gaze files enter the manifest only. Keep all 11 recordings separate, including participant 3 without gaze. There are 1,296,600 frames, 439 instruction rows and 1,627 non-null movements among seven people.
+
+The [paper, sections II and III](https://arxiv.org/pdf/2011.11552#page=3) describes marker-based tracking at 120 Hz. The movement labels come from object position changes followed by human correction. Use each non-null segment's object ID, start s and end e. Treat both endpoints as inclusive. Require ordered, in-bounds, non-overlapping movements and strictly increasing instruction stamps. The [tutorial](https://humans-to-robots-motion.github.io/mogaze/getting_started.html) defines null as no moving object. Use gaps between positive labels because null rows include shared boundary frames, reversed or consecutive intervals and an end beyond a recording.
+
+## Fixture and spot
+
+Read the ten movable IDs (four cups, four plates, jug and bowl) and the three placeable fixtures from `scene.xml` using the [authors' ID mapping](https://github.com/PhilippJKratzer/humoro/blob/607fbbaa000edbc9e3a5a680ba336548e3ab1b70/humoro/load_scenes.py). Require aligned seven-column streams, finite values and quaternion lengths within 0.01 of one. Transform each tracked position into each fixture's **current local frame** by subtracting the fixture position and applying the inverse [xyzw rotation](https://github.com/PhilippJKratzer/humoro/blob/607fbbaa000edbc9e3a5a680ba336548e3ab1b70/humoro/_math_utils.py#L98-L126). Even a nominally fixed shelf can drift by centimetres in these measurements.
+
+Use coordinate-wise medians in 30-frame windows. An object is stable if all world positions lie within 2 cm of their world median and no movement label of that ID overlaps the window. Never interpolate. For a fixture assignment, require the local median to fall inside the horizontal footprint of an XML collision box marked as a plane, extended 5 cm per edge, and between 5 cm below and 25 cm above its upper face. Include all five levels of the larger Laiva shelf and all four of the smaller Vesken shelf. The table's unoffset box is centred on its tracked pose. Ignore posts, chairs and unmarked boxes. Require a unique fixture. These bounds allow different reference heights and overhangs. They establish proximity to a fixture, without proving contact, support, a particular tier or a legal placement.
+
+Read the labelled ID in frames [s − 60, s − 30) and [e + 31, e + 61). Count missing endpoints, unstable IDs and unassigned fixtures separately, in that order. Tabulate all resolved fixture pairs. A **shelf departure** requires a shelf as source and a different fixture as destination. Anchor the spot to the pre-move median in the source fixture's coordinates. Keep this same reference for all identities and delays.
+
+## Primary paired comparison
+
+Check at t = e + 7,200 frames (60 seconds), using only [t − 29, t]. Count departures clipped by recording end separately. Keep the observed original ID as moving if a label overlaps the check, otherwise unstable if it fails the 2 cm test, otherwise unclear if its fixture is ambiguous or missing. For resolved IDs distinguish the original shelf, first destination and third fixture. For each, count whether another movement of the same ID started in (e, t]. Also count how many observed checks crossed a later spoken instruction in (e, t].
+
+At a 10 cm radius compare two rules on identical checks. The first counts any stable object's local median within that 3D distance of the original spot. The second requires the departing ID itself within that distance. If the original ID is unresolved or any unstable or moving object's tracked position enters the sphere during the window, withhold **both** readings. Partition all paired checks into original present (including ties), only another object present, or empty. The primary statistic is **only another object present divided by all paired checks**. Also report the fraction among occupied checks and how many of these substitutions involved an original ID on another fixture. This is a descriptive comparison of information retained. The exact ID comes from the tracker and is unavailable to the occupancy rule.
+
+* Repeat on spots where no other object entered the sphere in either endpoint window and the original was outside it throughout the second window. This excludes already shared and immediately filled spots.
+* On paired cup or plate departures, also restrict the occupancy rule to objects of that type, ignoring colour. Keep the same paired eligibility, including in the initially isolated subset. A jug and a bowl have no other instance of their type.
+* Count zero, one or multiple later same-ID starts among **all time-observable departures**, including unsettled checks. Sum frame delays to the first such start when observed by the deadline. Count how often it follows a later instruction stamp. The conditional average excludes moves without a repeat by that deadline. Also sum original movement durations (e − s) in frames.
+
+## Sensitivity and checks
+
+Report 15, 30, 60 and 120 seconds on all available departures at each delay, then on a common set with paired readings at **all four** delays. Repeat the 60-second paired comparison at 5 and 15 cm on its own eligible set and the common set across radii. Separately rerun the 60-second, 10 cm analysis with no horizontal footprint expansion, 10 cm expansion, and a 1 cm stability limit, changing one choice at a time. Report the primary counts per person and the unweighted mean across people with paired checks. Retain unclear and clipped totals. Do not choose the best threshold.
+
+Use three diagnostics for the endpoint rule.
+
+1. Compare the assigned destination in resolved pairs with the latest spoken task at or before s if unchanged through e. Setting the table implies the table. Explicit large or small shelf tasks imply that shelf. Exclude clearing the table and instruction crossings. Tabulate all remaining movements, even incidental ones. This is an independently stamped instruction, not a verified outcome.
+2. Apply the endpoint rule to the nine other IDs at each movement. Withhold a control if that ID has a label anywhere from the first through the last sampled frame. Count stable same-fixture, different-fixture and unresolved controls.
+3. In each gap of at least 420 frames without any positive label, including file edges, centre a 420-frame span (round start down). Compare the first and last 30 frames for all ten IDs, simulating a 2.5-second movement plus the same two buffers. Count the same outcomes. These quiet gaps are selected by labels derived from the tracks, so both movement controls are consistency checks.
+
+Recordings are short, tasks change, delayed checks overlap and movements within people are correlated. Do not infer behaviour beyond each observed check, intentions, purchases, returns to stock, hand contact, error rates of a camera system or generalisation to retail. Keep all event rows in memory. Publish only aggregate counts, code and source credit.
+
+Philipp Kratzer, Simon Bihlmaier, Niteesh Balachandra Midlagajni, Rohit Prakash, Marc Toussaint and Jim Mainprice. [MoGaze: A Dataset of Full-Body Motions that Includes Workspace Geometry and Eye-Gaze](https://arxiv.org/abs/2011.11552), IEEE Robotics and Automation Letters. [Project and citation](https://humans-to-robots-motion.github.io/mogaze/).

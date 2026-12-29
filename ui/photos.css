@@ -1,0 +1,268 @@
+.source-type.switcher {
+  display: flex;
+  padding: 4px;
+}
+.source-type.switcher button {
+  flex: 1;
+  padding: 10px;
+  font-size: 13px;
+}
+.photo-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.photo-nav select {
+  font-size: 13px;
+  width: auto;
+  margin: 0;
+}
+.photo-nav > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 12px;
+}
+.photo-nav > b {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.photo-session .editor-frame.static {
+  touch-action: auto;
+}
+.photo-session .editor-frame.static .head-marker {
+  cursor: default;
+}
+.photo-session .editor-frame .result-label {
+  color: #fff;
+  background: #007f70;
+}
+.photo-session .photo-peak {
+  background: #ffb639;
+  border: 3px solid white;
+  box-shadow: 0 1px 8px #13192b69;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  position: absolute;
+  pointer-events: none;
+}
+.photo-outcome {
+  display: grid;
+  gap: 14px;
+}
+.photo-outcome > span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.photo-outcome > span small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+}
+.photo-outcome h2 {
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+.photo-outcome p + p,
+.photo-outcome small + p,
+.practice-evidence {
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+}
+.practice-evidence {
+  display: grid;
+  gap: 10px;
+}
+.practice-evidence dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 530;
+}
+.practice-evidence dd {
+  text-align: right;
+  font-weight: 650;
+}
+.practice-evidence small {
+  line-height: 1.5;
+}
+.photo-map {
+  display: grid;
+  gap: 4px;
+}
+.photo-map > div:has(.count-trace),
+.totals-breakout > div:has(.count-trace) {
+  position: relative;
+}
+.count-trace {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  padding: 0 4px;
+  color: inherit;
+  border-radius: 8px;
+}
+.count-trace svg {
+  width: 15px;
+  height: 15px;
+  opacity: 0.7;
+}
+.count-trace:hover,
+.count-trace:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.count-hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+.trace-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.trace-controls select {
+  width: min(260px, 100%);
+  min-width: 0;
+}
+.photo-trace h3 {
+  overflow-wrap: anywhere;
+}
+.photo-trace .dialog-footer {
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  .count-trace {
+    padding: 0;
+  }
+  .count-trace svg {
+    width: 12px;
+  }
+  .photo-map .count-trace svg {
+    display: none;
+  }
+  .photo-map > div:has(.count-trace) b {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+}
+.photo-map > div {
+  padding: 13px;
+  border-radius: 8px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+}
+.photo-map span {
+  font-size: 12px;
+  font-weight: 520;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.photo-map b {
+  font-size: 23px;
+  margin-top: auto;
+}
+.photo-session .setup-side textarea {
+  width: 100%;
+  font-family: Jet, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.photo-session .setup-side {
+  overflow-wrap: anywhere;
+}
+.photo-prompt .section-top {
+  margin-bottom: 7px;
+}
+.photo-prompt .text-btn {
+  max-width: 100%;
+}
+.photo-setup .dropzone > svg.lucide {
+  width: 35px;
+  height: 35px;
+}
+.photo-setup .offline-upload {
+  min-height: 166px;
+}
+.photo-practice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: left;
+}
+.photo-retry {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.photo-practice:hover {
+  background: var(--pale);
+}
+.photo-practice > img {
+  width: min(25%, 92px);
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.photo-practice > b {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--blue);
+  font-weight: 580;
+}
+.photo-practice small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 440;
+  color: var(--muted);
+}
+.photo-practice > svg {
+  margin-left: auto;
+  color: var(--blue);
+}
+@media (max-width: 640px) {
+  .photo-guide-link {
+    scroll-margin-block-end: 160px;
+  }
+  .photo-nav > span {
+    display: none;
+  }
+  .photo-nav {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .photo-nav select {
+    max-width: calc(100% - 96px);
+    font-size: 12px;
+  }
+  .photo-map > div {
+    padding: 10px 5px;
+  }
+  .photo-map span {
+    font-size: 11px;
+  }
+  .photo-session .dialog-footer {
+    flex-wrap: wrap;
+  }
+}

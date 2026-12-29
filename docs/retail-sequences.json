@@ -1,0 +1,93 @@
+{
+  "dataset": "Retail Gaze",
+  "kaggle_version": 1,
+  "json_revision": "08301f87f969d66676b2473ad1f7537513dee2fa",
+  "source_sha256": {
+    "retail-v1.zip": "f54f6ca507f58b653680f7bde21217377d17fc2bb03021b302d386c201eea6b1",
+    "frames.json": "5c323b592330ee4bade063f47602ebee2b95da4f64da01797c77dd798110e6fc",
+    "samples.json": "9f2cbdf1b96e55442a4c4cdaaa71378cb6ad2e792733c548bde4b8a374f9d6a1"
+  },
+  "head_index_sha256": "83aa2b13abb9d6a12da60ef3ff1c7f33693142e18ddce24c7705a01e64cc2683",
+  "tracker_sha256": "3bb0fbcf20d401831bfaa9a97723fd6d6b882e6cd9e295f4d90e69f5fb434ab5",
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "opencv": "4.14.0",
+    "opencv_threads": 1,
+    "tracker_fps_parameter": 10
+  },
+  "audit": {
+    "jpeg_folders": 46,
+    "jpegs": 5110,
+    "folders_without_labels": 4,
+    "jpegs_without_labelled_session": 452,
+    "sessions": 42,
+    "subjects": 11,
+    "session_jpegs": 4658,
+    "distinct_session_jpegs": 4658,
+    "matched_head_annotations": 3922,
+    "before_seed": 173,
+    "seeds": 42,
+    "advanced": 4443,
+    "sessions_with_internal_gaps": 27,
+    "unlabelled_internal": 374,
+    "after_last_label": 189
+  },
+  "all": {
+    "scored": 3880,
+    "returned": 1117,
+    "withheld": 2763,
+    "coverage": 0.28789,
+    "mean_iou_returned": 0.62488,
+    "median_iou_returned": 0.69793,
+    "iou_gt_0_5": 818,
+    "fraction_returned": 0.73232,
+    "fraction_all": 0.21082,
+    "fraction_all_cluster_ci": [
+      0.15247,
+      0.26619
+    ],
+    "stationary_iou_gt_0_5": 1006,
+    "stationary_fraction_all": 0.25928,
+    "stationary_hits_on_returned": 612,
+    "stationary_fraction_returned": 0.5479
+  },
+  "early": {
+    "scored": 1945,
+    "returned": 854,
+    "withheld": 1091,
+    "coverage": 0.43907,
+    "mean_iou_returned": 0.71062,
+    "median_iou_returned": 0.76339,
+    "iou_gt_0_5": 740,
+    "fraction_returned": 0.86651,
+    "fraction_all": 0.38046,
+    "fraction_all_cluster_ci": [
+      0.29621,
+      0.4519
+    ],
+    "stationary_iou_gt_0_5": 886,
+    "stationary_fraction_all": 0.45553,
+    "stationary_hits_on_returned": 591,
+    "stationary_fraction_returned": 0.69204
+  },
+  "late": {
+    "scored": 1935,
+    "returned": 263,
+    "withheld": 1672,
+    "coverage": 0.13592,
+    "mean_iou_returned": 0.34647,
+    "median_iou_returned": 0.33493,
+    "iou_gt_0_5": 78,
+    "fraction_returned": 0.29658,
+    "fraction_all": 0.04031,
+    "fraction_all_cluster_ci": [
+      0.00829,
+      0.08313
+    ],
+    "stationary_iou_gt_0_5": 120,
+    "stationary_fraction_all": 0.06202,
+    "stationary_hits_on_returned": 21,
+    "stationary_fraction_returned": 0.07985
+  }
+}

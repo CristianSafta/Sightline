@@ -1,0 +1,119 @@
+{
+  "schema": "sightline-referent-sensitivity/1",
+  "directions": {
+    "pairs": {
+      "photo": {
+        "eyes": {
+          "LR": 30,
+          "LL": 4,
+          "RR": 2
+        },
+        "head": {
+          "RR": 15,
+          "LL": 17,
+          "LR": 3,
+          "RL": 1
+        }
+      },
+      "close": {
+        "eyes": {
+          "LR": 33,
+          "LU": 3
+        },
+        "head": {
+          "RR": 16,
+          "LL": 18,
+          "UU": 1,
+          "RU": 1
+        }
+      },
+      "examples": {
+        "eyes": {
+          "LR": 36
+        },
+        "head": {
+          "RR": 18,
+          "LL": 18
+        }
+      }
+    },
+    "close_to_examples_by_target": {
+      "L": {
+        "LL": 36
+      },
+      "R": {
+        "RR": 33,
+        "UR": 3
+      }
+    },
+    "close_unclear_by_letter": {
+      "A": 2,
+      "B": 1
+    }
+  },
+  "geometry": {
+    "solved": {
+      "same_side": {
+        "n": 24,
+        "photo": 20,
+        "close": 24,
+        "examples": 24
+      },
+      "straddling": {
+        "n": 12,
+        "photo": 10,
+        "close": 9,
+        "examples": 12
+      },
+      "at_most_2px": {
+        "n": 21,
+        "photo": 17,
+        "close": 19,
+        "examples": 21
+      },
+      "over_2px": {
+        "n": 15,
+        "photo": 13,
+        "close": 14,
+        "examples": 15
+      }
+    },
+    "views": {
+      "both_left": {
+        "left": 12
+      },
+      "both_right": {
+        "right": 12
+      },
+      "straddling": {
+        "front": 12
+      }
+    },
+    "max_center_shift_px": 22.772,
+    "crop_min_margin_px": 7.352,
+    "crops_below_8px": 8
+  },
+  "nearest": {
+    "crop": {
+      "answered": 72,
+      "correct": 35,
+      "follows_head": 55,
+      "eye_pairs": 0,
+      "head_pairs": 20
+    },
+    "thumbnail": {
+      "answered": 72,
+      "correct": 35,
+      "follows_head": 55,
+      "eye_pairs": 0,
+      "head_pairs": 20
+    },
+    "border": {
+      "answered": 72,
+      "correct": 35,
+      "follows_head": 55,
+      "eye_pairs": 0,
+      "head_pairs": 20
+    }
+  }
+}

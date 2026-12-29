@@ -1,0 +1,377 @@
+{
+  "model": "GPT-6.3 Astra · Codex frames",
+  "version": "shelf-grid-v1",
+  "observations": [
+    {
+      "start_ms": 0,
+      "end_ms": 500,
+      "zone": "A3",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 500,
+      "end_ms": 1000,
+      "zone": "A3",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 1000,
+      "end_ms": 1500,
+      "zone": "A3",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 1500,
+      "end_ms": 2000,
+      "zone": "A3",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 2000,
+      "end_ms": 2500,
+      "zone": "unknown",
+      "reason": "The shopper is turning between targets.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 2500,
+      "end_ms": 3000,
+      "zone": "A2",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 3000,
+      "end_ms": 3500,
+      "zone": "A2",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 3500,
+      "end_ms": 4000,
+      "zone": "A2",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 4000,
+      "end_ms": 4500,
+      "zone": "A2",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 4500,
+      "end_ms": 5000,
+      "zone": "A2",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 5000,
+      "end_ms": 5500,
+      "zone": "unknown",
+      "reason": "The shopper is turning between targets.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 5500,
+      "end_ms": 6000,
+      "zone": "B2",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 6000,
+      "end_ms": 6500,
+      "zone": "B2",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 6500,
+      "end_ms": 7000,
+      "zone": "B2",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 7000,
+      "end_ms": 7500,
+      "zone": "unknown",
+      "reason": "The shopper is turning between targets.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 7500,
+      "end_ms": 8000,
+      "zone": "B3",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 8000,
+      "end_ms": 8500,
+      "zone": "B3",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 8500,
+      "end_ms": 9000,
+      "zone": "B3",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 9000,
+      "end_ms": 9500,
+      "zone": "unknown",
+      "reason": "The shopper is turning between targets.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 9500,
+      "end_ms": 10000,
+      "zone": "off",
+      "reason": "The shopper appears to look away from the marked shelf.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 10000,
+      "end_ms": 10500,
+      "zone": "off",
+      "reason": "The shopper appears to look away from the marked shelf.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 10500,
+      "end_ms": 11000,
+      "zone": "off",
+      "reason": "The shopper appears to look away from the marked shelf.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 11000,
+      "end_ms": 11500,
+      "zone": "unknown",
+      "reason": "The shopper is turning between targets.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 11500,
+      "end_ms": 12000,
+      "zone": "A2",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 12000,
+      "end_ms": 12500,
+      "zone": "A2",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 12500,
+      "end_ms": 13000,
+      "zone": "A2",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 13000,
+      "end_ms": 13500,
+      "zone": "A2",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 13500,
+      "end_ms": 14000,
+      "zone": "A2",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 14000,
+      "end_ms": 14500,
+      "zone": "A2",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 14500,
+      "end_ms": 15000,
+      "zone": "unknown",
+      "reason": "The shopper is turning between targets.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 15000,
+      "end_ms": 15500,
+      "zone": "A1",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 15500,
+      "end_ms": 16000,
+      "zone": "A1",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 16000,
+      "end_ms": 16500,
+      "zone": "unknown",
+      "reason": "The shopper is turning between targets.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 16500,
+      "end_ms": 17000,
+      "zone": "B1",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 17000,
+      "end_ms": 17500,
+      "zone": "B1",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 17500,
+      "end_ms": 18000,
+      "zone": "unknown",
+      "reason": "The shopper is turning between targets.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 18000,
+      "end_ms": 18500,
+      "zone": "B2",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 18500,
+      "end_ms": 19000,
+      "zone": "B2",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 19000,
+      "end_ms": 19500,
+      "zone": "B2",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    },
+    {
+      "start_ms": 19500,
+      "end_ms": 20000,
+      "zone": "B2",
+      "reason": "Head direction suggests this zone. Eye direction is unresolved.",
+      "point": null,
+      "head": null,
+      "score": null
+    }
+  ],
+  "metadata": {
+    "source": "codex_frame_review",
+    "clip_check": "87d97c1edabb7fea",
+    "verified_frames": false,
+    "session_model": "gpt-6.3-astra",
+    "protocol": "sightline-frames-v1",
+    "supplied_frames": 80,
+    "frame_interval_ms": 250,
+    "notes": "Blinded Codex reading. Session model inherited by an isolated reader. No API receipt or independent frame-use log.",
+    "fixture_key": "7ba310380d89eb56cd311e5584ae5669a4d0dd91ce45f193e37e1b8870a9363e"
+  }
+}

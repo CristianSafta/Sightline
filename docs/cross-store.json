@@ -1,0 +1,105 @@
+{
+  "sampled": 672,
+  "no_label": 93,
+  "device": "Intel GPU FP16",
+  "images": 579,
+  "participants": 11,
+  "bootstrap_seed": 712301,
+  "astra": {
+    "total": 579,
+    "answered": 560,
+    "correct": 320,
+    "on_answered": 459,
+    "on_correct": 261,
+    "on_total": 474,
+    "false_shelf": 42,
+    "row": 454,
+    "column": 352,
+    "bay": 508
+  },
+  "gaze": {
+    "total": 579,
+    "answered": 119,
+    "correct": 56,
+    "on_answered": 110,
+    "on_correct": 47,
+    "on_total": 474,
+    "false_shelf": 0,
+    "row": 93,
+    "column": 63,
+    "bay": 106
+  },
+  "joint": {
+    "answered": 117,
+    "astra_correct": 65,
+    "gaze_correct": 56,
+    "agreement": 52,
+    "difference_ci": [
+      -0.1188118811881188,
+      0.22777953586497887
+    ]
+  },
+  "joint_on": {
+    "answered": 108,
+    "astra_correct": 59,
+    "gaze_correct": 47,
+    "agreement": 46,
+    "difference_ci": [
+      -0.0967741935483871,
+      0.2740770609318996
+    ]
+  },
+  "annotated_head": {
+    "total": 579,
+    "answered": 417,
+    "correct": 172,
+    "on_answered": 360,
+    "on_correct": 132,
+    "on_total": 474,
+    "false_shelf": 17,
+    "row": 295,
+    "column": 198,
+    "bay": 346
+  },
+  "matched_tracking": {
+    "total": 579,
+    "answered": 119,
+    "correct": 56,
+    "on_answered": 110,
+    "on_correct": 47,
+    "on_total": 474,
+    "false_shelf": 0,
+    "row": 93,
+    "column": 63,
+    "bay": 106
+  },
+  "track_present": 167,
+  "sessions": 41,
+  "majority_count": 112,
+  "share_error": {
+    "astra": 0.07876537419220346,
+    "tracked": 0.11820868833063956,
+    "annotated_head": 0.10889241178875322
+  },
+  "joint_control": {
+    "answered": 408,
+    "astra_correct": 228,
+    "gaze_correct": 169,
+    "agreement": 167,
+    "difference_ci": [
+      0.07226506802519012,
+      0.2344632768361582
+    ]
+  },
+  "selection": {
+    "selection_sha256": "beae11c26d783a5234b02781d9217d8ba10f0a4605eafd368ebf676ceb3912a8",
+    "sessions": 42,
+    "samples": 672,
+    "smallest_sequence": 37,
+    "sampled_guides": 0,
+    "sessions_without_sampled_targets": 1,
+    "available_labels_in_excluded_sessions": [
+      3
+    ]
+  }
+}

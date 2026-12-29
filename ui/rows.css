@@ -1,0 +1,143 @@
+.row-source {
+  margin-left: auto;
+  font:
+    500 12px Inter,
+    sans-serif;
+  color: var(--muted);
+}
+.row-result {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+.row-result p {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.row-methods {
+  display: grid;
+  gap: 10px;
+}
+.row-methods button {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  border-radius: 10px;
+  padding: 16px 14px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  text-align: left;
+}
+.row-methods button[aria-pressed='true'] {
+  color: var(--blue-dark);
+  background: var(--pale);
+  border-color: #90acf4;
+}
+.row-methods button:hover {
+  border-color: var(--blue);
+}
+.row-methods svg {
+  width: 19px;
+}
+.row-answer {
+  padding: 16px;
+  background: var(--soft);
+  border-radius: 10px;
+  font-size: 13px;
+}
+.row-answer .row-miss {
+  background: #ffeddc;
+  color: #994000;
+}
+.row-synthetic {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.row-synthetic button {
+  margin-top: 10px;
+}
+.row-notes,
+.changes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+.row-notes > div {
+  border-radius: 10px;
+  padding: 16px;
+  background: var(--soft);
+}
+.row-notes > div p,
+.changes-grid p {
+  margin-top: 5px;
+  font-size: 14px;
+}
+.changes-grid table {
+  margin: 10px 0;
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.changes-grid table th,
+.changes-grid table td {
+  font-size: 13px;
+  padding: 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+}
+.changes-grid table th:first-child {
+  text-align: left;
+}
+@media (max-width: 930px) {
+  .row-notes,
+  .changes-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+@media (max-width: 580px) {
+  .row-methods button {
+    font-size: 13px;
+    padding: 13px 10px;
+    gap: 7px;
+  }
+  .row-result {
+    gap: 14px;
+  }
+  .changes-grid table th,
+  .changes-grid table td {
+    padding: 6px 3px;
+    font-size: 11px;
+  }
+  .row-evidence .switcher {
+    flex-wrap: wrap;
+  }
+  .row-evidence .switcher button {
+    padding: 8px 7px;
+    font-size: 12px;
+  }
+  .row-source {
+    font-size: 11px;
+  }
+  .row-result p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 374px) {
+  .row-source {
+    font-size: 10px;
+  }
+  .rows-study .example-controls {
+    gap: 5px;
+  }
+  .row-methods button {
+    grid-template-columns: 1fr auto;
+  }
+  .row-methods button svg {
+    display: none;
+  }
+}

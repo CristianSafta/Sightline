@@ -1,0 +1,89 @@
+{
+  "schema": "sightline-shelf-visits/1",
+  "source": "sample",
+  "reader": "import",
+  "counts": [
+    {
+      "look": "A",
+      "reach": "A",
+      "item": "R",
+      "n": 1
+    },
+    {
+      "look": "A",
+      "reach": "A",
+      "item": "S",
+      "n": 2
+    },
+    {
+      "look": "A",
+      "reach": "B",
+      "item": "R",
+      "n": 1
+    },
+    {
+      "look": "A",
+      "reach": "B",
+      "item": "S",
+      "n": 2
+    },
+    {
+      "look": "A",
+      "reach": "N",
+      "item": "S",
+      "n": 1
+    },
+    {
+      "look": "B",
+      "reach": "A",
+      "item": "R",
+      "n": 1
+    },
+    {
+      "look": "B",
+      "reach": "A",
+      "item": "S",
+      "n": 2
+    },
+    {
+      "look": "B",
+      "reach": "B",
+      "item": "R",
+      "n": 1
+    },
+    {
+      "look": "B",
+      "reach": "B",
+      "item": "S",
+      "n": 2
+    },
+    {
+      "look": "B",
+      "reach": "N",
+      "item": "S",
+      "n": 1
+    }
+  ],
+  "total": 14,
+  "legend": {
+    "looks": {
+      "A": "Upper row",
+      "B": "Lower row",
+      "X": "Elsewhere",
+      "U": "Unclear"
+    },
+    "reaches": {
+      "A": "Upper row",
+      "B": "Lower row",
+      "N": "None seen",
+      "U": "Unclear"
+    },
+    "items": {
+      "R": "Out and back",
+      "H": "Held out",
+      "S": "No lift visible",
+      "U": "Unclear"
+    }
+  },
+  "scope": "One short observation per reviewed clip at the same two rows. Imported readings are unverified. Codes describe visible evidence only."
+}

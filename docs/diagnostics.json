@@ -1,0 +1,3249 @@
+{
+  "bootstrap": {
+    "unit": "participant",
+    "seed": 712301,
+    "draws": 10000,
+    "percentiles": [
+      2.5,
+      97.5
+    ]
+  },
+  "difference": "Astra minus Gaze-LLE, in fractions",
+  "matrix_axes": [
+    "reference",
+    "prediction"
+  ],
+  "pilot_seed": 712301,
+  "extension_seed": 864137,
+  "pilot": {
+    "images": 60,
+    "participants": 30,
+    "joint": {
+      "answered": 45,
+      "astra_correct": 34,
+      "gaze_correct": 30,
+      "both_correct": 26,
+      "astra_only": 8,
+      "gaze_only": 4,
+      "both_wrong": 7,
+      "agreement": 30,
+      "difference": 0.08888888888888889,
+      "difference_ci": [
+        -0.05128205128205128,
+        0.24444444444444444
+      ]
+    },
+    "joint_on": {
+      "answered": 25,
+      "astra_correct": 16,
+      "gaze_correct": 12,
+      "both_correct": 9,
+      "astra_only": 7,
+      "gaze_only": 3,
+      "both_wrong": 6,
+      "agreement": 12,
+      "difference": 0.16,
+      "difference_ci": [
+        -0.08,
+        0.3793103448275862
+      ]
+    },
+    "joint_resolution": {
+      "answered": 45,
+      "labels": [
+        "bay",
+        "row",
+        "column",
+        "zone"
+      ],
+      "astra": [
+        41,
+        40,
+        35,
+        34
+      ],
+      "gaze": [
+        39,
+        38,
+        31,
+        30
+      ]
+    },
+    "joint_on_resolution": {
+      "answered": 25,
+      "labels": [
+        "bay",
+        "row",
+        "column",
+        "zone"
+      ],
+      "astra": [
+        23,
+        22,
+        17,
+        16
+      ],
+      "gaze": [
+        21,
+        20,
+        13,
+        12
+      ]
+    },
+    "participant_check": {
+      "astra_better": 6,
+      "gaze_better": 3,
+      "tied": 17,
+      "no_joint_answers": 4,
+      "leave_one_out_range": [
+        0.046511627906976744,
+        0.11627906976744186
+      ]
+    },
+    "agreement": {
+      "total": 60,
+      "answered": 30,
+      "correct": 26,
+      "on_answered": 12,
+      "on_correct": 9,
+      "on_total": 37,
+      "false_shelf": 1,
+      "row": 28,
+      "column": 26,
+      "bay": 28,
+      "accuracy_ci": [
+        0.7575757575757576,
+        0.9666666666666667
+      ],
+      "on_accuracy_ci": [
+        0.5,
+        1.0
+      ],
+      "zone_calls": 12
+    },
+    "false_shelf": {
+      "total": 23,
+      "astra": 3,
+      "astra_ci": [
+        0.0,
+        0.2962962962962963
+      ],
+      "gaze": 2,
+      "gaze_ci": [
+        0.0,
+        0.21052631578947367
+      ],
+      "cascade": 3,
+      "cascade_ci": [
+        0.0,
+        0.2801428571428551
+      ],
+      "agreement": 1,
+      "agreement_ci": [
+        0.0,
+        0.14814814814814814
+      ],
+      "difference": 0.043478260869565216,
+      "difference_ci": [
+        -0.09523809523809523,
+        0.20833333333333334
+      ]
+    },
+    "by_camera": [
+      {
+        "camera": 0,
+        "images": 30,
+        "joint": {
+          "answered": 25,
+          "astra_correct": 21,
+          "gaze_correct": 19,
+          "both_correct": 18,
+          "astra_only": 3,
+          "gaze_only": 1,
+          "both_wrong": 3,
+          "agreement": 19,
+          "difference": 0.08,
+          "difference_ci": [
+            -0.07692307692307693,
+            0.24
+          ]
+        },
+        "joint_on": {
+          "answered": 12,
+          "astra_correct": 8,
+          "gaze_correct": 7,
+          "both_correct": 6,
+          "astra_only": 2,
+          "gaze_only": 1,
+          "both_wrong": 3,
+          "agreement": 7,
+          "difference": 0.08333333333333333,
+          "difference_ci": [
+            -0.2,
+            0.375
+          ]
+        },
+        "false_shelf": {
+          "total": 14,
+          "astra": 0,
+          "astra_ci": [
+            0.0,
+            0.0
+          ],
+          "gaze": 1,
+          "gaze_ci": [
+            0.0,
+            0.23529411764705882
+          ],
+          "cascade": 1,
+          "cascade_ci": [
+            0.0,
+            0.23529411764705882
+          ],
+          "agreement": 0,
+          "agreement_ci": [
+            0.0,
+            0.0
+          ],
+          "difference": -0.07142857142857142,
+          "difference_ci": [
+            -0.23529411764705882,
+            0.0
+          ]
+        }
+      },
+      {
+        "camera": 1,
+        "images": 30,
+        "joint": {
+          "answered": 20,
+          "astra_correct": 13,
+          "gaze_correct": 11,
+          "both_correct": 8,
+          "astra_only": 5,
+          "gaze_only": 3,
+          "both_wrong": 4,
+          "agreement": 11,
+          "difference": 0.1,
+          "difference_ci": [
+            -0.18181818181818182,
+            0.3684210526315789
+          ]
+        },
+        "joint_on": {
+          "answered": 13,
+          "astra_correct": 8,
+          "gaze_correct": 5,
+          "both_correct": 3,
+          "astra_only": 5,
+          "gaze_only": 2,
+          "both_wrong": 3,
+          "agreement": 5,
+          "difference": 0.23076923076923078,
+          "difference_ci": [
+            -0.16666666666666666,
+            0.6
+          ]
+        },
+        "false_shelf": {
+          "total": 9,
+          "astra": 3,
+          "astra_ci": [
+            0.0,
+            0.6666666666666666
+          ],
+          "gaze": 1,
+          "gaze_ci": [
+            0.0,
+            0.375
+          ],
+          "cascade": 2,
+          "cascade_ci": [
+            0.0,
+            0.5009615384615245
+          ],
+          "agreement": 1,
+          "agreement_ci": [
+            0.0,
+            0.375
+          ],
+          "difference": 0.2222222222222222,
+          "difference_ci": [
+            0.0,
+            0.5
+          ]
+        }
+      }
+    ],
+    "by_column": [
+      {
+        "column": "left",
+        "images": 15,
+        "joint": {
+          "answered": 10,
+          "astra_correct": 4,
+          "gaze_correct": 7,
+          "both_correct": 4,
+          "astra_only": 0,
+          "gaze_only": 3,
+          "both_wrong": 3,
+          "agreement": 5,
+          "difference": -0.3,
+          "difference_ci": [
+            -0.625,
+            0.0
+          ]
+        }
+      },
+      {
+        "column": "middle",
+        "images": 16,
+        "joint": {
+          "answered": 12,
+          "astra_correct": 10,
+          "gaze_correct": 4,
+          "both_correct": 4,
+          "astra_only": 6,
+          "gaze_only": 0,
+          "both_wrong": 2,
+          "agreement": 6,
+          "difference": 0.5,
+          "difference_ci": [
+            0.2,
+            0.8333333333333334
+          ]
+        }
+      },
+      {
+        "column": "right",
+        "images": 6,
+        "joint": {
+          "answered": 3,
+          "astra_correct": 2,
+          "gaze_correct": 1,
+          "both_correct": 1,
+          "astra_only": 1,
+          "gaze_only": 0,
+          "both_wrong": 1,
+          "agreement": 1,
+          "difference": 0.3333333333333333,
+          "difference_ci": [
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "totals": {
+      "row": {
+        "labels": [
+          "upper",
+          "lower",
+          "off",
+          "unknown"
+        ],
+        "reference": [
+          27,
+          10,
+          23,
+          0
+        ],
+        "astra": [
+          24,
+          13,
+          23,
+          0
+        ],
+        "gaze": [
+          17,
+          6,
+          22,
+          15
+        ],
+        "cascade": [
+          23,
+          12,
+          25,
+          0
+        ],
+        "agreement": [
+          8,
+          4,
+          18,
+          30
+        ]
+      },
+      "column": {
+        "labels": [
+          "left",
+          "middle",
+          "right",
+          "off",
+          "unknown"
+        ],
+        "reference": [
+          15,
+          16,
+          6,
+          23,
+          0
+        ],
+        "astra": [
+          8,
+          23,
+          6,
+          23,
+          0
+        ],
+        "gaze": [
+          15,
+          7,
+          1,
+          22,
+          15
+        ],
+        "cascade": [
+          17,
+          14,
+          4,
+          25,
+          0
+        ],
+        "agreement": [
+          6,
+          5,
+          1,
+          18,
+          30
+        ]
+      },
+      "zone": {
+        "labels": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "off",
+          "unknown"
+        ],
+        "reference": [
+          11,
+          12,
+          4,
+          4,
+          4,
+          2,
+          23,
+          0
+        ],
+        "astra": [
+          5,
+          16,
+          3,
+          3,
+          7,
+          3,
+          23,
+          0
+        ],
+        "gaze": [
+          12,
+          5,
+          0,
+          3,
+          2,
+          1,
+          22,
+          15
+        ],
+        "cascade": [
+          12,
+          9,
+          2,
+          5,
+          5,
+          2,
+          25,
+          0
+        ],
+        "agreement": [
+          5,
+          3,
+          0,
+          1,
+          2,
+          1,
+          18,
+          30
+        ]
+      }
+    },
+    "confusion": {
+      "row": {
+        "labels": [
+          "upper",
+          "lower",
+          "off",
+          "unknown"
+        ],
+        "astra": [
+          [
+            23,
+            1,
+            3,
+            0
+          ],
+          [
+            1,
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            20,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "gaze": [
+          [
+            17,
+            1,
+            3,
+            6
+          ],
+          [
+            0,
+            3,
+            1,
+            6
+          ],
+          [
+            0,
+            2,
+            18,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "cascade": [
+          [
+            22,
+            1,
+            4,
+            0
+          ],
+          [
+            1,
+            8,
+            1,
+            0
+          ],
+          [
+            0,
+            3,
+            20,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "agreement": [
+          [
+            8,
+            0,
+            1,
+            18
+          ],
+          [
+            0,
+            3,
+            0,
+            7
+          ],
+          [
+            0,
+            1,
+            17,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "column": {
+        "labels": [
+          "left",
+          "middle",
+          "right",
+          "off",
+          "unknown"
+        ],
+        "astra": [
+          [
+            6,
+            6,
+            0,
+            3,
+            0
+          ],
+          [
+            2,
+            14,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "gaze": [
+          [
+            8,
+            0,
+            0,
+            2,
+            5
+          ],
+          [
+            6,
+            4,
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            1,
+            0,
+            3
+          ],
+          [
+            1,
+            1,
+            0,
+            18,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "cascade": [
+          [
+            10,
+            2,
+            0,
+            3,
+            0
+          ],
+          [
+            6,
+            8,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            4,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "agreement": [
+          [
+            4,
+            0,
+            0,
+            1,
+            10
+          ],
+          [
+            2,
+            4,
+            0,
+            0,
+            10
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            5
+          ],
+          [
+            0,
+            1,
+            0,
+            17,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "zone": {
+        "labels": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "off",
+          "unknown"
+        ],
+        "astra": [
+          [
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            1,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "gaze": [
+          [
+            7,
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            1
+          ],
+          [
+            5,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            18,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "cascade": [
+          [
+            7,
+            0,
+            0,
+            1,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            5,
+            6,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "agreement": [
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            6
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            17,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "extension": {
+    "images": 452,
+    "participants": 30,
+    "joint": {
+      "answered": 350,
+      "astra_correct": 245,
+      "gaze_correct": 209,
+      "both_correct": 175,
+      "astra_only": 70,
+      "gaze_only": 34,
+      "both_wrong": 71,
+      "agreement": 215,
+      "difference": 0.10285714285714286,
+      "difference_ci": [
+        0.045180722891566265,
+        0.1604946393762183
+      ]
+    },
+    "joint_on": {
+      "answered": 201,
+      "astra_correct": 114,
+      "gaze_correct": 92,
+      "both_correct": 62,
+      "astra_only": 52,
+      "gaze_only": 30,
+      "both_wrong": 57,
+      "agreement": 95,
+      "difference": 0.10945273631840796,
+      "difference_ci": [
+        0.029065566608415114,
+        0.1907514450867052
+      ]
+    },
+    "joint_resolution": {
+      "answered": 350,
+      "labels": [
+        "bay",
+        "row",
+        "column",
+        "zone"
+      ],
+      "astra": [
+        310,
+        286,
+        260,
+        245
+      ],
+      "gaze": [
+        277,
+        247,
+        222,
+        209
+      ]
+    },
+    "joint_on_resolution": {
+      "answered": 201,
+      "labels": [
+        "bay",
+        "row",
+        "column",
+        "zone"
+      ],
+      "astra": [
+        179,
+        155,
+        129,
+        114
+      ],
+      "gaze": [
+        160,
+        130,
+        105,
+        92
+      ]
+    },
+    "participant_check": {
+      "astra_better": 17,
+      "gaze_better": 5,
+      "tied": 8,
+      "no_joint_answers": 0,
+      "leave_one_out_range": [
+        0.08682634730538923,
+        0.11403508771929824
+      ]
+    },
+    "agreement": {
+      "total": 452,
+      "answered": 215,
+      "correct": 175,
+      "on_answered": 95,
+      "on_correct": 62,
+      "on_total": 280,
+      "false_shelf": 7,
+      "row": 187,
+      "column": 181,
+      "bay": 194,
+      "accuracy_ci": [
+        0.7388840033500838,
+        0.880004132231405
+      ],
+      "on_accuracy_ci": [
+        0.5,
+        0.7837914619164618
+      ],
+      "zone_calls": 88
+    },
+    "false_shelf": {
+      "total": 172,
+      "astra": 23,
+      "astra_ci": [
+        0.07182249610426406,
+        0.20481927710843373
+      ],
+      "gaze": 32,
+      "gaze_ci": [
+        0.10365853658536585,
+        0.2696629213483146
+      ],
+      "cascade": 37,
+      "cascade_ci": [
+        0.13013698630136986,
+        0.3000129533678754
+      ],
+      "agreement": 7,
+      "agreement_ci": [
+        0.012269938650306749,
+        0.07303370786516854
+      ],
+      "difference": -0.05232558139534884,
+      "difference_ci": [
+        -0.13020833333333334,
+        0.02702702702702703
+      ]
+    },
+    "by_camera": [
+      {
+        "camera": 0,
+        "images": 213,
+        "joint": {
+          "answered": 177,
+          "astra_correct": 138,
+          "gaze_correct": 113,
+          "both_correct": 98,
+          "astra_only": 40,
+          "gaze_only": 15,
+          "both_wrong": 24,
+          "agreement": 112,
+          "difference": 0.14124293785310735,
+          "difference_ci": [
+            0.06790123456790123,
+            0.2117178319623971
+          ]
+        },
+        "joint_on": {
+          "answered": 93,
+          "astra_correct": 60,
+          "gaze_correct": 49,
+          "both_correct": 34,
+          "astra_only": 26,
+          "gaze_only": 15,
+          "both_wrong": 18,
+          "agreement": 44,
+          "difference": 0.11827956989247312,
+          "difference_ci": [
+            -0.011627906976744186,
+            0.2441860465116279
+          ]
+        },
+        "false_shelf": {
+          "total": 90,
+          "astra": 8,
+          "astra_ci": [
+            0.03409090909090909,
+            0.15464224349533623
+          ],
+          "gaze": 20,
+          "gaze_ci": [
+            0.10638297872340426,
+            0.34211119013750585
+          ],
+          "cascade": 22,
+          "cascade_ci": [
+            0.13414634146341464,
+            0.3592233009708738
+          ],
+          "agreement": 4,
+          "agreement_ci": [
+            0.010416666666666666,
+            0.08824460163812348
+          ],
+          "difference": -0.13333333333333333,
+          "difference_ci": [
+            -0.2391304347826087,
+            -0.026307245386192876
+          ]
+        }
+      },
+      {
+        "camera": 1,
+        "images": 239,
+        "joint": {
+          "answered": 173,
+          "astra_correct": 107,
+          "gaze_correct": 96,
+          "both_correct": 77,
+          "astra_only": 30,
+          "gaze_only": 19,
+          "both_wrong": 47,
+          "agreement": 103,
+          "difference": 0.06358381502890173,
+          "difference_ci": [
+            -0.006898963105859655,
+            0.1528681153990258
+          ]
+        },
+        "joint_on": {
+          "answered": 108,
+          "astra_correct": 54,
+          "gaze_correct": 43,
+          "both_correct": 28,
+          "astra_only": 26,
+          "gaze_only": 15,
+          "both_wrong": 39,
+          "agreement": 51,
+          "difference": 0.10185185185185185,
+          "difference_ci": [
+            -0.010641157629832988,
+            0.2456380677721698
+          ]
+        },
+        "false_shelf": {
+          "total": 82,
+          "astra": 15,
+          "astra_ci": [
+            0.08974358974358974,
+            0.2891566265060241
+          ],
+          "gaze": 12,
+          "gaze_ci": [
+            0.06521033314511576,
+            0.2298879310344827
+          ],
+          "cascade": 15,
+          "cascade_ci": [
+            0.09522200772200773,
+            0.27586206896551724
+          ],
+          "agreement": 3,
+          "agreement_ci": [
+            0.0,
+            0.07895781119465314
+          ],
+          "difference": 0.036585365853658534,
+          "difference_ci": [
+            -0.04597701149425287,
+            0.13333333333333333
+          ]
+        }
+      }
+    ],
+    "by_column": [
+      {
+        "column": "left",
+        "images": 95,
+        "joint": {
+          "answered": 78,
+          "astra_correct": 37,
+          "gaze_correct": 45,
+          "both_correct": 26,
+          "astra_only": 11,
+          "gaze_only": 19,
+          "both_wrong": 22,
+          "agreement": 43,
+          "difference": -0.10256410256410256,
+          "difference_ci": [
+            -0.26231665228645384,
+            0.047619047619047616
+          ]
+        }
+      },
+      {
+        "column": "middle",
+        "images": 124,
+        "joint": {
+          "answered": 90,
+          "astra_correct": 56,
+          "gaze_correct": 40,
+          "both_correct": 30,
+          "astra_only": 26,
+          "gaze_only": 10,
+          "both_wrong": 24,
+          "agreement": 41,
+          "difference": 0.17777777777777778,
+          "difference_ci": [
+            0.039600703491401774,
+            0.3125
+          ]
+        }
+      },
+      {
+        "column": "right",
+        "images": 61,
+        "joint": {
+          "answered": 33,
+          "astra_correct": 21,
+          "gaze_correct": 7,
+          "both_correct": 6,
+          "astra_only": 15,
+          "gaze_only": 1,
+          "both_wrong": 11,
+          "agreement": 11,
+          "difference": 0.42424242424242425,
+          "difference_ci": [
+            0.25,
+            0.5862068965517241
+          ]
+        }
+      }
+    ],
+    "totals": {
+      "row": {
+        "labels": [
+          "upper",
+          "lower",
+          "off",
+          "unknown"
+        ],
+        "reference": [
+          158,
+          122,
+          172,
+          0
+        ],
+        "astra": [
+          149,
+          126,
+          176,
+          1
+        ],
+        "gaze": [
+          98,
+          95,
+          158,
+          101
+        ],
+        "cascade": [
+          144,
+          127,
+          181,
+          0
+        ],
+        "agreement": [
+          45,
+          43,
+          127,
+          237
+        ]
+      },
+      "column": {
+        "labels": [
+          "left",
+          "middle",
+          "right",
+          "off",
+          "unknown"
+        ],
+        "reference": [
+          95,
+          124,
+          61,
+          172,
+          0
+        ],
+        "astra": [
+          70,
+          150,
+          55,
+          176,
+          1
+        ],
+        "gaze": [
+          110,
+          75,
+          8,
+          158,
+          101
+        ],
+        "cascade": [
+          123,
+          117,
+          31,
+          181,
+          0
+        ],
+        "agreement": [
+          36,
+          45,
+          7,
+          127,
+          237
+        ]
+      },
+      "zone": {
+        "labels": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "off",
+          "unknown"
+        ],
+        "reference": [
+          56,
+          67,
+          35,
+          39,
+          57,
+          26,
+          172,
+          0
+        ],
+        "astra": [
+          37,
+          79,
+          33,
+          33,
+          71,
+          22,
+          176,
+          1
+        ],
+        "gaze": [
+          52,
+          41,
+          5,
+          58,
+          34,
+          3,
+          158,
+          101
+        ],
+        "cascade": [
+          59,
+          65,
+          20,
+          64,
+          52,
+          11,
+          181,
+          0
+        ],
+        "agreement": [
+          17,
+          24,
+          4,
+          19,
+          21,
+          3,
+          127,
+          237
+        ]
+      }
+    },
+    "confusion": {
+      "row": {
+        "labels": [
+          "upper",
+          "lower",
+          "off",
+          "unknown"
+        ],
+        "astra": [
+          [
+            123,
+            17,
+            17,
+            1
+          ],
+          [
+            19,
+            93,
+            10,
+            0
+          ],
+          [
+            7,
+            16,
+            149,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "gaze": [
+          [
+            75,
+            20,
+            21,
+            42
+          ],
+          [
+            10,
+            56,
+            20,
+            36
+          ],
+          [
+            13,
+            19,
+            117,
+            23
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "cascade": [
+          [
+            111,
+            24,
+            23,
+            0
+          ],
+          [
+            18,
+            81,
+            23,
+            0
+          ],
+          [
+            15,
+            22,
+            135,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "agreement": [
+          [
+            40,
+            5,
+            9,
+            104
+          ],
+          [
+            2,
+            34,
+            5,
+            81
+          ],
+          [
+            3,
+            4,
+            113,
+            52
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "column": {
+        "labels": [
+          "left",
+          "middle",
+          "right",
+          "off",
+          "unknown"
+        ],
+        "astra": [
+          [
+            48,
+            22,
+            1,
+            24,
+            0
+          ],
+          [
+            15,
+            94,
+            11,
+            3,
+            1
+          ],
+          [
+            0,
+            19,
+            42,
+            0,
+            0
+          ],
+          [
+            7,
+            15,
+            1,
+            149,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "gaze": [
+          [
+            50,
+            5,
+            0,
+            23,
+            17
+          ],
+          [
+            28,
+            47,
+            0,
+            16,
+            33
+          ],
+          [
+            6,
+            17,
+            8,
+            2,
+            28
+          ],
+          [
+            26,
+            6,
+            0,
+            117,
+            23
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "cascade": [
+          [
+            59,
+            7,
+            1,
+            28,
+            0
+          ],
+          [
+            31,
+            74,
+            3,
+            16,
+            0
+          ],
+          [
+            6,
+            26,
+            27,
+            2,
+            0
+          ],
+          [
+            27,
+            10,
+            0,
+            135,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "agreement": [
+          [
+            27,
+            4,
+            0,
+            12,
+            52
+          ],
+          [
+            5,
+            34,
+            0,
+            2,
+            83
+          ],
+          [
+            0,
+            4,
+            7,
+            0,
+            50
+          ],
+          [
+            4,
+            3,
+            0,
+            113,
+            52
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "zone": {
+        "labels": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "off",
+          "unknown"
+        ],
+        "astra": [
+          [
+            26,
+            11,
+            1,
+            2,
+            0,
+            0,
+            16,
+            0
+          ],
+          [
+            4,
+            44,
+            10,
+            2,
+            5,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            7,
+            20,
+            0,
+            4,
+            4,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            18,
+            9,
+            0,
+            8,
+            0
+          ],
+          [
+            1,
+            11,
+            0,
+            8,
+            34,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            7,
+            16,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            0,
+            3,
+            12,
+            1,
+            149,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "gaze": [
+          [
+            23,
+            3,
+            0,
+            4,
+            0,
+            0,
+            18,
+            8
+          ],
+          [
+            12,
+            26,
+            0,
+            5,
+            5,
+            0,
+            3,
+            16
+          ],
+          [
+            1,
+            5,
+            5,
+            3,
+            2,
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            1,
+            0,
+            22,
+            1,
+            0,
+            5,
+            9
+          ],
+          [
+            3,
+            2,
+            0,
+            8,
+            14,
+            0,
+            13,
+            17
+          ],
+          [
+            1,
+            2,
+            0,
+            1,
+            8,
+            2,
+            2,
+            10
+          ],
+          [
+            11,
+            2,
+            0,
+            15,
+            4,
+            0,
+            117,
+            23
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "cascade": [
+          [
+            27,
+            4,
+            1,
+            4,
+            0,
+            0,
+            20,
+            0
+          ],
+          [
+            12,
+            39,
+            2,
+            5,
+            6,
+            0,
+            3,
+            0
+          ],
+          [
+            1,
+            10,
+            15,
+            3,
+            3,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            25,
+            2,
+            0,
+            8,
+            0
+          ],
+          [
+            3,
+            6,
+            0,
+            11,
+            23,
+            1,
+            13,
+            0
+          ],
+          [
+            1,
+            2,
+            2,
+            1,
+            11,
+            7,
+            2,
+            0
+          ],
+          [
+            12,
+            3,
+            0,
+            15,
+            7,
+            0,
+            135,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "agreement": [
+          [
+            13,
+            3,
+            0,
+            1,
+            0,
+            0,
+            9,
+            30
+          ],
+          [
+            2,
+            17,
+            0,
+            1,
+            2,
+            0,
+            0,
+            45
+          ],
+          [
+            0,
+            1,
+            4,
+            0,
+            0,
+            1,
+            0,
+            29
+          ],
+          [
+            0,
+            0,
+            0,
+            13,
+            1,
+            0,
+            3,
+            22
+          ],
+          [
+            0,
+            2,
+            0,
+            2,
+            13,
+            0,
+            2,
+            38
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            0,
+            21
+          ],
+          [
+            2,
+            1,
+            0,
+            2,
+            2,
+            0,
+            113,
+            52
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "full": {
+    "images": 512,
+    "participants": 30,
+    "joint": {
+      "answered": 395,
+      "astra_correct": 279,
+      "gaze_correct": 239,
+      "both_correct": 201,
+      "astra_only": 78,
+      "gaze_only": 38,
+      "both_wrong": 78,
+      "agreement": 245,
+      "difference": 0.10126582278481013,
+      "difference_ci": [
+        0.043806028686687586,
+        0.158810063844086
+      ]
+    },
+    "joint_on": {
+      "answered": 226,
+      "astra_correct": 130,
+      "gaze_correct": 104,
+      "both_correct": 71,
+      "astra_only": 59,
+      "gaze_only": 33,
+      "both_wrong": 63,
+      "agreement": 107,
+      "difference": 0.11504424778761062,
+      "difference_ci": [
+        0.036036036036036036,
+        0.1971170774647887
+      ]
+    },
+    "joint_resolution": {
+      "answered": 395,
+      "labels": [
+        "bay",
+        "row",
+        "column",
+        "zone"
+      ],
+      "astra": [
+        351,
+        326,
+        295,
+        279
+      ],
+      "gaze": [
+        316,
+        285,
+        253,
+        239
+      ]
+    },
+    "joint_on_resolution": {
+      "answered": 226,
+      "labels": [
+        "bay",
+        "row",
+        "column",
+        "zone"
+      ],
+      "astra": [
+        202,
+        177,
+        146,
+        130
+      ],
+      "gaze": [
+        181,
+        150,
+        118,
+        104
+      ]
+    },
+    "participant_check": {
+      "astra_better": 17,
+      "gaze_better": 5,
+      "tied": 8,
+      "no_joint_answers": 0,
+      "leave_one_out_range": [
+        0.08488063660477453,
+        0.11168831168831168
+      ]
+    },
+    "agreement": {
+      "total": 512,
+      "answered": 245,
+      "correct": 201,
+      "on_answered": 107,
+      "on_correct": 71,
+      "on_total": 317,
+      "false_shelf": 8,
+      "row": 215,
+      "column": 207,
+      "bay": 222,
+      "accuracy_ci": [
+        0.7467797102535749,
+        0.8852459016393442
+      ],
+      "on_accuracy_ci": [
+        0.5181790799561884,
+        0.7888914373088685
+      ],
+      "zone_calls": 100
+    },
+    "false_shelf": {
+      "total": 195,
+      "astra": 26,
+      "astra_ci": [
+        0.07329842931937172,
+        0.20454545454545456
+      ],
+      "gaze": 34,
+      "gaze_ci": [
+        0.09998756218905475,
+        0.25252525252525254
+      ],
+      "cascade": 40,
+      "cascade_ci": [
+        0.12643375680580762,
+        0.2857142857142857
+      ],
+      "agreement": 8,
+      "agreement_ci": [
+        0.015228426395939087,
+        0.07179487179487179
+      ],
+      "difference": -0.041025641025641026,
+      "difference_ci": [
+        -0.11627906976744186,
+        0.038048675457353215
+      ]
+    },
+    "by_camera": [
+      {
+        "camera": 0,
+        "images": 243,
+        "joint": {
+          "answered": 202,
+          "astra_correct": 159,
+          "gaze_correct": 132,
+          "both_correct": 116,
+          "astra_only": 43,
+          "gaze_only": 16,
+          "both_wrong": 27,
+          "agreement": 131,
+          "difference": 0.13366336633663367,
+          "difference_ci": [
+            0.061945849136114624,
+            0.2028301886792453
+          ]
+        },
+        "joint_on": {
+          "answered": 105,
+          "astra_correct": 68,
+          "gaze_correct": 56,
+          "both_correct": 40,
+          "astra_only": 28,
+          "gaze_only": 16,
+          "both_wrong": 21,
+          "agreement": 51,
+          "difference": 0.11428571428571428,
+          "difference_ci": [
+            -0.00934799858931405,
+            0.2413793103448276
+          ]
+        },
+        "false_shelf": {
+          "total": 104,
+          "astra": 8,
+          "astra_ci": [
+            0.028846153846153848,
+            0.13541666666666666
+          ],
+          "gaze": 21,
+          "gaze_ci": [
+            0.0967741935483871,
+            0.3125
+          ],
+          "cascade": 23,
+          "cascade_ci": [
+            0.12048192771084337,
+            0.3282698752560041
+          ],
+          "agreement": 4,
+          "agreement_ci": [
+            0.008849557522123894,
+            0.07777777777777778
+          ],
+          "difference": -0.125,
+          "difference_ci": [
+            -0.22321645284327324,
+            -0.027777777777777776
+          ]
+        }
+      },
+      {
+        "camera": 1,
+        "images": 269,
+        "joint": {
+          "answered": 193,
+          "astra_correct": 120,
+          "gaze_correct": 107,
+          "both_correct": 85,
+          "astra_only": 35,
+          "gaze_only": 22,
+          "both_wrong": 51,
+          "agreement": 114,
+          "difference": 0.06735751295336788,
+          "difference_ci": [
+            -0.004808272946859903,
+            0.14948453608247422
+          ]
+        },
+        "joint_on": {
+          "answered": 121,
+          "astra_correct": 62,
+          "gaze_correct": 48,
+          "both_correct": 31,
+          "astra_only": 31,
+          "gaze_only": 17,
+          "both_wrong": 42,
+          "agreement": 56,
+          "difference": 0.11570247933884298,
+          "difference_ci": [
+            0.0,
+            0.25277185501066063
+          ]
+        },
+        "false_shelf": {
+          "total": 91,
+          "astra": 18,
+          "astra_ci": [
+            0.10255681818181818,
+            0.30303030303030304
+          ],
+          "gaze": 13,
+          "gaze_ci": [
+            0.06818181818181818,
+            0.2222222222222222
+          ],
+          "cascade": 17,
+          "cascade_ci": [
+            0.09900990099009901,
+            0.27779209621993106
+          ],
+          "agreement": 4,
+          "agreement_ci": [
+            0.010416666666666666,
+            0.08791208791208792
+          ],
+          "difference": 0.054945054945054944,
+          "difference_ci": [
+            -0.03225806451612903,
+            0.15730337078651685
+          ]
+        }
+      }
+    ],
+    "by_column": [
+      {
+        "column": "left",
+        "images": 110,
+        "joint": {
+          "answered": 88,
+          "astra_correct": 41,
+          "gaze_correct": 52,
+          "both_correct": 30,
+          "astra_only": 11,
+          "gaze_only": 22,
+          "both_wrong": 25,
+          "agreement": 48,
+          "difference": -0.125,
+          "difference_ci": [
+            -0.275,
+            0.011904761904761904
+          ]
+        }
+      },
+      {
+        "column": "middle",
+        "images": 140,
+        "joint": {
+          "answered": 102,
+          "astra_correct": 66,
+          "gaze_correct": 44,
+          "both_correct": 34,
+          "astra_only": 32,
+          "gaze_only": 10,
+          "both_wrong": 26,
+          "agreement": 47,
+          "difference": 0.21568627450980393,
+          "difference_ci": [
+            0.08602150537634409,
+            0.3424657534246575
+          ]
+        }
+      },
+      {
+        "column": "right",
+        "images": 67,
+        "joint": {
+          "answered": 36,
+          "astra_correct": 23,
+          "gaze_correct": 8,
+          "both_correct": 7,
+          "astra_only": 16,
+          "gaze_only": 1,
+          "both_wrong": 12,
+          "agreement": 12,
+          "difference": 0.4166666666666667,
+          "difference_ci": [
+            0.25,
+            0.5652173913043478
+          ]
+        }
+      }
+    ],
+    "totals": {
+      "row": {
+        "labels": [
+          "upper",
+          "lower",
+          "off",
+          "unknown"
+        ],
+        "reference": [
+          185,
+          132,
+          195,
+          0
+        ],
+        "astra": [
+          173,
+          139,
+          199,
+          1
+        ],
+        "gaze": [
+          115,
+          101,
+          180,
+          116
+        ],
+        "cascade": [
+          167,
+          139,
+          206,
+          0
+        ],
+        "agreement": [
+          53,
+          47,
+          145,
+          267
+        ]
+      },
+      "column": {
+        "labels": [
+          "left",
+          "middle",
+          "right",
+          "off",
+          "unknown"
+        ],
+        "reference": [
+          110,
+          140,
+          67,
+          195,
+          0
+        ],
+        "astra": [
+          78,
+          173,
+          61,
+          199,
+          1
+        ],
+        "gaze": [
+          125,
+          82,
+          9,
+          180,
+          116
+        ],
+        "cascade": [
+          140,
+          131,
+          35,
+          206,
+          0
+        ],
+        "agreement": [
+          42,
+          50,
+          8,
+          145,
+          267
+        ]
+      },
+      "zone": {
+        "labels": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "off",
+          "unknown"
+        ],
+        "reference": [
+          67,
+          79,
+          39,
+          43,
+          61,
+          28,
+          195,
+          0
+        ],
+        "astra": [
+          42,
+          95,
+          36,
+          36,
+          78,
+          25,
+          199,
+          1
+        ],
+        "gaze": [
+          64,
+          46,
+          5,
+          61,
+          36,
+          4,
+          180,
+          116
+        ],
+        "cascade": [
+          71,
+          74,
+          22,
+          69,
+          57,
+          13,
+          206,
+          0
+        ],
+        "agreement": [
+          22,
+          27,
+          4,
+          20,
+          23,
+          4,
+          145,
+          267
+        ]
+      }
+    },
+    "confusion": {
+      "row": {
+        "labels": [
+          "upper",
+          "lower",
+          "off",
+          "unknown"
+        ],
+        "astra": [
+          [
+            146,
+            18,
+            20,
+            1
+          ],
+          [
+            20,
+            102,
+            10,
+            0
+          ],
+          [
+            7,
+            19,
+            169,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "gaze": [
+          [
+            92,
+            21,
+            24,
+            48
+          ],
+          [
+            10,
+            59,
+            21,
+            42
+          ],
+          [
+            13,
+            21,
+            135,
+            26
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "cascade": [
+          [
+            133,
+            25,
+            27,
+            0
+          ],
+          [
+            19,
+            89,
+            24,
+            0
+          ],
+          [
+            15,
+            25,
+            155,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "agreement": [
+          [
+            48,
+            5,
+            10,
+            122
+          ],
+          [
+            2,
+            37,
+            5,
+            88
+          ],
+          [
+            3,
+            5,
+            130,
+            57
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "column": {
+        "labels": [
+          "left",
+          "middle",
+          "right",
+          "off",
+          "unknown"
+        ],
+        "astra": [
+          [
+            54,
+            28,
+            1,
+            27,
+            0
+          ],
+          [
+            17,
+            108,
+            11,
+            3,
+            1
+          ],
+          [
+            0,
+            19,
+            48,
+            0,
+            0
+          ],
+          [
+            7,
+            18,
+            1,
+            169,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "gaze": [
+          [
+            58,
+            5,
+            0,
+            25,
+            22
+          ],
+          [
+            34,
+            51,
+            0,
+            18,
+            37
+          ],
+          [
+            6,
+            19,
+            9,
+            2,
+            31
+          ],
+          [
+            27,
+            7,
+            0,
+            135,
+            26
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "cascade": [
+          [
+            69,
+            9,
+            1,
+            31,
+            0
+          ],
+          [
+            37,
+            82,
+            3,
+            18,
+            0
+          ],
+          [
+            6,
+            28,
+            31,
+            2,
+            0
+          ],
+          [
+            28,
+            12,
+            0,
+            155,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "agreement": [
+          [
+            31,
+            4,
+            0,
+            13,
+            62
+          ],
+          [
+            7,
+            38,
+            0,
+            2,
+            93
+          ],
+          [
+            0,
+            4,
+            8,
+            0,
+            55
+          ],
+          [
+            4,
+            4,
+            0,
+            130,
+            57
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "zone": {
+        "labels": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "off",
+          "unknown"
+        ],
+        "astra": [
+          [
+            30,
+            15,
+            1,
+            2,
+            0,
+            0,
+            19,
+            0
+          ],
+          [
+            5,
+            55,
+            10,
+            2,
+            5,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            7,
+            23,
+            0,
+            4,
+            5,
+            0,
+            0
+          ],
+          [
+            2,
+            3,
+            0,
+            20,
+            10,
+            0,
+            8,
+            0
+          ],
+          [
+            1,
+            11,
+            0,
+            9,
+            37,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            7,
+            18,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            0,
+            3,
+            15,
+            1,
+            169,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "gaze": [
+          [
+            30,
+            3,
+            0,
+            5,
+            0,
+            0,
+            20,
+            9
+          ],
+          [
+            17,
+            29,
+            0,
+            5,
+            5,
+            0,
+            4,
+            19
+          ],
+          [
+            1,
+            7,
+            5,
+            3,
+            2,
+            1,
+            0,
+            20
+          ],
+          [
+            1,
+            1,
+            0,
+            22,
+            1,
+            0,
+            5,
+            13
+          ],
+          [
+            3,
+            2,
+            0,
+            9,
+            15,
+            0,
+            14,
+            18
+          ],
+          [
+            1,
+            2,
+            0,
+            1,
+            8,
+            3,
+            2,
+            11
+          ],
+          [
+            11,
+            2,
+            0,
+            16,
+            5,
+            0,
+            135,
+            26
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "cascade": [
+          [
+            34,
+            4,
+            1,
+            5,
+            0,
+            0,
+            23,
+            0
+          ],
+          [
+            17,
+            45,
+            2,
+            5,
+            6,
+            0,
+            4,
+            0
+          ],
+          [
+            1,
+            12,
+            17,
+            3,
+            3,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            2,
+            0,
+            27,
+            3,
+            0,
+            8,
+            0
+          ],
+          [
+            3,
+            6,
+            0,
+            12,
+            25,
+            1,
+            14,
+            0
+          ],
+          [
+            1,
+            2,
+            2,
+            1,
+            11,
+            9,
+            2,
+            0
+          ],
+          [
+            12,
+            3,
+            0,
+            16,
+            9,
+            0,
+            155,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "agreement": [
+          [
+            17,
+            3,
+            0,
+            1,
+            0,
+            0,
+            10,
+            36
+          ],
+          [
+            3,
+            20,
+            0,
+            1,
+            2,
+            0,
+            0,
+            53
+          ],
+          [
+            0,
+            1,
+            4,
+            0,
+            0,
+            1,
+            0,
+            33
+          ],
+          [
+            0,
+            0,
+            0,
+            13,
+            1,
+            0,
+            3,
+            26
+          ],
+          [
+            0,
+            2,
+            0,
+            3,
+            14,
+            0,
+            2,
+            40
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            22
+          ],
+          [
+            2,
+            1,
+            0,
+            2,
+            3,
+            0,
+            130,
+            57
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  }
+}

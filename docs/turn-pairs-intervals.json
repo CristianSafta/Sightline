@@ -1,0 +1,1134 @@
+{
+  "schema": "sightline-turn-pairs-intervals/1",
+  "source": "Derived from Gaze4HRI, Sezer et al., https://gazeforhri.github.io/, CC BY 4.0",
+  "seeds": [
+    718553,
+    718554
+  ],
+  "draws": 20000,
+  "legend": "Counts and paired count differences (first minus second). Bounds are rates. Signed is right minus opposite, gap is directional calls on changes minus those on controls, resolved requires two available directional answers on changes. Draw whole people with replacement, NumPy PCG64, 2.5 and 97.5 percentiles, linear interpolation.",
+  "all": {
+    "visible": {
+      "both": {
+        "count": 119,
+        "denominator": 150,
+        "lower": 0.71333333,
+        "upper": 0.87333333
+      },
+      "strict": {
+        "count": 56,
+        "denominator": 150,
+        "lower": 0.29333333,
+        "upper": 0.46
+      },
+      "correct": {
+        "count": 268,
+        "denominator": 300,
+        "lower": 0.84666667,
+        "upper": 0.93333333
+      },
+      "opposite": {
+        "count": 0,
+        "denominator": 300,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "direction": {
+        "count": 117,
+        "denominator": 300,
+        "lower": 0.32,
+        "upper": 0.46333333
+      },
+      "gap": {
+        "count": 151,
+        "denominator": 300,
+        "lower": 0.41666667,
+        "upper": 0.58666667
+      },
+      "signed": {
+        "count": 268,
+        "denominator": 300,
+        "lower": 0.84666667,
+        "upper": 0.93333333
+      },
+      "controlsWithheld": {
+        "count": 67,
+        "denominator": 150,
+        "lower": 0.36,
+        "upper": 0.53333333
+      },
+      "resolved": {
+        "count": 119,
+        "denominator": 150,
+        "lower": 0.71333333,
+        "upper": 0.87333333
+      }
+    },
+    "head": {
+      "both": {
+        "count": 48,
+        "denominator": 150,
+        "lower": 0.22666667,
+        "upper": 0.42
+      },
+      "strict": {
+        "count": 0,
+        "denominator": 150,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "correct": {
+        "count": 196,
+        "denominator": 300,
+        "lower": 0.60333333,
+        "upper": 0.70333333
+      },
+      "opposite": {
+        "count": 104,
+        "denominator": 300,
+        "lower": 0.29666667,
+        "upper": 0.39666667
+      },
+      "direction": {
+        "count": 300,
+        "denominator": 300,
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      "gap": {
+        "count": 0,
+        "denominator": 300,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "signed": {
+        "count": 92,
+        "denominator": 300,
+        "lower": 0.20666667,
+        "upper": 0.40666667
+      },
+      "controlsWithheld": {
+        "count": 0,
+        "denominator": 150,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "resolved": {
+        "count": 150,
+        "denominator": 150,
+        "lower": 1.0,
+        "upper": 1.0
+      }
+    },
+    "intel0": {
+      "both": {
+        "count": 82,
+        "denominator": 150,
+        "lower": 0.43333333,
+        "upper": 0.66
+      },
+      "strict": {
+        "count": 0,
+        "denominator": 150,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "correct": {
+        "count": 225,
+        "denominator": 300,
+        "lower": 0.67666667,
+        "upper": 0.81666667
+      },
+      "opposite": {
+        "count": 63,
+        "denominator": 300,
+        "lower": 0.15658333,
+        "upper": 0.26666667
+      },
+      "direction": {
+        "count": 288,
+        "denominator": 300,
+        "lower": 0.9,
+        "upper": 1.0
+      },
+      "gap": {
+        "count": 0,
+        "denominator": 300,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "signed": {
+        "count": 162,
+        "denominator": 300,
+        "lower": 0.42666667,
+        "upper": 0.65333333
+      },
+      "controlsWithheld": {
+        "count": 0,
+        "denominator": 150,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "resolved": {
+        "count": 144,
+        "denominator": 150,
+        "lower": 0.9,
+        "upper": 1.0
+      }
+    },
+    "intel2": {
+      "both": {
+        "count": 32,
+        "denominator": 150,
+        "lower": 0.12,
+        "upper": 0.31333333
+      },
+      "strict": {
+        "count": 18,
+        "denominator": 150,
+        "lower": 0.06666667,
+        "upper": 0.18666667
+      },
+      "correct": {
+        "count": 161,
+        "denominator": 300,
+        "lower": 0.47,
+        "upper": 0.60666667
+      },
+      "opposite": {
+        "count": 25,
+        "denominator": 300,
+        "lower": 0.04666667,
+        "upper": 0.12333333
+      },
+      "direction": {
+        "count": 141,
+        "denominator": 300,
+        "lower": 0.39333333,
+        "upper": 0.54666667
+      },
+      "gap": {
+        "count": 45,
+        "denominator": 300,
+        "lower": 0.07,
+        "upper": 0.23333333
+      },
+      "signed": {
+        "count": 136,
+        "denominator": 300,
+        "lower": 0.37,
+        "upper": 0.54
+      },
+      "controlsWithheld": {
+        "count": 50,
+        "denominator": 150,
+        "lower": 0.25333333,
+        "upper": 0.42
+      },
+      "resolved": {
+        "count": 57,
+        "denominator": 150,
+        "lower": 0.28,
+        "upper": 0.48666667
+      }
+    },
+    "intel5": {
+      "both": {
+        "count": 6,
+        "denominator": 150,
+        "lower": 0.0,
+        "upper": 0.09333333
+      },
+      "strict": {
+        "count": 6,
+        "denominator": 150,
+        "lower": 0.0,
+        "upper": 0.09333333
+      },
+      "correct": {
+        "count": 71,
+        "denominator": 300,
+        "lower": 0.17333333,
+        "upper": 0.3
+      },
+      "opposite": {
+        "count": 5,
+        "denominator": 300,
+        "lower": 0.00333333,
+        "upper": 0.03666667
+      },
+      "direction": {
+        "count": 29,
+        "denominator": 300,
+        "lower": 0.05,
+        "upper": 0.15
+      },
+      "gap": {
+        "count": 47,
+        "denominator": 300,
+        "lower": 0.08666667,
+        "upper": 0.23
+      },
+      "signed": {
+        "count": 66,
+        "denominator": 300,
+        "lower": 0.16,
+        "upper": 0.28333333
+      },
+      "controlsWithheld": {
+        "count": 124,
+        "denominator": 150,
+        "lower": 0.74,
+        "upper": 0.90666667
+      },
+      "resolved": {
+        "count": 11,
+        "denominator": 150,
+        "lower": 0.02,
+        "upper": 0.13333333
+      }
+    },
+    "visible-intel2": {
+      "both": {
+        "count": 87,
+        "denominator": 150,
+        "lower": 0.46666667,
+        "upper": 0.68666667
+      },
+      "strict": {
+        "count": 38,
+        "denominator": 150,
+        "lower": 0.16,
+        "upper": 0.34
+      },
+      "correct": {
+        "count": 107,
+        "denominator": 300,
+        "lower": 0.28,
+        "upper": 0.43333333
+      },
+      "opposite": {
+        "count": -25,
+        "denominator": 300,
+        "lower": -0.12333333,
+        "upper": -0.04666667
+      },
+      "direction": {
+        "count": -24,
+        "denominator": 300,
+        "lower": -0.18333333,
+        "upper": 0.02666667
+      },
+      "gap": {
+        "count": 106,
+        "denominator": 300,
+        "lower": 0.23666667,
+        "upper": 0.46
+      },
+      "signed": {
+        "count": 132,
+        "denominator": 300,
+        "lower": 0.35333333,
+        "upper": 0.52666667
+      },
+      "controlsWithheld": {
+        "count": 17,
+        "denominator": 150,
+        "lower": -0.00666667,
+        "upper": 0.23333333
+      },
+      "resolved": {
+        "count": 62,
+        "denominator": 150,
+        "lower": 0.28666667,
+        "upper": 0.54
+      }
+    },
+    "visible-head": {
+      "both": {
+        "count": 71,
+        "denominator": 150,
+        "lower": 0.35333333,
+        "upper": 0.59333333
+      },
+      "strict": {
+        "count": 56,
+        "denominator": 150,
+        "lower": 0.29333333,
+        "upper": 0.46
+      },
+      "correct": {
+        "count": 72,
+        "denominator": 300,
+        "lower": 0.17666667,
+        "upper": 0.30333333
+      },
+      "opposite": {
+        "count": -104,
+        "denominator": 300,
+        "lower": -0.39666667,
+        "upper": -0.29666667
+      },
+      "direction": {
+        "count": -183,
+        "denominator": 300,
+        "lower": -0.68,
+        "upper": -0.53666667
+      },
+      "gap": {
+        "count": 151,
+        "denominator": 300,
+        "lower": 0.41666667,
+        "upper": 0.58666667
+      },
+      "signed": {
+        "count": 176,
+        "denominator": 300,
+        "lower": 0.48,
+        "upper": 0.69333333
+      },
+      "controlsWithheld": {
+        "count": 67,
+        "denominator": 150,
+        "lower": 0.36,
+        "upper": 0.53333333
+      },
+      "resolved": {
+        "count": -31,
+        "denominator": 150,
+        "lower": -0.28666667,
+        "upper": -0.12666667
+      }
+    }
+  },
+  "detail": {
+    "visible": {
+      "both": {
+        "count": 16,
+        "denominator": 24,
+        "lower": 0.45833333,
+        "upper": 0.83333333
+      },
+      "strict": {
+        "count": 6,
+        "denominator": 24,
+        "lower": 0.08333333,
+        "upper": 0.41666667
+      },
+      "correct": {
+        "count": 40,
+        "denominator": 48,
+        "lower": 0.72916667,
+        "upper": 0.91666667
+      },
+      "opposite": {
+        "count": 0,
+        "denominator": 48,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "direction": {
+        "count": 19,
+        "denominator": 48,
+        "lower": 0.27083333,
+        "upper": 0.52083333
+      },
+      "gap": {
+        "count": 21,
+        "denominator": 48,
+        "lower": 0.27083333,
+        "upper": 0.60416667
+      },
+      "signed": {
+        "count": 40,
+        "denominator": 48,
+        "lower": 0.72916667,
+        "upper": 0.91666667
+      },
+      "controlsWithheld": {
+        "count": 8,
+        "denominator": 24,
+        "lower": 0.16666667,
+        "upper": 0.54166667
+      },
+      "resolved": {
+        "count": 16,
+        "denominator": 24,
+        "lower": 0.45833333,
+        "upper": 0.83333333
+      }
+    },
+    "eyes": {
+      "both": {
+        "count": 0,
+        "denominator": 24,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "strict": {
+        "count": 0,
+        "denominator": 24,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "correct": {
+        "count": 6,
+        "denominator": 48,
+        "lower": 0.04166667,
+        "upper": 0.20833333
+      },
+      "opposite": {
+        "count": 2,
+        "denominator": 48,
+        "lower": 0.0,
+        "upper": 0.10416667
+      },
+      "direction": {
+        "count": 2,
+        "denominator": 48,
+        "lower": 0.0,
+        "upper": 0.10416667
+      },
+      "gap": {
+        "count": 6,
+        "denominator": 48,
+        "lower": 0.02083333,
+        "upper": 0.25
+      },
+      "signed": {
+        "count": 4,
+        "denominator": 48,
+        "lower": 0.02083333,
+        "upper": 0.16666667
+      },
+      "controlsWithheld": {
+        "count": 22,
+        "denominator": 24,
+        "lower": 0.79166667,
+        "upper": 1.0
+      },
+      "resolved": {
+        "count": 2,
+        "denominator": 24,
+        "lower": 0.0,
+        "upper": 0.20833333
+      }
+    },
+    "lower": {
+      "both": {
+        "count": 17,
+        "denominator": 24,
+        "lower": 0.54166667,
+        "upper": 0.875
+      },
+      "strict": {
+        "count": 5,
+        "denominator": 24,
+        "lower": 0.04166667,
+        "upper": 0.375
+      },
+      "correct": {
+        "count": 40,
+        "denominator": 48,
+        "lower": 0.70833333,
+        "upper": 0.9375
+      },
+      "opposite": {
+        "count": 0,
+        "denominator": 48,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "direction": {
+        "count": 23,
+        "denominator": 48,
+        "lower": 0.33333333,
+        "upper": 0.625
+      },
+      "gap": {
+        "count": 17,
+        "denominator": 48,
+        "lower": 0.1875,
+        "upper": 0.52083333
+      },
+      "signed": {
+        "count": 40,
+        "denominator": 48,
+        "lower": 0.70833333,
+        "upper": 0.9375
+      },
+      "controlsWithheld": {
+        "count": 6,
+        "denominator": 24,
+        "lower": 0.08333333,
+        "upper": 0.41666667
+      },
+      "resolved": {
+        "count": 17,
+        "denominator": 24,
+        "lower": 0.54166667,
+        "upper": 0.875
+      }
+    },
+    "quarter": {
+      "both": {
+        "count": 11,
+        "denominator": 24,
+        "lower": 0.25,
+        "upper": 0.66666667
+      },
+      "strict": {
+        "count": 1,
+        "denominator": 24,
+        "lower": 0.0,
+        "upper": 0.125
+      },
+      "correct": {
+        "count": 33,
+        "denominator": 48,
+        "lower": 0.5625,
+        "upper": 0.8125
+      },
+      "opposite": {
+        "count": 1,
+        "denominator": 48,
+        "lower": 0.0,
+        "upper": 0.0625
+      },
+      "direction": {
+        "count": 20,
+        "denominator": 48,
+        "lower": 0.27083333,
+        "upper": 0.5625
+      },
+      "gap": {
+        "count": 14,
+        "denominator": 48,
+        "lower": 0.14583333,
+        "upper": 0.4375
+      },
+      "signed": {
+        "count": 32,
+        "denominator": 48,
+        "lower": 0.52083333,
+        "upper": 0.79166667
+      },
+      "controlsWithheld": {
+        "count": 8,
+        "denominator": 24,
+        "lower": 0.16666667,
+        "upper": 0.54166667
+      },
+      "resolved": {
+        "count": 12,
+        "denominator": 24,
+        "lower": 0.29166667,
+        "upper": 0.70833333
+      }
+    },
+    "eighth": {
+      "both": {
+        "count": 4,
+        "denominator": 24,
+        "lower": 0.04166667,
+        "upper": 0.33333333
+      },
+      "strict": {
+        "count": 3,
+        "denominator": 24,
+        "lower": 0.0,
+        "upper": 0.25
+      },
+      "correct": {
+        "count": 20,
+        "denominator": 48,
+        "lower": 0.27083333,
+        "upper": 0.5625
+      },
+      "opposite": {
+        "count": 4,
+        "denominator": 48,
+        "lower": 0.02083333,
+        "upper": 0.16666667
+      },
+      "direction": {
+        "count": 14,
+        "denominator": 48,
+        "lower": 0.14583333,
+        "upper": 0.45833333
+      },
+      "gap": {
+        "count": 10,
+        "denominator": 48,
+        "lower": 0.0625,
+        "upper": 0.375
+      },
+      "signed": {
+        "count": 16,
+        "denominator": 48,
+        "lower": 0.1875,
+        "upper": 0.47916667
+      },
+      "controlsWithheld": {
+        "count": 14,
+        "denominator": 24,
+        "lower": 0.375,
+        "upper": 0.79166667
+      },
+      "resolved": {
+        "count": 8,
+        "denominator": 24,
+        "lower": 0.16666667,
+        "upper": 0.54166667
+      }
+    },
+    "intel2": {
+      "both": {
+        "count": 4,
+        "denominator": 24,
+        "lower": 0.04166667,
+        "upper": 0.33333333
+      },
+      "strict": {
+        "count": 1,
+        "denominator": 24,
+        "lower": 0.0,
+        "upper": 0.125
+      },
+      "correct": {
+        "count": 26,
+        "denominator": 48,
+        "lower": 0.4375,
+        "upper": 0.64583333
+      },
+      "opposite": {
+        "count": 7,
+        "denominator": 48,
+        "lower": 0.0625,
+        "upper": 0.22916667
+      },
+      "direction": {
+        "count": 27,
+        "denominator": 48,
+        "lower": 0.39583333,
+        "upper": 0.72916667
+      },
+      "gap": {
+        "count": 6,
+        "denominator": 48,
+        "lower": -0.02083333,
+        "upper": 0.27083333
+      },
+      "signed": {
+        "count": 19,
+        "denominator": 48,
+        "lower": 0.25,
+        "upper": 0.54166667
+      },
+      "controlsWithheld": {
+        "count": 7,
+        "denominator": 24,
+        "lower": 0.125,
+        "upper": 0.45833333
+      },
+      "resolved": {
+        "count": 11,
+        "denominator": 24,
+        "lower": 0.25,
+        "upper": 0.66666667
+      }
+    },
+    "quarter2": {
+      "both": {
+        "count": 3,
+        "denominator": 24,
+        "lower": 0.0,
+        "upper": 0.25
+      },
+      "strict": {
+        "count": 2,
+        "denominator": 24,
+        "lower": 0.0,
+        "upper": 0.20833333
+      },
+      "correct": {
+        "count": 22,
+        "denominator": 48,
+        "lower": 0.33333333,
+        "upper": 0.5625
+      },
+      "opposite": {
+        "count": 6,
+        "denominator": 48,
+        "lower": 0.04166667,
+        "upper": 0.20833333
+      },
+      "direction": {
+        "count": 25,
+        "denominator": 48,
+        "lower": 0.35416667,
+        "upper": 0.6875
+      },
+      "gap": {
+        "count": 3,
+        "denominator": 48,
+        "lower": -0.08333333,
+        "upper": 0.20833333
+      },
+      "signed": {
+        "count": 16,
+        "denominator": 48,
+        "lower": 0.20833333,
+        "upper": 0.47916667
+      },
+      "controlsWithheld": {
+        "count": 7,
+        "denominator": 24,
+        "lower": 0.125,
+        "upper": 0.45833333
+      },
+      "resolved": {
+        "count": 9,
+        "denominator": 24,
+        "lower": 0.20833333,
+        "upper": 0.58333333
+      }
+    },
+    "eighth2": {
+      "both": {
+        "count": 4,
+        "denominator": 24,
+        "lower": 0.04166667,
+        "upper": 0.33333333
+      },
+      "strict": {
+        "count": 3,
+        "denominator": 24,
+        "lower": 0.0,
+        "upper": 0.25
+      },
+      "correct": {
+        "count": 24,
+        "denominator": 48,
+        "lower": 0.39583333,
+        "upper": 0.625
+      },
+      "opposite": {
+        "count": 3,
+        "denominator": 48,
+        "lower": 0.0,
+        "upper": 0.125
+      },
+      "direction": {
+        "count": 21,
+        "denominator": 48,
+        "lower": 0.27083333,
+        "upper": 0.60416667
+      },
+      "gap": {
+        "count": 6,
+        "denominator": 48,
+        "lower": -0.0625,
+        "upper": 0.3125
+      },
+      "signed": {
+        "count": 21,
+        "denominator": 48,
+        "lower": 0.3125,
+        "upper": 0.58333333
+      },
+      "controlsWithheld": {
+        "count": 9,
+        "denominator": 24,
+        "lower": 0.16666667,
+        "upper": 0.58333333
+      },
+      "resolved": {
+        "count": 7,
+        "denominator": 24,
+        "lower": 0.125,
+        "upper": 0.45833333
+      }
+    },
+    "lower-eyes": {
+      "both": {
+        "count": 17,
+        "denominator": 24,
+        "lower": 0.54166667,
+        "upper": 0.875
+      },
+      "strict": {
+        "count": 5,
+        "denominator": 24,
+        "lower": 0.04166667,
+        "upper": 0.375
+      },
+      "correct": {
+        "count": 34,
+        "denominator": 48,
+        "lower": 0.58333333,
+        "upper": 0.83333333
+      },
+      "opposite": {
+        "count": -2,
+        "denominator": 48,
+        "lower": -0.10416667,
+        "upper": 0.0
+      },
+      "direction": {
+        "count": 21,
+        "denominator": 48,
+        "lower": 0.3125,
+        "upper": 0.58333333
+      },
+      "gap": {
+        "count": 11,
+        "denominator": 48,
+        "lower": 0.04166667,
+        "upper": 0.41666667
+      },
+      "signed": {
+        "count": 36,
+        "denominator": 48,
+        "lower": 0.625,
+        "upper": 0.85416667
+      },
+      "controlsWithheld": {
+        "count": -16,
+        "denominator": 24,
+        "lower": -0.83333333,
+        "upper": -0.45833333
+      },
+      "resolved": {
+        "count": 15,
+        "denominator": 24,
+        "lower": 0.375,
+        "upper": 0.83333333
+      }
+    },
+    "visible-quarter": {
+      "both": {
+        "count": 5,
+        "denominator": 24,
+        "lower": 0.0,
+        "upper": 0.41666667
+      },
+      "strict": {
+        "count": 5,
+        "denominator": 24,
+        "lower": 0.04166667,
+        "upper": 0.375
+      },
+      "correct": {
+        "count": 7,
+        "denominator": 48,
+        "lower": 0.04166667,
+        "upper": 0.25
+      },
+      "opposite": {
+        "count": -1,
+        "denominator": 48,
+        "lower": -0.0625,
+        "upper": 0.0
+      },
+      "direction": {
+        "count": -1,
+        "denominator": 48,
+        "lower": -0.1875,
+        "upper": 0.125
+      },
+      "gap": {
+        "count": 7,
+        "denominator": 48,
+        "lower": -0.02083333,
+        "upper": 0.33333333
+      },
+      "signed": {
+        "count": 8,
+        "denominator": 48,
+        "lower": 0.0625,
+        "upper": 0.27083333
+      },
+      "controlsWithheld": {
+        "count": 0,
+        "denominator": 24,
+        "lower": -0.20833333,
+        "upper": 0.25
+      },
+      "resolved": {
+        "count": 4,
+        "denominator": 24,
+        "lower": -0.04166667,
+        "upper": 0.375
+      }
+    },
+    "visible-eighth": {
+      "both": {
+        "count": 12,
+        "denominator": 24,
+        "lower": 0.29166667,
+        "upper": 0.70833333
+      },
+      "strict": {
+        "count": 3,
+        "denominator": 24,
+        "lower": -0.08333333,
+        "upper": 0.33333333
+      },
+      "correct": {
+        "count": 20,
+        "denominator": 48,
+        "lower": 0.27083333,
+        "upper": 0.5625
+      },
+      "opposite": {
+        "count": -4,
+        "denominator": 48,
+        "lower": -0.16666667,
+        "upper": -0.02083333
+      },
+      "direction": {
+        "count": 5,
+        "denominator": 48,
+        "lower": -0.0625,
+        "upper": 0.27083333
+      },
+      "gap": {
+        "count": 11,
+        "denominator": 48,
+        "lower": 0.04166667,
+        "upper": 0.41666667
+      },
+      "signed": {
+        "count": 24,
+        "denominator": 48,
+        "lower": 0.35416667,
+        "upper": 0.64583333
+      },
+      "controlsWithheld": {
+        "count": -6,
+        "denominator": 24,
+        "lower": -0.5,
+        "upper": 0.0
+      },
+      "resolved": {
+        "count": 8,
+        "denominator": 24,
+        "lower": 0.08333333,
+        "upper": 0.58333333
+      }
+    },
+    "intel2-quarter2": {
+      "both": {
+        "count": 1,
+        "denominator": 24,
+        "lower": -0.08333333,
+        "upper": 0.16666667
+      },
+      "strict": {
+        "count": -1,
+        "denominator": 24,
+        "lower": -0.16666667,
+        "upper": 0.08333333
+      },
+      "correct": {
+        "count": 4,
+        "denominator": 48,
+        "lower": 0.0,
+        "upper": 0.1875
+      },
+      "opposite": {
+        "count": 1,
+        "denominator": 48,
+        "lower": 0.0,
+        "upper": 0.0625
+      },
+      "direction": {
+        "count": 2,
+        "denominator": 48,
+        "lower": -0.10416667,
+        "upper": 0.1875
+      },
+      "gap": {
+        "count": 3,
+        "denominator": 48,
+        "lower": -0.125,
+        "upper": 0.25
+      },
+      "signed": {
+        "count": 3,
+        "denominator": 48,
+        "lower": -0.04166667,
+        "upper": 0.16666667
+      },
+      "controlsWithheld": {
+        "count": 0,
+        "denominator": 24,
+        "lower": -0.20833333,
+        "upper": 0.20833333
+      },
+      "resolved": {
+        "count": 2,
+        "denominator": 24,
+        "lower": -0.08333333,
+        "upper": 0.25
+      }
+    },
+    "intel2-eighth2": {
+      "both": {
+        "count": 0,
+        "denominator": 24,
+        "lower": -0.16666667,
+        "upper": 0.16666667
+      },
+      "strict": {
+        "count": -2,
+        "denominator": 24,
+        "lower": -0.25,
+        "upper": 0.08333333
+      },
+      "correct": {
+        "count": 2,
+        "denominator": 48,
+        "lower": -0.0625,
+        "upper": 0.14583333
+      },
+      "opposite": {
+        "count": 4,
+        "denominator": 48,
+        "lower": 0.02083333,
+        "upper": 0.16666667
+      },
+      "direction": {
+        "count": 6,
+        "denominator": 48,
+        "lower": -0.10416667,
+        "upper": 0.35416667
+      },
+      "gap": {
+        "count": 0,
+        "denominator": 48,
+        "lower": -0.25,
+        "upper": 0.25
+      },
+      "signed": {
+        "count": -2,
+        "denominator": 48,
+        "lower": -0.16666667,
+        "upper": 0.08333333
+      },
+      "controlsWithheld": {
+        "count": -2,
+        "denominator": 24,
+        "lower": -0.29166667,
+        "upper": 0.125
+      },
+      "resolved": {
+        "count": 4,
+        "denominator": 24,
+        "lower": -0.04166667,
+        "upper": 0.375
+      }
+    }
+  }
+}

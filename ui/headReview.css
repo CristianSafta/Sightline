@@ -1,0 +1,234 @@
+.head-review .dialog-body {
+  background: #f7f9fc;
+}
+.heads-intro,
+.heads-progress,
+.heads-intro > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.heads-intro {
+  justify-content: space-between;
+}
+.heads-intro h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+.heads-intro p {
+  max-width: 630px;
+  font-size: 13px;
+}
+.heads-intro > span {
+  flex: none;
+  font-size: 12px;
+  gap: 6px;
+  color: #126d60;
+  font-weight: 610;
+}
+.heads-intro svg,
+.head-cards svg {
+  width: 18px;
+  height: 18px;
+}
+.heads-progress {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.heads-progress > span,
+.heads-count > span {
+  color: var(--muted);
+}
+.heads-progress progress {
+  flex: 1 1 50px;
+  min-width: 0;
+  width: auto;
+  accent-color: var(--blue);
+  height: 9px;
+}
+.head-cards {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(278px, 100%), 1fr));
+  align-items: stretch;
+}
+.head-card {
+  position: relative;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #d7dfec;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  min-width: 0;
+  scroll-margin: 90px 0 112px;
+}
+.head-card.marked {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue);
+  background: var(--pale);
+  color: var(--blue-dark);
+}
+.head-card.ready {
+  border-color: #079079;
+  background: #e5f9f4;
+  color: #086254;
+}
+.head-card .head-approve {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  border-radius: 11px;
+  padding: 5px;
+  text-align: left;
+  scroll-margin: 90px 0 112px;
+  background: transparent;
+}
+.head-approve img {
+  width: 100%;
+  aspect-ratio: 640 / 238;
+  display: block;
+  border-radius: 7px;
+}
+.head-approve > span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+  padding: 5px 48px 1px 7px;
+  flex-wrap: wrap;
+}
+.head-approve svg {
+  color: #7e8fa9;
+  flex: none;
+}
+.head-card.marked svg,
+.head-card.ready svg {
+  color: inherit;
+}
+.head-approve small {
+  font-weight: 550;
+  color: var(--muted);
+  font-size: 12px;
+}
+.marked .head-approve small,
+.ready .head-approve small {
+  color: inherit;
+}
+.head-approve:hover:enabled {
+  background: #eff4ff;
+}
+.head-card.ready .head-approve {
+  opacity: 1;
+}
+.head-card .head-edit {
+  position: absolute;
+  bottom: 7px;
+  right: 8px;
+  width: 37px;
+  height: 37px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--blue);
+  scroll-margin: 120px;
+}
+.head-card .head-edit:hover:enabled {
+  color: white;
+  background: var(--blue);
+}
+.head-omission {
+  min-height: 146px;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.head-omission b {
+  color: var(--ink);
+}
+.head-omission svg {
+  width: 26px;
+  height: 26px;
+  margin-bottom: 5px;
+}
+.head-review .dialog-footer {
+  flex-wrap: wrap;
+}
+.head-review .dialog-footer > .notice {
+  flex-basis: 100%;
+}
+.heads-count {
+  margin-right: auto;
+  display: grid;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.heads-count b {
+  font-size: 14px;
+}
+.head-adjust .dialog-body {
+  max-width: 850px;
+  margin: auto;
+}
+.head-adjust .editor-frame {
+  max-height: 52vh;
+  margin: auto;
+}
+@media (max-width: 790px) {
+  .heads-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .heads-count {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    flex-basis: 100%;
+  }
+  .head-review .dialog-footer {
+    gap: 8px;
+    padding: 12px 14px;
+  }
+  .head-review .dialog-footer > .btn {
+    flex: 1 1 auto;
+    max-width: 100%;
+    font-size: 12px;
+    padding: 9px;
+  }
+  .head-review .dialog-body {
+    padding: 16px;
+  }
+  .head-card,
+  .head-card .head-approve,
+  .head-card .head-edit {
+    scroll-margin-bottom: 175px;
+  }
+}
+@media (max-width: 390px) {
+  .heads-progress {
+    gap: 6px;
+    font-size: 11px;
+  }
+  .head-review .dialog-footer > .btn {
+    min-width: 0;
+    padding: 8px 6px;
+    white-space: normal;
+  }
+  .head-review .dialog-head h2 {
+    font-size: 17px;
+  }
+  .head-approve > span {
+    gap: 5px;
+    font-size: 12px;
+  }
+}

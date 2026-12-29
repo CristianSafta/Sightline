@@ -1,0 +1,304 @@
+{
+  "model": "Gaze-LLE",
+  "version": "dinov2_vitb14_inout@v1.0.0 / tinylens-dfine-base / spatial-v1",
+  "observations": [
+    {
+      "start_ms": 0,
+      "end_ms": 500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.149658203125,
+        0.2279052734375,
+        0.2568359375,
+        0.4302978515625
+      ],
+      "score": 4e-05
+    },
+    {
+      "start_ms": 500,
+      "end_ms": 1000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.148681640625,
+        0.22686767578125,
+        0.2568359375,
+        0.42889404296875
+      ],
+      "score": 5e-05
+    },
+    {
+      "start_ms": 1000,
+      "end_ms": 1500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.15283203125,
+        0.2274169921875,
+        0.2578125,
+        0.4278564453125
+      ],
+      "score": 5e-05
+    },
+    {
+      "start_ms": 1500,
+      "end_ms": 2000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.154541015625,
+        0.22808837890625,
+        0.259521484375,
+        0.42816162109375
+      ],
+      "score": 5e-05
+    },
+    {
+      "start_ms": 2000,
+      "end_ms": 2500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.15740966796875,
+        0.2294921875,
+        0.26007080078125,
+        0.4296875
+      ],
+      "score": 4e-05
+    },
+    {
+      "start_ms": 2500,
+      "end_ms": 3000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.158935546875,
+        0.23046875,
+        0.26025390625,
+        0.4306640625
+      ],
+      "score": 4e-05
+    },
+    {
+      "start_ms": 3000,
+      "end_ms": 3500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.157470703125,
+        0.229736328125,
+        0.259765625,
+        0.430419921875
+      ],
+      "score": 4e-05
+    },
+    {
+      "start_ms": 3500,
+      "end_ms": 4000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.15655517578125,
+        0.22900390625,
+        0.25994873046875,
+        0.4296875
+      ],
+      "score": 5e-05
+    },
+    {
+      "start_ms": 4000,
+      "end_ms": 4500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.1572265625,
+        0.22802734375,
+        0.259765625,
+        0.4287109375
+      ],
+      "score": 8e-05
+    },
+    {
+      "start_ms": 4500,
+      "end_ms": 5000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.1552734375,
+        0.227783203125,
+        0.25927734375,
+        0.428466796875
+      ],
+      "score": 5e-05
+    },
+    {
+      "start_ms": 5000,
+      "end_ms": 5500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.15576171875,
+        0.2283935546875,
+        0.258544921875,
+        0.4288330078125
+      ],
+      "score": 7e-05
+    },
+    {
+      "start_ms": 5500,
+      "end_ms": 6000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.15435791015625,
+        0.229248046875,
+        0.25775146484375,
+        0.430419921875
+      ],
+      "score": 7e-05
+    },
+    {
+      "start_ms": 6000,
+      "end_ms": 6500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.154296875,
+        0.2296142578125,
+        0.257568359375,
+        0.4305419921875
+      ],
+      "score": 4e-05
+    },
+    {
+      "start_ms": 6500,
+      "end_ms": 7000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.15545654296875,
+        0.2288818359375,
+        0.25811767578125,
+        0.4302978515625
+      ],
+      "score": 9e-05
+    },
+    {
+      "start_ms": 7000,
+      "end_ms": 7500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.15576171875,
+        0.228515625,
+        0.259521484375,
+        0.42919921875
+      ],
+      "score": 0.0001
+    },
+    {
+      "start_ms": 7500,
+      "end_ms": 8000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.15960693359375,
+        0.228515625,
+        0.26080322265625,
+        0.4287109375
+      ],
+      "score": 0.00016
+    },
+    {
+      "start_ms": 8000,
+      "end_ms": 8500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.16021728515625,
+        0.2288818359375,
+        0.26116943359375,
+        0.4293212890625
+      ],
+      "score": 0.00019
+    },
+    {
+      "start_ms": 8500,
+      "end_ms": 9000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.156982421875,
+        0.2288818359375,
+        0.26025390625,
+        0.4293212890625
+      ],
+      "score": 8e-05
+    },
+    {
+      "start_ms": 9000,
+      "end_ms": 9500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.15576171875,
+        0.22906494140625,
+        0.259033203125,
+        0.43011474609375
+      ],
+      "score": 9e-05
+    },
+    {
+      "start_ms": 9500,
+      "end_ms": 10000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.15570068359375,
+        0.2301025390625,
+        0.25787353515625,
+        0.4310302734375
+      ],
+      "score": 7e-05
+    }
+  ],
+  "metadata": {
+    "device": "Intel GPU",
+    "backend": "OpenVINO FP16",
+    "sample_ms": 500,
+    "tracking": "detector",
+    "tracked_samples": 20,
+    "detector_sha256": "a986481f9bb949bd5976a2d728d8fdca783f9eae626f00388e6e7f8e7def7d2e",
+    "detector_device": "Intel GPU",
+    "detector_backend": "OpenVINO FP16",
+    "minimum_detection": 0.4,
+    "inferred_frames": 20,
+    "inference_ms": 749,
+    "score_definition": "Peak heatmap response times in-frame score, uncalibrated.",
+    "minimum_score": 0.14,
+    "backbone_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "decoder_sha256": "451f76e5a1fa14429283d8612785d9aa94362f4754cb8a27d650482e3a2ac00e",
+    "fixture_key": "41d6f4015327836a6576de6cb5925e052aacc065bc8e21bbcb3a971f3e538290"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "inputs_sha256": "113310f0f78020ae6c59e0d930a9b24b3c4176a545ab879b3e506c03145d6a52",
+  "zip_sha256": "293dc1fa93de309eb75744025eb4f8fa2aa590130b5cce84fa5e4db2dd173aaa",
+  "counts_sha256": "d886e94358469625150eb3dac4520bc07cc34c20a7d8f8b48b5f6b9d452212d9",
+  "matched": [
+    "p008",
+    "p007",
+    "p006",
+    "p005",
+    "p004",
+    "p003",
+    "p002",
+    "p001"
+  ],
+  "posts": {
+    "suggest-head": 8,
+    "guide": 16,
+    "predict": 8,
+    "reports": 1
+  },
+  "reopened_posts": 0,
+  "reopened_identical": true,
+  "sqlite": {
+    "media": 3,
+    "runs": 12,
+    "studies": 3,
+    "pending_files": 0,
+    "shelf_reports": 0,
+    "photo_reports": 1
+  },
+  "report": {
+    "method": "manual",
+    "model": "Manual import (unverified)",
+    "version": "photo-grid-v1",
+    "rows": 2,
+    "cols": 1,
+    "photos": 8,
+    "on_shelf": 4,
+    "off": 1,
+    "unknown": 3,
+    "zones": [
+      {
+        "id": "A1",
+        "name": "Upper row",
+        "count": 4
+      },
+      {
+        "id": "B1",
+        "name": "Lower row",
+        "count": 0
+      }
+    ],
+    "selection": {
+      "selected": 8,
+      "pending": 0,
+      "duplicate": 0,
+      "different_size": 0,
+      "unreadable": 0
+    }
+  }
+}

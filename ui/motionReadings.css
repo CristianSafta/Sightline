@@ -1,0 +1,131 @@
+.mr-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: #e8edf5;
+  border-radius: 11px;
+  width: fit-content;
+  max-width: 100%;
+}
+.mr-nav a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #526481;
+  font-size: 13px;
+  font-weight: 580;
+  padding: 9px 14px;
+  border-radius: 8px;
+  min-height: 36px;
+  text-align: center;
+}
+.mr-nav a:hover {
+  color: #1244cf;
+  background: #f6f9ff;
+}
+.mr-nav a[aria-current] {
+  background: white;
+  color: #1748d1;
+  box-shadow: 0 1px 4px #344c7714;
+}
+.mr-study .mr-filter {
+  display: grid;
+  gap: 13px;
+}
+.mr-study .ss-rows b {
+  min-width: 25px;
+}
+.mr-study .ss-rows > * {
+  grid-template-columns: minmax(96px, 1fr) 1.25fr minmax(54px, 0.48fr);
+}
+.mr-study .ss-cost {
+  margin-top: 0;
+}
+.mr-study .se-note b {
+  color: #1a2c4a;
+}
+.mr-study .se-note p {
+  margin-top: 6px;
+}
+.mr-study .se-note p:last-child {
+  margin-bottom: 0;
+}
+.mr-study .se-article select {
+  min-width: 0;
+}
+.mr-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: #3e536e;
+  font-variant-numeric: tabular-nums;
+}
+.mr-grid :is(th, td) {
+  padding: 9px 6px;
+  border-bottom: 1px solid #dde5f0;
+  text-align: right;
+  font-weight: 540;
+}
+.mr-grid tr th:first-child {
+  text-align: left;
+}
+.mr-grid thead th {
+  font-size: 12px;
+  font-weight: 650;
+}
+.mr-grid thead,
+.mr-grid tr[data-hit='true'] {
+  background: #f5f7fc;
+}
+.mr-grid tr[data-hit='true'] :is(th, td) {
+  color: #09634b;
+  background: #e3f8ef;
+  font-weight: 650;
+}
+@media (max-width: 570px) {
+  .mr-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .mr-nav a {
+    font-size: 12px;
+    padding: 6px 4px;
+  }
+  .mr-grid,
+  .mr-grid thead th {
+    font-size: 11px;
+  }
+  .mr-grid :is(th, td) {
+    padding: 7px 4px;
+  }
+  .mr-study .ss-rows > * {
+    grid-template-columns: 1fr 1fr 48px;
+  }
+  .mr-study .ss-rows > div span {
+    text-align: left;
+  }
+  .mr-study .ss-rows > div span:last-child {
+    text-align: right;
+  }
+}
+.mr-study .mr-coverage b {
+  font-size: 27px;
+  font-weight: 680;
+}
+.mr-study .mr-coverage span:last-child {
+  background: #fff4e6;
+}
+.mr-study .mr-coverage span:first-child {
+  background: #e7f6f0;
+}
+.mr-filter .ss-2 {
+  background: #b36325;
+}
+.mr-filter .ss-1 {
+  background: #b6c4d8;
+}
+.mr-filter .ss-3 {
+  background: #5484be;
+}

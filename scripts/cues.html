@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Cue runner · Sightline</title>
+    <!-- style -->
+  </head>
+  <body>
+    <header>
+      <div class="wrap line">
+        <div class="brand">
+          <span aria-hidden="true"><!-- mark --></span>Sightline
+        </div>
+        <span class="product">Cue runner</span>
+        <span class="offline">Offline</span>
+        <strong class="badge" id="cohort"></strong>
+      </div>
+    </header>
+    <main class="wrap">
+      <p id="fallback">Generate this file with scripts.cues and open it with JavaScript enabled.</p>
+      <section id="setup" hidden>
+        <p id="alert" role="alert" tabindex="-1" hidden></p>
+        <h1 id="title" tabindex="-1"></h1>
+        <p id="subtitle"></p>
+        <div class="columns">
+          <article class="map card">
+            <div class="line">
+              <h2>Shelf map</h2>
+              <span class="end">Facing the bay</span>
+            </div>
+            <div class="grid" id="bay">
+              <div class="zones"><b>A1</b><b>A2</b><b>A3</b> <b>B1</b><b>B2</b><b>B3</b></div>
+              <div class="away"><span aria-hidden="true">↗</span> Away</div>
+            </div>
+            <p>Use a phone or a spot on the next bay for every “Away” cue.</p>
+            <div class="line">
+              <h2>Cue timing</h2>
+              <span class="end">8 cues · 20 seconds</span>
+            </div>
+            <div class="strip" id="pattern" aria-hidden="true"></div>
+            <div class="line key"><span>Move for 0.5 s</span><span>Hold for 2 s</span></div>
+          </article>
+          <article class="card controls">
+            <div class="line">
+              <h2>Clip setup</h2>
+              <span class="end" id="position"></span>
+            </div>
+            <div class="fields">
+              <label id="code">Volunteer code<select id="person"></select></label>
+              <label>Assigned order<select id="clip"></select></label>
+            </div>
+            <div class="brief">
+              <strong id="task"></strong>
+              <p id="instruction"></p>
+            </div>
+            <p id="operator">
+              <span id="method">Read each target aloud when it appears.</span> The first move starts the
+              clock after a three-second countdown.
+            </p>
+            <div id="audio" hidden>
+              <label><input type="checkbox" id="voice" />Speak cues with a local English voice</label>
+              <button id="test" class="light" aria-label="Test local voice">Test</button>
+            </div>
+            <div id="checks">
+              <label
+                ><input type="checkbox" id="consent" />This adult opted in and can stop or withdraw. The
+                aisle is clear.</label
+              >
+              <label
+                ><input type="checkbox" id="sync" />The volunteer and camera cannot see this screen. I
+                can sync to Start and remove cue audio.</label
+              >
+            </div>
+            <button class="primary" id="start">
+              <svg viewBox="0 0 20 20" aria-hidden="true" width="18" height="18">
+                <path d="M5 3.5v13l11-6.5Z" fill="currentColor" />
+              </svg>
+              Start countdown
+            </button>
+          </article>
+        </div>
+        <div class="line foot">
+          <span>Operator screen only · No camera or microphone access</span
+          ><span class="end" id="seed"></span>
+        </div>
+      </section>
+      <section id="live" hidden>
+        <div class="line top">
+          <strong class="badge" id="session"></strong><span class="end" id="index"></span>
+        </div>
+        <div class="display">
+          <div class="readout">
+            <div role="status" aria-atomic="true">
+              <div id="phase"></div>
+              <h1 id="call" tabindex="-1"></h1>
+            </div>
+            <strong id="next"></strong>
+          </div>
+          <div id="screen" aria-hidden="true"></div>
+        </div>
+        <div class="strip" id="progress" aria-hidden="true"></div>
+        <div class="line bottom">
+          <div class="clock"><strong id="time"></strong> / 20.0 s</div>
+          <button class="end" id="stop">Stop &amp; discard <kbd>Esc</kbd></button>
+        </div>
+      </section>
+      <section id="review" hidden>
+        <p class="eyebrow" id="end"></p>
+        <h1 tabindex="-1" id="review-title">Review adherence</h1>
+        <p id="guidance"></p>
+        <div class="card">
+          <div class="line summary">
+            <h2 id="count" aria-live="polite"></h2>
+            <span class="end" id="lag"></span>
+          </div>
+          <p>
+            Set each row, then select individual half-seconds to switch between the cue and Unknown. All
+            eight moves stay unknown.
+          </p>
+          <div class="row headings" aria-hidden="true">
+            <strong>Cue</strong><strong>Move → Hold</strong
+            ><strong>Hold windows · start time in seconds</strong><strong>Set all four</strong>
+          </div>
+          <div id="rows"></div>
+          <div class="confirm">
+            <label><input type="checkbox" id="attest" /><span id="pledge"></span></label>
+            <div class="line actions">
+              <button id="discard">Discard review</button>
+              <button id="again" hidden>New review</button>
+              <button id="save" class="primary end">Download reference</button>
+              <button id="continue" hidden></button>
+            </div>
+          </div>
+          <p role="status" id="receipt"></p>
+        </div>
+      </section>
+    </main>
+    <!-- plan -->
+    <!-- runner -->
+  </body>
+</html>

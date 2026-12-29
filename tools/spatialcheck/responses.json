@@ -1,0 +1,224 @@
+{
+  "A1": {
+    "message": "Success",
+    "data": {
+      "hits": [
+        {
+          "point": {
+            "x": 8,
+            "y": 1.61,
+            "z": 5.76
+          },
+          "distance": 0.2400000000000002,
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "faceIndex": 0,
+          "name": "A1:0"
+        },
+        {
+          "point": {
+            "x": 7.880000114440918,
+            "y": 1.61,
+            "z": 5.76
+          },
+          "distance": 0.35999988555908224,
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "faceIndex": 0,
+          "name": "backing:0"
+        }
+      ]
+    }
+  },
+  "A2": {
+    "message": "Success",
+    "data": {
+      "hits": [
+        {
+          "point": {
+            "x": 8,
+            "y": 1.61,
+            "z": 5.28
+          },
+          "distance": 0.2400000000000002,
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "faceIndex": 0,
+          "name": "A2:0"
+        },
+        {
+          "point": {
+            "x": 7.880000114440918,
+            "y": 1.61,
+            "z": 5.28
+          },
+          "distance": 0.35999988555908224,
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "faceIndex": 1,
+          "name": "backing:0"
+        }
+      ]
+    }
+  },
+  "A3": {
+    "message": "Success",
+    "data": {
+      "hits": [
+        {
+          "point": {
+            "x": 8,
+            "y": 1.61,
+            "z": 4.8
+          },
+          "distance": 0.2400000000000002,
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "faceIndex": 0,
+          "name": "A3:0"
+        },
+        {
+          "point": {
+            "x": 7.880000114440918,
+            "y": 1.61,
+            "z": 4.8
+          },
+          "distance": 0.35999988555908224,
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "faceIndex": 1,
+          "name": "backing:0"
+        }
+      ]
+    }
+  },
+  "B1": {
+    "message": "Success",
+    "data": {
+      "hits": [
+        {
+          "point": {
+            "x": 8,
+            "y": 1.23,
+            "z": 5.76
+          },
+          "distance": 0.2400000000000002,
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "faceIndex": 0,
+          "name": "B1:0"
+        },
+        {
+          "point": {
+            "x": 7.880000114440918,
+            "y": 1.23,
+            "z": 5.76
+          },
+          "distance": 0.35999988555908224,
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "faceIndex": 0,
+          "name": "backing:0"
+        }
+      ]
+    }
+  },
+  "B2": {
+    "message": "Success",
+    "data": {
+      "hits": [
+        {
+          "point": {
+            "x": 8,
+            "y": 1.23,
+            "z": 5.28
+          },
+          "distance": 0.2400000000000002,
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "faceIndex": 0,
+          "name": "B2:0"
+        },
+        {
+          "point": {
+            "x": 7.880000114440918,
+            "y": 1.23,
+            "z": 5.28
+          },
+          "distance": 0.35999988555908224,
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "faceIndex": 0,
+          "name": "backing:0"
+        }
+      ]
+    }
+  },
+  "B3": {
+    "message": "Success",
+    "data": {
+      "hits": [
+        {
+          "point": {
+            "x": 8,
+            "y": 1.23,
+            "z": 4.8
+          },
+          "distance": 0.2400000000000002,
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "faceIndex": 0,
+          "name": "B3:0"
+        },
+        {
+          "point": {
+            "x": 7.880000114440918,
+            "y": 1.23,
+            "z": 4.8
+          },
+          "distance": 0.35999988555908224,
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "faceIndex": 1,
+          "name": "backing:0"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Secondary local comparison
+
+Keep [the original comparison](recovery-protocol.md) and all its outcomes. Add this secondary analysis on 26 December 2026, after launching the local inference jobs and before reading held-out pixels, reference labels or results. No held-out Astra readings have started. The trigger was an observation on the single-can development sample. Applying a fast colour match first, then DINOv2 on withheld locations, put 151 of 153 visible pictures on the target with 43 DINOv2 calls in 177 development queries. The interval was every eighth frame starting at frame 8.
+
+Run the same rule on the held-out observations. For an equal routing budget, separately run colour first and Astra on the same missing cases. Where colour gives a point, retain it without correction. Where colour withholds, keep the second answer including its possible error, invalid result or abstention. Count the exact calls and report additional successes, visible mistakes and false distractor reports. These comparisons reuse frozen predictions. They do not establish measured latency or cost for a deployed service.
+
+The original cutoff and point definitions stay fixed. The local classifier source has SHA-256 `4dc587975432813b852f155793e2694a0387be158faff0ccd6660084332899a6` with LF endings. The held-out order digest is `826418ad693c55e20b3af1de3cf84adc7cc8aa3a77954db047518bba0cd2789a`. Neither is changed by the extra comparisons.

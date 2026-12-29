@@ -1,0 +1,727 @@
+{
+  "protocol": "64384c6290d8479cfd938a5775bcbc00a87e43601a296184be0ea72e7c64cbb5",
+  "sealed": "d6189c969dfc96c52c8dba72af2bbe611a7a624459587ed7d5e86144eaa2746f",
+  "counts": {
+    "reaches": 425,
+    "no_shelf": 239,
+    "events": 138,
+    "sessions": 28,
+    "frames": 115662,
+    "inside": 50,
+    "following": 101,
+    "both_extra": 38,
+    "short": 4,
+    "join": 37,
+    "no_withdrawal": 10,
+    "long": 1,
+    "people": 15
+  },
+  "alerts": {
+    "forward": 775,
+    "forward_over_cap": 3,
+    "reverse": 850,
+    "reverse_over_cap": 9,
+    "withdrawal": 662,
+    "withdrawal_over_cap": 1
+  },
+  "reference": {
+    "chunks": 9460,
+    "unknown": 0,
+    "flagged": 2,
+    "extra_steps": 1918,
+    "long_unlisted_tail": 2
+  },
+  "no_warnings": {
+    "recordings": 26,
+    "events": 129,
+    "offers": 390,
+    "success": 47
+  },
+  "ceiling": {
+    "found": 121,
+    "prior": 99,
+    "both": 114,
+    "prior_both": 94,
+    "exact": 85
+  },
+  "arms": {
+    "fixed": {
+      "cost": {
+        "offers": 775,
+        "clipped": 0,
+        "span_steps": 69750,
+        "unique_steps": 55119,
+        "duplicate": 19,
+        "inactive": 394,
+        "matches": 362,
+        "timely": 344,
+        "late": 18,
+        "failed": 413,
+        "fallback": 0
+      },
+      "score": {
+        "found": 121,
+        "reach": 121,
+        "withdraw": 96,
+        "both": 96,
+        "prior": 99,
+        "prior_both": 79,
+        "both_inside": 19,
+        "both_following": 22,
+        "exact": 52,
+        "five": 0,
+        "before": 83,
+        "after": 59,
+        "others": 8,
+        "different": 0,
+        "no_pause_both": 73,
+        "short_both": 2,
+        "any_repair": 0,
+        "fallback_hit": 0,
+        "without_reverse": 0,
+        "with_reverse": 0
+      }
+    },
+    "median": {
+      "cost": {
+        "offers": 775,
+        "clipped": 0,
+        "span_steps": 79825,
+        "unique_steps": 60331,
+        "duplicate": 19,
+        "inactive": 394,
+        "matches": 362,
+        "timely": 344,
+        "late": 18,
+        "failed": 413,
+        "fallback": 0
+      },
+      "score": {
+        "found": 121,
+        "reach": 121,
+        "withdraw": 102,
+        "both": 102,
+        "prior": 99,
+        "prior_both": 84,
+        "both_inside": 21,
+        "both_following": 38,
+        "exact": 62,
+        "five": 0,
+        "before": 90,
+        "after": 65,
+        "others": 9,
+        "different": 0,
+        "no_pause_both": 74,
+        "short_both": 2,
+        "any_repair": 0,
+        "fallback_hit": 0,
+        "without_reverse": 0,
+        "with_reverse": 0
+      }
+    },
+    "paired": {
+      "cost": {
+        "offers": 775,
+        "clipped": 0,
+        "span_steps": 77178,
+        "unique_steps": 61854,
+        "duplicate": 19,
+        "inactive": 394,
+        "matches": 362,
+        "timely": 344,
+        "late": 18,
+        "failed": 413,
+        "fallback": 242
+      },
+      "score": {
+        "found": 121,
+        "reach": 121,
+        "withdraw": 100,
+        "both": 100,
+        "prior": 99,
+        "prior_both": 82,
+        "both_inside": 22,
+        "both_following": 43,
+        "exact": 66,
+        "five": 8,
+        "before": 90,
+        "after": 61,
+        "others": 9,
+        "different": 1,
+        "no_pause_both": 70,
+        "short_both": 2,
+        "any_repair": 0,
+        "fallback_hit": 14,
+        "without_reverse": 23,
+        "with_reverse": 98
+      }
+    },
+    "direct": {
+      "cost": {
+        "offers": 775,
+        "clipped": 0,
+        "span_steps": 75408,
+        "unique_steps": 60249,
+        "duplicate": 19,
+        "inactive": 394,
+        "matches": 362,
+        "timely": 344,
+        "late": 18,
+        "failed": 413,
+        "fallback": 305
+      },
+      "score": {
+        "found": 121,
+        "reach": 121,
+        "withdraw": 94,
+        "both": 94,
+        "prior": 99,
+        "prior_both": 76,
+        "both_inside": 16,
+        "both_following": 38,
+        "exact": 54,
+        "five": 4,
+        "before": 84,
+        "after": 57,
+        "others": 8,
+        "different": 0,
+        "no_pause_both": 70,
+        "short_both": 2,
+        "any_repair": 0,
+        "fallback_hit": 10,
+        "without_reverse": 17,
+        "with_reverse": 104
+      }
+    },
+    "even": {
+      "cost": {
+        "offers": 775,
+        "clipped": 0,
+        "span_steps": 77178,
+        "unique_steps": 61854,
+        "duplicate": 19,
+        "inactive": 394,
+        "matches": 362,
+        "timely": 344,
+        "late": 18,
+        "failed": 413,
+        "fallback": 0
+      },
+      "score": {
+        "found": 121,
+        "reach": 115,
+        "withdraw": 104,
+        "both": 101,
+        "prior": 99,
+        "prior_both": 83,
+        "both_inside": 21,
+        "both_following": 42,
+        "exact": 66,
+        "five": 6,
+        "before": 89,
+        "after": 63,
+        "others": 9,
+        "different": 1,
+        "no_pause_both": 72,
+        "short_both": 1,
+        "any_repair": 0,
+        "fallback_hit": 0,
+        "without_reverse": 0,
+        "with_reverse": 0
+      }
+    },
+    "earlier": {
+      "cost": {
+        "offers": 775,
+        "clipped": 0,
+        "span_steps": 112053,
+        "unique_steps": 76740,
+        "duplicate": 19,
+        "inactive": 394,
+        "matches": 362,
+        "timely": 344,
+        "late": 18,
+        "failed": 413,
+        "fallback": 0
+      },
+      "score": {
+        "found": 121,
+        "reach": 121,
+        "withdraw": 100,
+        "both": 100,
+        "prior": 103,
+        "prior_both": 85,
+        "both_inside": 22,
+        "both_following": 43,
+        "exact": 72,
+        "five": 12,
+        "before": 83,
+        "after": 83,
+        "others": 20,
+        "different": 1,
+        "no_pause_both": 70,
+        "short_both": 2,
+        "any_repair": 0,
+        "fallback_hit": 0,
+        "without_reverse": 0,
+        "with_reverse": 0
+      }
+    },
+    "later": {
+      "cost": {
+        "offers": 775,
+        "clipped": 0,
+        "span_steps": 112053,
+        "unique_steps": 76740,
+        "duplicate": 19,
+        "inactive": 394,
+        "matches": 362,
+        "timely": 344,
+        "late": 18,
+        "failed": 413,
+        "fallback": 0
+      },
+      "score": {
+        "found": 121,
+        "reach": 121,
+        "withdraw": 95,
+        "both": 95,
+        "prior": 99,
+        "prior_both": 75,
+        "both_inside": 21,
+        "both_following": 51,
+        "exact": 66,
+        "five": 10,
+        "before": 81,
+        "after": 57,
+        "others": 31,
+        "different": 1,
+        "no_pause_both": 65,
+        "short_both": 2,
+        "any_repair": 0,
+        "fallback_hit": 0,
+        "without_reverse": 0,
+        "with_reverse": 0
+      }
+    },
+    "wide": {
+      "cost": {
+        "offers": 775,
+        "clipped": 0,
+        "span_steps": 146928,
+        "unique_steps": 86988,
+        "duplicate": 19,
+        "inactive": 394,
+        "matches": 362,
+        "timely": 344,
+        "late": 18,
+        "failed": 413,
+        "fallback": 0
+      },
+      "score": {
+        "found": 121,
+        "reach": 121,
+        "withdraw": 95,
+        "both": 95,
+        "prior": 103,
+        "prior_both": 81,
+        "both_inside": 21,
+        "both_following": 51,
+        "exact": 72,
+        "five": 14,
+        "before": 78,
+        "after": 81,
+        "others": 42,
+        "different": 1,
+        "no_pause_both": 65,
+        "short_both": 2,
+        "any_repair": 0,
+        "fallback_hit": 0,
+        "without_reverse": 0,
+        "with_reverse": 0
+      }
+    },
+    "specialist": {
+      "cost": {
+        "offers": 426,
+        "clipped": 0,
+        "span_steps": 50796,
+        "unique_steps": 48666,
+        "duplicate": 1,
+        "inactive": 102,
+        "matches": 323,
+        "timely": 208,
+        "late": 115,
+        "failed": 103,
+        "fallback": 0
+      },
+      "score": {
+        "found": 112,
+        "reach": 103,
+        "withdraw": 101,
+        "both": 94,
+        "prior": 60,
+        "prior_both": 51,
+        "both_inside": 24,
+        "both_following": 58,
+        "exact": 45,
+        "five": 7,
+        "before": 66,
+        "after": 35,
+        "others": 16,
+        "different": 1,
+        "no_pause_both": 66,
+        "short_both": 0,
+        "any_repair": 0,
+        "fallback_hit": 0,
+        "without_reverse": 0,
+        "with_reverse": 0
+      }
+    },
+    "edge36": {
+      "cost": {
+        "offers": 277,
+        "clipped": 0,
+        "span_steps": 35769,
+        "unique_steps": 34781,
+        "duplicate": 0,
+        "inactive": 65,
+        "matches": 212,
+        "timely": 199,
+        "late": 13,
+        "failed": 65,
+        "fallback": 0
+      },
+      "score": {
+        "found": 76,
+        "reach": 76,
+        "withdraw": 64,
+        "both": 64,
+        "prior": 61,
+        "prior_both": 50,
+        "both_inside": 17,
+        "both_following": 28,
+        "exact": 45,
+        "five": 5,
+        "before": 61,
+        "after": 45,
+        "others": 10,
+        "different": 4,
+        "no_pause_both": 45,
+        "short_both": 2,
+        "any_repair": 0,
+        "fallback_hit": 0,
+        "without_reverse": 0,
+        "with_reverse": 0
+      }
+    },
+    "edge41": {
+      "cost": {
+        "offers": 366,
+        "clipped": 0,
+        "span_steps": 45389,
+        "unique_steps": 43733,
+        "duplicate": 0,
+        "inactive": 120,
+        "matches": 246,
+        "timely": 228,
+        "late": 18,
+        "failed": 120,
+        "fallback": 0
+      },
+      "score": {
+        "found": 96,
+        "reach": 95,
+        "withdraw": 82,
+        "both": 82,
+        "prior": 82,
+        "prior_both": 71,
+        "both_inside": 21,
+        "both_following": 39,
+        "exact": 66,
+        "five": 9,
+        "before": 77,
+        "after": 63,
+        "others": 12,
+        "different": 3,
+        "no_pause_both": 59,
+        "short_both": 2,
+        "any_repair": 0,
+        "fallback_hit": 0,
+        "without_reverse": 0,
+        "with_reverse": 0
+      }
+    },
+    "edge46": {
+      "cost": {
+        "offers": 421,
+        "clipped": 0,
+        "span_steps": 50987,
+        "unique_steps": 48762,
+        "duplicate": 0,
+        "inactive": 167,
+        "matches": 254,
+        "timely": 235,
+        "late": 19,
+        "failed": 167,
+        "fallback": 0
+      },
+      "score": {
+        "found": 96,
+        "reach": 96,
+        "withdraw": 87,
+        "both": 87,
+        "prior": 79,
+        "prior_both": 72,
+        "both_inside": 23,
+        "both_following": 42,
+        "exact": 69,
+        "five": 11,
+        "before": 80,
+        "after": 60,
+        "others": 9,
+        "different": 2,
+        "no_pause_both": 61,
+        "short_both": 2,
+        "any_repair": 0,
+        "fallback_hit": 0,
+        "without_reverse": 0,
+        "with_reverse": 0
+      }
+    },
+    "edge51": {
+      "cost": {
+        "offers": 467,
+        "clipped": 0,
+        "span_steps": 56015,
+        "unique_steps": 53016,
+        "duplicate": 0,
+        "inactive": 231,
+        "matches": 236,
+        "timely": 219,
+        "late": 17,
+        "failed": 231,
+        "fallback": 0
+      },
+      "score": {
+        "found": 94,
+        "reach": 93,
+        "withdraw": 83,
+        "both": 82,
+        "prior": 82,
+        "prior_both": 72,
+        "both_inside": 21,
+        "both_following": 41,
+        "exact": 66,
+        "five": 11,
+        "before": 74,
+        "after": 64,
+        "others": 11,
+        "different": 4,
+        "no_pause_both": 59,
+        "short_both": 2,
+        "any_repair": 0,
+        "fallback_hit": 0,
+        "without_reverse": 0,
+        "with_reverse": 0
+      }
+    },
+    "edge56": {
+      "cost": {
+        "offers": 497,
+        "clipped": 1,
+        "span_steps": 59294,
+        "unique_steps": 55536,
+        "duplicate": 0,
+        "inactive": 262,
+        "matches": 235,
+        "timely": 217,
+        "late": 18,
+        "failed": 262,
+        "fallback": 0
+      },
+      "score": {
+        "found": 92,
+        "reach": 92,
+        "withdraw": 79,
+        "both": 79,
+        "prior": 80,
+        "prior_both": 69,
+        "both_inside": 17,
+        "both_following": 38,
+        "exact": 61,
+        "five": 9,
+        "before": 71,
+        "after": 62,
+        "others": 10,
+        "different": 4,
+        "no_pause_both": 59,
+        "short_both": 2,
+        "any_repair": 0,
+        "fallback_hit": 0,
+        "without_reverse": 0,
+        "with_reverse": 0
+      }
+    }
+  },
+  "seed": 27122688,
+  "draws": 20000,
+  "comparisons": {
+    "paired-fixed": {
+      "together": 75,
+      "gain": 7,
+      "loss": 4,
+      "neither": 52,
+      "delta_pp": 2.1739,
+      "interval": {
+        "low": -2.924,
+        "high": 8.8889,
+        "missing": 0
+      }
+    },
+    "median-paired": {
+      "together": 75,
+      "gain": 9,
+      "loss": 7,
+      "neither": 47,
+      "delta_pp": 1.4493,
+      "interval": {
+        "low": -7.2581,
+        "high": 8.2759,
+        "missing": 0
+      }
+    },
+    "direct-paired": {
+      "together": 74,
+      "gain": 2,
+      "loss": 8,
+      "neither": 54,
+      "delta_pp": -4.3478,
+      "interval": {
+        "low": -7.5,
+        "high": -1.6529,
+        "missing": 0
+      }
+    },
+    "even-paired": {
+      "together": 78,
+      "gain": 5,
+      "loss": 4,
+      "neither": 51,
+      "delta_pp": 0.7246,
+      "interval": {
+        "low": -3.5714,
+        "high": 4.6154,
+        "missing": 0
+      }
+    },
+    "earlier-paired": {
+      "together": 71,
+      "gain": 14,
+      "loss": 11,
+      "neither": 42,
+      "delta_pp": 2.1739,
+      "interval": {
+        "low": -2.2059,
+        "high": 7.4766,
+        "missing": 0
+      }
+    },
+    "later-paired": {
+      "together": 71,
+      "gain": 4,
+      "loss": 11,
+      "neither": 52,
+      "delta_pp": -5.0725,
+      "interval": {
+        "low": -10.448,
+        "high": 0.5989,
+        "missing": 0
+      }
+    },
+    "wide-paired": {
+      "together": 62,
+      "gain": 19,
+      "loss": 20,
+      "neither": 37,
+      "delta_pp": -0.7246,
+      "interval": {
+        "low": -8.6957,
+        "high": 8.1633,
+        "missing": 0
+      }
+    },
+    "edge46-paired": {
+      "together": 60,
+      "gain": 12,
+      "loss": 22,
+      "neither": 44,
+      "delta_pp": -7.2464,
+      "interval": {
+        "low": -15.3153,
+        "high": 1.6132,
+        "missing": 0
+      }
+    },
+    "specialist-paired": {
+      "together": 38,
+      "gain": 13,
+      "loss": 44,
+      "neither": 43,
+      "delta_pp": -22.4638,
+      "interval": {
+        "low": -35.4167,
+        "high": -10.6195,
+        "missing": 0
+      }
+    },
+    "edge36-edge46": {
+      "together": 42,
+      "gain": 8,
+      "loss": 30,
+      "neither": 58,
+      "delta_pp": -15.942,
+      "interval": {
+        "low": -21.9699,
+        "high": -9.0,
+        "missing": 0
+      }
+    },
+    "edge41-edge46": {
+      "together": 60,
+      "gain": 11,
+      "loss": 12,
+      "neither": 55,
+      "delta_pp": -0.7246,
+      "interval": {
+        "low": -5.8442,
+        "high": 5.1852,
+        "missing": 0
+      }
+    },
+    "edge51-edge46": {
+      "together": 65,
+      "gain": 7,
+      "loss": 7,
+      "neither": 59,
+      "delta_pp": 0.0,
+      "interval": {
+        "low": -3.8095,
+        "high": 3.2787,
+        "missing": 0
+      }
+    },
+    "edge56-edge46": {
+      "together": 64,
+      "gain": 5,
+      "loss": 8,
+      "neither": 61,
+      "delta_pp": -2.1739,
+      "interval": {
+        "low": -5.6002,
+        "high": 0.6849,
+        "missing": 0
+      }
+    }
+  }
+}

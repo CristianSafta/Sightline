@@ -1,0 +1,392 @@
+{
+  "schema": "sightline-registered-batch-v1",
+  "plan_sha256": "8c9654c8c9567401722c29801cab70c7dd0d38a1e9b827021c0bae8257addcd3",
+  "inputs_sha256": "113310f0f78020ae6c59e0d930a9b24b3c4176a545ab879b3e506c03145d6a52",
+  "browser": "159.0.8154.113",
+  "reader": "GPT-6.3 Astra in Codex",
+  "version": "photo-grid-v1",
+  "detector": {
+    "version": "tinylens-dfine-base / spatial-v1",
+    "weights_sha256": "a986481f9bb949bd5976a2d728d8fdca783f9eae626f00388e6e7f8e7def7d2e"
+  },
+  "qr_sha256": "90eca9b670a0e9a526f433db35f4a00e62c0c94d9bc7ab9dfed07a36923cda01",
+  "cases": [
+    {
+      "id": "p001",
+      "ms": 250,
+      "layout": {
+        "corners": [
+          [
+            0.32744240517164724,
+            0.16172578017080488
+          ],
+          [
+            0.9288152849603627,
+            0.19876254597740847
+          ],
+          [
+            0.90407120294638,
+            0.8847137238610951
+          ],
+          [
+            0.33492429281711816,
+            0.6951545200833635
+          ]
+        ],
+        "head": [
+          0.10321044921875,
+          0.27880859375,
+          0.24639892578125,
+          0.51904296875
+        ],
+        "rows": 2,
+        "cols": 1,
+        "names": {
+          "A1": "Upper row",
+          "B1": "Lower row"
+        }
+      },
+      "overlap": 0.6848324370593202,
+      "check": "e6e1c1258f58c287",
+      "jpeg_sha256": "26a4004cf4d744dbc56ca152fc38b667c984c6729fcf3665a72027f8409e175d",
+      "normalized_sha256": "e667a2079de92bab687cfe34ca60c610a2e53f89cdc540e0349bfb49e3caaaa5",
+      "guide_sha256": "e86d697504f8d13b59e5ce69d0722f78eb1336c4bf3b8fb10b48d855b5ce9c53",
+      "prompt_sha256": "6d8cc2b68d20eed384a987bba1001015d7b06b8c55df7720f6c26cabd11ab4c1",
+      "answer_raw": "{\"check\":\"e6e1c1258f58c287\",\"choice\":\"A1.eyes\"}\n",
+      "choice": "A1.eyes",
+      "zone": "A1",
+      "target": "A1"
+    },
+    {
+      "id": "p002",
+      "ms": 2750,
+      "layout": {
+        "corners": [
+          [
+            0.32744240517164724,
+            0.16172578017080488
+          ],
+          [
+            0.9288152849603627,
+            0.19876254597740847
+          ],
+          [
+            0.90407120294638,
+            0.8847137238610951
+          ],
+          [
+            0.33492429281711816,
+            0.6951545200833635
+          ]
+        ],
+        "head": [
+          0.099365234375,
+          0.27978515625,
+          0.27197265625,
+          0.52392578125
+        ],
+        "rows": 2,
+        "cols": 1,
+        "names": {
+          "A1": "Upper row",
+          "B1": "Lower row"
+        }
+      },
+      "overlap": 0.8879516202548464,
+      "check": "d58fe64672e59f1f",
+      "jpeg_sha256": "bd6f097185e4fd1ec8713891e97108cb6ca60ae2bbf7c1e76aad14f639112ca5",
+      "normalized_sha256": "9d22da99ae53031a32ceca0b0c88411358f3aeda69cd90aea3499c36c51f989d",
+      "guide_sha256": "cc237759d9ba1b1a59274e8159ec1766c57f20377f7160682ad85d9fe9c8fca1",
+      "prompt_sha256": "8719aee7fccc37519ef55fd2968c62c5446b3a9d66f5edb9646fe46c7ee58689",
+      "answer_raw": "{\"check\":\"d58fe64672e59f1f\",\"choice\":\"A1.head\"}\n",
+      "choice": "A1.head",
+      "zone": "A1",
+      "target": "A1"
+    },
+    {
+      "id": "p003",
+      "ms": 5250,
+      "layout": {
+        "corners": [
+          [
+            0.32744240517164724,
+            0.16172578017080488
+          ],
+          [
+            0.9288152849603627,
+            0.19876254597740847
+          ],
+          [
+            0.90407120294638,
+            0.8847137238610951
+          ],
+          [
+            0.33492429281711816,
+            0.6951545200833635
+          ]
+        ],
+        "head": [
+          0.10028076171875,
+          0.27978515625,
+          0.26690673828125,
+          0.5283203125
+        ],
+        "rows": 2,
+        "cols": 1,
+        "names": {
+          "A1": "Upper row",
+          "B1": "Lower row"
+        }
+      },
+      "overlap": 0.8657054061210707,
+      "check": "60663669ba7f24a6",
+      "jpeg_sha256": "a35f3bc7ccf09ba23d76dd601c87a4b5668c80569302c0ffb8bee3944254d231",
+      "normalized_sha256": "2ce9cd80ed1365bd84957311fc1c545414bd69f6190cc1906bfc48ab12403cb4",
+      "guide_sha256": "33dbc13d85775302201d0ba4cf8abc709066176519d23369e0fa5a683f4dc8b2",
+      "prompt_sha256": "869b3a9c2afb6d5176bf6a86483685550b037f5078d0c16ce21c6c5a013ae58a",
+      "answer_raw": "{\"check\":\"60663669ba7f24a6\",\"choice\":\"unknown.unclear\"}\n",
+      "choice": "unknown.unclear",
+      "zone": "unknown",
+      "target": "unknown"
+    },
+    {
+      "id": "p004",
+      "ms": 7750,
+      "layout": {
+        "corners": [
+          [
+            0.32744240517164724,
+            0.16172578017080488
+          ],
+          [
+            0.9288152849603627,
+            0.19876254597740847
+          ],
+          [
+            0.90407120294638,
+            0.8847137238610951
+          ],
+          [
+            0.33492429281711816,
+            0.6951545200833635
+          ]
+        ],
+        "head": [
+          0.14068603515625,
+          0.27978515625,
+          0.29095458984375,
+          0.53125
+        ],
+        "rows": 2,
+        "cols": 1,
+        "names": {
+          "A1": "Upper row",
+          "B1": "Lower row"
+        }
+      },
+      "overlap": 0.7533378472834118,
+      "check": "bc47518fd0fb30a9",
+      "jpeg_sha256": "6934586ebd05fb47b9577d4b13aa10b7bca470a97adb6c7ddfc7076ec0d59dfe",
+      "normalized_sha256": "7f3570c649689c1616ab6948fe6247eea17d8c2d71449286feaf69ba142198d7",
+      "guide_sha256": "f6d3687daf110ff02fa80f636203e01e3334a20f2ec8c72cfbc300df83ed5150",
+      "prompt_sha256": "7c3de0f66625fa0e839ede95ec286da59e96a532e0aa9587e4758e83626bd651",
+      "answer_raw": "{\"check\":\"bc47518fd0fb30a9\",\"choice\":\"unknown.unclear\"}\n",
+      "choice": "unknown.unclear",
+      "zone": "unknown",
+      "target": "B1"
+    },
+    {
+      "id": "p005",
+      "ms": 10250,
+      "layout": {
+        "corners": [
+          [
+            0.32744240517164724,
+            0.16172578017080488
+          ],
+          [
+            0.9288152849603627,
+            0.19876254597740847
+          ],
+          [
+            0.90407120294638,
+            0.8847137238610951
+          ],
+          [
+            0.33492429281711816,
+            0.6951545200833635
+          ]
+        ],
+        "head": [
+          0.19580078125,
+          0.283203125,
+          0.33203125,
+          0.56201171875
+        ],
+        "rows": 2,
+        "cols": 1,
+        "names": {
+          "A1": "Upper row",
+          "B1": "Lower row"
+        }
+      },
+      "overlap": 0.7422921944923186,
+      "check": "7d99652ce74d77eb",
+      "jpeg_sha256": "8ef7371da2405f0798e03c36b0ff20866f2de78d230328503cecbe751ef1f739",
+      "normalized_sha256": "570b435abdb76b2ea088f7c24aec400babed13a453736c2afde2583d9565da88",
+      "guide_sha256": "832f962a335f4d42a3d8612336f3373daa98902dde2cf43eda6d54f48326e458",
+      "prompt_sha256": "5c4b110a9c72b25b6f2a83b8fd4c4b6f0c6f3fcecf577352c8c62706b66cc83b",
+      "answer_raw": "{\"check\":\"7d99652ce74d77eb\",\"choice\":\"off\"}\n",
+      "choice": "off",
+      "zone": "off",
+      "target": "off"
+    },
+    {
+      "id": "p006",
+      "ms": 12750,
+      "layout": {
+        "corners": [
+          [
+            0.32744240517164724,
+            0.16172578017080488
+          ],
+          [
+            0.9288152849603627,
+            0.19876254597740847
+          ],
+          [
+            0.90407120294638,
+            0.8847137238610951
+          ],
+          [
+            0.33492429281711816,
+            0.6951545200833635
+          ]
+        ],
+        "head": [
+          0.06207275390625,
+          0.28271484375,
+          0.23187255859375,
+          0.52001953125
+        ],
+        "rows": 2,
+        "cols": 1,
+        "names": {
+          "A1": "Upper row",
+          "B1": "Lower row"
+        }
+      },
+      "overlap": 0.8587110313953562,
+      "check": "279a0e87e39c7060",
+      "jpeg_sha256": "3fe7a102504608a613b084886816394b19f26eaf330c799d6ae4153f2c0399e5",
+      "normalized_sha256": "f3d15ddf65f2d86399dc6b4ef26cc4f825603d02f36cde7ad746a76d3edaab4d",
+      "guide_sha256": "27dbd81ed28d7f6c485154f267569f2b912ee5acf2f994d0e355505fc634eaca",
+      "prompt_sha256": "bed787452164232270e5ed9e94b43d5d18b2893da17853598dd3ae0d2226a96a",
+      "answer_raw": "{\"check\":\"279a0e87e39c7060\",\"choice\":\"A1.head\"}\n",
+      "choice": "A1.head",
+      "zone": "A1",
+      "target": "A1"
+    },
+    {
+      "id": "p007",
+      "ms": 15250,
+      "layout": {
+        "corners": [
+          [
+            0.32744240517164724,
+            0.16172578017080488
+          ],
+          [
+            0.9288152849603627,
+            0.19876254597740847
+          ],
+          [
+            0.90407120294638,
+            0.8847137238610951
+          ],
+          [
+            0.33492429281711816,
+            0.6951545200833635
+          ]
+        ],
+        "head": [
+          0.10888671875,
+          0.2774658203125,
+          0.262451171875,
+          0.5281982421875
+        ],
+        "rows": 2,
+        "cols": 1,
+        "names": {
+          "A1": "Upper row",
+          "B1": "Lower row"
+        }
+      },
+      "overlap": 0.9092883895941406,
+      "check": "fc2a89ea87330737",
+      "jpeg_sha256": "a44c91a5e1e5bcedea5c0efe7e52d7d9c6595be945a0c0f52ed42499f2edaad9",
+      "normalized_sha256": "bf8f04946a46cba8c3cbcd6e018a5b29916a3a8f2c74a66080463fa8c63f42a2",
+      "guide_sha256": "461ad1ebc437be7879c50f9545c42ae05bb5c2c8d6f48bf74bbd3590633e1903",
+      "prompt_sha256": "1013ad0a801ba48ce9717d32291de6a281b06541a15dd99f7d68fa368ef1d5f8",
+      "answer_raw": "{\"check\":\"fc2a89ea87330737\",\"choice\":\"A1.head\"}\n",
+      "choice": "A1.head",
+      "zone": "A1",
+      "target": "A1"
+    },
+    {
+      "id": "p008",
+      "ms": 17750,
+      "layout": {
+        "corners": [
+          [
+            0.32744240517164724,
+            0.16172578017080488
+          ],
+          [
+            0.9288152849603627,
+            0.19876254597740847
+          ],
+          [
+            0.90407120294638,
+            0.8847137238610951
+          ],
+          [
+            0.33492429281711816,
+            0.6951545200833635
+          ]
+        ],
+        "head": [
+          0.114013671875,
+          0.2686767578125,
+          0.269287109375,
+          0.5252685546875
+        ],
+        "rows": 2,
+        "cols": 1,
+        "names": {
+          "A1": "Upper row",
+          "B1": "Lower row"
+        }
+      },
+      "overlap": 0.8618172222816642,
+      "check": "a5670ae5e0599176",
+      "jpeg_sha256": "2ee209a3bf7af90483e5b0e7ff46464e22ac9059c0dcc343f1ff72be5daa7875",
+      "normalized_sha256": "ca6215c33a90d455e9e7f6fb67b152c62f74c67d10c736e828d4a7d8b4de98c8",
+      "guide_sha256": "31475f47ea0f93510b1596995bee9003df0cf674967081702a962125f70c448e",
+      "prompt_sha256": "1fe289e761e70621a10d24cb0584cd45bec6114848fe4924ff80d8d556845a5e",
+      "answer_raw": "{\"check\":\"a5670ae5e0599176\",\"choice\":\"unknown.unclear\"}\n",
+      "choice": "unknown.unclear",
+      "zone": "unknown",
+      "target": "unknown"
+    }
+  ],
+  "counts": {
+    "A1": 4,
+    "unknown": 3,
+    "off": 1
+  },
+  "scored": {
+    "correct": 5,
+    "unknown": 1
+  }
+}

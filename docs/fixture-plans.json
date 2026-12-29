@@ -1,0 +1,200 @@
+[
+  {
+    "schema": "sightline-fixture-plan/1",
+    "location": {
+      "schema": "sightline-location-input/1",
+      "synthetic": true,
+      "shelf": {
+        "domain_id": "example-store",
+        "fixture": "chilled-04",
+        "revision": "r7",
+        "coordinate_frame": "right-handed-metres",
+        "width_m": 1.44,
+        "height_m": 0.76,
+        "rows": 2,
+        "columns": 3,
+        "corners_m": [
+          [
+            8,
+            1.8,
+            6
+          ],
+          [
+            8,
+            1.8,
+            4.56
+          ],
+          [
+            8,
+            1.04,
+            4.56
+          ],
+          [
+            8,
+            1.04,
+            6
+          ]
+        ],
+        "aisle": {
+          "shelf_m": [
+            0.23,
+            0.43,
+            0.24
+          ],
+          "domain_m": [
+            8.24,
+            1.47,
+            5.77
+          ]
+        }
+      },
+      "lookup": {
+        "domain_id": "example-store",
+        "fixture": "chilled-04",
+        "revision": "r7",
+        "sku": "demo-blood-orange",
+        "position_reference": "display-front",
+        "margin_m": 0.015,
+        "on_navmesh": null
+      },
+      "positions": {
+        "demo-blood-orange": {
+          "x": 8,
+          "y": 1.61,
+          "z": 5.28
+        }
+      }
+    },
+    "grid": {
+      "schema": "sightline-grid-v1",
+      "rows": 2,
+      "cols": 3,
+      "width": 1280,
+      "height": 720,
+      "corners": [
+        [
+          0.32744240517164724,
+          0.16172578017080488
+        ],
+        [
+          0.9288152849603627,
+          0.19876254597740847
+        ],
+        [
+          0.90407120294638,
+          0.8847137238610951
+        ],
+        [
+          0.33492429281711816,
+          0.6951545200833635
+        ]
+      ]
+    },
+    "window": {
+      "view": "Demo drinks",
+      "display": "Original",
+      "start": "2026-06-01T08:00",
+      "end": "2026-06-02T08:00"
+    },
+    "zone_name": "Blood orange"
+  },
+  {
+    "schema": "sightline-fixture-plan/1",
+    "location": {
+      "schema": "sightline-location-input/1",
+      "synthetic": true,
+      "shelf": {
+        "domain_id": "example-store",
+        "fixture": "chilled-04",
+        "revision": "r8",
+        "coordinate_frame": "right-handed-metres",
+        "width_m": 1.44,
+        "height_m": 0.76,
+        "rows": 2,
+        "columns": 3,
+        "corners_m": [
+          [
+            8,
+            1.8,
+            6
+          ],
+          [
+            8,
+            1.8,
+            4.56
+          ],
+          [
+            8,
+            1.04,
+            4.56
+          ],
+          [
+            8,
+            1.04,
+            6
+          ]
+        ],
+        "aisle": {
+          "shelf_m": [
+            0.23,
+            0.43,
+            0.24
+          ],
+          "domain_m": [
+            8.24,
+            1.47,
+            5.77
+          ]
+        }
+      },
+      "lookup": {
+        "domain_id": "example-store",
+        "fixture": "chilled-04",
+        "revision": "r8",
+        "sku": "demo-blood-orange",
+        "position_reference": "display-front",
+        "margin_m": 0.015,
+        "on_navmesh": null
+      },
+      "positions": {
+        "demo-blood-orange": {
+          "x": 8,
+          "y": 1.61,
+          "z": 5.76
+        }
+      }
+    },
+    "grid": {
+      "schema": "sightline-grid-v1",
+      "rows": 2,
+      "cols": 3,
+      "width": 1280,
+      "height": 720,
+      "corners": [
+        [
+          0.32744240517164724,
+          0.16172578017080488
+        ],
+        [
+          0.9288152849603627,
+          0.19876254597740847
+        ],
+        [
+          0.90407120294638,
+          0.8847137238610951
+        ],
+        [
+          0.33492429281711816,
+          0.6951545200833635
+        ]
+      ]
+    },
+    "window": {
+      "view": "Demo drinks",
+      "display": "Rotated",
+      "start": "2026-06-02T08:00",
+      "end": "2026-06-03T08:00"
+    },
+    "zone_name": "Blood orange"
+  }
+]

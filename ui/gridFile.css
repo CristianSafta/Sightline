@@ -1,0 +1,26 @@
+.grid-file,
+.grid-file-preview {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.grid-file-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.grid-file-actions button {
+  min-height: 32px;
+  max-width: 100%;
+}
+.grid-file-preview {
+  padding: 12px;
+  background: var(--soft);
+  border-radius: 9px;
+  font-size: 13px;
+}
+.grid-file-preview p {
+  margin-top: 4px;
+}

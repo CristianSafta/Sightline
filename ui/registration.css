@@ -1,0 +1,160 @@
+dialog.registration {
+  width: min(765px, 94vw);
+}
+.reg-columns,
+.reg-scan {
+  min-width: 0;
+  display: grid;
+  gap: 14px;
+}
+.reg-columns:has(.reg-scan:empty) {
+  display: none;
+}
+.reg-scan {
+  align-content: start;
+}
+@media (min-width: 900px) {
+  dialog.registration.reg-example {
+    width: min(1110px, 94vw);
+  }
+  .reg-example .reg-columns:has(.ink-test) {
+    grid-template-columns: minmax(0, 1.42fr) minmax(360px, 1fr);
+    align-items: start;
+    gap: 22px;
+  }
+}
+.registration h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.registration h3 svg.lucide {
+  color: var(--blue);
+  width: 20px;
+  height: 20px;
+}
+.reg-image {
+  overflow: hidden;
+  position: relative;
+  margin: auto;
+  border-radius: 12px;
+  background: #12223e;
+}
+.reg-image img,
+.reg-image svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  display: block;
+}
+.reg-image i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #007ddf;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1.6px #124282;
+}
+.reg-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.reg-tags b {
+  margin-left: auto;
+  font-weight: 560;
+}
+.reg-tags span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 29px;
+  min-width: 53px;
+  justify-content: center;
+  color: #876322;
+  background: #fff3d7;
+  font-family: Jet, monospace;
+  border-radius: 6px;
+}
+.reg-tags span.detected {
+  color: #05675a;
+  background: #d6f9f0;
+}
+.reg-tags span svg.lucide {
+  width: 14px;
+  height: 14px;
+}
+label.reg-input {
+  background: #f7faff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-direction: row;
+  color: var(--blue);
+  border: 1.5px dashed #a5b8e5;
+  min-height: 76px;
+  border-radius: 12px;
+  position: relative;
+}
+.reg-input input[type='file'] {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.reg-input:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.registration .tiny a {
+  text-decoration: underline;
+}
+.registration .dialog-body.stack-gap {
+  gap: 15px;
+}
+.registration .dialog-footer {
+  max-width: 100%;
+}
+.sp-trials .text-btn.sp-markers {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  min-height: 30px;
+  margin: -9px 0 12px;
+  font-size: 13px;
+}
+.sp-markers svg.lucide,
+.editor-markers svg.lucide {
+  width: 16px;
+  height: 16px;
+}
+.editor-region .editor-markers {
+  font-size: 13px;
+  gap: 6px;
+  margin-top: 6px;
+}
+@media (max-width: 450px) {
+  .reg-tags {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .reg-tags span {
+    min-width: 43px;
+  }
+  .registration .dialog-body.stack-gap {
+    gap: 12px;
+  }
+  .registration .dialog-footer .btn {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}

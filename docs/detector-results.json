@@ -1,0 +1,79 @@
+{
+  "profile": {
+    "model": "a986481f9bb949bd5976a2d728d8fdca783f9eae626f00388e6e7f8e7def7d2e",
+    "min_score": 0.4,
+    "heads": "83aa2b13abb9d6a12da60ef3ff1c7f33693142e18ddce24c7705a01e64cc2683"
+  },
+  "tracker": "tinylens-dfine-base / spatial-v1",
+  "fps": 10,
+  "all": {
+    "subjects": 11,
+    "sessions": 42,
+    "overall": {
+      "scored": 3880,
+      "returned": 3705,
+      "withheld": 175,
+      "coverage": 0.9549,
+      "mean_iou_returned": 0.57097,
+      "median_iou_returned": 0.56117,
+      "iou_gt_0_5": 2748,
+      "fraction_returned": 0.7417,
+      "fraction_all": 0.70825,
+      "fraction_all_cluster_ci": [
+        0.6326,
+        0.78192
+      ],
+      "stationary_iou_gt_0_5": 1006,
+      "stationary_fraction_all": 0.25928,
+      "stationary_hits_on_returned": 974,
+      "stationary_fraction_returned": 0.26289
+    },
+    "early": {
+      "scored": 1945,
+      "returned": 1858,
+      "withheld": 87,
+      "coverage": 0.95527,
+      "mean_iou_returned": 0.57383,
+      "median_iou_returned": 0.56203,
+      "iou_gt_0_5": 1377,
+      "fraction_returned": 0.74112,
+      "fraction_all": 0.70797,
+      "fraction_all_cluster_ci": [
+        0.62605,
+        0.7788
+      ],
+      "stationary_iou_gt_0_5": 886,
+      "stationary_fraction_all": 0.45553,
+      "stationary_hits_on_returned": 854,
+      "stationary_fraction_returned": 0.45963
+    },
+    "late": {
+      "scored": 1935,
+      "returned": 1847,
+      "withheld": 88,
+      "coverage": 0.95452,
+      "mean_iou_returned": 0.56809,
+      "median_iou_returned": 0.55945,
+      "iou_gt_0_5": 1371,
+      "fraction_returned": 0.74228,
+      "fraction_all": 0.70853,
+      "fraction_all_cluster_ci": [
+        0.60851,
+        0.79603
+      ],
+      "stationary_iou_gt_0_5": 120,
+      "stationary_fraction_all": 0.06202,
+      "stationary_hits_on_returned": 120,
+      "stationary_fraction_returned": 0.06497
+    },
+    "any_box_gt_0_5": 2772,
+    "detection_count": {
+      "none": 122,
+      "one": 2722,
+      "multiple": 1036
+    },
+    "measured_frames": 4658,
+    "median_compute_ms": 286.68,
+    "p95_compute_ms": 450.56
+  }
+}

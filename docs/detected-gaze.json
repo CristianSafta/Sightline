@@ -1,0 +1,116 @@
+{
+  "sampled": 672,
+  "no_label": 93,
+  "device": "Intel GPU FP16",
+  "images": 579,
+  "participants": 11,
+  "bootstrap_seed": 712301,
+  "astra": {
+    "total": 579,
+    "answered": 560,
+    "correct": 320,
+    "on_answered": 459,
+    "on_correct": 261,
+    "on_total": 474,
+    "false_shelf": 42,
+    "row": 454,
+    "column": 352,
+    "bay": 508
+  },
+  "gaze": {
+    "total": 579,
+    "answered": 411,
+    "correct": 173,
+    "on_answered": 360,
+    "on_correct": 135,
+    "on_total": 474,
+    "false_shelf": 13,
+    "row": 293,
+    "column": 198,
+    "bay": 345
+  },
+  "joint": {
+    "answered": 402,
+    "astra_correct": 223,
+    "gaze_correct": 170,
+    "agreement": 165,
+    "difference_ci": [
+      0.04773256129312215,
+      0.23357664233576642
+    ]
+  },
+  "joint_on": {
+    "answered": 351,
+    "astra_correct": 196,
+    "gaze_correct": 132,
+    "agreement": 139,
+    "difference_ci": [
+      0.07526679602231386,
+      0.3050220275220275
+    ]
+  },
+  "annotated_head": {
+    "total": 579,
+    "answered": 417,
+    "correct": 172,
+    "on_answered": 360,
+    "on_correct": 132,
+    "on_total": 474,
+    "false_shelf": 17,
+    "row": 295,
+    "column": 198,
+    "bay": 346
+  },
+  "matched_tracking": {
+    "total": 579,
+    "answered": 411,
+    "correct": 173,
+    "on_answered": 360,
+    "on_correct": 135,
+    "on_total": 474,
+    "false_shelf": 13,
+    "row": 293,
+    "column": 198,
+    "bay": 345
+  },
+  "track_present": 551,
+  "sessions": 41,
+  "majority_count": 112,
+  "share_error": {
+    "astra": 0.07876537419220346,
+    "tracked": 0.10633482371287248,
+    "annotated_head": 0.10889241178875322
+  },
+  "joint_control": {
+    "answered": 408,
+    "astra_correct": 228,
+    "gaze_correct": 169,
+    "agreement": 167,
+    "difference_ci": [
+      0.07226506802519012,
+      0.2344632768361582
+    ]
+  },
+  "detector": {
+    "model": "a986481f9bb949bd5976a2d728d8fdca783f9eae626f00388e6e7f8e7def7d2e",
+    "min_score": 0.4,
+    "heads": "83aa2b13abb9d6a12da60ef3ff1c7f33693142e18ddce24c7705a01e64cc2683",
+    "tracker": "tinylens-dfine-base / spatial-v1"
+  },
+  "change": {
+    "new_answers": 299,
+    "new_correct": 119,
+    "lost_answers": 7,
+    "lost_correct": 4,
+    "joint": 112,
+    "joint_gains": 3,
+    "joint_losses": 1,
+    "net_correct": 117,
+    "net_rate_ci": [
+      0.16064695193364162,
+      0.23979612644405232
+    ],
+    "subjects_positive": 11,
+    "subjects_negative": 0
+  }
+}

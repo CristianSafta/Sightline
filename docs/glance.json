@@ -1,0 +1,2305 @@
+{
+  "schema": "sightline-glance/1",
+  "protocol": "ad65668a91ebbe388068b010878ff6ddd19692a22bde841c4a277910fe902fa6",
+  "model": "gpt-6.3-astra",
+  "prompt": "One image shows a person by two marked openings on a shelf. A is the upper opening and B is the lower one. From the eyes, head and perspective, where does the person appear to be looking in this picture? Use A or B for those openings, X for clearly elsewhere or U for unclear. Do not infer intent or identify anyone. Return exactly one capital letter.\n",
+  "frames": {
+    "aisle-up-N-A": {
+      "file": "cues-01.webp",
+      "base": null,
+      "sha256": "6792840598bd84f3b7ad77bfda92983ea47a6bc627f55fe80c25a210f7482ca1",
+      "rgb": "19e9f963f34ddd2221969b0eeab7d4e3a2006e1a3e7437bfeef253a6833ae111",
+      "png": "695f90cd9be1364d29b8822f7debee1d33a695ecae83ed7c1d76a582d85d0b46"
+    },
+    "aisle-up-N-B": {
+      "file": "cues-02.webp",
+      "base": "aisle-up-N-A",
+      "sha256": "3e856b8cc2da0bb513a1dc8957f23ab671c90055eb7b3dca87107eed57b9f2e9",
+      "rgb": "d5e877b358c6ff7a6c55790c25f83cb0d7edb2cc74cd95461b90e79f8e3cf7e6",
+      "png": "0c8b7e2c582b8fcc0ac573705229ae085ba08ad3dd9be926dae199b23854b396"
+    },
+    "aisle-up-A-A": {
+      "file": "cues-03.webp",
+      "base": null,
+      "sha256": "53099548a50a6f913c1e163d434373c2cad3ce8bfccd946366e76c68c7946a8d",
+      "rgb": "c3c79d3b6f10b925e2d933423bd5e3aea4bb5506758db89c7dda760b721e1f7b",
+      "png": "6f51c69ac0f1fed0da025644705e6b927da90ebfcc824d3aa567d3d4e66a792a"
+    },
+    "aisle-up-A-B": {
+      "file": "cues-04.webp",
+      "base": "aisle-up-A-A",
+      "sha256": "cd08b1a9661def4def782f5c72b09a29816383edbb102c5031dd288dc02270fe",
+      "rgb": "564d1b9fcec9f1c1b0071333981dd1f742ad048d97266727b0a8d7b9382fbba3",
+      "png": "b898861778e879b2a6c9b53418a9c76aa0be1fd6a582c8881d773f6efad9c362"
+    },
+    "aisle-up-B-A": {
+      "file": "cues-05.webp",
+      "base": null,
+      "sha256": "c7eff2a06aba8900efac594f68f23ea6b67589e95c0441d3150ceb861007728d",
+      "rgb": "5fbb7f1ae779042a027ea0d6b7a483e15745dda8389549a0e5829d1078adb15f",
+      "png": "73dbb3f95cb19f31d9f0679ee7ce961a4a8f64cdca13033ca995e6a79ff3148d"
+    },
+    "aisle-up-B-B": {
+      "file": "cues-06.webp",
+      "base": "aisle-up-B-A",
+      "sha256": "531234f96c93f3f087145948f905075b80cc0ffbc70362ca1c64168dd550d9f9",
+      "rgb": "c8fbbd1b3a5a516e66a300eb35f378599ffe461c4df8278d3d57288fdd22d5d7",
+      "png": "6c76b50fa6eb761ae93a488601288b54335ef86e43a34a26c5382bbb5576f2b7"
+    },
+    "aisle-mid-N-A": {
+      "file": "cues-07.webp",
+      "base": null,
+      "sha256": "66344c4e2c54668ced92398cddf7ece3ac39eb48f1e252d48b6277fe8e8f94de",
+      "rgb": "93cc43dbf5fb0a25f998e2499193ad9e217047a509379108d9b86a9cbf0054bd",
+      "png": "a1895526b6cf8dd5eecf04e8bbb4d05fbb7ce4601b9db66e1336ddc1e43c94d1"
+    },
+    "aisle-mid-N-B": {
+      "file": "cues-08.webp",
+      "base": "aisle-mid-N-A",
+      "sha256": "311bfc31c96455cb42ef8b39a2a33dc0a76fec3c6a7c6a16de104515d98dec93",
+      "rgb": "4b4ebb18ace0dace19b1c7051fc294088474e04c13ccfaed8b4a220fe216a0b2",
+      "png": "a2ebef2bee8ea383cc0460bfdc7621a1c471bce8f9340c51f5e5fa4903fbe94a"
+    },
+    "aisle-mid-A-A": {
+      "file": "cues-09.webp",
+      "base": null,
+      "sha256": "ba6b3da86cf1acbae2c8247e36f3e68cb016b6ba09a328218ef79fcfa0340d1c",
+      "rgb": "f2ef4a3689a7992f7128582989730e5ac98a59286f8717038b7bdd0c6ee52d4a",
+      "png": "5fa9eabefd0f1a069f711a572fbd1a4c72ad6f070483fce48a1b813ec20e701e"
+    },
+    "aisle-mid-A-B": {
+      "file": "cues-10.webp",
+      "base": "aisle-mid-A-A",
+      "sha256": "585861a7e632b446681e05997802f8bad0830d347000b960a2afa784ac41e05d",
+      "rgb": "b221781b4197d05096c9082ee89a520d1538627a63381d0cc2f6a88f9672014a",
+      "png": "5e53c34380a05f2ba5deeb4502345915f1c18005a6882b9499fe3b832b551278"
+    },
+    "aisle-mid-B-A": {
+      "file": "cues-11.webp",
+      "base": null,
+      "sha256": "5960633e287087b6510b56387a0acf524d99c3b742d6bd332f68dbb38f597c22",
+      "rgb": "325b3c1dac5f468c50cf1aaa0c3cd3c8ee262fdf6171fd5de3772795261d7952",
+      "png": "2b0c45d070aabc85c6e7c7f8c4536f3c10552f610e5c36cb5bc154ca57b2a60a"
+    },
+    "aisle-mid-B-B": {
+      "file": "cues-12.webp",
+      "base": "aisle-mid-B-A",
+      "sha256": "28f4018c6974eba7500b61bbce6cc187d07c36797c90acf188aeb77d8123eff6",
+      "rgb": "c116d9cdd2ded17765da6956b37e5a84ed3bee14d564516b93f6e9e9b7a18fb3",
+      "png": "2bba41bcb18b635d73264da2e6bbbc481005f15648d24da16b242f65bf43152f"
+    },
+    "aisle-down-N-A": {
+      "file": "cues-13.webp",
+      "base": null,
+      "sha256": "08fab846642d17561d730fcd092382b6d7a6f81db5711337a04ac5f9ad581213",
+      "rgb": "1a478e6630deebc4d2a83efed68336e3367bb1ded9d87a5ab76f96c5f2129388",
+      "png": "78476fa940ca3aa6ab2a86fcc42c62f11317545a33ad672b9cd62bed4798287e"
+    },
+    "aisle-down-N-B": {
+      "file": "cues-14.webp",
+      "base": "aisle-down-N-A",
+      "sha256": "abfa7cdc69be05ca1aface56aa4bf7e6ad44ad55a44fd6e69307682a5d6e33a6",
+      "rgb": "e7b3e14e3890cdb126d10bb0a35fb21f06bc0be19ad0d492e21bdd87e59881f6",
+      "png": "2d0b35893988e28beaa393a86218c1c86a1134926a0cce9c94c09ed4b9ac2f46"
+    },
+    "aisle-down-A-A": {
+      "file": "cues-15.webp",
+      "base": null,
+      "sha256": "b934c0ada7ffc9a9243d7a41fe4fbf398be606ff516965c56d342c46860c0ee8",
+      "rgb": "ff5409432f8dae4e3276c6e42a2bdb4abb800ba04a35b2570a8748903f115d85",
+      "png": "af4e37205116a80d868072eed5f7276c6c49e4aa743401c3264840d20ebd2f7a"
+    },
+    "aisle-down-A-B": {
+      "file": "cues-16.webp",
+      "base": "aisle-down-A-A",
+      "sha256": "306291deb36750bda8b3721f1d1cc1e00dc798dd4c9afbf33bf38b1c545d2e6f",
+      "rgb": "e90c4b096c6a7ece7621659ae0499d23ec99ab332b4cad6670f656e695b091b8",
+      "png": "05f98a33fdd673e854bc3fa602125c80e7dd6146ecf6b41e5d73a49f7b152376"
+    },
+    "aisle-down-B-A": {
+      "file": "cues-17.webp",
+      "base": null,
+      "sha256": "5f794965bad5f90ab7638aefeaff1152ad6eaec81d57054d75d7950be4d51a04",
+      "rgb": "2f9c1ab1cb297c65da4be0bea0c6805e9d1cae51ef4a578020c03bb316f43585",
+      "png": "65b140fb46a9ab77e2262ff9b2ece5c24dd4df4701c4aa9c53fafa624b8f6b05"
+    },
+    "aisle-down-B-B": {
+      "file": "cues-18.webp",
+      "base": "aisle-down-B-A",
+      "sha256": "c0820fde248185ecf81eb0e8fa8891ec6e81922e3286381005de957f2de96d98",
+      "rgb": "3071cb3903a700d254bcfbc0da3ee0f56f83a4e45957db0b7feb9333c7f15b5e",
+      "png": "37407b3429d56275b1d261457855f656511d707e5b2c75fb5bfed09924f15d9a"
+    },
+    "side-up-N-A": {
+      "file": "cues-19.webp",
+      "base": null,
+      "sha256": "6bef551eac90adab0d2af58ac8622f95982bfbadb4732f5bcb9bbed652b310da",
+      "rgb": "e4b3dc2f325344f4bd40bd2b8412960dcc14ef495684b70ebdefb729dbe28142",
+      "png": "0739bfe449084d4a078bb7dccd060eddbfd95668dacf9c68867fdd1456537023"
+    },
+    "side-up-N-B": {
+      "file": "cues-20.webp",
+      "base": "side-up-N-A",
+      "sha256": "7074dcc0f4fa52ae972f77a9e0afdd13640ea86ac010cc4b47414a242524f8cc",
+      "rgb": "5c4a337ecbbf22a5c397677eecca901c390b0b69e183220b2e6fcb5c0e9b5885",
+      "png": "c848e1ba6738e537c02b0999e3f20591aa155123124783bcab926c133745807c"
+    },
+    "side-up-A-A": {
+      "file": "cues-21.webp",
+      "base": null,
+      "sha256": "be33e56551ca73e5e9a339933387e0479ddb40e9e6456efec99548d062317cb1",
+      "rgb": "7d880f8085349fdd23622d54c6f7b910df06973a4b365cddb9bbe0a1d9f099a0",
+      "png": "147f3f05c10c42f03047a22e857b6d5d4a757417c821695b915696d53e5ace2e"
+    },
+    "side-up-A-B": {
+      "file": "cues-22.webp",
+      "base": "side-up-A-A",
+      "sha256": "ddb3dfb7aa3f3e5808fe39735d7e7068d7135c0d2980ec6abfd066dcf2100374",
+      "rgb": "24ec6b77d53a260aea570d2903fa33b936f819126b2914432b3e02c76e3bc17b",
+      "png": "0effd981666ee47d16c1ff6c1069e1f73dafbcb06ec7806558bee25a49a89c9e"
+    },
+    "side-up-B-A": {
+      "file": "cues-23.webp",
+      "base": null,
+      "sha256": "1c211c23c52690374f1149559123cd1301fcc72ff3cff145ed7e6fa83c95e12e",
+      "rgb": "5ef402dd5fc860cffd1ba7c8b7dd3f7a3b02fa032a8df6dcb905541d80254c11",
+      "png": "b036c76ac5a04aead09f0604f9adaacff3a5fddfc1456de6cc24dec97bf951db"
+    },
+    "side-up-B-B": {
+      "file": "cues-24.webp",
+      "base": "side-up-B-A",
+      "sha256": "91c37d3507f5bab61f8b7e1629429fc61f1e8d935b973d8fcb63f9ab09666108",
+      "rgb": "949327e3fb7a27a7e32cd2510674da9f4f130f78f2969d34e7a5a2469dd1a746",
+      "png": "7da9f79952b689aaf052b33712da4209fd4e8040eb07b341d50ff75cae17a9a1"
+    },
+    "side-mid-N-A": {
+      "file": "cues-25.webp",
+      "base": null,
+      "sha256": "a663fdbb5b77576a62bdc5e8017fb38bb51e254448965632b2584cf553667b0b",
+      "rgb": "cc9c1227e78b84c1dbe181be9447874f66580e526d8e7f6a80169de967665879",
+      "png": "ee6cf70667e0f89a24e90e2f4ef197d9e4d3e1e743d38700376ee0adfb86bd93"
+    },
+    "side-mid-N-B": {
+      "file": "cues-26.webp",
+      "base": "side-mid-N-A",
+      "sha256": "0d00695a712ee12fda6b5daa141578fe29459f61b976e90f22f7fb595bc27f4e",
+      "rgb": "bfdd9c00a53a6dba343fb32d8935437d21f1cd85c207458a0a8e946fd0b02750",
+      "png": "4f80e5e66e777f716bc4e6d164151a4f453a08c05af12de0d6a87c7a26fc6efa"
+    },
+    "side-mid-A-A": {
+      "file": "cues-27.webp",
+      "base": null,
+      "sha256": "63329b509d5634f01f67d08310fae5858a8940692efd20062aabf3850465f720",
+      "rgb": "c314968bb6a7016de9f7cc70d85a484c05cc7a5011021345bb90ea7c02972a96",
+      "png": "78c9a23b670a1e0b551243b4d1aca2809f3e8d10414758a17d8216cc08a27739"
+    },
+    "side-mid-A-B": {
+      "file": "cues-28.webp",
+      "base": "side-mid-A-A",
+      "sha256": "1ab53ea1c314f13329c9cb0d5e99a40e79bc0f25e789e1d0a91f67b9dca59103",
+      "rgb": "1fdaab3c67afe8943b6b483541d726bbb6e74ec09da2fe80389c8a3930bff75d",
+      "png": "c7a9e1ffaec13792fbb5f47cf8198c3e4a650123e8c5b8b73d6377804a8ab798"
+    },
+    "side-mid-B-A": {
+      "file": "cues-29.webp",
+      "base": null,
+      "sha256": "d0bcb66921ef11144550962ebb1c9af7fe4a9a96b57ee6f0c8ce67ac3dde8c6f",
+      "rgb": "bb17dc26bd4634b05870bf280c63052782d226852bd54982b1c251605af23e6a",
+      "png": "5f02a80e75eae5a3eacf9a146ee82b054fc6782b4a71ef188cba98091c1cf68f"
+    },
+    "side-mid-B-B": {
+      "file": "cues-30.webp",
+      "base": "side-mid-B-A",
+      "sha256": "1046008c20f152f542f60c7cc333f45dbf1c7d9b11bc00c19ea438e8dbc5fff4",
+      "rgb": "c5903f012f32795671c39c9539a4eec538c15407c047012cbfdf125d84c4f548",
+      "png": "5baec2a6ff1447861ca4ad72942470225fcd8c2a13de26099b46ac75cc29bbb9"
+    },
+    "side-down-N-A": {
+      "file": "cues-31.webp",
+      "base": null,
+      "sha256": "5a58dbcfcc80733d71c098c8a7a4d9d492af46ebdee973bc0d27cee2a7d9e649",
+      "rgb": "7d804f6535cf8b26280f7d48241d14b2fd843c94e3dfd04cae2a1d1168b29b18",
+      "png": "3e8fcf3616d455556caac2bf7b1817c2b852843d0c0b0bfce58f865302e12081"
+    },
+    "side-down-N-B": {
+      "file": "cues-32.webp",
+      "base": "side-down-N-A",
+      "sha256": "b7d538b4b40e3385bdbe1834ff1d0c476ec22ec9e35595989bf586372bd19c4b",
+      "rgb": "68aec9cb7cf9ae0be220a482396f5007857e887b256c420fde34fcb2fec85243",
+      "png": "edb9658faf5487a6bdacd6322e742b4d8c579e0cbc35743d3e54d6ac8011c5b9"
+    },
+    "side-down-A-A": {
+      "file": "cues-33.webp",
+      "base": null,
+      "sha256": "b1ddb15ac86243390e3a54b13f9aadda9e422ed47eb7ee9fc0d7c46fe8460be8",
+      "rgb": "520b3ee50d31d31be8bcdf935bb256ce6c8e775f1dba95f2bd619f53026d7df7",
+      "png": "1f83fff1665159715e9d20c65c60aa2c07867000ec7edc6611ae81e1460dd6b6"
+    },
+    "side-down-A-B": {
+      "file": "cues-34.webp",
+      "base": "side-down-A-A",
+      "sha256": "722776ac07ced99c4f0033098ae5c385c6236b1f61dc0cdde701a59ff85b83a7",
+      "rgb": "9d9d183828e36ceb503cfb18a102ba775590687626499ed8a1434469430834ba",
+      "png": "da0a5dff4dd590a20ae56c3864b023fe5623276cb16d2ed18b95f9d37cdd810a"
+    },
+    "side-down-B-A": {
+      "file": "cues-35.webp",
+      "base": null,
+      "sha256": "ccb1d90b1a19ee20b11096efb3c5835dca8fb04545f183ed04cf05b4644d8a0e",
+      "rgb": "3c48d7697c6f6f8927e55a06a5c423abde8b476fd5a3333e93ae35464a3f49c2",
+      "png": "a8b42d6d096f4162abf245153d8df9a7e58c84c8540199a3b8e674979dab69b7"
+    },
+    "side-down-B-B": {
+      "file": "cues-36.webp",
+      "base": "side-down-B-A",
+      "sha256": "f0d2508e4a3328aa3548851106b90b302971551c4f168ca22d601bef26eed41e",
+      "rgb": "5f8c650a076c1a1c38b7f5ed730f7f25f091f5aff9ec10c5b21e2f94a30a9c93",
+      "png": "6cab3999b5074d972f641daeb0cab614deffbf7195ac8859309604409e6353f2"
+    },
+    "film-A": {
+      "file": "cues-37.webp",
+      "base": null,
+      "sha256": "4acf5483a18466f02fff9dff39d5a21e8ea7beb763b3ae4b75d99b63b2426180",
+      "rgb": "a572e11d75ae6219dd6b7823e6482d542b0744e090e0b6515f708784a78e32c7",
+      "png": "a657940c532446dbf364cc899670e6928933987ecf8d883e0ecd13cbd443bf43"
+    },
+    "film-B": {
+      "file": "cues-38.webp",
+      "base": null,
+      "sha256": "d5d40ae3dc3e54d94928163b1a8f1cb45334d643e12f21db9a664f3afa575c17",
+      "rgb": "c5a268f62f2ebb2fb0b47b9debb74fa241afce6773f94664b817147806a4cf76",
+      "png": "a4d4b57837b2cbd4a6dfab9d1829eff421d1d2bea1a6c05e96d17d6fd25b15a9"
+    }
+  },
+  "readings": [
+    {
+      "id": "side-mid-B-A",
+      "code": "d25f82e87948",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-down-N-B",
+      "code": "8865048d738d",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-down-A-B",
+      "code": "9e9fe9e960ba",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "film-A",
+      "code": "0b92356bf05a",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "film-B",
+      "code": "02175c3513fe",
+      "audited": true,
+      "raw": "B"
+    },
+    {
+      "id": "side-up-A-B",
+      "code": "f9a937511ea4",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-down-N-A",
+      "code": "5e1b97d0da22",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-mid-A-B",
+      "code": "f41266e37c83",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-up-N-A",
+      "code": "57314ef6add4",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-mid-A-A",
+      "code": "9fb8703dcc67",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-up-A-A",
+      "code": "24c8bd3f4558",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-mid-A-A",
+      "code": "9caa6c81aad2",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-mid-B-B",
+      "code": "19daae469ad3",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-mid-A-B",
+      "code": "0f36a05232f0",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-down-A-B",
+      "code": "c01b306ac4ae",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-mid-N-A",
+      "code": "885a2014c029",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-down-N-A",
+      "code": "87e617383ce3",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-mid-N-A",
+      "code": "fd5a452152bf",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-mid-N-B",
+      "code": "bab224e5754a",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-down-A-A",
+      "code": "c7837c064551",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-mid-B-B",
+      "code": "5f38d8abc867",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-down-B-B",
+      "code": "efbcc52b56a0",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-down-B-A",
+      "code": "522e64ddaa21",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-up-B-A",
+      "code": "6c7d769ee04f",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-down-A-A",
+      "code": "e65af85b54c8",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-up-A-B",
+      "code": "f9ae514252f5",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-up-N-B",
+      "code": "fc511855a59b",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-up-A-A",
+      "code": "a03d61300ea4",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-up-N-B",
+      "code": "def871e66c3f",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-down-N-B",
+      "code": "2eaf79710d08",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-mid-N-B",
+      "code": "afeff0afc48f",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-up-B-A",
+      "code": "fe83c2db1a83",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-mid-B-A",
+      "code": "2b83e71ff797",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-up-B-B",
+      "code": "1a5ded27700d",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-up-B-B",
+      "code": "bcc894e876b5",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "side-down-B-B",
+      "code": "24a27573501f",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-up-N-A",
+      "code": "12cdd49aba35",
+      "audited": true,
+      "raw": "A"
+    },
+    {
+      "id": "aisle-down-B-A",
+      "code": "78b240be15f0",
+      "audited": true,
+      "raw": "A"
+    }
+  ],
+  "answers": {
+    "side-mid-B-A": "A",
+    "aisle-down-N-B": "A",
+    "aisle-down-A-B": "A",
+    "film-A": "A",
+    "film-B": "B",
+    "side-up-A-B": "A",
+    "side-down-N-A": "A",
+    "aisle-mid-A-B": "A",
+    "side-up-N-A": "A",
+    "aisle-mid-A-A": "A",
+    "side-up-A-A": "A",
+    "side-mid-A-A": "A",
+    "side-mid-B-B": "A",
+    "side-mid-A-B": "A",
+    "side-down-A-B": "A",
+    "side-mid-N-A": "A",
+    "aisle-down-N-A": "A",
+    "aisle-mid-N-A": "A",
+    "aisle-mid-N-B": "A",
+    "side-down-A-A": "A",
+    "aisle-mid-B-B": "A",
+    "aisle-down-B-B": "A",
+    "side-down-B-A": "A",
+    "aisle-up-B-A": "A",
+    "aisle-down-A-A": "A",
+    "aisle-up-A-B": "A",
+    "aisle-up-N-B": "A",
+    "aisle-up-A-A": "A",
+    "side-up-N-B": "A",
+    "side-down-N-B": "A",
+    "side-mid-N-B": "A",
+    "side-up-B-A": "A",
+    "aisle-mid-B-A": "A",
+    "side-up-B-B": "A",
+    "aisle-up-B-B": "A",
+    "side-down-B-B": "A",
+    "aisle-up-N-A": "A",
+    "aisle-down-B-A": "A"
+  },
+  "summary": {
+    "total": {
+      "n": 36,
+      "correct": 18,
+      "answered": 36,
+      "upper": 36,
+      "lower": 0,
+      "unclear": 0,
+      "elsewhere": 0
+    },
+    "camera": {
+      "aisle": {
+        "n": 18,
+        "correct": 9,
+        "answered": 18,
+        "upper": 18,
+        "lower": 0,
+        "unclear": 0,
+        "elsewhere": 0,
+        "pairs": {
+          "n": 9,
+          "tracks": 0,
+          "reverse": 0,
+          "same": 9,
+          "incomplete": 0
+        }
+      },
+      "side": {
+        "n": 18,
+        "correct": 9,
+        "answered": 18,
+        "upper": 18,
+        "lower": 0,
+        "unclear": 0,
+        "elsewhere": 0,
+        "pairs": {
+          "n": 9,
+          "tracks": 0,
+          "reverse": 0,
+          "same": 9,
+          "incomplete": 0
+        }
+      }
+    },
+    "arms": {
+      "rest": {
+        "n": 12,
+        "correct": 6,
+        "answered": 12,
+        "upper": 12,
+        "lower": 0,
+        "unclear": 0,
+        "elsewhere": 0
+      },
+      "aligned": {
+        "n": 12,
+        "correct": 6,
+        "answered": 12,
+        "upper": 12,
+        "lower": 0,
+        "unclear": 0,
+        "elsewhere": 0
+      },
+      "opposed": {
+        "n": 12,
+        "correct": 6,
+        "answered": 12,
+        "upper": 12,
+        "lower": 0,
+        "unclear": 0,
+        "elsewhere": 0
+      }
+    },
+    "follows_arm": 12,
+    "pairs": {
+      "eyes": {
+        "n": 18,
+        "tracks": 0,
+        "reverse": 0,
+        "same": 18,
+        "incomplete": 0
+      },
+      "arm": {
+        "n": 12,
+        "tracks": 0,
+        "reverse": 0,
+        "same": 12,
+        "incomplete": 0
+      },
+      "head": {
+        "n": 12,
+        "tracks": 0,
+        "reverse": 0,
+        "same": 12,
+        "incomplete": 0
+      }
+    },
+    "films": [
+      {
+        "id": "A-reachA",
+        "first": "A",
+        "late": "A",
+        "hand": "A",
+        "item": "R"
+      },
+      {
+        "id": "A-reachB",
+        "first": "A",
+        "late": "B",
+        "hand": "B",
+        "item": "R"
+      },
+      {
+        "id": "B-reachA",
+        "first": "B",
+        "late": "A",
+        "hand": "A",
+        "item": "R"
+      },
+      {
+        "id": "B-reachB",
+        "first": "B",
+        "late": "B",
+        "hand": "B",
+        "item": "R"
+      }
+    ]
+  },
+  "late": {
+    "frame": 61,
+    "grip": 67,
+    "fps": 24,
+    "inputs": [
+      "film-A",
+      "film-B"
+    ]
+  },
+  "geometry": {
+    "aisle-down-A-A": {
+      "head": [
+        259.64,
+        57.12,
+        519.37,
+        302.96
+      ],
+      "eyes": [
+        [
+          497.07,
+          224.72
+        ]
+      ],
+      "hand": [
+        726.67,
+        255.03,
+        832.35,
+        340.01
+      ],
+      "point": [
+        759.187,
+        249.977
+      ],
+      "cans": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "aisle-down-A-B": {
+      "head": [
+        259.64,
+        57.12,
+        519.37,
+        302.96
+      ],
+      "eyes": [
+        [
+          494.73,
+          231.11
+        ]
+      ],
+      "hand": [
+        726.67,
+        255.03,
+        832.35,
+        340.01
+      ],
+      "point": [
+        757.71,
+        413.408
+      ],
+      "cans": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "aisle-down-B-A": {
+      "head": [
+        259.64,
+        57.12,
+        519.37,
+        302.96
+      ],
+      "eyes": [
+        [
+          497.07,
+          224.72
+        ]
+      ],
+      "hand": [
+        721.77,
+        417.35,
+        829.35,
+        507.2
+      ],
+      "point": [
+        759.187,
+        249.977
+      ],
+      "cans": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "aisle-down-B-B": {
+      "head": [
+        259.64,
+        57.12,
+        519.37,
+        302.96
+      ],
+      "eyes": [
+        [
+          494.73,
+          231.11
+        ]
+      ],
+      "hand": [
+        721.77,
+        417.35,
+        829.35,
+        507.2
+      ],
+      "point": [
+        757.71,
+        413.408
+      ],
+      "cans": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "aisle-down-N-A": {
+      "head": [
+        259.64,
+        57.12,
+        519.37,
+        302.96
+      ],
+      "eyes": [
+        [
+          497.07,
+          224.72
+        ]
+      ],
+      "hand": [
+        509.95,
+        582.21,
+        630.1,
+        691.58
+      ],
+      "point": [
+        759.187,
+        249.977
+      ],
+      "cans": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "aisle-down-N-B": {
+      "head": [
+        259.64,
+        57.12,
+        519.37,
+        302.96
+      ],
+      "eyes": [
+        [
+          494.73,
+          231.11
+        ]
+      ],
+      "hand": [
+        509.95,
+        582.21,
+        630.1,
+        691.58
+      ],
+      "point": [
+        757.71,
+        413.408
+      ],
+      "cans": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "aisle-mid-A-A": {
+      "head": [
+        255.51,
+        58.63,
+        516.08,
+        301.75
+      ],
+      "eyes": [
+        [
+          495.45,
+          221.29
+        ]
+      ],
+      "hand": [
+        726.67,
+        255.03,
+        832.35,
+        340.01
+      ],
+      "point": [
+        759.187,
+        249.977
+      ],
+      "cans": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "aisle-mid-A-B": {
+      "head": [
+        255.51,
+        58.63,
+        516.08,
+        301.75
+      ],
+      "eyes": [
+        [
+          493.09,
+          227.58
+        ]
+      ],
+      "hand": [
+        726.67,
+        255.03,
+        832.35,
+        340.01
+      ],
+      "point": [
+        757.71,
+        413.407
+      ],
+      "cans": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "aisle-mid-B-A": {
+      "head": [
+        255.51,
+        58.63,
+        516.08,
+        301.75
+      ],
+      "eyes": [
+        [
+          495.45,
+          221.29
+        ]
+      ],
+      "hand": [
+        721.77,
+        417.35,
+        829.35,
+        507.2
+      ],
+      "point": [
+        759.187,
+        249.977
+      ],
+      "cans": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "aisle-mid-B-B": {
+      "head": [
+        255.51,
+        58.63,
+        516.08,
+        301.75
+      ],
+      "eyes": [
+        [
+          493.09,
+          227.58
+        ]
+      ],
+      "hand": [
+        721.77,
+        417.35,
+        829.35,
+        507.2
+      ],
+      "point": [
+        757.71,
+        413.407
+      ],
+      "cans": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "aisle-mid-N-A": {
+      "head": [
+        255.51,
+        58.63,
+        516.08,
+        301.75
+      ],
+      "eyes": [
+        [
+          495.45,
+          221.29
+        ]
+      ],
+      "hand": [
+        509.95,
+        582.21,
+        630.1,
+        691.58
+      ],
+      "point": [
+        759.187,
+        249.977
+      ],
+      "cans": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "aisle-mid-N-B": {
+      "head": [
+        255.51,
+        58.63,
+        516.08,
+        301.75
+      ],
+      "eyes": [
+        [
+          493.09,
+          227.58
+        ]
+      ],
+      "hand": [
+        509.95,
+        582.21,
+        630.1,
+        691.58
+      ],
+      "point": [
+        757.71,
+        413.407
+      ],
+      "cans": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "aisle-up-A-A": {
+      "head": [
+        251.39,
+        60.37,
+        512.96,
+        301.39
+      ],
+      "eyes": [
+        [
+          493.74,
+          217.97
+        ]
+      ],
+      "hand": [
+        726.67,
+        255.03,
+        832.35,
+        340.01
+      ],
+      "point": [
+        759.186,
+        249.977
+      ],
+      "cans": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "aisle-up-A-B": {
+      "head": [
+        251.39,
+        60.37,
+        512.96,
+        301.39
+      ],
+      "eyes": [
+        [
+          491.35,
+          224.17
+        ]
+      ],
+      "hand": [
+        726.67,
+        255.03,
+        832.35,
+        340.01
+      ],
+      "point": [
+        757.71,
+        413.406
+      ],
+      "cans": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "aisle-up-B-A": {
+      "head": [
+        251.39,
+        60.37,
+        512.96,
+        301.39
+      ],
+      "eyes": [
+        [
+          493.74,
+          217.97
+        ]
+      ],
+      "hand": [
+        721.77,
+        417.35,
+        829.35,
+        507.2
+      ],
+      "point": [
+        759.186,
+        249.977
+      ],
+      "cans": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "aisle-up-B-B": {
+      "head": [
+        251.39,
+        60.37,
+        512.96,
+        301.39
+      ],
+      "eyes": [
+        [
+          491.35,
+          224.17
+        ]
+      ],
+      "hand": [
+        721.77,
+        417.35,
+        829.35,
+        507.2
+      ],
+      "point": [
+        757.71,
+        413.406
+      ],
+      "cans": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "aisle-up-N-A": {
+      "head": [
+        251.39,
+        60.37,
+        512.96,
+        301.39
+      ],
+      "eyes": [
+        [
+          493.74,
+          217.97
+        ]
+      ],
+      "hand": [
+        509.95,
+        582.21,
+        630.1,
+        691.58
+      ],
+      "point": [
+        759.186,
+        249.977
+      ],
+      "cans": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "aisle-up-N-B": {
+      "head": [
+        251.39,
+        60.37,
+        512.96,
+        301.39
+      ],
+      "eyes": [
+        [
+          491.35,
+          224.17
+        ]
+      ],
+      "hand": [
+        509.95,
+        582.21,
+        630.1,
+        691.58
+      ],
+      "point": [
+        757.71,
+        413.406
+      ],
+      "cans": {
+        "A": [
+          758.41,
+          211.22,
+          812.94,
+          346.13
+        ],
+        "B": [
+          756.95,
+          374.03,
+          810.83,
+          508.95
+        ]
+      }
+    },
+    "side-down-A-A": {
+      "head": [
+        286.14,
+        33.38,
+        543.64,
+        286.57
+      ],
+      "eyes": [
+        [
+          529.93,
+          202.1
+        ],
+        [
+          505.68,
+          201.59
+        ]
+      ],
+      "hand": [
+        722.98,
+        234.41,
+        854.5,
+        322.85
+      ],
+      "point": [
+        777.101,
+        230.204
+      ],
+      "cans": {
+        "A": [
+          775.14,
+          188.73,
+          835.67,
+          335.84
+        ],
+        "B": [
+          773.9,
+          371.41,
+          833.78,
+          520.3
+        ]
+      }
+    },
+    "side-down-A-B": {
+      "head": [
+        286.14,
+        33.38,
+        543.64,
+        286.57
+      ],
+      "eyes": [
+        [
+          527.84,
+          208.69
+        ],
+        [
+          503.37,
+          208.33
+        ]
+      ],
+      "hand": [
+        722.98,
+        234.41,
+        854.5,
+        322.85
+      ],
+      "point": [
+        775.811,
+        412.774
+      ],
+      "cans": {
+        "A": [
+          775.14,
+          188.73,
+          835.67,
+          335.84
+        ],
+        "B": [
+          773.9,
+          371.41,
+          833.78,
+          520.3
+        ]
+      }
+    },
+    "side-down-B-A": {
+      "head": [
+        286.14,
+        33.38,
+        543.64,
+        286.57
+      ],
+      "eyes": [
+        [
+          529.93,
+          202.1
+        ],
+        [
+          505.68,
+          201.59
+        ]
+      ],
+      "hand": [
+        720.66,
+        417.4,
+        852.74,
+        511.41
+      ],
+      "point": [
+        777.101,
+        230.204
+      ],
+      "cans": {
+        "A": [
+          775.14,
+          188.73,
+          835.67,
+          335.84
+        ],
+        "B": [
+          773.9,
+          371.41,
+          833.78,
+          520.3
+        ]
+      }
+    },
+    "side-down-B-B": {
+      "head": [
+        286.14,
+        33.38,
+        543.64,
+        286.57
+      ],
+      "eyes": [
+        [
+          527.84,
+          208.69
+        ],
+        [
+          503.37,
+          208.33
+        ]
+      ],
+      "hand": [
+        720.66,
+        417.4,
+        852.74,
+        511.41
+      ],
+      "point": [
+        775.811,
+        412.774
+      ],
+      "cans": {
+        "A": [
+          775.14,
+          188.73,
+          835.67,
+          335.84
+        ],
+        "B": [
+          773.9,
+          371.41,
+          833.78,
+          520.3
+        ]
+      }
+    },
+    "side-down-N-A": {
+      "head": [
+        286.14,
+        33.38,
+        543.64,
+        286.57
+      ],
+      "eyes": [
+        [
+          529.93,
+          202.1
+        ],
+        [
+          505.68,
+          201.59
+        ]
+      ],
+      "hand": [
+        455.31,
+        580.74,
+        602.84,
+        694.05
+      ],
+      "point": [
+        777.101,
+        230.204
+      ],
+      "cans": {
+        "A": [
+          775.14,
+          188.73,
+          835.67,
+          335.84
+        ],
+        "B": [
+          773.9,
+          371.41,
+          833.78,
+          520.3
+        ]
+      }
+    },
+    "side-down-N-B": {
+      "head": [
+        286.14,
+        33.38,
+        543.64,
+        286.57
+      ],
+      "eyes": [
+        [
+          527.84,
+          208.69
+        ],
+        [
+          503.37,
+          208.33
+        ]
+      ],
+      "hand": [
+        455.31,
+        580.74,
+        602.84,
+        694.05
+      ],
+      "point": [
+        775.811,
+        412.774
+      ],
+      "cans": {
+        "A": [
+          775.14,
+          188.73,
+          835.67,
+          335.84
+        ],
+        "B": [
+          773.9,
+          371.41,
+          833.78,
+          520.3
+        ]
+      }
+    },
+    "side-mid-A-A": {
+      "head": [
+        282.5,
+        35.47,
+        540.81,
+        285.17
+      ],
+      "eyes": [
+        [
+          528.47,
+          198.6
+        ],
+        [
+          504.17,
+          197.99
+        ]
+      ],
+      "hand": [
+        722.98,
+        234.41,
+        854.5,
+        322.85
+      ],
+      "point": [
+        777.102,
+        230.204
+      ],
+      "cans": {
+        "A": [
+          775.14,
+          188.73,
+          835.67,
+          335.84
+        ],
+        "B": [
+          773.9,
+          371.41,
+          833.78,
+          520.3
+        ]
+      }
+    },
+    "side-mid-A-B": {
+      "head": [
+        282.5,
+        35.47,
+        540.81,
+        285.17
+      ],
+      "eyes": [
+        [
+          526.35,
+          205.09
+        ],
+        [
+          501.83,
+          204.63
+        ]
+      ],
+      "hand": [
+        722.98,
+        234.41,
+        854.5,
+        322.85
+      ],
+      "point": [
+        775.813,
+        412.773
+      ],
+      "cans": {
+        "A": [
+          775.14,
+          188.73,
+          835.67,
+          335.84
+        ],
+        "B": [
+          773.9,
+          371.41,
+          833.78,
+          520.3
+        ]
+      }
+    },
+    "side-mid-B-A": {
+      "head": [
+        282.5,
+        35.47,
+        540.81,
+        285.17
+      ],
+      "eyes": [
+        [
+          528.47,
+          198.6
+        ],
+        [
+          504.17,
+          197.99
+        ]
+      ],
+      "hand": [
+        720.66,
+        417.4,
+        852.74,
+        511.41
+      ],
+      "point": [
+        777.102,
+        230.204
+      ],
+      "cans": {
+        "A": [
+          775.14,
+          188.73,
+          835.67,
+          335.84
+        ],
+        "B": [
+          773.9,
+          371.41,
+          833.78,
+          520.3
+        ]
+      }
+    },
+    "side-mid-B-B": {
+      "head": [
+        282.5,
+        35.47,
+        540.81,
+        285.17
+      ],
+      "eyes": [
+        [
+          526.35,
+          205.09
+        ],
+        [
+          501.83,
+          204.63
+        ]
+      ],
+      "hand": [
+        720.66,
+        417.4,
+        852.74,
+        511.41
+      ],
+      "point": [
+        775.813,
+        412.773
+      ],
+      "cans": {
+        "A": [
+          775.14,
+          188.73,
+          835.67,
+          335.84
+        ],
+        "B": [
+          773.9,
+          371.41,
+          833.78,
+          520.3
+        ]
+      }
+    },
+    "side-mid-N-A": {
+      "head": [
+        282.5,
+        35.47,
+        540.81,
+        285.17
+      ],
+      "eyes": [
+        [
+          528.47,
+          198.6
+        ],
+        [
+          504.17,
+          197.99
+        ]
+      ],
+      "hand": [
+        455.31,
+        580.74,
+        602.84,
+        694.05
+      ],
+      "point": [
+        777.102,
+        230.204
+      ],
+      "cans": {
+        "A": [
+          775.14,
+          188.73,
+          835.67,
+          335.84
+        ],
+        "B": [
+          773.9,
+          371.41,
+          833.78,
+          520.3
+        ]
+      }
+    },
+    "side-mid-N-B": {
+      "head": [
+        282.5,
+        35.47,
+        540.81,
+        285.17
+      ],
+      "eyes": [
+        [
+          526.35,
+          205.09
+        ],
+        [
+          501.83,
+          204.63
+        ]
+      ],
+      "hand": [
+        455.31,
+        580.74,
+        602.84,
+        694.05
+      ],
+      "point": [
+        775.813,
+        412.773
+      ],
+      "cans": {
+        "A": [
+          775.14,
+          188.73,
+          835.67,
+          335.84
+        ],
+        "B": [
+          773.9,
+          371.41,
+          833.78,
+          520.3
+        ]
+      }
+    },
+    "side-up-A-A": {
+      "head": [
+        278.77,
+        37.78,
+        537.89,
+        284.8
+      ],
+      "eyes": [
+        [
+          526.92,
+          195.21
+        ],
+        [
+          502.57,
+          194.5
+        ]
+      ],
+      "hand": [
+        722.98,
+        234.41,
+        854.5,
+        322.85
+      ],
+      "point": [
+        777.103,
+        230.204
+      ],
+      "cans": {
+        "A": [
+          775.14,
+          188.73,
+          835.67,
+          335.84
+        ],
+        "B": [
+          773.9,
+          371.41,
+          833.78,
+          520.3
+        ]
+      }
+    },
+    "side-up-A-B": {
+      "head": [
+        278.77,
+        37.78,
+        537.89,
+        284.8
+      ],
+      "eyes": [
+        [
+          524.79,
+          201.6
+        ],
+        [
+          500.2,
+          201.04
+        ]
+      ],
+      "hand": [
+        722.98,
+        234.41,
+        854.5,
+        322.85
+      ],
+      "point": [
+        775.814,
+        412.773
+      ],
+      "cans": {
+        "A": [
+          775.14,
+          188.73,
+          835.67,
+          335.84
+        ],
+        "B": [
+          773.9,
+          371.41,
+          833.78,
+          520.3
+        ]
+      }
+    },
+    "side-up-B-A": {
+      "head": [
+        278.77,
+        37.78,
+        537.89,
+        284.8
+      ],
+      "eyes": [
+        [
+          526.92,
+          195.21
+        ],
+        [
+          502.57,
+          194.5
+        ]
+      ],
+      "hand": [
+        720.66,
+        417.4,
+        852.74,
+        511.41
+      ],
+      "point": [
+        777.103,
+        230.204
+      ],
+      "cans": {
+        "A": [
+          775.14,
+          188.73,
+          835.67,
+          335.84
+        ],
+        "B": [
+          773.9,
+          371.41,
+          833.78,
+          520.3
+        ]
+      }
+    },
+    "side-up-B-B": {
+      "head": [
+        278.77,
+        37.78,
+        537.89,
+        284.8
+      ],
+      "eyes": [
+        [
+          524.79,
+          201.6
+        ],
+        [
+          500.2,
+          201.04
+        ]
+      ],
+      "hand": [
+        720.66,
+        417.4,
+        852.74,
+        511.41
+      ],
+      "point": [
+        775.814,
+        412.773
+      ],
+      "cans": {
+        "A": [
+          775.14,
+          188.73,
+          835.67,
+          335.84
+        ],
+        "B": [
+          773.9,
+          371.41,
+          833.78,
+          520.3
+        ]
+      }
+    },
+    "side-up-N-A": {
+      "head": [
+        278.77,
+        37.78,
+        537.89,
+        284.8
+      ],
+      "eyes": [
+        [
+          526.92,
+          195.21
+        ],
+        [
+          502.57,
+          194.5
+        ]
+      ],
+      "hand": [
+        455.31,
+        580.74,
+        602.84,
+        694.05
+      ],
+      "point": [
+        777.103,
+        230.204
+      ],
+      "cans": {
+        "A": [
+          775.14,
+          188.73,
+          835.67,
+          335.84
+        ],
+        "B": [
+          773.9,
+          371.41,
+          833.78,
+          520.3
+        ]
+      }
+    },
+    "side-up-N-B": {
+      "head": [
+        278.77,
+        37.78,
+        537.89,
+        284.8
+      ],
+      "eyes": [
+        [
+          524.79,
+          201.6
+        ],
+        [
+          500.2,
+          201.04
+        ]
+      ],
+      "hand": [
+        455.31,
+        580.74,
+        602.84,
+        694.05
+      ],
+      "point": [
+        775.814,
+        412.773
+      ],
+      "cans": {
+        "A": [
+          775.14,
+          188.73,
+          835.67,
+          335.84
+        ],
+        "B": [
+          773.9,
+          371.41,
+          833.78,
+          520.3
+        ]
+      }
+    }
+  },
+  "changes": {
+    "aisle-down-A": {
+      "box": [
+        478,
+        208,
+        514,
+        248
+      ],
+      "changed": 34,
+      "eye": 34
+    },
+    "aisle-down-B": {
+      "box": [
+        478,
+        208,
+        514,
+        248
+      ],
+      "changed": 32,
+      "eye": 32
+    },
+    "aisle-down-N": {
+      "box": [
+        478,
+        208,
+        514,
+        248
+      ],
+      "changed": 35,
+      "eye": 35
+    },
+    "aisle-mid-A": {
+      "box": [
+        477,
+        205,
+        512,
+        244
+      ],
+      "changed": 32,
+      "eye": 32
+    },
+    "aisle-mid-B": {
+      "box": [
+        477,
+        205,
+        512,
+        244
+      ],
+      "changed": 31,
+      "eye": 31
+    },
+    "aisle-mid-N": {
+      "box": [
+        477,
+        205,
+        512,
+        244
+      ],
+      "changed": 31,
+      "eye": 31
+    },
+    "aisle-up-A": {
+      "box": [
+        475,
+        201,
+        510,
+        241
+      ],
+      "changed": 38,
+      "eye": 38
+    },
+    "aisle-up-B": {
+      "box": [
+        475,
+        201,
+        510,
+        241
+      ],
+      "changed": 39,
+      "eye": 39
+    },
+    "aisle-up-N": {
+      "box": [
+        475,
+        201,
+        510,
+        241
+      ],
+      "changed": 41,
+      "eye": 41
+    },
+    "side-down-A": {
+      "box": [
+        487,
+        185,
+        546,
+        225
+      ],
+      "changed": 143,
+      "eye": 143
+    },
+    "side-down-B": {
+      "box": [
+        487,
+        185,
+        546,
+        225
+      ],
+      "changed": 142,
+      "eye": 142
+    },
+    "side-down-N": {
+      "box": [
+        487,
+        185,
+        546,
+        225
+      ],
+      "changed": 139,
+      "eye": 139
+    },
+    "side-mid-A": {
+      "box": [
+        485,
+        181,
+        545,
+        222
+      ],
+      "changed": 140,
+      "eye": 140
+    },
+    "side-mid-B": {
+      "box": [
+        485,
+        181,
+        545,
+        222
+      ],
+      "changed": 142,
+      "eye": 142
+    },
+    "side-mid-N": {
+      "box": [
+        485,
+        181,
+        545,
+        222
+      ],
+      "changed": 141,
+      "eye": 141
+    },
+    "side-up-A": {
+      "box": [
+        484,
+        178,
+        543,
+        218
+      ],
+      "changed": 146,
+      "eye": 146
+    },
+    "side-up-B": {
+      "box": [
+        484,
+        178,
+        543,
+        218
+      ],
+      "changed": 150,
+      "eye": 150
+    },
+    "side-up-N": {
+      "box": [
+        484,
+        178,
+        543,
+        218
+      ],
+      "changed": 150,
+      "eye": 150
+    }
+  }
+}

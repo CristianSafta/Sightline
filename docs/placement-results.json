@@ -1,0 +1,965 @@
+{
+  "protocol_sha256": "b70d4c3a6b5263f0796d56f70a8671da4f7bd801a1888c8465999b0aafe17459",
+  "detector_sha256": "a986481f9bb949bd5976a2d728d8fdca783f9eae626f00388e6e7f8e7def7d2e",
+  "local_gaze": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14",
+  "synthetic": {
+    "n": 12,
+    "zero": 0,
+    "one": 12,
+    "multiple": 0,
+    "multiplicity": {
+      "1": 12
+    },
+    "singleton_hits": 12,
+    "singleton_disjoint": 0,
+    "suggestible": 12,
+    "suggestible_hits": 12,
+    "suggestible_disjoint": 0,
+    "any_positive": 12,
+    "any_hit": 12,
+    "multiple_any_positive": 0,
+    "multiple_any_hit": 0,
+    "multiple_includes_disjoint": 0,
+    "iou_singleton": {
+      "min": 0.627041,
+      "q25": 0.656022,
+      "median": 0.744613,
+      "q75": 0.863647,
+      "p95": 0.897893,
+      "max": 0.910043
+    },
+    "iou_best_if_nonempty": {
+      "min": 0.627041,
+      "q25": 0.656022,
+      "median": 0.744613,
+      "q75": 0.863647,
+      "p95": 0.897893,
+      "max": 0.910043
+    },
+    "detection_ms": {
+      "min": 33.4553,
+      "q25": 34.059325,
+      "median": 35.2876,
+      "q75": 37.5953,
+      "p95": 72.304375,
+      "max": 99.869
+    },
+    "archived_reference_agreements": 12,
+    "reference_all": {
+      "all_photo_decisions": {
+        "A2": 2,
+        "off": 1,
+        "unknown": 9
+      },
+      "scored": 10,
+      "answered": 3,
+      "correct": 3,
+      "wrong": 0,
+      "withheld": 7,
+      "off_targets": 1,
+      "false_shelf": 0,
+      "on_correct": 2
+    },
+    "paired": {
+      "n": 12,
+      "reference": {
+        "all_photo_decisions": {
+          "A2": 2,
+          "off": 1,
+          "unknown": 9
+        },
+        "scored": 10,
+        "answered": 3,
+        "correct": 3,
+        "wrong": 0,
+        "withheld": 7,
+        "off_targets": 1,
+        "false_shelf": 0,
+        "on_correct": 2
+      },
+      "suggested": {
+        "all_photo_decisions": {
+          "A1": 1,
+          "A2": 1,
+          "off": 1,
+          "unknown": 9
+        },
+        "scored": 10,
+        "answered": 3,
+        "correct": 2,
+        "wrong": 1,
+        "withheld": 7,
+        "off_targets": 1,
+        "false_shelf": 0,
+        "on_correct": 1
+      },
+      "same_including_unknown": 11,
+      "scored_same_including_unknown": 9,
+      "scored_changed_to_unknown": 0,
+      "scored_changed_from_unknown": 0,
+      "scored_gained_hits": 0,
+      "scored_lost_hits": 1,
+      "shared_answered": 3,
+      "shared_same": 2,
+      "shared_reference_correct": 3,
+      "shared_suggested_correct": 2
+    }
+  },
+  "pilot": {
+    "n": 60,
+    "zero": 0,
+    "one": 59,
+    "multiple": 1,
+    "multiplicity": {
+      "1": 59,
+      "2": 1
+    },
+    "singleton_hits": 57,
+    "singleton_disjoint": 0,
+    "suggestible": 59,
+    "suggestible_hits": 57,
+    "suggestible_disjoint": 0,
+    "any_positive": 60,
+    "any_hit": 58,
+    "multiple_any_positive": 1,
+    "multiple_any_hit": 1,
+    "multiple_includes_disjoint": 1,
+    "iou_singleton": {
+      "min": 0.149178,
+      "q25": 0.759845,
+      "median": 0.82151,
+      "q75": 0.878558,
+      "p95": 0.923792,
+      "max": 0.961569
+    },
+    "iou_best_if_nonempty": {
+      "min": 0.149178,
+      "q25": 0.76059,
+      "median": 0.82164,
+      "q75": 0.87783,
+      "p95": 0.923263,
+      "max": 0.961569
+    },
+    "detection_ms": {
+      "min": 30.0559,
+      "q25": 34.201675,
+      "median": 36.5219,
+      "q75": 40.68365,
+      "p95": 53.18435,
+      "max": 73.9835
+    },
+    "archived_reference_agreements": 60,
+    "reference_all": {
+      "all_photo_decisions": {
+        "A1": 12,
+        "A2": 5,
+        "B1": 3,
+        "B2": 2,
+        "B3": 1,
+        "off": 22,
+        "unknown": 15
+      },
+      "scored": 60,
+      "answered": 45,
+      "correct": 30,
+      "wrong": 15,
+      "withheld": 15,
+      "off_targets": 23,
+      "false_shelf": 2,
+      "on_correct": 12
+    },
+    "paired": {
+      "n": 59,
+      "reference": {
+        "all_photo_decisions": {
+          "A1": 11,
+          "A2": 5,
+          "B1": 3,
+          "B2": 2,
+          "B3": 1,
+          "off": 22,
+          "unknown": 15
+        },
+        "scored": 59,
+        "answered": 44,
+        "correct": 29,
+        "wrong": 15,
+        "withheld": 15,
+        "off_targets": 23,
+        "false_shelf": 2,
+        "on_correct": 11
+      },
+      "suggested": {
+        "all_photo_decisions": {
+          "A1": 10,
+          "A2": 5,
+          "B1": 5,
+          "B2": 2,
+          "B3": 2,
+          "off": 22,
+          "unknown": 13
+        },
+        "scored": 59,
+        "answered": 46,
+        "correct": 30,
+        "wrong": 16,
+        "withheld": 13,
+        "off_targets": 23,
+        "false_shelf": 2,
+        "on_correct": 12
+      },
+      "same_including_unknown": 53,
+      "scored_same_including_unknown": 53,
+      "scored_changed_to_unknown": 2,
+      "scored_changed_from_unknown": 4,
+      "scored_gained_hits": 3,
+      "scored_lost_hits": 2,
+      "shared_answered": 42,
+      "shared_same": 42,
+      "shared_reference_correct": 27,
+      "shared_suggested_correct": 27
+    },
+    "matches_frozen_counts": true
+  },
+  "pairs": {
+    "suggestible": {
+      "people_with_0_1_2": [
+        0,
+        1,
+        29
+      ],
+      "rate_ci": [
+        0.95,
+        1.0
+      ]
+    },
+    "suggestible_hits": {
+      "people_with_0_1_2": [
+        1,
+        1,
+        28
+      ],
+      "rate_ci": [
+        0.866667,
+        1.0
+      ]
+    }
+  },
+  "synthetic_records": [
+    {
+      "film": "demo",
+      "ms": 250,
+      "reference_box": [
+        0.048193,
+        0.273935,
+        0.249458,
+        0.523504
+      ],
+      "boxes": [
+        [
+          0.10302734375,
+          0.27880859375,
+          0.246337890625,
+          0.5185546875
+        ]
+      ],
+      "iou": [
+        0.684023144435178
+      ],
+      "truth": "A3",
+      "reference": "unknown",
+      "suggested": "unknown"
+    },
+    {
+      "film": "demo",
+      "ms": 2750,
+      "reference_box": [
+        0.087745,
+        0.275517,
+        0.274518,
+        0.529612
+      ],
+      "boxes": [
+        [
+          0.099365234375,
+          0.27978515625,
+          0.27197265625,
+          0.52392578125
+        ]
+      ],
+      "iou": [
+        0.8879516202548464
+      ],
+      "truth": "A2",
+      "reference": "A2",
+      "suggested": "A2"
+    },
+    {
+      "film": "demo",
+      "ms": 5250,
+      "reference_box": [
+        0.089076,
+        0.268057,
+        0.2692,
+        0.533633
+      ],
+      "boxes": [
+        [
+          0.10009765625,
+          0.27978515625,
+          0.2666015625,
+          0.5283203125
+        ]
+      ],
+      "iou": [
+        0.86507118970633
+      ],
+      "truth": "unknown",
+      "reference": "unknown",
+      "suggested": "unknown"
+    },
+    {
+      "film": "demo",
+      "ms": 7750,
+      "reference_box": [
+        0.106393,
+        0.266707,
+        0.293578,
+        0.534676
+      ],
+      "boxes": [
+        [
+          0.141845703125,
+          0.27978515625,
+          0.291259765625,
+          0.53076171875
+        ]
+      ],
+      "iou": [
+        0.7475995676236016
+      ],
+      "truth": "B3",
+      "reference": "unknown",
+      "suggested": "unknown"
+    },
+    {
+      "film": "demo",
+      "ms": 10250,
+      "reference_box": [
+        0.177785,
+        0.246144,
+        0.335168,
+        0.571267
+      ],
+      "boxes": [
+        [
+          0.19586181640625,
+          0.283203125,
+          0.33197021484375,
+          0.56201171875
+        ]
+      ],
+      "iou": [
+        0.7416270581173255
+      ],
+      "truth": "off",
+      "reference": "off",
+      "suggested": "off"
+    },
+    {
+      "film": "demo",
+      "ms": 12750,
+      "reference_box": [
+        0.043108,
+        0.275974,
+        0.234888,
+        0.520651
+      ],
+      "boxes": [
+        [
+          0.0623779296875,
+          0.28271484375,
+          0.2318115234375,
+          0.52001953125
+        ]
+      ],
+      "iou": [
+        0.8568590306087379
+      ],
+      "truth": "A2",
+      "reference": "A2",
+      "suggested": "A1"
+    },
+    {
+      "film": "demo",
+      "ms": 15250,
+      "reference_box": [
+        0.101069,
+        0.274414,
+        0.265922,
+        0.524977
+      ],
+      "boxes": [
+        [
+          0.10894775390625,
+          0.27734375,
+          0.26263427734375,
+          0.5283203125
+        ]
+      ],
+      "iou": [
+        0.9100430071584079
+      ],
+      "truth": "A1",
+      "reference": "unknown",
+      "suggested": "unknown"
+    },
+    {
+      "film": "demo",
+      "ms": 17750,
+      "reference_box": [
+        0.10339,
+        0.257985,
+        0.272731,
+        0.530985
+      ],
+      "boxes": [
+        [
+          0.11376953125,
+          0.2686767578125,
+          0.269287109375,
+          0.5252685546875
+        ]
+      ],
+      "iou": [
+        0.8631722808072643
+      ],
+      "truth": "unknown",
+      "reference": "unknown",
+      "suggested": "unknown"
+    },
+    {
+      "film": "subtle",
+      "ms": 250,
+      "reference_box": [
+        0.110996,
+        0.214776,
+        0.258276,
+        0.434024
+      ],
+      "boxes": [
+        [
+          0.151123046875,
+          0.227783203125,
+          0.256591796875,
+          0.430419921875
+        ]
+      ],
+      "iou": [
+        0.6618545020871419
+      ],
+      "truth": "A2",
+      "reference": "unknown",
+      "suggested": "unknown"
+    },
+    {
+      "film": "subtle",
+      "ms": 2750,
+      "reference_box": [
+        0.116195,
+        0.216393,
+        0.262899,
+        0.435537
+      ],
+      "boxes": [
+        [
+          0.1591796875,
+          0.23040771484375,
+          0.26025390625,
+          0.43072509765625
+        ]
+      ],
+      "iou": [
+        0.6297780077091438
+      ],
+      "truth": "B2",
+      "reference": "unknown",
+      "suggested": "unknown"
+    },
+    {
+      "film": "subtle",
+      "ms": 5250,
+      "reference_box": [
+        0.112974,
+        0.215499,
+        0.260437,
+        0.434031
+      ],
+      "boxes": [
+        [
+          0.15576171875,
+          0.228515625,
+          0.258544921875,
+          0.4287109375
+        ]
+      ],
+      "iou": [
+        0.6385250604798515
+      ],
+      "truth": "B3",
+      "reference": "unknown",
+      "suggested": "unknown"
+    },
+    {
+      "film": "subtle",
+      "ms": 7750,
+      "reference_box": [
+        0.11665,
+        0.213713,
+        0.26365,
+        0.433105
+      ],
+      "boxes": [
+        [
+          0.15972900390625,
+          0.22845458984375,
+          0.26068115234375,
+          0.42877197265625
+        ]
+      ],
+      "iou": [
+        0.6270412059096595
+      ],
+      "truth": "A3",
+      "reference": "unknown",
+      "suggested": "unknown"
+    }
+  ],
+  "demo": {
+    "n": 8,
+    "zero": 0,
+    "one": 8,
+    "multiple": 0,
+    "multiplicity": {
+      "1": 8
+    },
+    "singleton_hits": 8,
+    "singleton_disjoint": 0,
+    "suggestible": 8,
+    "suggestible_hits": 8,
+    "suggestible_disjoint": 0,
+    "any_positive": 8,
+    "any_hit": 8,
+    "multiple_any_positive": 0,
+    "multiple_any_hit": 0,
+    "multiple_includes_disjoint": 0,
+    "iou_singleton": {
+      "min": 0.684023,
+      "q25": 0.746106,
+      "median": 0.860016,
+      "q75": 0.870791,
+      "p95": 0.902311,
+      "max": 0.910043
+    },
+    "iou_best_if_nonempty": {
+      "min": 0.684023,
+      "q25": 0.746106,
+      "median": 0.860016,
+      "q75": 0.870791,
+      "p95": 0.902311,
+      "max": 0.910043
+    },
+    "detection_ms": {
+      "min": 33.4553,
+      "q25": 33.9932,
+      "median": 34.3738,
+      "q75": 36.889475,
+      "p95": 78.838025,
+      "max": 99.869
+    },
+    "archived_reference_agreements": 8,
+    "reference_all": {
+      "all_photo_decisions": {
+        "A2": 2,
+        "off": 1,
+        "unknown": 5
+      },
+      "scored": 6,
+      "answered": 3,
+      "correct": 3,
+      "wrong": 0,
+      "withheld": 3,
+      "off_targets": 1,
+      "false_shelf": 0,
+      "on_correct": 2
+    },
+    "paired": {
+      "n": 8,
+      "reference": {
+        "all_photo_decisions": {
+          "A2": 2,
+          "off": 1,
+          "unknown": 5
+        },
+        "scored": 6,
+        "answered": 3,
+        "correct": 3,
+        "wrong": 0,
+        "withheld": 3,
+        "off_targets": 1,
+        "false_shelf": 0,
+        "on_correct": 2
+      },
+      "suggested": {
+        "all_photo_decisions": {
+          "A1": 1,
+          "A2": 1,
+          "off": 1,
+          "unknown": 5
+        },
+        "scored": 6,
+        "answered": 3,
+        "correct": 2,
+        "wrong": 1,
+        "withheld": 3,
+        "off_targets": 1,
+        "false_shelf": 0,
+        "on_correct": 1
+      },
+      "same_including_unknown": 7,
+      "scored_same_including_unknown": 5,
+      "scored_changed_to_unknown": 0,
+      "scored_changed_from_unknown": 0,
+      "scored_gained_hits": 0,
+      "scored_lost_hits": 1,
+      "shared_answered": 3,
+      "shared_same": 2,
+      "shared_reference_correct": 3,
+      "shared_suggested_correct": 2
+    }
+  },
+  "subtle": {
+    "n": 4,
+    "zero": 0,
+    "one": 4,
+    "multiple": 0,
+    "multiplicity": {
+      "1": 4
+    },
+    "singleton_hits": 4,
+    "singleton_disjoint": 0,
+    "suggestible": 4,
+    "suggestible_hits": 4,
+    "suggestible_disjoint": 0,
+    "any_positive": 4,
+    "any_hit": 4,
+    "multiple_any_positive": 0,
+    "multiple_any_hit": 0,
+    "multiple_includes_disjoint": 0,
+    "iou_singleton": {
+      "min": 0.627041,
+      "q25": 0.629094,
+      "median": 0.634152,
+      "q75": 0.644357,
+      "p95": 0.658355,
+      "max": 0.661855
+    },
+    "iou_best_if_nonempty": {
+      "min": 0.627041,
+      "q25": 0.629094,
+      "median": 0.634152,
+      "q75": 0.644357,
+      "p95": 0.658355,
+      "max": 0.661855
+    },
+    "detection_ms": {
+      "min": 34.0763,
+      "q25": 36.06575,
+      "median": 36.7979,
+      "q75": 40.08805,
+      "p95": 47.81881,
+      "max": 49.7515
+    },
+    "archived_reference_agreements": 4,
+    "reference_all": {
+      "all_photo_decisions": {
+        "unknown": 4
+      },
+      "scored": 4,
+      "answered": 0,
+      "correct": 0,
+      "wrong": 0,
+      "withheld": 4,
+      "off_targets": 0,
+      "false_shelf": 0,
+      "on_correct": 0
+    },
+    "paired": {
+      "n": 4,
+      "reference": {
+        "all_photo_decisions": {
+          "unknown": 4
+        },
+        "scored": 4,
+        "answered": 0,
+        "correct": 0,
+        "wrong": 0,
+        "withheld": 4,
+        "off_targets": 0,
+        "false_shelf": 0,
+        "on_correct": 0
+      },
+      "suggested": {
+        "all_photo_decisions": {
+          "unknown": 4
+        },
+        "scored": 4,
+        "answered": 0,
+        "correct": 0,
+        "wrong": 0,
+        "withheld": 4,
+        "off_targets": 0,
+        "false_shelf": 0,
+        "on_correct": 0
+      },
+      "same_including_unknown": 4,
+      "scored_same_including_unknown": 4,
+      "scored_changed_to_unknown": 0,
+      "scored_changed_from_unknown": 0,
+      "scored_gained_hits": 0,
+      "scored_lost_hits": 0,
+      "shared_answered": 0,
+      "shared_same": 0,
+      "shared_reference_correct": 0,
+      "shared_suggested_correct": 0
+    }
+  },
+  "camera0": {
+    "n": 30,
+    "zero": 0,
+    "one": 30,
+    "multiple": 0,
+    "multiplicity": {
+      "1": 30
+    },
+    "singleton_hits": 29,
+    "singleton_disjoint": 0,
+    "suggestible": 30,
+    "suggestible_hits": 29,
+    "suggestible_disjoint": 0,
+    "any_positive": 30,
+    "any_hit": 29,
+    "multiple_any_positive": 0,
+    "multiple_any_hit": 0,
+    "multiple_includes_disjoint": 0,
+    "iou_singleton": {
+      "min": 0.343391,
+      "q25": 0.762774,
+      "median": 0.825804,
+      "q75": 0.879286,
+      "p95": 0.9257,
+      "max": 0.944173
+    },
+    "iou_best_if_nonempty": {
+      "min": 0.343391,
+      "q25": 0.762774,
+      "median": 0.825804,
+      "q75": 0.879286,
+      "p95": 0.9257,
+      "max": 0.944173
+    },
+    "detection_ms": {
+      "min": 30.0559,
+      "q25": 34.979425,
+      "median": 36.6284,
+      "q75": 41.883775,
+      "p95": 57.720395,
+      "max": 73.9835
+    },
+    "archived_reference_agreements": 30,
+    "reference_all": {
+      "all_photo_decisions": {
+        "A1": 6,
+        "A2": 3,
+        "B1": 2,
+        "B2": 1,
+        "B3": 1,
+        "off": 12,
+        "unknown": 5
+      },
+      "scored": 30,
+      "answered": 25,
+      "correct": 19,
+      "wrong": 6,
+      "withheld": 5,
+      "off_targets": 14,
+      "false_shelf": 1,
+      "on_correct": 7
+    },
+    "paired": {
+      "n": 30,
+      "reference": {
+        "all_photo_decisions": {
+          "A1": 6,
+          "A2": 3,
+          "B1": 2,
+          "B2": 1,
+          "B3": 1,
+          "off": 12,
+          "unknown": 5
+        },
+        "scored": 30,
+        "answered": 25,
+        "correct": 19,
+        "wrong": 6,
+        "withheld": 5,
+        "off_targets": 14,
+        "false_shelf": 1,
+        "on_correct": 7
+      },
+      "suggested": {
+        "all_photo_decisions": {
+          "A1": 5,
+          "A2": 3,
+          "B1": 4,
+          "B2": 1,
+          "B3": 2,
+          "off": 12,
+          "unknown": 3
+        },
+        "scored": 30,
+        "answered": 27,
+        "correct": 20,
+        "wrong": 7,
+        "withheld": 3,
+        "off_targets": 14,
+        "false_shelf": 1,
+        "on_correct": 8
+      },
+      "same_including_unknown": 24,
+      "scored_same_including_unknown": 24,
+      "scored_changed_to_unknown": 2,
+      "scored_changed_from_unknown": 4,
+      "scored_gained_hits": 3,
+      "scored_lost_hits": 2,
+      "shared_answered": 23,
+      "shared_same": 23,
+      "shared_reference_correct": 17,
+      "shared_suggested_correct": 17
+    },
+    "matches_frozen_counts": true
+  },
+  "camera1": {
+    "n": 30,
+    "zero": 0,
+    "one": 29,
+    "multiple": 1,
+    "multiplicity": {
+      "1": 29,
+      "2": 1
+    },
+    "singleton_hits": 28,
+    "singleton_disjoint": 0,
+    "suggestible": 29,
+    "suggestible_hits": 28,
+    "suggestible_disjoint": 0,
+    "any_positive": 30,
+    "any_hit": 29,
+    "multiple_any_positive": 1,
+    "multiple_any_hit": 1,
+    "multiple_includes_disjoint": 1,
+    "iou_singleton": {
+      "min": 0.149178,
+      "q25": 0.761335,
+      "median": 0.785152,
+      "q75": 0.866562,
+      "p95": 0.921856,
+      "max": 0.961569
+    },
+    "iou_best_if_nonempty": {
+      "min": 0.149178,
+      "q25": 0.763185,
+      "median": 0.799755,
+      "q75": 0.866059,
+      "p95": 0.921747,
+      "max": 0.961569
+    },
+    "detection_ms": {
+      "min": 30.2806,
+      "q25": 33.53845,
+      "median": 36.28595,
+      "q75": 40.11485,
+      "p95": 51.24369,
+      "max": 53.2594
+    },
+    "archived_reference_agreements": 30,
+    "reference_all": {
+      "all_photo_decisions": {
+        "A1": 6,
+        "A2": 2,
+        "B1": 1,
+        "B2": 1,
+        "off": 10,
+        "unknown": 10
+      },
+      "scored": 30,
+      "answered": 20,
+      "correct": 11,
+      "wrong": 9,
+      "withheld": 10,
+      "off_targets": 9,
+      "false_shelf": 1,
+      "on_correct": 5
+    },
+    "paired": {
+      "n": 29,
+      "reference": {
+        "all_photo_decisions": {
+          "A1": 5,
+          "A2": 2,
+          "B1": 1,
+          "B2": 1,
+          "off": 10,
+          "unknown": 10
+        },
+        "scored": 29,
+        "answered": 19,
+        "correct": 10,
+        "wrong": 9,
+        "withheld": 10,
+        "off_targets": 9,
+        "false_shelf": 1,
+        "on_correct": 4
+      },
+      "suggested": {
+        "all_photo_decisions": {
+          "A1": 5,
+          "A2": 2,
+          "B1": 1,
+          "B2": 1,
+          "off": 10,
+          "unknown": 10
+        },
+        "scored": 29,
+        "answered": 19,
+        "correct": 10,
+        "wrong": 9,
+        "withheld": 10,
+        "off_targets": 9,
+        "false_shelf": 1,
+        "on_correct": 4
+      },
+      "same_including_unknown": 29,
+      "scored_same_including_unknown": 29,
+      "scored_changed_to_unknown": 0,
+      "scored_changed_from_unknown": 0,
+      "scored_gained_hits": 0,
+      "scored_lost_hits": 0,
+      "shared_answered": 19,
+      "shared_same": 19,
+      "shared_reference_correct": 10,
+      "shared_suggested_correct": 10
+    },
+    "matches_frozen_counts": true
+  }
+}

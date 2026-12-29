@@ -1,0 +1,77 @@
+.ie-box {
+  padding-block: 12px;
+  border-block: 1px solid var(--border);
+  display: grid;
+  gap: 7px;
+}
+.ie-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.ie-grid button {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 12px;
+  text-align: center;
+  font-weight: 540;
+  background: white;
+  color: var(--ink);
+  padding: 6px 1px;
+  min-height: 34px;
+}
+.ie-grid button:disabled {
+  color: var(--shade);
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+.ie-grid button:enabled:hover {
+  border-color: var(--blue);
+}
+.ie-grid button[aria-pressed='true'] {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+  font-weight: 650;
+}
+.ie-photos button {
+  position: relative;
+  aspect-ratio: 16/9;
+  padding: 0;
+  overflow: hidden;
+  background: #182333;
+  min-height: 0;
+}
+.ie-photos img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+.ie-photos svg {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  height: 16px;
+  width: 16px;
+  border-radius: 4px;
+  background: rgb(2 11 40 / 72%);
+  color: white;
+  padding: 2px;
+}
+.ie-box small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+@media (max-width: 400px) {
+  .ie-grid {
+    gap: 3px;
+  }
+  .ie-grid button {
+    font-size: 11px;
+    min-height: 38px;
+  }
+  .ie-photos button {
+    min-height: 0;
+  }
+}

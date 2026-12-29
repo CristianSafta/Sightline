@@ -1,0 +1,58 @@
+# Can we find the whole gesture without an editor?
+
+This is a new retrospective test at the same [staged retail shelf](https://www.merl.com/research/highlights/merl-shopping-dataset). The [short edits](visit-windows.md) supplied the time of a complete interaction. The [manual picker](hand-timing.md) also used reference hand times in its simulation. Here a method receives an entire recording, including all quiet periods. Every suggested clip costs a review. The primary question is how often five pictures give the reviewer a chance to see the **preceding shelf inspection, approach and withdrawal of the same gesture**.
+
+The 28 test recordings and their annotations are familiar from other studies here. We know the number and durations of the gestures and the camera layout. The new timings, comparison arms and analysis plan are fixed locally before scoring. This is exploratory evidence from one camera. Our development sessions are the first recordings of training participants 1–8. The main evaluation uses all 28 publisher test recordings from participants 27–41. We never use evaluation annotations to determine the cuts. Keep all source material, fitted weights and individual outputs private.
+
+### Motivation
+
+An approaching hand moving backwards resembles a withdrawal. [Price and Damen](https://arxiv.org/abs/1909.09422) studied reversible action pairs. The symmetry can fail here if the hand carries a package in one direction, changes pose or gets occluded. [Wen et al.](https://www.mdpi.com/1424-8220/22/18/6740#sec4dot3-sensors-22-06740) report discrepancies between visible motion and annotated start and end times on MERL. Check both the interior of the labelled events and sensitivity to shifting the selected pictures.
+
+## Selecting pictures
+
+Decode every native frame on the 30 fps clock, numbered from 1. Decode sequentially through single-threaded FFmpeg in OpenCV. Check file digests and frame counts. Do not infer from a reference window or provide activity labels to any picker. Use the same implementation in development and evaluation. Save and hash all suggestions before reading new scores. Repeat from video to confirm the same choices. If a recording or calculation fails, correct the input or code and document any change. Losing a recording is not an acceptable fix.
+
+### Same forward alerts
+
+Keep the [original 48-tree forest](stream-protocol.md) and run it from cold on each video. At frames 3, 6, …, 3T with T the floor of N/3, compute the original descriptor. An alert requires three consecutive votes of at least 12 trees out of 48, a one-second cooldown and at most 20 alerts per rolling minute. Keep all emitted alerts F including false and duplicate examples. Forward alerts are common across these eight methods.
+
+1. **One second.** Set B to F + 30 frames.
+2. **Training median.** Use F + 43. For the 38 eligible gestures in the eight development sessions, subtract the earlier-rounded midpoint of each reach from that of its withdrawal. Round the median difference to the nearest frame, half up.
+3. **Reverse.** Run the same forest on the sampled images in reverse order with fresh state. Recompute all features including motion. Convert the reversed alert at native step r to source frame 3(T + 1) − r. Let B be the earliest converted alert at least nine frames after F and at most 450 frames later, strictly before the next F. With no candidate, use F + 30. No reverse alert can be used twice.
+4. **Withdrawal model.** Use the same pairing rule with a second forest trained on withdrawals instead of reaches. Change only the target action in the development procedure, retaining the first 30 active frames per event and the same training recordings. Use chronological features.
+5. **Even.** Use the endpoints chosen by Reverse and space five frames equally within them, rounding half up.
+6. **Earlier opening**, **later closing** and **both extended** keep the middle three choices of Reverse before clipping. Replace the opening offset, closing offset or both with 75 rather than 30 frames.
+
+Except for Even the five target views are F − 30, F, the midpoint of F and B rounded earlier, B and B + 30, with the stated offset changes. Repair boundaries left to right, reserving one native frame for each remaining view. Record every repair. The main paired comparison is **Reverse minus One second**. The other comparisons explore alternative choices.
+
+### No trained model
+
+For **Shelf edge**, mark the front of the shelf once. The shelf lies above a horizontal line 46% of the way down the image, based on setup footage. Use a 12 Hz grid spanning the full recording, including both ends. Follow the previous [window study](visit-windows-protocol.md) rounding conventions applied once across N − 1 steps. Reduce by area to 320 × 237, then average two-by-two blocks of RGB luminance in the top 236 rows. The same TypeScript code can accept browser previews. This is a replay using OpenCV decoding and a regular input clock. Browser decoding will be checked separately.
+
+Track overlapping six-pixel square patches in both directions across consecutive frames. Penalize large shifts. Pool the signed travel of patches near the line over three sample steps, nine rows and seven columns. Keep peaks of at least 0.005, suppressing a weaker peak within one second of a stronger one with the same direction or 0.45 s with the opposite direction. Break ties by earlier time, then inward. Exclude the first and last four sample positions as potential peaks. Keep the latest unpaired approach and use the next qualifying outward peak within a quarter of the search width and 15 seconds. Never reuse a peak. With no paired movement, offer nothing. Apply the one-second and midpoint rule to these two peaks, choosing the nearest available sample with earlier ties and reserving both moving pictures. The timing score gives no evidence of the person's identity, a product touch or a change in stock.
+
+We inspected all eight development recordings in aggregate, tried a simpler pattern of moving brightness changes, changed the patch pooling area and compared thresholds and spacing. This is a tuned method even though it has no fitted weights. The development version operating on native-frame context times found 23 of 38 primary chains in 129 suggestions. The final version uses the sample grid throughout. Repeat at 36%, 41%, 51% and 56% on the same images to show sensitivity. Never choose a different primary line from test outcomes.
+
+### Published offline specialist
+
+Use the [MERL release with the previously checked clock](../tools/merl/MAPPING.md). Query each zero-based 12-frame chunk j at 12j + 13 in the original video. All eight clock variants must cover it without ties and agree on the same prediction row. An unknown, another class or the end breaks a run. Accept the adjacent pattern reach, optional hand inside, withdrawal when the first reach center through last withdrawal center span at most 450 frames. Use the midpoints of the reach run, gap from last reach center to first withdrawal center, and withdrawal run. Round midpoint ties earlier. Extend the outermost centers by 6 steps to estimate the edges and 15 more steps for context on both ends. Retain all recordings. Flag length warnings and also report results excluding those sessions. Never extrapolate a missing prediction in the tail. These are saved predictions, unavailable for a new store camera.
+
+The two latter approaches can make different numbers of proposals from the common forward list. Their pickup rates must be read together with their workloads. No method receives an action window. A rule using future pictures cannot provide a real-time notification.
+
+## Score complete recordings
+
+Greedily match the forward cue in time order to the earliest ending active reach, tie by earlier start, among those not already used. Use the original F even for Even or a repaired boundary. The edge approach and specialist reach midpoint serve as F in those methods. Match once across all **425 reaches**. Count unmatched cues as inactive or duplicate. Report matched and false suggestions per minute and hits within the first 30 frames of the reach. Every extra or late cue counts against that second metric. This measures frame placement with future access, not latency. Count all five pictures per proposal. Report the sum of selected spans in seconds for a reviewer playing each suggestion once, including overlaps. This does not measure staff time.
+
+Apply the unchanged [eligibility and phase rules](visit-windows-protocol.md) to find the 138 reaches after a shelf inspection with a linked withdrawal. Missed cues earn zero. Phase credit requires the particular interval in the chain with no other active interval, at least two frame steps inside both endpoints. The primary outcome requires picture 1 to show the prior shelf inspection and pictures 2–5 to include both that reach and its own withdrawal. A shelf inspection is an activity annotation. It cannot identify where the eyes point or which product matters.
+
+Also report the following counts.
+
+- Both directions in pictures 2–5, each separately, the prior inspection alone, and a stricter primary score requiring pictures 2 and 4 in the reach and withdrawal respectively.
+- Both directions plus an annotated hand-in-shelf phase among 50 eligible pauses. Both directions plus the following inspection among 101 qualifying cases. All five roles in order among 38 with both. Keep the 88 cases without a labelled pause separate when comparing both directions.
+- Reach duration under 21 frames, other hand gestures intersecting a proposal, repaired endpoints and pairings where the proposed return lands inside another withdrawal. Show missing backward cues and the number relying on fallback. Report the two pass cap counts. Shift all five pictures −3 and +3 source frames while preserving the original match, giving no credit outside the recording.
+- For the fixed forward list, the annotation-assisted ceiling when B can be any 30 Hz native frame satisfying the reverse time constraints or the one-second fallback. This optimistic diagnostic is only available after predictions have been sealed. It says what a better return-time estimate could fix.
+- For the main comparison count wins, losses, both and neither and report the difference in percentage points with a paired interval. Also compare the training median, direct withdrawal fit, Even, each extended context option, the 46% line and published model against Reverse, and each perturbed line against 46%. Resample all 15 participants with replacement in ascending source order using NumPy default_rng(27122688), 20,000 draws. Keep each participant's sessions and method results together. Pool eligible gestures per draw and give linear 2.5 and 97.5 percentiles, reporting any undefined draws. These intervals describe sample variability and do not test camera transfer.
+
+Opening labels and measuring the action sequence are separate from having a reader interpret the selected views. Even perfect coverage could show a hand already carrying something, disappear behind the shelf or omit a quick return. Keep that distinction in the results.
+
+[MERL Shopping Dataset](https://www.merl.com/pub/tmarks/MERL_Shopping_Dataset/ReadMe.txt) © 2016 Mitsubishi Electric Research Laboratories. B. Singh, T. K. Marks, M. Jones, O. Tuzel and M. Shao, [A Multi-Stream Bi-Directional Recurrent Neural Network for Fine-Grained Action Detection](https://doi.org/10.1109/CVPR.2016.216), CVPR 2016. We use the publisher's released version for research and report aggregate counts. Average precision in the published work measures a different outcome.

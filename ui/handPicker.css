@@ -1,0 +1,261 @@
+.hp-open {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hp-open small,
+.hp-help {
+  font-size: 12px;
+  color: #536581;
+  line-height: 1.5;
+}
+.hp-open button.text-btn {
+  font-size: 13px;
+}
+dialog.wide.hp-dialog {
+  width: min(990px, 94vw);
+}
+.hp-dialog .dialog-head {
+  padding: 13px 20px;
+}
+.hp-dialog .dialog-footer {
+  padding: 13px 20px;
+  gap: 12px;
+}
+.hp-body,
+.hp-top,
+.hp-steps,
+.hp-cues,
+.hp-samples,
+.hp-seek {
+  display: grid;
+  gap: 14px;
+}
+.hp-body {
+  padding: 18px 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.hp-top {
+  grid-template-columns: minmax(0, 1.7fr) minmax(275px, 1fr);
+  align-items: stretch;
+  gap: 20px;
+}
+.hp-film {
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #13213a;
+  border-radius: 10px;
+  position: relative;
+  min-height: min(325px, 41dvh);
+}
+.hp-film > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+.hp-film span {
+  position: absolute;
+  left: 10px;
+  bottom: 9px;
+  padding: 5px 9px;
+  color: white;
+  font-size: 13px;
+  background: #0d1b32db;
+  border-radius: 5px;
+}
+.hp-steps {
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.hp-steps .hp-help {
+  min-height: 3em;
+}
+.hp-steps .sh-choices button {
+  height: 34px;
+  padding-inline: 4px;
+}
+.hp-instruction {
+  font-size: 15px;
+  font-weight: 580;
+  color: var(--ink);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.hp-cues {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.hp-cues button {
+  text-align: left;
+  line-height: 1.35;
+  background: white;
+  border: 1px solid #d5dfeb;
+  border-radius: 8px;
+  padding: 8px 11px;
+  color: #4a5c77;
+  font-weight: 550;
+  font-size: 12px;
+}
+.hp-cues button b {
+  color: var(--ink);
+  display: block;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.hp-cues button[aria-pressed='true'] {
+  border-color: #6d95e2;
+  background: #eff5ff;
+}
+.hp-cues button[aria-pressed='true'] b {
+  color: var(--blue-dark);
+}
+.hp-cues button:hover {
+  border-color: #6d95e2;
+}
+.hp-seek {
+  grid-template-columns: 32px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 6px;
+}
+.hp-seek input {
+  height: 30px;
+  width: 100%;
+  margin: 0;
+  cursor: ew-resize;
+  accent-color: var(--blue);
+}
+.hp-seek .icon {
+  background: #f2f5fa;
+}
+.hp-steps .hp-next {
+  font-size: 12px;
+  justify-self: start;
+  white-space: normal;
+  text-align: left;
+}
+.hp-samples {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+}
+.hp-samples figure {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.hp-samples figure > div {
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #14233a;
+}
+.hp-samples img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.hp-samples figcaption {
+  font-size: 12px;
+  color: #243856;
+  font-weight: 610;
+  line-height: 1.4;
+  display: flex;
+  gap: 4px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.hp-samples figcaption span {
+  font-weight: 460;
+  color: #516582;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  .hp-body {
+    padding: 13px;
+    gap: 11px;
+  }
+  .hp-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .hp-steps {
+    gap: 9px;
+  }
+  .hp-film {
+    min-height: 0;
+    height: min(36dvh, 49vw);
+  }
+  .hp-dialog .dialog-head,
+  .hp-dialog .dialog-footer {
+    padding: 10px 14px;
+  }
+  .hp-samples figcaption {
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+  .hp-samples figure {
+    gap: 3px;
+  }
+  .hp-cues button {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 480px) {
+  .hp-dialog .dialog-head h2 {
+    font-size: 18px;
+  }
+  .hp-film span {
+    font-size: 11px;
+    padding: 3px 6px;
+    left: 6px;
+    bottom: 5px;
+  }
+  .hp-samples {
+    gap: 4px;
+  }
+  .hp-samples figcaption {
+    font-size: 10px;
+  }
+  .hp-samples figure > div {
+    border-radius: 4px;
+  }
+  .hp-instruction {
+    font-size: 13px;
+  }
+  .hp-steps {
+    gap: 7px;
+  }
+  .hp-cues button {
+    padding: 6px 8px;
+  }
+  .hp-cues button b {
+    font-size: 13px;
+  }
+  .hp-dialog .dialog-footer .btn {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+}
+@media (max-height: 525px) {
+  .hp-dialog .dialog-head,
+  .hp-dialog .dialog-footer {
+    position: static;
+  }
+  .hp-film {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "reader": "gpt-6.3-astra",
+  "context": "Codex",
+  "prompt": "Study just the blue snack bags in the central shelf slot, between a dark bag and a red cylinder. The pictures are in time order from one fixed camera. Judge what is visible in these pictures alone.\n\nFirst letter. What is the strongest direct evidence for how someone handled a blue bag?\nO = a blue bag visibly moved clear of the slot, without a visible return of that bag\nR = a blue bag visibly moved clear, then came back to the slot\nT = visible contact with a blue bag, no clear removal\nN = no handling of a blue bag visible\nU = unclear which item or what happened\n\nSecond letter. Is a blue bag visible in the slot at the end?\nY = yes, N = no, U = unclear\n\nReply with just the two letters in that order. A pack can conceal one behind it. A shift in the display by itself is insufficient to show a hand taking a pack.",
+  "readings": {
+    "k49z": {
+      "pictures": [
+        "0e64fdff0711c8f9d90cd9258ecb78a2c1f598ef9ba54dc44d59130773141f25",
+        "510dc1e9ab4fabf2f9e78dfde61595a8f88d39706e2b6b894e69198b7b9b061f"
+      ],
+      "prompt": "311eb1d21deed14bf5da5d2050d23408b3709c13e4fa8179eba313a43784c671",
+      "answer": "NY"
+    },
+    "fr5q": {
+      "pictures": [
+        "3b72ed45c4174cd3204269ceaa6f266a00129100d0c786c0a3792c7940511be1",
+        "20d50f66d7ad9c8ee1771c4f87ad8141f94080cde2c4888405ea949426b3f906",
+        "a537ab5f6e73a8d63488f4437625e859b18ea9629648f2e4c98b2bdca9734a0b",
+        "be6737c93bcb1e201fd4fce1e3d0206b93524fa55fe0f85d6228e437962abe63",
+        "f61da72f4139ff73ad5273b3c0ef46f5a90ed1860243309bdbf3a6b1d10e6147"
+      ],
+      "prompt": "311eb1d21deed14bf5da5d2050d23408b3709c13e4fa8179eba313a43784c671",
+      "answer": "NY"
+    },
+    "u7co": {
+      "pictures": [
+        "0e64fdff0711c8f9d90cd9258ecb78a2c1f598ef9ba54dc44d59130773141f25",
+        "5f059b9894abde63c2536b20d6b94f7f484ab9ae4fed891235e7bd1684204817",
+        "22e853c73728f2578cfe2189eae684b2f743293693a32db2ed622605b5de8d19",
+        "0666dddcaa8b210d6487349b65286d3c70f5e579f8b732363f9f828e519dcd5f",
+        "510dc1e9ab4fabf2f9e78dfde61595a8f88d39706e2b6b894e69198b7b9b061f"
+      ],
+      "prompt": "311eb1d21deed14bf5da5d2050d23408b3709c13e4fa8179eba313a43784c671",
+      "answer": "OY"
+    },
+    "p2ct": {
+      "pictures": [
+        "3b72ed45c4174cd3204269ceaa6f266a00129100d0c786c0a3792c7940511be1",
+        "f61da72f4139ff73ad5273b3c0ef46f5a90ed1860243309bdbf3a6b1d10e6147"
+      ],
+      "prompt": "311eb1d21deed14bf5da5d2050d23408b3709c13e4fa8179eba313a43784c671",
+      "answer": "NY"
+    }
+  }
+}

@@ -1,0 +1,1811 @@
+{
+  "schema": "sightline-action-test/1",
+  "model": "gpt-6.3-astra",
+  "mode": "Codex",
+  "presentations": 261,
+  "protocol": "b9d3a73fd8598cb7b5b9a6c0f02c5feaa501b508bab84d069c28a493a1ca6afd",
+  "key": "24d605ee8af4123deee3d7b16184514785eb6875ec0dd6b630ff72b9e7d5ce4d",
+  "order": "aa6ed5161de39daa045fdcb4c1b5e0cc1f9a88d2ba59467a187f68efa2d5b900",
+  "eligible": {
+    "other": {
+      "n": 19,
+      "median_frames": 351
+    },
+    "reach": {
+      "n": 211,
+      "median_frames": 36
+    },
+    "withdraw": {
+      "n": 201,
+      "median_frames": 40
+    },
+    "inside": {
+      "n": 69,
+      "median_frames": 58
+    },
+    "product": {
+      "n": 66,
+      "median_frames": 95.5
+    },
+    "shelf": {
+      "n": 114,
+      "median_frames": 105.0
+    }
+  },
+  "invalid": {
+    "still": 0,
+    "ends": 0,
+    "forward": 0
+  },
+  "prompts": {
+    "still": "ce801a29b2fae837f5c4d318c77bcd9418f018b6f0e81c08cfd582008f8f46b2",
+    "ends": "09be1ac17623bd7d1703c59ee7880b13cdb29b4fd43126a9e570d3e24d3f09f9",
+    "forward": "81c2a772fbac952fb1dbef6fea01c34bf4253a43a20e6ef574ffac525a6bf220"
+  },
+  "results": {
+    "classes": [
+      "other",
+      "reach",
+      "withdraw",
+      "inside",
+      "product",
+      "shelf"
+    ],
+    "choices": [
+      "other",
+      "reach",
+      "withdraw",
+      "inside",
+      "product",
+      "shelf",
+      "unknown"
+    ],
+    "n": 87,
+    "arms": {
+      "still": {
+        "n": 87,
+        "correct": 53,
+        "wrong": 28,
+        "unknown": 6,
+        "accuracy": 0.6091954,
+        "coverage": 0.93103448,
+        "conditional": 0.65432099,
+        "recall": [
+          0.4,
+          0.46666667,
+          0.66666667,
+          0.73333333,
+          0.83333333,
+          0.6
+        ],
+        "macro_recall": 0.61666667,
+        "pooled_correct": 67,
+        "hand": {
+          "hit": 42,
+          "n": 45,
+          "false": 0,
+          "other": 42,
+          "sensitivity": 0.93333333,
+          "false_rate": 0.0
+        },
+        "shelf_as_product": 5,
+        "product_as_shelf": 0,
+        "direction": {
+          "correct": 17,
+          "n": 30,
+          "unknown": 0
+        },
+        "matrix": [
+          [
+            6,
+            0,
+            0,
+            0,
+            1,
+            2,
+            6
+          ],
+          [
+            0,
+            7,
+            2,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            3,
+            10,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            11,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            5,
+            9,
+            0
+          ]
+        ]
+      },
+      "ends": {
+        "n": 87,
+        "correct": 62,
+        "wrong": 16,
+        "unknown": 9,
+        "accuracy": 0.71264368,
+        "coverage": 0.89655172,
+        "conditional": 0.79487179,
+        "recall": [
+          0.2,
+          1.0,
+          1.0,
+          0.8,
+          0.83333333,
+          0.46666667
+        ],
+        "macro_recall": 0.71666667,
+        "pooled_correct": 64,
+        "hand": {
+          "hit": 44,
+          "n": 45,
+          "false": 1,
+          "other": 42,
+          "sensitivity": 0.97777778,
+          "false_rate": 0.02380952
+        },
+        "shelf_as_product": 5,
+        "product_as_shelf": 0,
+        "direction": {
+          "correct": 30,
+          "n": 30,
+          "unknown": 0
+        },
+        "matrix": [
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            3,
+            9
+          ],
+          [
+            0,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            15,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            12,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            0,
+            5,
+            7,
+            0
+          ]
+        ]
+      },
+      "forward": {
+        "n": 87,
+        "correct": 65,
+        "wrong": 16,
+        "unknown": 6,
+        "accuracy": 0.74712644,
+        "coverage": 0.93103448,
+        "conditional": 0.80246914,
+        "recall": [
+          0.4,
+          0.93333333,
+          0.93333333,
+          0.8,
+          0.83333333,
+          0.6
+        ],
+        "macro_recall": 0.75,
+        "pooled_correct": 68,
+        "hand": {
+          "hit": 43,
+          "n": 45,
+          "false": 1,
+          "other": 42,
+          "sensitivity": 0.95555556,
+          "false_rate": 0.02380952
+        },
+        "shelf_as_product": 4,
+        "product_as_shelf": 0,
+        "direction": {
+          "correct": 28,
+          "n": 30,
+          "unknown": 0
+        },
+        "matrix": [
+          [
+            6,
+            0,
+            0,
+            0,
+            0,
+            3,
+            6
+          ],
+          [
+            0,
+            14,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            14,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            12,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            4,
+            9,
+            0
+          ]
+        ]
+      },
+      "replay": {
+        "n": 87,
+        "correct": 65,
+        "wrong": 16,
+        "unknown": 6,
+        "accuracy": 0.74712644,
+        "coverage": 0.93103448,
+        "conditional": 0.80246914,
+        "recall": [
+          0.4,
+          1.0,
+          0.86666667,
+          0.8,
+          0.83333333,
+          0.6
+        ],
+        "macro_recall": 0.75,
+        "pooled_correct": 67,
+        "hand": {
+          "hit": 42,
+          "n": 45,
+          "false": 0,
+          "other": 42,
+          "sensitivity": 0.93333333,
+          "false_rate": 0.0
+        },
+        "shelf_as_product": 5,
+        "product_as_shelf": 0,
+        "direction": {
+          "correct": 28,
+          "n": 30,
+          "unknown": 0
+        },
+        "matrix": [
+          [
+            6,
+            0,
+            0,
+            0,
+            1,
+            2,
+            6
+          ],
+          [
+            0,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            13,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            12,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            5,
+            9,
+            0
+          ]
+        ]
+      }
+    },
+    "clusters": [
+      {
+        "n": 6,
+        "still": 3,
+        "ends": 5,
+        "forward": 6,
+        "replay": 5
+      },
+      {
+        "n": 6,
+        "still": 4,
+        "ends": 4,
+        "forward": 5,
+        "replay": 4
+      },
+      {
+        "n": 6,
+        "still": 4,
+        "ends": 5,
+        "forward": 5,
+        "replay": 5
+      },
+      {
+        "n": 6,
+        "still": 4,
+        "ends": 5,
+        "forward": 4,
+        "replay": 5
+      },
+      {
+        "n": 6,
+        "still": 4,
+        "ends": 5,
+        "forward": 5,
+        "replay": 5
+      },
+      {
+        "n": 6,
+        "still": 1,
+        "ends": 4,
+        "forward": 4,
+        "replay": 3
+      },
+      {
+        "n": 6,
+        "still": 2,
+        "ends": 3,
+        "forward": 3,
+        "replay": 3
+      },
+      {
+        "n": 6,
+        "still": 6,
+        "ends": 6,
+        "forward": 6,
+        "replay": 6
+      },
+      {
+        "n": 6,
+        "still": 4,
+        "ends": 4,
+        "forward": 4,
+        "replay": 4
+      },
+      {
+        "n": 5,
+        "still": 3,
+        "ends": 4,
+        "forward": 4,
+        "replay": 3
+      },
+      {
+        "n": 6,
+        "still": 5,
+        "ends": 3,
+        "forward": 4,
+        "replay": 5
+      },
+      {
+        "n": 5,
+        "still": 3,
+        "ends": 3,
+        "forward": 3,
+        "replay": 4
+      },
+      {
+        "n": 6,
+        "still": 3,
+        "ends": 4,
+        "forward": 4,
+        "replay": 4
+      },
+      {
+        "n": 5,
+        "still": 3,
+        "ends": 3,
+        "forward": 4,
+        "replay": 5
+      },
+      {
+        "n": 6,
+        "still": 4,
+        "ends": 4,
+        "forward": 4,
+        "replay": 4
+      }
+    ],
+    "draws": 20000,
+    "seed": 731226,
+    "contrasts": {
+      "ends_to_forward": {
+        "delta_pp": 3.448276,
+        "low_pp": -1.149425,
+        "high_pp": 8.139535,
+        "participants": {
+          "up": 4,
+          "same": 10,
+          "down": 1
+        },
+        "both": 60,
+        "gained": 5,
+        "lost": 2,
+        "neither": 20
+      },
+      "still_to_forward": {
+        "delta_pp": 13.793103,
+        "low_pp": 4.705882,
+        "high_pp": 23.255814,
+        "participants": {
+          "up": 9,
+          "same": 5,
+          "down": 1
+        },
+        "both": 46,
+        "gained": 19,
+        "lost": 7,
+        "neither": 15
+      },
+      "still_to_ends": {
+        "delta_pp": 10.344828,
+        "low_pp": 1.123596,
+        "high_pp": 19.54023,
+        "participants": {
+          "up": 8,
+          "same": 6,
+          "down": 1
+        },
+        "both": 45,
+        "gained": 17,
+        "lost": 8,
+        "neither": 17
+      },
+      "replay_to_forward": {
+        "delta_pp": 0.0,
+        "low_pp": -6.818182,
+        "high_pp": 5.882353,
+        "participants": {
+          "up": 4,
+          "same": 7,
+          "down": 4
+        },
+        "both": 58,
+        "gained": 7,
+        "lost": 7,
+        "neither": 15
+      }
+    },
+    "workload": {
+      "still": [
+        87,
+        87
+      ],
+      "ends": [
+        174,
+        87
+      ],
+      "forward": [
+        435,
+        87
+      ],
+      "replay": [
+        171,
+        129
+      ]
+    },
+    "referrals": 42
+  },
+  "motion": {
+    "motion_ends": {
+      "n": 30,
+      "correct": 5,
+      "wrong": 1,
+      "unknown": 24,
+      "accuracy": 0.16666667,
+      "coverage": 0.2,
+      "conditional": 0.83333333,
+      "recall": [
+        null,
+        0.06666667,
+        0.26666667,
+        null,
+        null,
+        null
+      ],
+      "macro_recall": null,
+      "pooled_correct": 6,
+      "hand": {
+        "hit": 6,
+        "n": 30,
+        "false": 0,
+        "other": 0,
+        "sensitivity": 0.2,
+        "false_rate": null
+      },
+      "shelf_as_product": 0,
+      "product_as_shelf": 0,
+      "direction": {
+        "correct": 5,
+        "n": 30,
+        "unknown": 24
+      },
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          13
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          11
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "motion_forward": {
+      "n": 30,
+      "correct": 12,
+      "wrong": 2,
+      "unknown": 16,
+      "accuracy": 0.4,
+      "coverage": 0.46666667,
+      "conditional": 0.85714286,
+      "recall": [
+        null,
+        0.4,
+        0.4,
+        null,
+        null,
+        null
+      ],
+      "macro_recall": null,
+      "pooled_correct": 14,
+      "hand": {
+        "hit": 14,
+        "n": 30,
+        "false": 0,
+        "other": 0,
+        "sensitivity": 0.46666667,
+        "false_rate": null
+      },
+      "shelf_as_product": 0,
+      "product_as_shelf": 0,
+      "direction": {
+        "correct": 12,
+        "n": 30,
+        "unknown": 16
+      },
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          2,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "paired_motion": {
+    "ends": {
+      "both": 5,
+      "gained": 25,
+      "lost": 0,
+      "neither": 0
+    },
+    "forward": {
+      "both": 11,
+      "gained": 17,
+      "lost": 1,
+      "neither": 1
+    }
+  },
+  "reference": {
+    "n": 49,
+    "uncovered": 0,
+    "ambiguous": 38,
+    "length_warnings": 6,
+    "warnings": {
+      "long_unlisted_tail": 6
+    },
+    "different_chunks": 34,
+    "different_labels": 11,
+    "same_chunk": {
+      "still": {
+        "n": 53,
+        "correct": 35,
+        "wrong": 14,
+        "unknown": 4,
+        "accuracy": 0.66037736,
+        "coverage": 0.9245283,
+        "conditional": 0.71428571,
+        "recall": [
+          0.45454545,
+          0.5,
+          0.7,
+          1.0,
+          0.85714286,
+          0.63636364
+        ],
+        "macro_recall": 0.69134199,
+        "pooled_correct": 41,
+        "hand": {
+          "hit": 23,
+          "n": 24,
+          "false": 0,
+          "other": 29,
+          "sensitivity": 0.95833333,
+          "false_rate": 0.0
+        },
+        "shelf_as_product": 4,
+        "product_as_shelf": 0,
+        "direction": {
+          "correct": 11,
+          "n": 18,
+          "unknown": 0
+        },
+        "matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            4,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            7,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            7,
+            0
+          ]
+        ]
+      },
+      "ends": {
+        "n": 53,
+        "correct": 38,
+        "wrong": 8,
+        "unknown": 7,
+        "accuracy": 0.71698113,
+        "coverage": 0.86792453,
+        "conditional": 0.82608696,
+        "recall": [
+          0.18181818,
+          1.0,
+          1.0,
+          1.0,
+          0.85714286,
+          0.54545455
+        ],
+        "macro_recall": 0.76406926,
+        "pooled_correct": 38,
+        "hand": {
+          "hit": 24,
+          "n": 24,
+          "false": 0,
+          "other": 29,
+          "sensitivity": 1.0,
+          "false_rate": 0.0
+        },
+        "shelf_as_product": 4,
+        "product_as_shelf": 0,
+        "direction": {
+          "correct": 18,
+          "n": 18,
+          "unknown": 0
+        },
+        "matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            2,
+            7
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            4,
+            6,
+            0
+          ]
+        ]
+      },
+      "forward": {
+        "n": 53,
+        "correct": 39,
+        "wrong": 9,
+        "unknown": 5,
+        "accuracy": 0.73584906,
+        "coverage": 0.90566038,
+        "conditional": 0.8125,
+        "recall": [
+          0.36363636,
+          0.875,
+          0.9,
+          1.0,
+          0.85714286,
+          0.63636364
+        ],
+        "macro_recall": 0.77202381,
+        "pooled_correct": 40,
+        "hand": {
+          "hit": 23,
+          "n": 24,
+          "false": 0,
+          "other": 29,
+          "sensitivity": 0.95833333,
+          "false_rate": 0.0
+        },
+        "shelf_as_product": 3,
+        "product_as_shelf": 0,
+        "direction": {
+          "correct": 16,
+          "n": 18,
+          "unknown": 0
+        },
+        "matrix": [
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            7,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            3,
+            7,
+            0
+          ]
+        ]
+      },
+      "replay": {
+        "n": 53,
+        "correct": 41,
+        "wrong": 8,
+        "unknown": 4,
+        "accuracy": 0.77358491,
+        "coverage": 0.9245283,
+        "conditional": 0.83673469,
+        "recall": [
+          0.45454545,
+          1.0,
+          0.9,
+          1.0,
+          0.85714286,
+          0.63636364
+        ],
+        "macro_recall": 0.80800866,
+        "pooled_correct": 41,
+        "hand": {
+          "hit": 23,
+          "n": 24,
+          "false": 0,
+          "other": 29,
+          "sensitivity": 0.95833333,
+          "false_rate": 0.0
+        },
+        "shelf_as_product": 4,
+        "product_as_shelf": 0,
+        "direction": {
+          "correct": 17,
+          "n": 18,
+          "unknown": 0
+        },
+        "matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            7,
+            0
+          ]
+        ]
+      },
+      "reference": {
+        "n": 53,
+        "correct": 45,
+        "wrong": 8,
+        "unknown": 0,
+        "accuracy": 0.8490566,
+        "coverage": 1.0,
+        "conditional": 0.8490566,
+        "recall": [
+          0.81818182,
+          0.875,
+          1.0,
+          0.66666667,
+          0.85714286,
+          0.81818182
+        ],
+        "macro_recall": 0.83919553,
+        "pooled_correct": 47,
+        "hand": {
+          "hit": 23,
+          "n": 24,
+          "false": 0,
+          "other": 29,
+          "sensitivity": 0.95833333,
+          "false_rate": 0.0
+        },
+        "shelf_as_product": 1,
+        "product_as_shelf": 1,
+        "direction": {
+          "correct": 17,
+          "n": 18,
+          "unknown": 0
+        },
+        "matrix": [
+          [
+            9,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            9,
+            0
+          ]
+        ]
+      }
+    },
+    "paired_same_chunk": {
+      "still": {
+        "both": 31,
+        "gained": 4,
+        "lost": 14,
+        "neither": 4
+      },
+      "ends": {
+        "both": 34,
+        "gained": 4,
+        "lost": 11,
+        "neither": 4
+      },
+      "forward": {
+        "both": 35,
+        "gained": 4,
+        "lost": 10,
+        "neither": 4
+      },
+      "replay": {
+        "both": 37,
+        "gained": 4,
+        "lost": 8,
+        "neither": 4
+      }
+    },
+    "ties": 0,
+    "phases": {
+      "a1_b1_floor": {
+        "n": 87,
+        "correct": 72
+      },
+      "a1_b1_ceil": {
+        "n": 87,
+        "correct": 73
+      },
+      "a1_b2_floor": {
+        "n": 87,
+        "correct": 71
+      },
+      "a1_b2_ceil": {
+        "n": 87,
+        "correct": 72
+      },
+      "a0_b1_floor": {
+        "n": 87,
+        "correct": 70
+      },
+      "a0_b1_ceil": {
+        "n": 87,
+        "correct": 71
+      },
+      "a0_b2_floor": {
+        "n": 87,
+        "correct": 68
+      },
+      "a0_b2_ceil": {
+        "n": 87,
+        "correct": 70
+      }
+    },
+    "stable": {
+      "still": {
+        "n": 49,
+        "correct": 33,
+        "wrong": 12,
+        "unknown": 4,
+        "accuracy": 0.67346939,
+        "coverage": 0.91836735,
+        "conditional": 0.73333333,
+        "recall": [
+          0.5,
+          0.57142857,
+          0.7,
+          1.0,
+          0.83333333,
+          0.6
+        ],
+        "macro_recall": 0.70079365,
+        "pooled_correct": 38,
+        "hand": {
+          "hit": 22,
+          "n": 23,
+          "false": 0,
+          "other": 26,
+          "sensitivity": 0.95652174,
+          "false_rate": 0.0
+        },
+        "shelf_as_product": 4,
+        "product_as_shelf": 0,
+        "direction": {
+          "correct": 11,
+          "n": 17,
+          "unknown": 0
+        },
+        "matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            4,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            7,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            6,
+            0
+          ]
+        ]
+      },
+      "ends": {
+        "n": 49,
+        "correct": 35,
+        "wrong": 7,
+        "unknown": 7,
+        "accuracy": 0.71428571,
+        "coverage": 0.85714286,
+        "conditional": 0.83333333,
+        "recall": [
+          0.2,
+          1.0,
+          1.0,
+          1.0,
+          0.83333333,
+          0.5
+        ],
+        "macro_recall": 0.75555556,
+        "pooled_correct": 35,
+        "hand": {
+          "hit": 23,
+          "n": 23,
+          "false": 0,
+          "other": 26,
+          "sensitivity": 1.0,
+          "false_rate": 0.0
+        },
+        "shelf_as_product": 4,
+        "product_as_shelf": 0,
+        "direction": {
+          "correct": 17,
+          "n": 17,
+          "unknown": 0
+        },
+        "matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            7
+          ],
+          [
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            4,
+            5,
+            0
+          ]
+        ]
+      },
+      "forward": {
+        "n": 49,
+        "correct": 36,
+        "wrong": 8,
+        "unknown": 5,
+        "accuracy": 0.73469388,
+        "coverage": 0.89795918,
+        "conditional": 0.81818182,
+        "recall": [
+          0.4,
+          0.85714286,
+          0.9,
+          1.0,
+          0.83333333,
+          0.6
+        ],
+        "macro_recall": 0.76507936,
+        "pooled_correct": 37,
+        "hand": {
+          "hit": 22,
+          "n": 23,
+          "false": 0,
+          "other": 26,
+          "sensitivity": 0.95652174,
+          "false_rate": 0.0
+        },
+        "shelf_as_product": 3,
+        "product_as_shelf": 0,
+        "direction": {
+          "correct": 15,
+          "n": 17,
+          "unknown": 0
+        },
+        "matrix": [
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            6,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            3,
+            6,
+            0
+          ]
+        ]
+      },
+      "replay": {
+        "n": 49,
+        "correct": 38,
+        "wrong": 7,
+        "unknown": 4,
+        "accuracy": 0.7755102,
+        "coverage": 0.91836735,
+        "conditional": 0.84444444,
+        "recall": [
+          0.5,
+          1.0,
+          0.9,
+          1.0,
+          0.83333333,
+          0.6
+        ],
+        "macro_recall": 0.80555555,
+        "pooled_correct": 38,
+        "hand": {
+          "hit": 22,
+          "n": 23,
+          "false": 0,
+          "other": 26,
+          "sensitivity": 0.95652174,
+          "false_rate": 0.0
+        },
+        "shelf_as_product": 4,
+        "product_as_shelf": 0,
+        "direction": {
+          "correct": 16,
+          "n": 17,
+          "unknown": 0
+        },
+        "matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            6,
+            0
+          ]
+        ]
+      },
+      "reference": {
+        "n": 49,
+        "correct": 42,
+        "wrong": 7,
+        "unknown": 0,
+        "accuracy": 0.85714286,
+        "coverage": 1.0,
+        "conditional": 0.85714286,
+        "recall": [
+          0.9,
+          0.85714286,
+          1.0,
+          0.66666667,
+          0.83333333,
+          0.8
+        ],
+        "macro_recall": 0.84285714,
+        "pooled_correct": 44,
+        "hand": {
+          "hit": 22,
+          "n": 23,
+          "false": 0,
+          "other": 26,
+          "sensitivity": 0.95652174,
+          "false_rate": 0.0
+        },
+        "shelf_as_product": 1,
+        "product_as_shelf": 1,
+        "direction": {
+          "correct": 16,
+          "n": 17,
+          "unknown": 0
+        },
+        "matrix": [
+          [
+            9,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            5,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            8,
+            0
+          ]
+        ]
+      }
+    },
+    "paired": {
+      "still": {
+        "both": 29,
+        "gained": 4,
+        "lost": 13,
+        "neither": 3
+      },
+      "ends": {
+        "both": 31,
+        "gained": 4,
+        "lost": 11,
+        "neither": 3
+      },
+      "forward": {
+        "both": 32,
+        "gained": 4,
+        "lost": 10,
+        "neither": 3
+      },
+      "replay": {
+        "both": 34,
+        "gained": 4,
+        "lost": 8,
+        "neither": 3
+      }
+    }
+  }
+}

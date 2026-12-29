@@ -1,0 +1,388 @@
+{
+  "schema": "sightline-triage/1",
+  "protocol": "6697b0d05167994609b7db0db4d2580ebc53bc5f32a58073f6c62989a796cf2b",
+  "sealed": "959e4d48d017e1aabff80d6f09106b21d99239ab44e1020bc8edaa423b4d489e",
+  "material": "d006a1c783221bf4a4041bacbe0033752a91cf016ade1edf837d4ab523c0d735",
+  "order": "2e9ec6510bafac0370ee335fce9edbc7f2c2ade2c5b52e1ed0753ae72012154a",
+  "model": "gpt-6.3-astra",
+  "browser": "159.0.8154.113",
+  "issues": {
+    "format": 0,
+    "presentation": 0
+  },
+  "totals": {
+    "people": 18,
+    "frames": 78948,
+    "clips": 166,
+    "unreadable": 0,
+    "empty": 35,
+    "single": 64,
+    "multiple": 67,
+    "same": 90,
+    "reaches": 311,
+    "eligible": 268,
+    "linked": 99,
+    "intact": 226,
+    "sameMultiple": 26
+  },
+  "methods": {
+    "all": {
+      "offers": 226,
+      "hits": 85,
+      "duplicates": 0,
+      "extra": 141,
+      "opening": 27,
+      "anywhere": 109,
+      "inclusive": 92,
+      "clipped": 24
+    },
+    "first": {
+      "offers": 131,
+      "hits": 43,
+      "duplicates": 0,
+      "extra": 88,
+      "opening": 11,
+      "anywhere": 58,
+      "inclusive": 49,
+      "clipped": 15
+    },
+    "strongest": {
+      "offers": 131,
+      "hits": 51,
+      "duplicates": 0,
+      "extra": 80,
+      "opening": 16,
+      "anywhere": 65,
+      "inclusive": 55,
+      "clipped": 10
+    },
+    "last": {
+      "offers": 131,
+      "hits": 53,
+      "duplicates": 0,
+      "extra": 78,
+      "opening": 21,
+      "anywhere": 69,
+      "inclusive": 57,
+      "clipped": 14
+    },
+    "gate": {
+      "offers": 73,
+      "hits": 50,
+      "duplicates": 0,
+      "extra": 23,
+      "opening": 16,
+      "anywhere": 59,
+      "inclusive": 53,
+      "clipped": 8
+    },
+    "matched": {
+      "offers": 73,
+      "hits": 37,
+      "duplicates": 0,
+      "extra": 36,
+      "opening": 13,
+      "anywhere": 45,
+      "inclusive": 39,
+      "clipped": 7
+    },
+    "oracle": {
+      "offers": 131,
+      "hits": 66,
+      "duplicates": 0,
+      "extra": 65,
+      "opening": 20,
+      "anywhere": 76,
+      "inclusive": 69,
+      "clipped": 14
+    }
+  },
+  "multiple": {
+    "all": {
+      "offers": 162,
+      "hits": 62,
+      "duplicates": 0,
+      "extra": 100,
+      "opening": 19,
+      "anywhere": 77,
+      "inclusive": 66,
+      "clipped": 19
+    },
+    "first": {
+      "offers": 67,
+      "hits": 20,
+      "duplicates": 0,
+      "extra": 47,
+      "opening": 3,
+      "anywhere": 26,
+      "inclusive": 23,
+      "clipped": 10
+    },
+    "strongest": {
+      "offers": 67,
+      "hits": 28,
+      "duplicates": 0,
+      "extra": 39,
+      "opening": 8,
+      "anywhere": 33,
+      "inclusive": 29,
+      "clipped": 5
+    },
+    "last": {
+      "offers": 67,
+      "hits": 30,
+      "duplicates": 0,
+      "extra": 37,
+      "opening": 13,
+      "anywhere": 37,
+      "inclusive": 31,
+      "clipped": 9
+    },
+    "gate": {
+      "offers": 38,
+      "hits": 28,
+      "duplicates": 0,
+      "extra": 10,
+      "opening": 8,
+      "anywhere": 32,
+      "inclusive": 28,
+      "clipped": 4
+    },
+    "matched": {
+      "offers": 46,
+      "hits": 22,
+      "duplicates": 0,
+      "extra": 24,
+      "opening": 7,
+      "anywhere": 24,
+      "inclusive": 23,
+      "clipped": 4
+    },
+    "oracle": {
+      "offers": 67,
+      "hits": 43,
+      "duplicates": 0,
+      "extra": 24,
+      "opening": 12,
+      "anywhere": 44,
+      "inclusive": 43,
+      "clipped": 9
+    }
+  },
+  "gate": {
+    "yes": {
+      "offers": 73,
+      "hits": 50
+    },
+    "no": {
+      "offers": 46,
+      "hits": 1
+    },
+    "unknown": {
+      "offers": 12,
+      "hits": 0
+    },
+    "invalid": {
+      "offers": 0,
+      "hits": 0
+    }
+  },
+  "terminal": {
+    "still": {
+      "other": {
+        "other": 15,
+        "reach": 0,
+        "withdraw": 1,
+        "inside": 0,
+        "product": 5,
+        "shelf": 3,
+        "unknown": 0,
+        "invalid": 0
+      },
+      "reach": {
+        "other": 0,
+        "reach": 2,
+        "withdraw": 1,
+        "inside": 2,
+        "product": 1,
+        "shelf": 2,
+        "unknown": 0,
+        "invalid": 0
+      },
+      "withdraw": {
+        "other": 0,
+        "reach": 2,
+        "withdraw": 1,
+        "inside": 1,
+        "product": 5,
+        "shelf": 0,
+        "unknown": 0,
+        "invalid": 0
+      },
+      "inside": {
+        "other": 0,
+        "reach": 2,
+        "withdraw": 2,
+        "inside": 3,
+        "product": 0,
+        "shelf": 0,
+        "unknown": 0,
+        "invalid": 0
+      },
+      "product": {
+        "other": 0,
+        "reach": 0,
+        "withdraw": 1,
+        "inside": 0,
+        "product": 37,
+        "shelf": 1,
+        "unknown": 0,
+        "invalid": 0
+      },
+      "shelf": {
+        "other": 2,
+        "reach": 0,
+        "withdraw": 0,
+        "inside": 0,
+        "product": 17,
+        "shelf": 19,
+        "unknown": 0,
+        "invalid": 0
+      }
+    },
+    "context": {
+      "other": {
+        "other": 17,
+        "reach": 0,
+        "withdraw": 2,
+        "inside": 0,
+        "product": 3,
+        "shelf": 2,
+        "unknown": 0,
+        "invalid": 0
+      },
+      "reach": {
+        "other": 0,
+        "reach": 6,
+        "withdraw": 1,
+        "inside": 0,
+        "product": 0,
+        "shelf": 1,
+        "unknown": 0,
+        "invalid": 0
+      },
+      "withdraw": {
+        "other": 0,
+        "reach": 0,
+        "withdraw": 4,
+        "inside": 1,
+        "product": 3,
+        "shelf": 1,
+        "unknown": 0,
+        "invalid": 0
+      },
+      "inside": {
+        "other": 0,
+        "reach": 0,
+        "withdraw": 4,
+        "inside": 3,
+        "product": 0,
+        "shelf": 0,
+        "unknown": 0,
+        "invalid": 0
+      },
+      "product": {
+        "other": 0,
+        "reach": 0,
+        "withdraw": 3,
+        "inside": 0,
+        "product": 36,
+        "shelf": 0,
+        "unknown": 0,
+        "invalid": 0
+      },
+      "shelf": {
+        "other": 3,
+        "reach": 0,
+        "withdraw": 4,
+        "inside": 0,
+        "product": 12,
+        "shelf": 19,
+        "unknown": 0,
+        "invalid": 0
+      }
+    }
+  },
+  "excluded": 6,
+  "omitted": {
+    "still": {
+      "other": 0,
+      "reach": 2,
+      "withdraw": 0,
+      "inside": 0,
+      "product": 3,
+      "shelf": 1,
+      "unknown": 0,
+      "invalid": 0
+    },
+    "context": {
+      "other": 0,
+      "reach": 1,
+      "withdraw": 2,
+      "inside": 0,
+      "product": 2,
+      "shelf": 1,
+      "unknown": 0,
+      "invalid": 0
+    }
+  },
+  "budget": {
+    "parts": 131,
+    "read": 1441
+  },
+  "comparisons": {
+    "strongestFirst": {
+      "together": 31,
+      "gain": 20,
+      "loss": 12,
+      "neither": 205,
+      "delta": 2.9851,
+      "low": 0.0,
+      "high": 6.3241,
+      "missing": 0
+    },
+    "gateMatched": {
+      "together": 36,
+      "gain": 14,
+      "loss": 1,
+      "neither": 217,
+      "delta": 4.8507,
+      "low": 2.0161,
+      "high": 8.2192,
+      "missing": 0
+    },
+    "all": {
+      "together": 70,
+      "gain": 15,
+      "loss": 7,
+      "neither": 33,
+      "delta": 6.4,
+      "low": -0.8264,
+      "high": 12.9771,
+      "missing": 0
+    },
+    "inspecting": {
+      "together": 51,
+      "gain": 4,
+      "loss": 5,
+      "neither": 17,
+      "delta": -1.2987,
+      "low": -9.3333,
+      "high": 6.0241,
+      "missing": 0
+    }
+  },
+  "seed": 27122692,
+  "draws": 20000,
+  "recommend": true
+}

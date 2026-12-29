@@ -1,0 +1,31 @@
+# What happens after the first look?
+
+We have two displays within one camera view. One holds a Berry can, the other Apple. In one pair of clips the initial apparent target and the later reach agree twice. In the second pair they differ twice. Each pair has one opening look and one reach toward each row. Even perfect separate counts conceal the difference. This demonstration tests an observable relation within an episode. It does not connect people between visits.
+
+## What the film controls
+
+- An original seven-second animation, 168 frames at 24 fps, starts with a one-second look toward either A or B. The other can is present throughout. A half-second transition brings both openings to the same pose with the same shelf and bent arm. A fixed camera sees both openings, the right eye and the hand. Geometry and rendered previews helped choose the clip and observation times. The demonstration is purpose-built for these two particular looks.
+- Each opening can precede any of seven endings. A reach can stop short, close a grip without pulling the can, or pull it out and return it to the same row. Each appears once per target row. In the seventh ending the arm stays put. The source is a small set of shared animation segments with repeated and reversed motions.
+- Validate cap, rim and body clearance, eye rays and the geometry at the join. In each full pull, the back of the can clears the front at y = 0.0467 m during frames 88 through 115 inclusive. Numbers are zero-based. Both no-pull variants keep the can in place. These references come from the renderer. They are unavailable to the reader.
+
+## What the readers see
+
+Choose the five sample times before collecting answers. Use lossless, unmarked PNGs of the full 1280 × 720 view. Picture 1 is frame 12 (0.50 s). The four subsequent pictures in order are frames 55, 68, 100 and 162. This is a test of interpretation at known moments, with sample times chosen using the animation. A fixed-rate or automatic event finder would face a different problem.
+
+The split procedure has two isolated readers. For the two unique opening photos supply only picture 1 and the first paragraph below. For each of the seven endings separately supply pictures 2 through 5, numbered locally 1 through 4, and the second paragraph. Combine the two answers only after reading. A later hand direction cannot change the earlier result. Reuse each answer on the identical inputs across the comparison.
+
+> One image shows a person by two marked openings on a shelf. A is the upper opening and B is the lower one. From the eyes, head and perspective, where does the person appear to be looking in this picture? Use A or B for those openings, X for clearly elsewhere or U for unclear. Do not infer intent or identify anyone. Return exactly one capital letter.
+
+> Four images in time order show a person at two marked openings, A above B. Which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Then decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity. Return exactly two capital letters in order, with no separator.
+
+The joint procedure sees all five pictures in order. Supply this paragraph for each of the fourteen combinations.
+
+> Five images in time order show a person at two marked openings on a shelf, A above B. First, using only picture 1, estimate where the person appears to look from the eyes, head and perspective. Use A or B for those openings, X for clearly elsewhere or U for unclear. Second, in pictures 2 to 5 which opening does the hand reach toward, even if it stops short? Use A or B, N for no visible approach, U for unclear. Third, decide what is visible about the product in that opening. R means clearly held out from the opening and then back in the same place. H means clearly held out without a visible return. S means no clear view away from its seat. U means the evidence is too unclear. A grip alone is insufficient proof of removal. Judge the pictures only. Do not infer intent, a transaction or identity. Return exactly three capital letters in order, with no separator.
+
+## How to count
+
+Freeze these prompts with a single trailing newline in each text file. Use the folder name given by the first twelve hex digits of SHA-256 of the exact prompt followed by the ordered binary SHA-256 digests of the pictures. Sort unique codes, then shuffle using Python random.Random(913572). Give each presentation to a fresh GPT-6.3 Astra context in Codex. Require only a read of the instruction file and a view of each requested image in order. Audit paths, commands, instruction text, model, session and first answer. Treat a failed presentation or invalid response as unresolved. No retry after an answer.
+
+Compare the four full pull clips first. Count exact initial row and later hand target jointly, plus the correct visible return. A reader that assumes the hand always follows the opening look can get at most two of the four links. Report conflicting cases and matching cases separately. On all seven distinct endings, count visible returns on pulls and false pull or return claims on approaches, seated grips and idle. Score S on the five controls. Keep in mind that S means no pull seen in the sample. It cannot establish the product stayed in place between observations.
+
+On all fourteen combinations, report field-level counts, exact joint decisions, initial row changes under fixed opening pictures for the joint reader and differences from separate viewing. Score a literal U as unresolved, X for the face and N for the hand as distinct responses. No rate in this scene estimates accuracy among actual customers. The complete procedure uses 23 independent contexts and shared pictures. It measures the consequences of a small number of decisions. Compare to the [same-time independent pose check](reach.md), [real attention sequences](attention-order.md) and [post-withdrawal activity test](after.md) before drawing conclusions.

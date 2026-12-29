@@ -1,0 +1,36 @@
+{
+  "movie": {
+    "width": 1280,
+    "height": 720,
+    "duration_ms": 20000,
+    "digest": "60f3b8553808f54b883f3cdd1ac4a59f711e0e2a6fcd6579b3cd32b6e12335cd",
+    "byte_size": 8982560
+  },
+  "key": "ef9ba13ea8ec28d71a57da1f8648ff48cc2dd6c4458fa42a452860203a8b7d8a",
+  "runs": [
+    {
+      "variant": "gaze",
+      "method": "gaze",
+      "file": "gaze.json",
+      "elapsed_ms": 16844
+    },
+    {
+      "variant": "detector",
+      "method": "gaze",
+      "file": "detector.json",
+      "elapsed_ms": 27078
+    },
+    {
+      "variant": "manual",
+      "method": "manual",
+      "file": "manual.json",
+      "elapsed_ms": null
+    },
+    {
+      "variant": "video",
+      "method": "manual",
+      "file": "video.json",
+      "elapsed_ms": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[package]
+name = "sightline-pose"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pnp-core = { git = "https://github.com/aukilabs/pnp-lab", rev = "f9b27235d6a39ff8232ffb79d0bbf179f8e39085", default-features = false }
+
+[profile.release]
+lto = true
+opt-level = "s"
+codegen-units = 1
+panic = "abort"
+strip = true

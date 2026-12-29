@@ -1,0 +1,179 @@
+{
+  "comparison": "Astra minus local. Rates expressed as fractions.",
+  "equal_person_bootstrap": {
+    "draws": 10000,
+    "seed": 712301,
+    "percentiles": [
+      2.5,
+      97.5
+    ]
+  },
+  "shared_answers": {
+    "full": {
+      "all": {
+        "shared": 395,
+        "contributors": 30,
+        "astra_better": 17,
+        "tied": 8,
+        "local_better": 5,
+        "pooled_difference": 0.101266,
+        "equal_person_difference": 0.090911,
+        "equal_person_ci": [
+          0.032664,
+          0.149317
+        ],
+        "pooled_leave_one_out_range": [
+          0.084881,
+          0.111688
+        ]
+      },
+      "on": {
+        "shared": 226,
+        "contributors": 30,
+        "astra_better": 17,
+        "tied": 7,
+        "local_better": 6,
+        "pooled_difference": 0.115044,
+        "equal_person_difference": 0.092434,
+        "equal_person_ci": [
+          -0.034121,
+          0.211361
+        ],
+        "pooled_leave_one_out_range": [
+          0.099099,
+          0.13242
+        ]
+      }
+    },
+    "flow": {
+      "all": {
+        "shared": 117,
+        "contributors": 9,
+        "astra_better": 5,
+        "tied": 1,
+        "local_better": 3,
+        "pooled_difference": 0.076923,
+        "equal_person_difference": 0.043411,
+        "equal_person_ci": [
+          -0.08931,
+          0.167523
+        ],
+        "pooled_leave_one_out_range": [
+          0.0,
+          0.166667
+        ]
+      }
+    },
+    "detector": {
+      "all": {
+        "shared": 402,
+        "contributors": 11,
+        "astra_better": 8,
+        "tied": 1,
+        "local_better": 2,
+        "pooled_difference": 0.131841,
+        "equal_person_difference": 0.197749,
+        "equal_person_ci": [
+          0.082889,
+          0.337527
+        ],
+        "pooled_leave_one_out_range": [
+          0.107042,
+          0.165663
+        ]
+      },
+      "on": {
+        "shared": 351,
+        "contributors": 11,
+        "astra_better": 9,
+        "tied": 0,
+        "local_better": 2,
+        "pooled_difference": 0.182336,
+        "equal_person_difference": 0.244244,
+        "equal_person_ci": [
+          0.115512,
+          0.387706
+        ],
+        "pooled_leave_one_out_range": [
+          0.15655,
+          0.228873
+        ]
+      },
+      "off": {
+        "shared": 51,
+        "contributors": 7,
+        "astra_better": 1,
+        "tied": 1,
+        "local_better": 5,
+        "pooled_difference": -0.215686,
+        "equal_person_difference": -0.194846,
+        "equal_person_ci": [
+          -0.328755,
+          -0.045238
+        ],
+        "pooled_leave_one_out_range": [
+          -0.266667,
+          -0.131579
+        ]
+      }
+    }
+  },
+  "detector_outside": {
+    "largest_shared_count": 13,
+    "omitting_one_largest_contributor": [
+      {
+        "shared": 38,
+        "astra_correct": 23,
+        "local_correct": 28
+      }
+    ],
+    "nonzero_person_differences": 6,
+    "swap_patterns": 64,
+    "at_least_as_extreme_in_either_direction": 8
+  },
+  "detector_missing_bounds": {
+    "sampled": 672,
+    "missing": 93,
+    "astra_correct": [
+      320,
+      407
+    ],
+    "local_correct": [
+      173,
+      207
+    ],
+    "additional_shared": [
+      28,
+      34
+    ],
+    "shared_net_correct": [
+      19,
+      87
+    ],
+    "shared_rate_difference": [
+      0.043578,
+      0.199541
+    ],
+    "outside_shared_net_correct": [
+      -30,
+      4
+    ],
+    "false_shelf_count_difference": [
+      14,
+      61
+    ]
+  },
+  "session_share_errors": {
+    "sessions": 41,
+    "astra_vs_detector": {
+      "lower": 30,
+      "equal": 3,
+      "higher": 8
+    },
+    "detector_vs_flow": {
+      "lower": 20,
+      "equal": 11,
+      "higher": 10
+    }
+  }
+}

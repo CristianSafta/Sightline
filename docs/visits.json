@@ -1,0 +1,717 @@
+{
+  "schema": "sightline-photo-visits/1",
+  "synthetic": true,
+  "dates": "fictional",
+  "reader": "GPT-6.3 Astra in Codex",
+  "browser": "159.0.8154.113",
+  "inputs": {
+    "plan_sha256": "3a94904b40fc4519f4aeee8baa1cdb9ad9481baf68e57815d015bff4712b97db",
+    "setup_sha256": "90eca9b670a0e9a526f433db35f4a00e62c0c94d9bc7ab9dfed07a36923cda01",
+    "archives": {
+      "original": "c12cadc031bdc81ba83225db0faa031e97164f708a970a9c0a6220acf39ebc0e",
+      "rotated": "044f5bd1eee9f25c6728db6ff7832ddb6fa3660013a2230aef14be8e06d877e6"
+    },
+    "images": {
+      "original": [
+        {
+          "ms": 250,
+          "check": "6d91f7b1468186f9",
+          "head": [
+            0.10321044921875,
+            0.27880859375,
+            0.24639892578125,
+            0.51904296875
+          ],
+          "overlap": 0.6848324370593202,
+          "image_sha256": "26a4004cf4d744dbc56ca152fc38b667c984c6729fcf3665a72027f8409e175d",
+          "normalized_sha256": "e667a2079de92bab687cfe34ca60c610a2e53f89cdc540e0349bfb49e3caaaa5",
+          "guide_sha256": "8a8cbc0ae20944347eedfc07517215eada7e2f727368add6692e60a1110844e6",
+          "prompt_sha256": "1041520ea15754a2d464039a3723f6025b2a66d0947c83b391714caa5bbdc129"
+        },
+        {
+          "ms": 2750,
+          "check": "73df4423a0fbdca1",
+          "head": [
+            0.099365234375,
+            0.27978515625,
+            0.27197265625,
+            0.52392578125
+          ],
+          "overlap": 0.8879516202548464,
+          "image_sha256": "bd6f097185e4fd1ec8713891e97108cb6ca60ae2bbf7c1e76aad14f639112ca5",
+          "normalized_sha256": "9d22da99ae53031a32ceca0b0c88411358f3aeda69cd90aea3499c36c51f989d",
+          "guide_sha256": "49166137e7e9db0db92abfcffc3ce90b2796daa22a49d7cb65364d3028adc3f3",
+          "prompt_sha256": "3926a3295f86fbd4638f46c8cbdb90d23bbf94fa0add761a86290e701a75cef2"
+        },
+        {
+          "ms": 5250,
+          "check": "0fbebc59bd9842a3",
+          "head": [
+            0.10028076171875,
+            0.27978515625,
+            0.26690673828125,
+            0.5283203125
+          ],
+          "overlap": 0.8657054061210707,
+          "image_sha256": "a35f3bc7ccf09ba23d76dd601c87a4b5668c80569302c0ffb8bee3944254d231",
+          "normalized_sha256": "2ce9cd80ed1365bd84957311fc1c545414bd69f6190cc1906bfc48ab12403cb4",
+          "guide_sha256": "ff9d1808a87a675df3f29d1aaa01d986e8e331a1301434cad8d23eb7fce534b7",
+          "prompt_sha256": "e691c5fa21bf318fe1669244f95bb332f75d72f5a40540e51b4724723105c72a"
+        },
+        {
+          "ms": 7750,
+          "check": "2d69d93b4a8c8bfd",
+          "head": [
+            0.14068603515625,
+            0.27978515625,
+            0.29095458984375,
+            0.53125
+          ],
+          "overlap": 0.7533378472834118,
+          "image_sha256": "6934586ebd05fb47b9577d4b13aa10b7bca470a97adb6c7ddfc7076ec0d59dfe",
+          "normalized_sha256": "7f3570c649689c1616ab6948fe6247eea17d8c2d71449286feaf69ba142198d7",
+          "guide_sha256": "27dcc54af5d1668deb8630a788d0e71d4a4a9e304a8a9277d897d8bc04d75bee",
+          "prompt_sha256": "47744f8b8ca49790fc8373ca6aec9809f9a847bd52d5072448ed7d49c03d6c31"
+        },
+        {
+          "ms": 10250,
+          "check": "becc212d3453023d",
+          "head": [
+            0.19580078125,
+            0.283203125,
+            0.33203125,
+            0.56201171875
+          ],
+          "overlap": 0.7422921944923186,
+          "image_sha256": "8ef7371da2405f0798e03c36b0ff20866f2de78d230328503cecbe751ef1f739",
+          "normalized_sha256": "570b435abdb76b2ea088f7c24aec400babed13a453736c2afde2583d9565da88",
+          "guide_sha256": "1efc60e803b9b33f4e001d438b7db7f6315a5e8433446dcc2c076b35798e16fe",
+          "prompt_sha256": "85738a9b04c26edce783806dfbec90418cc41930ec1f3afb3444b4b177cf3175"
+        },
+        {
+          "ms": 12750,
+          "check": "08be366bfe15d21e",
+          "head": [
+            0.06207275390625,
+            0.28271484375,
+            0.23187255859375,
+            0.52001953125
+          ],
+          "overlap": 0.8587110313953562,
+          "image_sha256": "3fe7a102504608a613b084886816394b19f26eaf330c799d6ae4153f2c0399e5",
+          "normalized_sha256": "f3d15ddf65f2d86399dc6b4ef26cc4f825603d02f36cde7ad746a76d3edaab4d",
+          "guide_sha256": "f0f4b30993f3fae19c10c1db4deb59516e19035ab5cb77b7f544fe074b70c2e0",
+          "prompt_sha256": "3d55837a387c9171dac36f8da89de2f853df91c64dea41b3cc281e9df24c0b68"
+        },
+        {
+          "ms": 15250,
+          "check": "5e96d6f6d76129c7",
+          "head": [
+            0.10888671875,
+            0.2774658203125,
+            0.262451171875,
+            0.5281982421875
+          ],
+          "overlap": 0.9092883895941406,
+          "image_sha256": "a44c91a5e1e5bcedea5c0efe7e52d7d9c6595be945a0c0f52ed42499f2edaad9",
+          "normalized_sha256": "bf8f04946a46cba8c3cbcd6e018a5b29916a3a8f2c74a66080463fa8c63f42a2",
+          "guide_sha256": "990680a7a3e554313cedfc6ea1ea287bb40d0b061207548b3bc4b353dbf9c230",
+          "prompt_sha256": "6f184813f5c4113d689a0067340fd67ff7e55a5955f268291219015920d86f10"
+        },
+        {
+          "ms": 17750,
+          "check": "644a8a19a37b9485",
+          "head": [
+            0.114013671875,
+            0.2686767578125,
+            0.269287109375,
+            0.5252685546875
+          ],
+          "overlap": 0.8618172222816642,
+          "image_sha256": "2ee209a3bf7af90483e5b0e7ff46464e22ac9059c0dcc343f1ff72be5daa7875",
+          "normalized_sha256": "ca6215c33a90d455e9e7f6fb67b152c62f74c67d10c736e828d4a7d8b4de98c8",
+          "guide_sha256": "d1d8d2e1da09d866a26eedff37dced62e421bd8fb45eba827eca3b2f0b2eb77b",
+          "prompt_sha256": "f0c516dc2dc3f3ff97d49c8ca26311029550b72bab5e10d1785fc95d69a577c0"
+        }
+      ],
+      "rotated": [
+        {
+          "ms": 250,
+          "check": "715826991427fb09",
+          "head": [
+            0.1033935546875,
+            0.279296875,
+            0.2464599609375,
+            0.51904296875
+          ],
+          "overlap": 0.6828578579880993,
+          "image_sha256": "550a6af145713e7c531773eec6d09bdd5685c42a5c5cab42b5a1f8bc97bebcf5",
+          "normalized_sha256": "b5a288e85b34792142bc7cea6e7c87bb66331ffe74f4f5433ca29e702bfd9219",
+          "guide_sha256": "12e0969f6cd1dcc831ba21aa6db617d3b415725ad65583f804b5b38ccdec820e",
+          "prompt_sha256": "f4dc73df321b7e96d3226a4e0b50e1357452f54c66fa3cd00482e3fe7a6b4131"
+        },
+        {
+          "ms": 2750,
+          "check": "ca7db09012c6649d",
+          "head": [
+            0.105224609375,
+            0.2806396484375,
+            0.271484375,
+            0.5260009765625
+          ],
+          "overlap": 0.8595735907503793,
+          "image_sha256": "8c924b97729b499a0b70d4d96b637d4aba57ab26cf18ddd20ef3da717a6792b3",
+          "normalized_sha256": "c6a11a4d684aab1f1b2a026eb54c324c9cccd3d680dd847f9ef467101acf80ed",
+          "guide_sha256": "38f22471289aee821c77215aee92040be0c805f6079475c578210ddbb8adf670",
+          "prompt_sha256": "a477dc7a2280df3b9f1fb29f4cfc4bbdc492ab5d6385f079f15a6ec0f751acbc"
+        },
+        {
+          "ms": 5250,
+          "check": "7f87a550cb994729",
+          "head": [
+            0.09991455078125,
+            0.27978515625,
+            0.26678466796875,
+            0.52880859375
+          ],
+          "overlap": 0.8686771274357202,
+          "image_sha256": "aa2004893967b785eaa31560dd1065662c022fffa248e82ca35154653da9c6f5",
+          "normalized_sha256": "3845b7787a376fb7313d66456ca2e34eb0955670c65e895d0c1fe92f9ea26024",
+          "guide_sha256": "278d8d75a723b6f1897420afc238e207a0d44cd44b377745c467c3f6998ab625",
+          "prompt_sha256": "6d8e56b7d30a05c2046e6314709c23cb9e30f5b36ddca2a287f0849058b328b5"
+        },
+        {
+          "ms": 7750,
+          "check": "20ca3264a4f62bae",
+          "head": [
+            0.144775390625,
+            0.27978515625,
+            0.290771484375,
+            0.53125
+          ],
+          "overlap": 0.7319188183192206,
+          "image_sha256": "f99b96713f43c0cda273b6cd5c850b040b0e06f0ef8f139269acaca96fb9c328",
+          "normalized_sha256": "11cb091848910a3d9270cac2242dfa2b6bfbd3240673eb19c4946f195c58b071",
+          "guide_sha256": "aace479d3667d318b0379c41c47f149cb03aee63d68db89baf54a678ed421621",
+          "prompt_sha256": "72dc61d2c901db4107cc7769e67be2dfc726eb6b4e357f004e4f0655a6810901"
+        },
+        {
+          "ms": 10250,
+          "check": "93547de095a27ca4",
+          "head": [
+            0.198974609375,
+            0.2928466796875,
+            0.331787109375,
+            0.5626220703125
+          ],
+          "overlap": 0.7002220275584282,
+          "image_sha256": "0ff243cfbbaee15d2519279a851c6dc235b73b61bef6f3b8fae0568550181050",
+          "normalized_sha256": "d8d801666aef20b2064494f57f3aa1f25da231a54c51d30d53d8ce91e03f89ea",
+          "guide_sha256": "8878e7abd2ef03986f9d969eb9526e0d6a4b914380c2cddc6f8dfe9cbdf77989",
+          "prompt_sha256": "786af5572471301da55f33cea73d02422078d7bbe2ef484034610033765fa6a6"
+        },
+        {
+          "ms": 12750,
+          "check": "61e665cce92a94a4",
+          "head": [
+            0.06524658203125,
+            0.283203125,
+            0.23162841796875,
+            0.521484375
+          ],
+          "overlap": 0.8394528593801518,
+          "image_sha256": "ae513d135a08189a3feb0e7aad1da6a673a31cb4077b299f884b66a9dcca1a6d",
+          "normalized_sha256": "d3661037d7c541be0981782b6a047aae1c08b4247b805294b98206455dee1da8",
+          "guide_sha256": "1b94cd967f21f1e83faae2c0bcb9482688ec93af98b9d31edfc3e310efb2a08b",
+          "prompt_sha256": "46d2557e0630a533e6427c7a6bcb980106225633264514daabdf9413d1fed54a"
+        },
+        {
+          "ms": 15250,
+          "check": "9e6c8c4d888a0fff",
+          "head": [
+            0.109130859375,
+            0.27734375,
+            0.2626953125,
+            0.529296875
+          ],
+          "overlap": 0.906079834993355,
+          "image_sha256": "1b0ee19ec6fcd15b9ca0692e81f5d2bba51277f7ae843722fdeed79ee77dce3c",
+          "normalized_sha256": "840620f921523ed44ba0c1de6c412841e46396c8a2b2fcea7c406f0ded2c1363",
+          "guide_sha256": "1e4b69a35fb21f4c9c12733fde6298a71dedf7d831a72c5b48737fb055c454a7",
+          "prompt_sha256": "c9dc2f727accc50e5d8f0277ab0a50e13ad24ee11483bb2e5ab7ca9d01baa75a"
+        },
+        {
+          "ms": 17750,
+          "check": "a3aabfda81a86a2a",
+          "head": [
+            0.114501953125,
+            0.2685546875,
+            0.26904296875,
+            0.525390625
+          ],
+          "overlap": 0.8585681761498732,
+          "image_sha256": "88f759bbb4c07938d3a02a25933389205c9405522e01bdef374a05d5b020168c",
+          "normalized_sha256": "38e2a418e48dd71f861e47a88a7d17560a38a0ce7924b76669d21431c001d558",
+          "guide_sha256": "7efd236c1b6a069a5fc0987d00f91cfc497a4d865f8665c3aca2ff1e225c9ffd",
+          "prompt_sha256": "fe8c2ed12d8be65e93c225d4cca1876ceb3c2ad4f420cf9a9868cb19495b6688"
+        }
+      ]
+    }
+  },
+  "answers": {
+    "6d91f7b1468186f9": "{\"check\":\"6d91f7b1468186f9\",\"choice\":\"unknown.unclear\"}",
+    "73df4423a0fbdca1": "{\"check\":\"73df4423a0fbdca1\",\"choice\":\"unknown.unclear\"}",
+    "0fbebc59bd9842a3": "{\"check\":\"0fbebc59bd9842a3\",\"choice\":\"unknown.unclear\"}",
+    "2d69d93b4a8c8bfd": "{\"check\":\"2d69d93b4a8c8bfd\",\"choice\":\"unknown.unclear\"}",
+    "becc212d3453023d": "{\"check\":\"becc212d3453023d\",\"choice\":\"off\"}",
+    "08be366bfe15d21e": "{\"check\":\"08be366bfe15d21e\",\"choice\":\"unknown.unclear\"}",
+    "5e96d6f6d76129c7": "{\"check\":\"5e96d6f6d76129c7\",\"choice\":\"unknown.unclear\"}",
+    "644a8a19a37b9485": "{\"check\":\"644a8a19a37b9485\",\"choice\":\"unknown.unclear\"}",
+    "715826991427fb09": "{\"check\":\"715826991427fb09\",\"choice\":\"unknown.unclear\"}",
+    "ca7db09012c6649d": "{\"check\":\"ca7db09012c6649d\",\"choice\":\"unknown.unclear\"}",
+    "7f87a550cb994729": "{\"check\":\"7f87a550cb994729\",\"choice\":\"unknown.unclear\"}",
+    "20ca3264a4f62bae": "{\"check\":\"20ca3264a4f62bae\",\"choice\":\"unknown.unclear\"}",
+    "93547de095a27ca4": "{\"check\":\"93547de095a27ca4\",\"choice\":\"off\"}",
+    "61e665cce92a94a4": "{\"check\":\"61e665cce92a94a4\",\"choice\":\"unknown.unclear\"}",
+    "9e6c8c4d888a0fff": "{\"check\":\"9e6c8c4d888a0fff\",\"choice\":\"unknown.unclear\"}",
+    "a3aabfda81a86a2a": "{\"check\":\"a3aabfda81a86a2a\",\"choice\":\"unknown.unclear\"}"
+  },
+  "reports": [
+    {
+      "report": {
+        "method": "manual",
+        "model": "Manual import (unverified)",
+        "version": "photo-grid-v1",
+        "rows": 2,
+        "cols": 3,
+        "photos": 8,
+        "on_shelf": 0,
+        "off": 1,
+        "unknown": 7,
+        "zones": [
+          {
+            "id": "A1",
+            "name": "Green apple",
+            "count": 0
+          },
+          {
+            "id": "A2",
+            "name": "Blood orange",
+            "count": 0
+          },
+          {
+            "id": "A3",
+            "name": "Raspberry",
+            "count": 0
+          },
+          {
+            "id": "B1",
+            "name": "Oat milk",
+            "count": 0
+          },
+          {
+            "id": "B2",
+            "name": "Almond milk",
+            "count": 0
+          },
+          {
+            "id": "B3",
+            "name": "Coconut milk",
+            "count": 0
+          }
+        ],
+        "selection": {
+          "selected": 8,
+          "pending": 0,
+          "duplicate": 0,
+          "different_size": 0,
+          "unreadable": 0
+        },
+        "period": {
+          "view": "Demo drinks",
+          "display": "Original",
+          "start": "2026-06-01T09:00",
+          "end": "2026-06-01T09:01",
+          "width": 1280,
+          "height": 720,
+          "corners": [
+            [
+              0.32744240517164724,
+              0.16172578017080488
+            ],
+            [
+              0.9288152849603627,
+              0.19876254597740847
+            ],
+            [
+              0.90407120294638,
+              0.8847137238610951
+            ],
+            [
+              0.33492429281711816,
+              0.6951545200833635
+            ]
+          ]
+        }
+      },
+      "counts_sha256": "cf05200688482d2991a9295d8552667715f9695a649e3e5a2671fb22d5707f73",
+      "choices": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "off",
+        "unknown",
+        "unknown",
+        "unknown"
+      ]
+    },
+    {
+      "report": {
+        "method": "manual",
+        "model": "Manual import (unverified)",
+        "version": "photo-grid-v1",
+        "rows": 2,
+        "cols": 3,
+        "photos": 8,
+        "on_shelf": 0,
+        "off": 1,
+        "unknown": 7,
+        "zones": [
+          {
+            "id": "A1",
+            "name": "Blood orange",
+            "count": 0
+          },
+          {
+            "id": "A2",
+            "name": "Raspberry",
+            "count": 0
+          },
+          {
+            "id": "A3",
+            "name": "Green apple",
+            "count": 0
+          },
+          {
+            "id": "B1",
+            "name": "Almond milk",
+            "count": 0
+          },
+          {
+            "id": "B2",
+            "name": "Coconut milk",
+            "count": 0
+          },
+          {
+            "id": "B3",
+            "name": "Oat milk",
+            "count": 0
+          }
+        ],
+        "selection": {
+          "selected": 8,
+          "pending": 0,
+          "duplicate": 0,
+          "different_size": 0,
+          "unreadable": 0
+        },
+        "period": {
+          "view": "Demo drinks",
+          "display": "Rotated",
+          "start": "2026-06-02T09:00",
+          "end": "2026-06-02T09:01",
+          "width": 1280,
+          "height": 720,
+          "corners": [
+            [
+              0.32744240517164724,
+              0.16172578017080488
+            ],
+            [
+              0.9288152849603627,
+              0.19876254597740847
+            ],
+            [
+              0.90407120294638,
+              0.8847137238610951
+            ],
+            [
+              0.33492429281711816,
+              0.6951545200833635
+            ]
+          ]
+        }
+      },
+      "counts_sha256": "7f1c57a4c037f1a398fc4c9856f6984d4482813981e63130321da6ceb9066fc6",
+      "choices": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "off",
+        "unknown",
+        "unknown",
+        "unknown"
+      ]
+    },
+    {
+      "report": {
+        "method": "gaze",
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14",
+        "rows": 2,
+        "cols": 3,
+        "photos": 8,
+        "on_shelf": 2,
+        "off": 1,
+        "unknown": 5,
+        "zones": [
+          {
+            "id": "A1",
+            "name": "Green apple",
+            "count": 0
+          },
+          {
+            "id": "A2",
+            "name": "Blood orange",
+            "count": 2
+          },
+          {
+            "id": "A3",
+            "name": "Raspberry",
+            "count": 0
+          },
+          {
+            "id": "B1",
+            "name": "Oat milk",
+            "count": 0
+          },
+          {
+            "id": "B2",
+            "name": "Almond milk",
+            "count": 0
+          },
+          {
+            "id": "B3",
+            "name": "Coconut milk",
+            "count": 0
+          }
+        ],
+        "selection": {
+          "selected": 8,
+          "pending": 0,
+          "duplicate": 0,
+          "different_size": 0,
+          "unreadable": 0
+        },
+        "period": {
+          "view": "Demo drinks",
+          "display": "Original",
+          "start": "2026-06-01T09:00",
+          "end": "2026-06-01T09:01",
+          "width": 1280,
+          "height": 720,
+          "corners": [
+            [
+              0.32744240517164724,
+              0.16172578017080488
+            ],
+            [
+              0.9288152849603627,
+              0.19876254597740847
+            ],
+            [
+              0.90407120294638,
+              0.8847137238610951
+            ],
+            [
+              0.33492429281711816,
+              0.6951545200833635
+            ]
+          ]
+        }
+      },
+      "counts_sha256": "8bc25b8c94f1890de86c481de53117f1264ad7a9e4cc575e9db257ba123cbfbf",
+      "choices": [
+        "unknown",
+        "A2",
+        "unknown",
+        "unknown",
+        "off",
+        "A2",
+        "unknown",
+        "unknown"
+      ]
+    },
+    {
+      "report": {
+        "method": "gaze",
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14",
+        "rows": 2,
+        "cols": 3,
+        "photos": 8,
+        "on_shelf": 2,
+        "off": 1,
+        "unknown": 5,
+        "zones": [
+          {
+            "id": "A1",
+            "name": "Blood orange",
+            "count": 1
+          },
+          {
+            "id": "A2",
+            "name": "Raspberry",
+            "count": 1
+          },
+          {
+            "id": "A3",
+            "name": "Green apple",
+            "count": 0
+          },
+          {
+            "id": "B1",
+            "name": "Almond milk",
+            "count": 0
+          },
+          {
+            "id": "B2",
+            "name": "Coconut milk",
+            "count": 0
+          },
+          {
+            "id": "B3",
+            "name": "Oat milk",
+            "count": 0
+          }
+        ],
+        "selection": {
+          "selected": 8,
+          "pending": 0,
+          "duplicate": 0,
+          "different_size": 0,
+          "unreadable": 0
+        },
+        "period": {
+          "view": "Demo drinks",
+          "display": "Rotated",
+          "start": "2026-06-02T09:00",
+          "end": "2026-06-02T09:01",
+          "width": 1280,
+          "height": 720,
+          "corners": [
+            [
+              0.32744240517164724,
+              0.16172578017080488
+            ],
+            [
+              0.9288152849603627,
+              0.19876254597740847
+            ],
+            [
+              0.90407120294638,
+              0.8847137238610951
+            ],
+            [
+              0.33492429281711816,
+              0.6951545200833635
+            ]
+          ]
+        }
+      },
+      "counts_sha256": "f78d1f7aa0823955062b69c90ccb171b1b4af33a1c83f309cb393dde9d60c02c",
+      "choices": [
+        "unknown",
+        "A2",
+        "unknown",
+        "unknown",
+        "off",
+        "A1",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "filter": {
+        "view": "Demo drinks",
+        "method": "manual",
+        "model": "Manual import (unverified)",
+        "version": "photo-grid-v1"
+      },
+      "matches": [
+        "Rotated · manual",
+        "Original · manual"
+      ]
+    },
+    {
+      "filter": {
+        "view": "Demo drinks",
+        "method": "manual",
+        "model": "Manual import (unverified)",
+        "version": "photo-grid-v1",
+        "start": "2026-06-02T09:00",
+        "end": "2026-06-02T09:01"
+      },
+      "matches": [
+        "Rotated · manual"
+      ]
+    },
+    {
+      "filter": {
+        "view": "Demo drinks",
+        "method": "manual",
+        "model": "Manual import (unverified)",
+        "version": "photo-grid-v1",
+        "start": "2026-06-01T09:01",
+        "end": "2026-06-02T09:00"
+      },
+      "matches": []
+    },
+    {
+      "filter": {
+        "view": "Demo drinks",
+        "method": "gaze",
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14"
+      },
+      "matches": [
+        "Rotated · gaze",
+        "Original · gaze"
+      ]
+    },
+    {
+      "filter": {
+        "view": "Demo drinks",
+        "method": "gaze",
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14",
+        "start": "2026-06-02T09:00",
+        "end": "2026-06-02T09:01"
+      },
+      "matches": [
+        "Rotated · gaze"
+      ]
+    },
+    {
+      "filter": {
+        "view": "Demo drinks",
+        "method": "gaze",
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14",
+        "start": "2026-06-01T09:01",
+        "end": "2026-06-02T09:00"
+      },
+      "matches": []
+    },
+    {
+      "filter": {
+        "view": "Different shelf"
+      },
+      "matches": []
+    }
+  ]
+}

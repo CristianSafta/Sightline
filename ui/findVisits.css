@@ -1,0 +1,194 @@
+dialog.find-visits {
+  scroll-padding-block: 80px 20px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.visit-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) repeat(2, 210px);
+  gap: 12px;
+}
+.visit-filters label,
+.visit-filters select {
+  min-width: 0;
+}
+.visit-filters select {
+  text-overflow: ellipsis;
+}
+.visit-filters input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  background: white;
+  border: 1px solid #cdd4e0;
+  border-radius: 8px;
+  color: var(--ink);
+  font-weight: 450;
+}
+.visit-tools,
+.visit-status,
+.visit-pager {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+  margin-top: 12px;
+}
+.visit-tools small {
+  flex: 1 1 290px;
+}
+.visit-tools .text-btn {
+  min-height: 34px;
+  margin-left: auto;
+}
+.visit-status {
+  margin: 20px 0 9px;
+  font-size: 13px;
+}
+.visit-status:focus-visible {
+  outline: 2px solid var(--blue-dark);
+  outline-offset: 3px;
+}
+.visit-page {
+  margin-left: auto;
+}
+.visit-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.visit-results button {
+  display: grid;
+  align-items: center;
+  gap: 14px;
+  grid-template-columns: 20px minmax(0, 1fr) minmax(224px, 0.86fr) minmax(0, 1fr);
+  padding: 9px 12px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+.visit-results span,
+.visit-picks span {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+.visit-results button > svg {
+  color: var(--blue);
+}
+.visit-results button:hover:enabled {
+  background: var(--soft);
+}
+.visit-results button[aria-pressed='true'] {
+  color: var(--blue-dark);
+  background: var(--pale);
+}
+.visit-results button:disabled {
+  opacity: 1;
+  color: var(--muted);
+}
+.visit-results button:disabled > svg {
+  visibility: hidden;
+}
+.visit-pager {
+  justify-content: flex-end;
+  gap: 8px;
+}
+.find-visits .dialog-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 20px;
+  padding-block: 14px;
+}
+.find-visits .dialog-footer > small {
+  grid-column: 1/-1;
+}
+.find-visits .visit-issue {
+  color: var(--red);
+}
+.visit-picks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.visit-picks > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 55px;
+  gap: 6px;
+  padding: 7px 7px 7px 12px;
+  border: 1px dashed #c7d2e5;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.visit-picks > div:has(button) {
+  background: var(--pale);
+  border: 1px solid #d5e0fa;
+}
+.visit-picks b {
+  color: var(--blue-dark);
+}
+@media (max-width: 920px) {
+  .visit-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .visit-results button {
+    grid-template-columns: 20px minmax(0, 1fr) minmax(210px, 0.9fr);
+    gap: 5px 12px;
+  }
+  .visit-results button > small {
+    grid-column: 2/-1;
+  }
+}
+@media (min-width: 771px) and (min-height: 586px) {
+  dialog.find-visits[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: hidden;
+  }
+  .find-visits .dialog-body {
+    overflow-y: auto;
+    scroll-padding-block: 10px;
+  }
+}
+@media (max-width: 770px), (max-height: 585px) {
+  .find-visits .dialog-footer {
+    position: static;
+  }
+}
+@media (max-width: 660px) {
+  .find-visits .dialog-head,
+  .find-visits .dialog-body,
+  .find-visits .dialog-footer {
+    padding: 15px;
+  }
+  .find-visits .dialog-head h2 {
+    font-size: 18px;
+  }
+  .find-visits .dialog-footer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .find-visits .dialog-footer > small {
+    grid-row: 2;
+  }
+  .visit-page {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 560px) {
+  .visit-filters,
+  .visit-picks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .visit-results button {
+    grid-template-columns: 18px minmax(0, 1fr);
+    padding-inline: 6px;
+    gap: 7px 10px;
+  }
+  .visit-results button > span {
+    grid-column: 2;
+  }
+  .visit-pager {
+    justify-content: space-between;
+  }
+}

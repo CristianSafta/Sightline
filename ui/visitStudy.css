@@ -1,0 +1,233 @@
+.visit-origin {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--pale);
+  color: var(--shade);
+  line-height: 1.45;
+  font-size: 14px;
+}
+.visit-origin .text-btn {
+  font-size: inherit;
+}
+.visit-origin button {
+  margin-left: 10px;
+}
+.visit-pictures[data-focus='first'] .visit-side:first-child h3,
+.visit-pictures[data-focus='moved'] .visit-side:last-child h3 {
+  color: var(--blue);
+}
+.visit-proof:focus-visible {
+  outline: 2px solid var(--blue-dark);
+  outline-offset: 3px;
+}
+.visit-top,
+.visit-insight,
+.visit-caveat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+}
+.visit-top > div:first-child {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.visit-top small {
+  font:
+    500 13px Jet,
+    monospace;
+}
+.visit-top > div:first-child b {
+  font-weight: 620;
+  font-size: 16px;
+}
+.visit-strip {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+}
+.visit-strip button {
+  text-align: center;
+  border-radius: 7px;
+  color: var(--shade);
+  background: var(--soft);
+  width: 36px;
+  min-height: 33px;
+  font:
+    580 13px Jet,
+    monospace;
+}
+.visit-strip button[aria-pressed='true'] {
+  background: var(--blue);
+  color: white;
+}
+.visit-strip button:hover {
+  box-shadow: 0 0 0 1px var(--blue);
+}
+.visit-pictures,
+.visit-methods > div,
+.visit-trail {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.visit-side .section-top {
+  margin-bottom: 10px;
+}
+.visit-side small {
+  font-weight: 580;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--soft);
+  color: var(--shade);
+}
+.visit-side small[data-state='Error'] {
+  background: #ffebe6;
+  color: #a92b12;
+}
+.visit-side small[data-state='Correct'] {
+  background: #e3f6f1;
+  color: #006753;
+}
+.visit-side dl {
+  display: flex;
+  gap: 6px 24px;
+  flex-wrap: wrap;
+  margin: 12px 0 0;
+}
+.visit-side dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.visit-side dd {
+  margin: 1px 0 0;
+  color: var(--ink);
+  font-weight: 590;
+}
+.visit-insight {
+  gap: 6px 12px;
+  padding: 12px 16px;
+  background: var(--pale);
+  border-radius: 10px;
+  margin-top: 17px;
+}
+.visit-insight p {
+  flex: 1 1 490px;
+  color: var(--shade);
+  margin: 0;
+  font-size: 14px;
+}
+.visit-caveat {
+  color: var(--muted);
+  font-size: 13px;
+}
+.visit-methods summary {
+  color: var(--blue-dark);
+  cursor: pointer;
+  font-weight: 580;
+}
+.visit-methods summary + p {
+  margin-top: 15px;
+}
+.visit-methods > div {
+  margin: 16px 0;
+}
+.visit-methods section,
+.visit-trail > div {
+  background: var(--soft);
+  padding: 16px;
+  border-radius: 10px;
+}
+.visit-methods small {
+  display: block;
+  color: var(--muted);
+  font:
+    450 11px Jet,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.visit-methods .text-btn {
+  margin-block: 8px;
+}
+.visit-trail > div {
+  background: white;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+}
+.visit-trail b {
+  color: var(--ink);
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 620;
+}
+.visit-trail > div > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  min-height: 29px;
+}
+.visit-trail span {
+  min-width: 60px;
+}
+.visit-trail button {
+  font-size: 13px;
+}
+@media (max-width: 950px) {
+  .visit-strip {
+    width: 100%;
+    order: 3;
+  }
+  .visit-strip button {
+    width: 100%;
+  }
+}
+@media (max-width: 690px) {
+  .visit-pictures,
+  .visit-methods > div,
+  .visit-trail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .visit-pictures {
+    gap: 18px;
+  }
+  .visit-side dl {
+    gap: 4px 16px;
+  }
+  .visit-side dd {
+    font-size: 13px;
+  }
+  .visit-insight {
+    padding: 10px 12px;
+  }
+}
+@media (max-width: 480px) {
+  .compare-surveys .workspace-top .switcher {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .compare-surveys .workspace-top .switcher button {
+    text-align: center;
+    padding: 7px 4px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  .compare-surveys .workspace-top .switcher svg {
+    display: none;
+  }
+  .visit-strip {
+    gap: 3px;
+  }
+}

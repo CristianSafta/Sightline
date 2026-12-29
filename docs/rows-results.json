@@ -1,0 +1,695 @@
+{
+  "version": "photo-grid-v1",
+  "labels": [
+    "A1",
+    "B1",
+    "off",
+    "unknown"
+  ],
+  "synthetic": {
+    "photos": [
+      {
+        "sid": "demo",
+        "ms": 250,
+        "jpeg_sha256": "26a4004cf4d744dbc56ca152fc38b667c984c6729fcf3665a72027f8409e175d",
+        "choice": "A1.head",
+        "target": "A1",
+        "collapsed": "unknown",
+        "direct": "A1"
+      },
+      {
+        "sid": "demo",
+        "ms": 2750,
+        "jpeg_sha256": "bd6f097185e4fd1ec8713891e97108cb6ca60ae2bbf7c1e76aad14f639112ca5",
+        "choice": "A1.head",
+        "target": "A1",
+        "collapsed": "unknown",
+        "direct": "A1"
+      },
+      {
+        "sid": "demo",
+        "ms": 5250,
+        "jpeg_sha256": "a35f3bc7ccf09ba23d76dd601c87a4b5668c80569302c0ffb8bee3944254d231",
+        "choice": "unknown.unclear",
+        "target": "unknown",
+        "collapsed": "unknown",
+        "direct": "unknown"
+      },
+      {
+        "sid": "demo",
+        "ms": 7750,
+        "jpeg_sha256": "6934586ebd05fb47b9577d4b13aa10b7bca470a97adb6c7ddfc7076ec0d59dfe",
+        "choice": "A1.head",
+        "target": "B1",
+        "collapsed": "unknown",
+        "direct": "A1"
+      },
+      {
+        "sid": "demo",
+        "ms": 10250,
+        "jpeg_sha256": "8ef7371da2405f0798e03c36b0ff20866f2de78d230328503cecbe751ef1f739",
+        "choice": "off",
+        "target": "off",
+        "collapsed": "off",
+        "direct": "off"
+      },
+      {
+        "sid": "demo",
+        "ms": 12750,
+        "jpeg_sha256": "3fe7a102504608a613b084886816394b19f26eaf330c799d6ae4153f2c0399e5",
+        "choice": "A1.head",
+        "target": "A1",
+        "collapsed": "unknown",
+        "direct": "A1"
+      },
+      {
+        "sid": "demo",
+        "ms": 15250,
+        "jpeg_sha256": "a44c91a5e1e5bcedea5c0efe7e52d7d9c6595be945a0c0f52ed42499f2edaad9",
+        "choice": "A1.head",
+        "target": "A1",
+        "collapsed": "unknown",
+        "direct": "A1"
+      },
+      {
+        "sid": "demo",
+        "ms": 17750,
+        "jpeg_sha256": "2ee209a3bf7af90483e5b0e7ff46464e22ac9059c0dcc343f1ff72be5daa7875",
+        "choice": "unknown.unclear",
+        "target": "unknown",
+        "collapsed": "unknown",
+        "direct": "unknown"
+      },
+      {
+        "sid": "subtle",
+        "ms": 250,
+        "jpeg_sha256": "756ac1078a07fe36b4b24fc6d2b7679d170f1dcac641f470479dd2122f1fdc64",
+        "choice": "A1.eyes",
+        "target": "A1",
+        "collapsed": "unknown",
+        "direct": "A1"
+      },
+      {
+        "sid": "subtle",
+        "ms": 2750,
+        "jpeg_sha256": "c3d76182cf661346139a7bd6ab58fceaf210314cb40c7917012aabe1c0dc2cdd",
+        "choice": "A1.eyes",
+        "target": "B1",
+        "collapsed": "unknown",
+        "direct": "A1"
+      },
+      {
+        "sid": "subtle",
+        "ms": 5250,
+        "jpeg_sha256": "5c1244ac1c950cbd09b20ba2dd9a41b7c742452900fe78d11d68c0dfeacdb7bc",
+        "choice": "A1.eyes",
+        "target": "B1",
+        "collapsed": "unknown",
+        "direct": "A1"
+      },
+      {
+        "sid": "subtle",
+        "ms": 7750,
+        "jpeg_sha256": "0c93c2c8d08f5d95839374c0560f06ab61cfd8d0ea15406a96be6e4d521ac1c7",
+        "choice": "A1.eyes",
+        "target": "A1",
+        "collapsed": "unknown",
+        "direct": "A1"
+      }
+    ],
+    "scores": {
+      "collapsed": {
+        "n": 10,
+        "correct": 1,
+        "wrong": 0,
+        "withheld": 9,
+        "answered": 1,
+        "false_shelf": 0,
+        "off_targets": 1,
+        "shelf": 0,
+        "counts": [
+          0,
+          0,
+          1,
+          9
+        ],
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "direct": {
+        "n": 10,
+        "correct": 7,
+        "wrong": 3,
+        "withheld": 0,
+        "answered": 10,
+        "false_shelf": 0,
+        "off_targets": 1,
+        "shelf": 9,
+        "counts": [
+          9,
+          0,
+          1,
+          0
+        ],
+        "confusion": [
+          [
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "changes": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          3,
+          0
+        ]
+      ]
+    }
+  },
+  "invalid": 0,
+  "local_same": 72,
+  "paired": [
+    [
+      [
+        [
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          11,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          2
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          13,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ]
+      ]
+    ]
+  ],
+  "person_deltas": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "scores": {
+    "all": {
+      "collapsed": {
+        "n": 60,
+        "correct": 39,
+        "wrong": 3,
+        "withheld": 18,
+        "answered": 42,
+        "false_shelf": 1,
+        "off_targets": 23,
+        "shelf": 23,
+        "counts": [
+          18,
+          5,
+          19,
+          18
+        ],
+        "confusion": [
+          [
+            18,
+            0,
+            2,
+            7
+          ],
+          [
+            0,
+            4,
+            0,
+            6
+          ],
+          [
+            0,
+            1,
+            17,
+            5
+          ]
+        ]
+      },
+      "direct": {
+        "n": 60,
+        "correct": 45,
+        "wrong": 4,
+        "withheld": 11,
+        "answered": 49,
+        "false_shelf": 3,
+        "off_targets": 23,
+        "shelf": 30,
+        "counts": [
+          20,
+          10,
+          19,
+          11
+        ],
+        "confusion": [
+          [
+            20,
+            0,
+            1,
+            6
+          ],
+          [
+            0,
+            7,
+            0,
+            3
+          ],
+          [
+            0,
+            3,
+            18,
+            2
+          ]
+        ]
+      },
+      "changes": [
+        [
+          39,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          6,
+          2,
+          10
+        ]
+      ]
+    },
+    "camera": [
+      {
+        "collapsed": {
+          "n": 30,
+          "correct": 19,
+          "wrong": 0,
+          "withheld": 11,
+          "answered": 19,
+          "false_shelf": 0,
+          "off_targets": 14,
+          "shelf": 8,
+          "counts": [
+            5,
+            3,
+            11,
+            11
+          ],
+          "confusion": [
+            [
+              5,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              3,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              11,
+              3
+            ]
+          ]
+        },
+        "direct": {
+          "n": 30,
+          "correct": 24,
+          "wrong": 0,
+          "withheld": 6,
+          "answered": 24,
+          "false_shelf": 0,
+          "off_targets": 14,
+          "shelf": 12,
+          "counts": [
+            7,
+            5,
+            12,
+            6
+          ],
+          "confusion": [
+            [
+              7,
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              5,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              12,
+              2
+            ]
+          ]
+        },
+        "changes": [
+          [
+            19,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            6
+          ]
+        ]
+      },
+      {
+        "collapsed": {
+          "n": 30,
+          "correct": 20,
+          "wrong": 3,
+          "withheld": 7,
+          "answered": 23,
+          "false_shelf": 1,
+          "off_targets": 9,
+          "shelf": 15,
+          "counts": [
+            13,
+            2,
+            8,
+            7
+          ],
+          "confusion": [
+            [
+              13,
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              6,
+              2
+            ]
+          ]
+        },
+        "direct": {
+          "n": 30,
+          "correct": 21,
+          "wrong": 4,
+          "withheld": 5,
+          "answered": 25,
+          "false_shelf": 3,
+          "off_targets": 9,
+          "shelf": 18,
+          "counts": [
+            13,
+            5,
+            7,
+            5
+          ],
+          "confusion": [
+            [
+              13,
+              0,
+              1,
+              3
+            ],
+            [
+              0,
+              2,
+              0,
+              2
+            ],
+            [
+              0,
+              3,
+              6,
+              0
+            ]
+          ]
+        },
+        "changes": [
+          [
+            20,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            4
+          ]
+        ]
+      }
+    ],
+    "change": {
+      "net": 6,
+      "per_photo": 0.1,
+      "interval": [
+        0.033333,
+        0.183333
+      ],
+      "draws": 10000,
+      "seed": 276041
+    }
+  }
+}

@@ -1,0 +1,427 @@
+{
+  "schema": "sightline-action-pilot/1",
+  "protocol": "0a7841f7e1f04ad7d2931c330baabca569f1e1e2eb63d650ba770f76e8f68aa0",
+  "key": "291e834d5bd1c5d642c43c8a531b2aec768bb77caad78a6acb8f050ba12b3733",
+  "order": "6e6791d27aebb9fa4e369a493f8940c6fc37af8db452e619c6f8fc49cc8cf9f6",
+  "model": "gpt-6.3-astra",
+  "mode": "Codex",
+  "presentations": 84,
+  "invalid": [],
+  "prompts": [
+    "ce801a29b2fae837f5c4d318c77bcd9418f018b6f0e81c08cfd582008f8f46b2",
+    "81c2a772fbac952fb1dbef6fea01c34bf4253a43a20e6ef574ffac525a6bf220"
+  ],
+  "results": {
+    "still": [
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        1,
+        0,
+        4,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        3,
+        2,
+        0
+      ]
+    ],
+    "forward": [
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        4,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3,
+        3,
+        0
+      ]
+    ],
+    "across": {
+      "all": {
+        "still": {
+          "correct": 14,
+          "wrong": 18,
+          "unknown": 4
+        },
+        "forward": {
+          "correct": 26,
+          "wrong": 7,
+          "unknown": 3
+        },
+        "paired": {
+          "both": 14,
+          "gained": 12,
+          "lost": 0,
+          "neither": 10
+        }
+      },
+      "direction": {
+        "still": {
+          "correct": 2,
+          "wrong": 10,
+          "unknown": 0
+        },
+        "forward": {
+          "correct": 10,
+          "wrong": 2,
+          "unknown": 0
+        },
+        "paired": {
+          "both": 2,
+          "gained": 8,
+          "lost": 0,
+          "neither": 2
+        }
+      },
+      "inspect": {
+        "still": {
+          "correct": 8,
+          "wrong": 4,
+          "unknown": 0
+        },
+        "forward": {
+          "correct": 9,
+          "wrong": 3,
+          "unknown": 0
+        },
+        "paired": {
+          "both": 8,
+          "gained": 1,
+          "lost": 0,
+          "neither": 3
+        }
+      },
+      "remaining": {
+        "still": {
+          "correct": 4,
+          "wrong": 4,
+          "unknown": 4
+        },
+        "forward": {
+          "correct": 7,
+          "wrong": 2,
+          "unknown": 3
+        },
+        "paired": {
+          "both": 4,
+          "gained": 3,
+          "lost": 0,
+          "neither": 5
+        }
+      }
+    },
+    "direction": {
+      "both": 8,
+      "ordered": 10,
+      "reverse": 10,
+      "total": 12
+    },
+    "motion": {
+      "both": 6,
+      "ordered": 6,
+      "reverse": 6,
+      "total": 12
+    },
+    "by_group": [
+      {
+        "still": {
+          "correct": 4,
+          "wrong": 2,
+          "unknown": 0
+        },
+        "forward": {
+          "correct": 6,
+          "wrong": 0,
+          "unknown": 0
+        },
+        "paired": {
+          "both": 4,
+          "gained": 2,
+          "lost": 0,
+          "neither": 0
+        },
+        "direction": {
+          "both": 1,
+          "ordered": 2,
+          "reverse": 1,
+          "total": 2
+        },
+        "motion": {
+          "both": 1,
+          "ordered": 1,
+          "reverse": 1,
+          "total": 2
+        }
+      },
+      {
+        "still": {
+          "correct": 2,
+          "wrong": 3,
+          "unknown": 1
+        },
+        "forward": {
+          "correct": 4,
+          "wrong": 1,
+          "unknown": 1
+        },
+        "paired": {
+          "both": 2,
+          "gained": 2,
+          "lost": 0,
+          "neither": 2
+        },
+        "direction": {
+          "both": 2,
+          "ordered": 2,
+          "reverse": 2,
+          "total": 2
+        },
+        "motion": {
+          "both": 2,
+          "ordered": 2,
+          "reverse": 2,
+          "total": 2
+        }
+      },
+      {
+        "still": {
+          "correct": 2,
+          "wrong": 3,
+          "unknown": 1
+        },
+        "forward": {
+          "correct": 4,
+          "wrong": 1,
+          "unknown": 1
+        },
+        "paired": {
+          "both": 2,
+          "gained": 2,
+          "lost": 0,
+          "neither": 2
+        },
+        "direction": {
+          "both": 1,
+          "ordered": 2,
+          "reverse": 1,
+          "total": 2
+        },
+        "motion": {
+          "both": 1,
+          "ordered": 1,
+          "reverse": 1,
+          "total": 2
+        }
+      },
+      {
+        "still": {
+          "correct": 2,
+          "wrong": 4,
+          "unknown": 0
+        },
+        "forward": {
+          "correct": 4,
+          "wrong": 2,
+          "unknown": 0
+        },
+        "paired": {
+          "both": 2,
+          "gained": 2,
+          "lost": 0,
+          "neither": 2
+        },
+        "direction": {
+          "both": 1,
+          "ordered": 1,
+          "reverse": 2,
+          "total": 2
+        },
+        "motion": {
+          "both": 0,
+          "ordered": 0,
+          "reverse": 0,
+          "total": 2
+        }
+      },
+      {
+        "still": {
+          "correct": 2,
+          "wrong": 3,
+          "unknown": 1
+        },
+        "forward": {
+          "correct": 3,
+          "wrong": 2,
+          "unknown": 1
+        },
+        "paired": {
+          "both": 2,
+          "gained": 1,
+          "lost": 0,
+          "neither": 3
+        },
+        "direction": {
+          "both": 1,
+          "ordered": 1,
+          "reverse": 2,
+          "total": 2
+        },
+        "motion": {
+          "both": 0,
+          "ordered": 0,
+          "reverse": 0,
+          "total": 2
+        }
+      },
+      {
+        "still": {
+          "correct": 2,
+          "wrong": 3,
+          "unknown": 1
+        },
+        "forward": {
+          "correct": 5,
+          "wrong": 1,
+          "unknown": 0
+        },
+        "paired": {
+          "both": 2,
+          "gained": 3,
+          "lost": 0,
+          "neither": 1
+        },
+        "direction": {
+          "both": 2,
+          "ordered": 2,
+          "reverse": 2,
+          "total": 2
+        },
+        "motion": {
+          "both": 2,
+          "ordered": 2,
+          "reverse": 2,
+          "total": 2
+        }
+      }
+    ],
+    "overlap": {
+      "both": 5,
+      "astra": 3,
+      "neither": 3,
+      "flow": 1
+    },
+    "direction_unknowns": {
+      "forward": 0,
+      "reverse": 0
+    },
+    "motion_unknowns": {
+      "forward": 4,
+      "reverse": 5
+    }
+  },
+  "classes": [
+    "other",
+    "reach",
+    "withdraw",
+    "inside",
+    "product",
+    "shelf"
+  ],
+  "answers": [
+    "other",
+    "reach",
+    "withdraw",
+    "inside",
+    "product",
+    "shelf",
+    "unknown"
+  ]
+}

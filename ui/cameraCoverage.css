@@ -1,0 +1,33 @@
+.camera-coverage {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.camera-coverage ul {
+  display: grid;
+  gap: 5px;
+  margin: 9px 0;
+  padding: 0;
+  list-style: none;
+}
+.camera-coverage li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--shade);
+  font-size: 13px;
+}
+.camera-coverage li span {
+  overflow-wrap: anywhere;
+}
+.camera-coverage b {
+  color: var(--ink);
+  white-space: nowrap;
+  font-weight: 600;
+}
+.camera-coverage p {
+  margin-bottom: 7px;
+  font-size: 13px;
+}

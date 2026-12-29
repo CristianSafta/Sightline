@@ -1,0 +1,108 @@
+{
+  "size": [3456, 4608],
+  "rows": [
+    [16, 17],
+    [10, 11, 12, 15, 13, 14],
+    [20, 21, 22, 23, 24],
+    [30, 31, 32, 33, 34, 35, 36, 37, 38, 39],
+    [40, 41, 42, 43, 44, 45, 46, 47, 48, 49],
+    [50, 51, 52, 53, 54, 55, 56, 57, 58, 59],
+    [60, 61, 62, 63, 64, 65, 66, 67, 68, 69]
+  ],
+  "never_annotated": [13, 22, 30, 36, 37, 38, 39],
+  "rail_mark_width": 2752,
+  "rail_marks": [
+    [478, 1039, 2351, 1058, 22],
+    [490, 1462, 2160, 1484, 22],
+    [512, 1913, 2134, 1940, 22],
+    [539, 2336, 2250, 2360, 22],
+    [556, 2773, 2224, 2791, 18],
+    [421, 3303, 2190, 3337, 17]
+  ],
+  "inputs": {
+    "V01": {
+      "stem": "IMG_20190430_105754",
+      "jpg_sha256": "0a5c9953efffd1ae429486ee4a10dd2c1388df23ac269db31830aad5df597cab",
+      "xml_sha256": "ef876a4052c9465c80c9d3e111bc4345a2d0ae405c24371e14fca0753476ec4b",
+      "also_unannotated": [40, 50, 62],
+      "chassis": null
+    },
+    "V02": {
+      "stem": "IMG_20190430_105805",
+      "jpg_sha256": "5765ce4fb843d4f148d60e0b8d1a78a10b9c991afce26feb1ff4866efe4f187d",
+      "xml_sha256": "fd82ca8961c9d6c29565bfad8557b092c55b95ae1b6801ca4724ef184ada581d",
+      "also_unannotated": [40, 44, 50],
+      "chassis": null
+    },
+    "V03": {
+      "stem": "IMG_20190430_105808",
+      "jpg_sha256": "21727b6e03f9a6965f0da8919b12cddbd4d0822ce30f751402a340857190b7be",
+      "xml_sha256": "fa1378b4c4c38179c8ca6150ff1e9feb6a718edc7126af091a5a626e096e7c83",
+      "also_unannotated": [40, 50],
+      "chassis": null
+    },
+    "V04": {
+      "stem": "IMG_20190430_105959",
+      "jpg_sha256": "4e421faa2e94b38aa8107a50e4649bfdd5cf18b05601ab38f80b8d901aceba49",
+      "xml_sha256": "f8704149ca4e042fc476469200b79a4487ff30c519051f60b00efe03daa01cc5",
+      "also_unannotated": [20, 40, 50],
+      "chassis": null
+    },
+    "V05": {
+      "stem": "IMG_20190430_110010",
+      "jpg_sha256": "f4bb052c57bc0f9edffbe122047a956a85de6d16397acd083f03e35e7a6ed50b",
+      "xml_sha256": "dad13b91344995927f839fb4b34525e0d1245958a0269172608401eac9dc6d94",
+      "also_unannotated": [40],
+      "chassis": null
+    },
+    "V06": {
+      "stem": "IMG_20190430_110145",
+      "jpg_sha256": "bddcdcbabbff8eba230fb9f93c2d665dafbd75655ced6d9a0897aedaff049620",
+      "xml_sha256": "3df09450d15c5ea46e32033b8454dae4777a644045b9565968a5e6a0f445b31f",
+      "also_unannotated": [40, 44, 50],
+      "chassis": "M1"
+    },
+    "V07": {
+      "stem": "IMG_20190430_110149",
+      "jpg_sha256": "d4b1688c67c3107cf6662f89048e7ce8efd82d1db0e6af1a0124cd2703ac4b2d",
+      "xml_sha256": "9667a63251f94b19a0ea28c7562fc5c1adedcd7543a9507f6b4a2ce187d067de",
+      "also_unannotated": [67, 69],
+      "chassis": "M2"
+    },
+    "V08": {
+      "stem": "IMG_20190430_110153",
+      "jpg_sha256": "84ddc2043cb4a1b0caceab0cdaa3ea44fcf148ce88f5a99558a16909dfda11e3",
+      "xml_sha256": "13f93e1403e118040f38c4b67f8c4a783cf935e6fd0493c511539f107779af58",
+      "also_unannotated": [40, 67, 69],
+      "chassis": null
+    },
+    "V09": {
+      "stem": "IMG_20190430_110157",
+      "jpg_sha256": "e0e187a0cb2ec2ac22b156e952f0d3fbf99eeb97dcc681df3d099ef438be5a2f",
+      "xml_sha256": "7870674e0a61b1a712e8a63744992a802400a0e4b5a5831448b004293e7b2e7a",
+      "also_unannotated": [40, 50],
+      "chassis": "M1"
+    },
+    "V10": {
+      "stem": "IMG_20190430_110231",
+      "jpg_sha256": "cae0ffd65dd5593c0b344cd30840957da602a8050e034b060cc7787116bb322b",
+      "xml_sha256": "2ffe9f2a645e78a4814161c52bc15506fea5fce7ded30cb21cad95d90bf60c05",
+      "also_unannotated": [16, 40, 50],
+      "chassis": null
+    },
+    "V11": {
+      "stem": "IMG_20190430_110329",
+      "jpg_sha256": "d894ce601fb4c6ab38a945e5057585420927de8f66c8791cd6c8ef23848a163e",
+      "xml_sha256": "7203a3dc559307a83af9721a01fff36b2754c26dc712f7dabdccdb763aca572b",
+      "also_unannotated": [40],
+      "chassis": null
+    },
+    "V12": {
+      "stem": "IMG_20190430_110417",
+      "jpg_sha256": "4eeb18d63e7ed1367987a08163aaded97a6273dc4892793bf62bface364108e1",
+      "xml_sha256": "6393520d8ba585044b441a6a8cc678fa9de1437b38390da5fd7de670d58a80a3",
+      "also_unannotated": [40, 50],
+      "chassis": "M3"
+    }
+  }
+}

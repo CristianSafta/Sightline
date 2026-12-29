@@ -1,0 +1,69 @@
+.repeat-visit {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.repeat-visit small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.repeat-visit .visit-fields {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 222px), 1fr));
+}
+.repeat-visit label {
+  min-width: 0;
+}
+.repeat-visit input[type='datetime-local'] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 6px;
+  padding: 10px;
+  background: white;
+  border: 1px solid #cdd4e0;
+  border-radius: 8px;
+  font: inherit;
+  color: var(--ink);
+  font-weight: 450;
+}
+.repeat-visit .notice button {
+  display: block;
+  margin-top: 6px;
+}
+.reuse-independent {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  align-items: baseline;
+}
+.photo-box-check {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.photo-box-check > div {
+  flex: none;
+  position: relative;
+  border-radius: 5px;
+  overflow: hidden;
+  outline: 2px solid #ffb639;
+}
+.photo-box-check img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+.photo-box-check p {
+  font-size: 12px;
+  line-height: 1.45;
+}

@@ -1,0 +1,46 @@
+{
+  "revision": "f789cad755533aeaab236350e94fa9bcd5308b27",
+  "repo": "argus-science/et3space-workcell",
+  "inputs": {
+    "README.md": {
+      "name": "README.md",
+      "size": 8409,
+      "sha256": "579d884317253f878e77cd5922b28afb5c94bbe2bde02dc0dad81d40e98a01ca"
+    },
+    "meta/argus_gaze.json": {
+      "name": "argus_gaze.json",
+      "size": 4766,
+      "sha256": "b648b75498322028ebdc51b2c72af516f982b721f1e1ce93207d4b8c313a4dc0"
+    },
+    "meta/info.json": {
+      "name": "meta.json",
+      "size": 7243,
+      "sha256": "72d1c9b7bbcc5885933a059025364c79e83539f49628b78260fcbedc72ccaf54"
+    },
+    "data/chunk-000/file-000.parquet": {
+      "name": "records.parquet",
+      "size": 380823,
+      "sha256": "35935cbf2f6cf8183433b7096335a2276d7451c2eb294f6a0bd0c9106fb670c4"
+    },
+    "meta/episodes/chunk-000/file-000.parquet": {
+      "name": "episodes.parquet",
+      "size": 144928,
+      "sha256": "2983c054bb6d60c08543c6d49166e1dcfdfbaf4703757b4ca6dcb90e53d7bc55"
+    },
+    "extras/gaze_full_rate.parquet": {
+      "name": "gaze.parquet",
+      "size": 1365839,
+      "sha256": "8688115b6c3b57a625c0945f9b9dfeb98a3ddf03171a5736c605a826b7cfec4b"
+    },
+    "videos/observation.images.workcell_camera/chunk-000/file-000.mp4": {
+      "name": "workcell.mp4",
+      "size": 56028461,
+      "sha256": "d72786c86558dd65e264572dd487fa59728f0986f682299035f035fb1c3c758f"
+    },
+    "videos/observation.images.head_camera/chunk-000/file-000.mp4": {
+      "name": "head.mp4",
+      "size": 27692580,
+      "sha256": "c96a8ffe85d1914e916e2452826676902a9732c7d1988edf096302dec18103cc"
+    }
+  }
+}

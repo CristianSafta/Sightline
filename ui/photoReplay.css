@@ -1,0 +1,226 @@
+.replay.page {
+  padding-top: 20px;
+}
+.replay .workspace-top {
+  margin-bottom: 16px;
+}
+.replay .replay-footnote .inline {
+  gap: 8px 18px;
+  margin-top: 12px;
+}
+.replay .replay-footnote button {
+  margin-top: 0;
+}
+.replay .replay-tools-toggle {
+  display: none;
+}
+.replay #replay-tools {
+  gap: 9px 14px;
+}
+.replay #replay-tools .text-btn {
+  font-size: 12px;
+}
+.replay .replay-transfer {
+  font-size: 13px;
+  font-weight: 600;
+}
+.replay .replay-links .replay-domain {
+  font-size: 13px;
+  min-height: 36px;
+  padding-inline: 14px;
+}
+.replay .replay-links .replay-domain svg {
+  width: 16px;
+}
+.replay .replay-transfer span {
+  color: var(--muted);
+  font-weight: 500;
+  padding-right: 9px;
+  border-right: 1px solid #c9d3e4;
+  margin-right: 3px;
+}
+.replay-moment {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.replay-paired button:hover {
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.replay .example-controls {
+  padding-block: 6px;
+}
+.replay .replay-paired {
+  margin-block: 0 10px;
+}
+.replay .example-controls .replay-trace {
+  gap: 5px;
+  font-size: 12px;
+}
+.replay-trace span {
+  color: var(--shade);
+  font-weight: 520;
+}
+.replay-video {
+  margin-left: auto;
+  font-size: 12px;
+}
+.replay-video b {
+  color: var(--ink);
+}
+.replay-moment .text-btn {
+  font-size: 12px;
+  min-height: 28px;
+}
+@container replay-frame (max-width: 590px) {
+  .replay-moment {
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 5px;
+  }
+  .replay-moment .replay-verdict {
+    flex-basis: 100%;
+    text-align: center;
+  }
+  .replay-video {
+    margin-left: 3px;
+  }
+  .replay-moment .text-btn {
+    margin-left: auto;
+  }
+}
+@media (max-width: 1170px) {
+  .replay .workspace-top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px;
+  }
+  .replay .replay-tools-toggle {
+    display: flex;
+  }
+  .replay .replay-tools-toggle[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  .replay .replay-tools-toggle[aria-expanded='false'] + #replay-tools {
+    display: none;
+  }
+  .replay #replay-tools {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 860px) {
+  .replay.page {
+    padding-top: 14px;
+  }
+  .replay .workspace-top {
+    margin-bottom: 9px;
+    gap: 6px 5px;
+  }
+  .replay .workspace-top > div:first-child {
+    display: contents;
+  }
+  .replay .workspace-top p {
+    grid-area: 2/1/3/-1;
+    margin-top: 0;
+    font-size: 12px;
+  }
+  .replay .replay-switch {
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+  .replay .replay-links {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .replay .example-browser .replay-switch {
+    margin: 16px 0 0;
+  }
+  .replay .example-browser .switcher {
+    width: 100%;
+    justify-content: center;
+  }
+  .replay .replay-answer {
+    padding-top: 10px;
+  }
+  .replay .example-browser .example-controls .text-btn {
+    min-height: 32px;
+  }
+}
+@media (max-width: 450px) {
+  .replay .replay-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .replay .replay-links .replay-domain {
+    grid-row: 1;
+    grid-column: 2;
+    padding-inline: 4px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .replay .workspace-top .title-line {
+    gap: 6px;
+  }
+  .replay .replay-links .replay-transfer {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: center;
+    font-size: 12px;
+  }
+  .replay .replay-transfer span {
+    grid-column: 1/-1;
+    border: 0;
+    font-size: 11px;
+  }
+  .replay #replay-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .replay #replay-tools .btn {
+    white-space: normal;
+  }
+  .replay #replay-tools .primary {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 370px) {
+  .replay .workspace-top h1 {
+    font-size: 20px;
+  }
+  .replay .workspace-top .replay-tools-toggle {
+    padding-inline: 7px;
+    gap: 4px;
+  }
+  .replay .replay-links .replay-calibration {
+    font-size: 12px;
+    padding-inline: 7px;
+    gap: 4px;
+  }
+  .replay .replay-links .replay-transfer {
+    font-size: 11.5px;
+  }
+  .replay-video {
+    margin-left: 0;
+  }
+  .replay-video,
+  .replay .example-controls .replay-trace,
+  .replay-moment .text-btn {
+    font-size: 11.5px;
+  }
+  .replay .replay-trace svg {
+    display: none;
+  }
+  .replay .replay-switch .switcher button {
+    text-align: center;
+  }
+  .replay-moment .text-btn svg {
+    display: none;
+  }
+}

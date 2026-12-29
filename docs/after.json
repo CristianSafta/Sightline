@@ -1,0 +1,239 @@
+{
+  "protocol": "d21e2a926be86125323f45fdaf65d06036cb064080d04ffa21aa7fb71a31e7df",
+  "model": "gpt-6.3-astra",
+  "n_people": 11,
+  "n_pairs": 20,
+  "counts": {
+    "first": {
+      "withdrawals": 215,
+      "previous": 29,
+      "shelf": 65,
+      "product": 33,
+      "overlap": 18,
+      "other_next": 44,
+      "terminal": 8,
+      "pairs": 9,
+      "no_pair": 6,
+      "unstable_before": 3,
+      "unstable_next": 14,
+      "gap": 1
+    },
+    "later": {
+      "withdrawals": 190,
+      "product": 47,
+      "shelf": 38,
+      "other_next": 48,
+      "gap": 7,
+      "overlap": 16,
+      "unstable_next": 18,
+      "terminal": 9,
+      "pairs": 11,
+      "unstable_before": 7,
+      "no_pair": 2
+    }
+  },
+  "all": {
+    "n": 20,
+    "full_pairs": {
+      "both": 5,
+      "context": 5,
+      "neither": 9,
+      "still": 1
+    },
+    "still": {
+      "correct": 25,
+      "complete": 6,
+      "answered": 40,
+      "confusion": {
+        "product": {
+          "product": 15,
+          "withdraw": 5
+        },
+        "shelf": {
+          "shelf": 10,
+          "other": 3,
+          "product": 4,
+          "reach": 2,
+          "inside": 1
+        }
+      }
+    },
+    "context": {
+      "correct": 30,
+      "complete": 10,
+      "answered": 40,
+      "confusion": {
+        "product": {
+          "product": 20
+        },
+        "shelf": {
+          "shelf": 10,
+          "other": 2,
+          "product": 4,
+          "reach": 2,
+          "withdraw": 2
+        }
+      }
+    }
+  },
+  "first": {
+    "n": 9,
+    "full_pairs": {
+      "context": 2,
+      "neither": 5,
+      "both": 2
+    },
+    "still": {
+      "correct": 10,
+      "complete": 2,
+      "answered": 18,
+      "confusion": {
+        "product": {
+          "withdraw": 2,
+          "product": 7
+        },
+        "shelf": {
+          "shelf": 3,
+          "product": 3,
+          "other": 2,
+          "inside": 1
+        }
+      }
+    },
+    "context": {
+      "correct": 13,
+      "complete": 4,
+      "answered": 18,
+      "confusion": {
+        "product": {
+          "product": 9
+        },
+        "shelf": {
+          "shelf": 4,
+          "product": 3,
+          "other": 1,
+          "reach": 1
+        }
+      }
+    }
+  },
+  "later": {
+    "n": 11,
+    "full_pairs": {
+      "both": 3,
+      "context": 3,
+      "neither": 4,
+      "still": 1
+    },
+    "still": {
+      "correct": 15,
+      "complete": 4,
+      "answered": 22,
+      "confusion": {
+        "product": {
+          "product": 8,
+          "withdraw": 3
+        },
+        "shelf": {
+          "shelf": 7,
+          "other": 1,
+          "reach": 2,
+          "product": 1
+        }
+      }
+    },
+    "context": {
+      "correct": 17,
+      "complete": 6,
+      "answered": 22,
+      "confusion": {
+        "product": {
+          "product": 11
+        },
+        "shelf": {
+          "shelf": 6,
+          "other": 1,
+          "reach": 1,
+          "product": 1,
+          "withdraw": 2
+        }
+      }
+    }
+  },
+  "trained_comparison": {
+    "n": 6,
+    "full_pairs": {
+      "both": 3,
+      "context": 2,
+      "still": 1
+    },
+    "still": {
+      "correct": 10,
+      "complete": 4,
+      "answered": 12,
+      "confusion": {
+        "product": {
+          "product": 5,
+          "withdraw": 1
+        },
+        "shelf": {
+          "shelf": 5,
+          "other": 1
+        }
+      }
+    },
+    "context": {
+      "correct": 11,
+      "complete": 5,
+      "answered": 12,
+      "confusion": {
+        "product": {
+          "product": 6
+        },
+        "shelf": {
+          "shelf": 5,
+          "withdraw": 1
+        }
+      }
+    },
+    "trained": {
+      "correct": 10,
+      "complete": 4,
+      "answered": 12,
+      "confusion": {
+        "product": {
+          "product": 5,
+          "withdraw": 1
+        },
+        "shelf": {
+          "shelf": 5,
+          "product": 1
+        }
+      }
+    }
+  },
+  "context_gate": true,
+  "paired_differences": {
+    "pairs": {
+      "delta": 0.2,
+      "ci": [
+        0.0,
+        0.4
+      ]
+    },
+    "individual": {
+      "delta": 0.125,
+      "ci": [
+        0.03125,
+        0.214286
+      ]
+    },
+    "false_product": {
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

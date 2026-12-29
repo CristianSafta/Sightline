@@ -1,0 +1,1279 @@
+{
+  "schema": "sightline-delayed-check/1",
+  "source": "https://github.com/humans-to-robots-motion/mogaze/tree/31f390670021b6520d8ada830ec6f5e81c008fd3",
+  "tables": "b1bd49f66839fe39f29ee116f06be93742e8da60e971187e4881bd4647bee2fa",
+  "protocol": "c5ab49e0a30f9ad2de3c8d6c97e35baab7028da7d9e8dcb62bed6c25f30563d4",
+  "attribution": "Kratzer et al., MoGaze, https://arxiv.org/abs/2011.11552",
+  "analysis": "Sightline aggregate checks of tracked object identity at the original shelf spot.",
+  "fixtures": [
+    "table",
+    "laiva_shelf",
+    "vesken_shelf"
+  ],
+  "total": {
+    "recordings": 11,
+    "frames": 1296600,
+    "instructions": 439,
+    "moves": 1627,
+    "missing": 0,
+    "unstable": 6,
+    "unassigned": 6,
+    "fixture_pairs": [
+      [
+        3,
+        459,
+        190
+      ],
+      [
+        482,
+        7,
+        143
+      ],
+      [
+        186,
+        140,
+        5
+      ]
+    ],
+    "duration_frames": 294443,
+    "primary": {
+      "departures": 951,
+      "clipped": 26,
+      "observed": 925,
+      "new_instruction": 924,
+      "repeat": {
+        "none": 345,
+        "once": 404,
+        "multiple": 176,
+        "after_instruction": 556,
+        "first_delay_frames": 2152026
+      },
+      "locations": {
+        "moving": 47,
+        "unstable": 0,
+        "unclear": 0,
+        "source": 278,
+        "destination": 422,
+        "third": 178
+      },
+      "locations_with_repeat": {
+        "moving": 47,
+        "unstable": 0,
+        "unclear": 0,
+        "source": 274,
+        "destination": 81,
+        "third": 178
+      },
+      "blocked": 10,
+      "spot": {
+        "paired": 868,
+        "original": 72,
+        "other_only": 274,
+        "empty": 522,
+        "other_away": 160
+      },
+      "isolated": {
+        "paired": 861,
+        "original": 71,
+        "other_only": 273,
+        "empty": 517,
+        "other_away": 160
+      },
+      "same_type": {
+        "paired": 728,
+        "original": 46,
+        "other_only": 126,
+        "empty": 556,
+        "other_away": 47
+      },
+      "isolated_same_type": {
+        "paired": 721,
+        "original": 45,
+        "other_only": 126,
+        "empty": 550,
+        "other_away": 47
+      }
+    }
+  },
+  "diagnostics": {
+    "instruction_crossing": 79,
+    "clear_table": 121,
+    "goal_by_destination": [
+      [
+        619,
+        108,
+        32
+      ],
+      [
+        4,
+        318,
+        4
+      ],
+      [
+        12,
+        53,
+        265
+      ]
+    ],
+    "other_ids": {
+      "same": 14611,
+      "changed": 2,
+      "unresolved": 14,
+      "withheld": 16
+    },
+    "quiet": {
+      "same": 6078,
+      "changed": 1,
+      "unresolved": 11,
+      "gaps": 609
+    }
+  },
+  "other_delays": {
+    "15": {
+      "departures": 951,
+      "clipped": 0,
+      "observed": 951,
+      "new_instruction": 614,
+      "repeat": {
+        "none": 853,
+        "once": 97,
+        "multiple": 1,
+        "after_instruction": 81,
+        "first_delay_frames": 112737
+      },
+      "locations": {
+        "moving": 27,
+        "unstable": 0,
+        "unclear": 0,
+        "source": 34,
+        "destination": 856,
+        "third": 34
+      },
+      "locations_with_repeat": {
+        "moving": 27,
+        "unstable": 0,
+        "unclear": 0,
+        "source": 34,
+        "destination": 3,
+        "third": 34
+      },
+      "blocked": 6,
+      "spot": {
+        "paired": 918,
+        "original": 17,
+        "other_only": 80,
+        "empty": 821,
+        "other_away": 77
+      },
+      "isolated": {
+        "paired": 909,
+        "original": 17,
+        "other_only": 77,
+        "empty": 815,
+        "other_away": 74
+      },
+      "same_type": {
+        "paired": 772,
+        "original": 12,
+        "other_only": 19,
+        "empty": 741,
+        "other_away": 18
+      },
+      "isolated_same_type": {
+        "paired": 763,
+        "original": 12,
+        "other_only": 17,
+        "empty": 734,
+        "other_away": 16
+      }
+    },
+    "30": {
+      "departures": 951,
+      "clipped": 6,
+      "observed": 945,
+      "new_instruction": 848,
+      "repeat": {
+        "none": 659,
+        "once": 265,
+        "multiple": 21,
+        "after_instruction": 263,
+        "first_delay_frames": 624438
+      },
+      "locations": {
+        "moving": 46,
+        "unstable": 1,
+        "unclear": 0,
+        "source": 136,
+        "destination": 666,
+        "third": 96
+      },
+      "locations_with_repeat": {
+        "moving": 46,
+        "unstable": 0,
+        "unclear": 0,
+        "source": 135,
+        "destination": 9,
+        "third": 96
+      },
+      "blocked": 5,
+      "spot": {
+        "paired": 893,
+        "original": 41,
+        "other_only": 166,
+        "empty": 686,
+        "other_away": 131
+      },
+      "isolated": {
+        "paired": 885,
+        "original": 41,
+        "other_only": 165,
+        "empty": 679,
+        "other_away": 130
+      },
+      "same_type": {
+        "paired": 747,
+        "original": 30,
+        "other_only": 59,
+        "empty": 658,
+        "other_away": 33
+      },
+      "isolated_same_type": {
+        "paired": 739,
+        "original": 30,
+        "other_only": 58,
+        "empty": 651,
+        "other_away": 32
+      }
+    },
+    "120": {
+      "departures": 951,
+      "clipped": 84,
+      "observed": 867,
+      "new_instruction": 867,
+      "repeat": {
+        "none": 105,
+        "once": 238,
+        "multiple": 524,
+        "after_instruction": 740,
+        "first_delay_frames": 4163444
+      },
+      "locations": {
+        "moving": 38,
+        "unstable": 1,
+        "unclear": 0,
+        "source": 293,
+        "destination": 365,
+        "third": 170
+      },
+      "locations_with_repeat": {
+        "moving": 38,
+        "unstable": 1,
+        "unclear": 0,
+        "source": 290,
+        "destination": 263,
+        "third": 170
+      },
+      "blocked": 3,
+      "spot": {
+        "paired": 825,
+        "original": 80,
+        "other_only": 260,
+        "empty": 485,
+        "other_away": 149
+      },
+      "isolated": {
+        "paired": 816,
+        "original": 80,
+        "other_only": 255,
+        "empty": 481,
+        "other_away": 147
+      },
+      "same_type": {
+        "paired": 691,
+        "original": 54,
+        "other_only": 103,
+        "empty": 534,
+        "other_away": 36
+      },
+      "isolated_same_type": {
+        "paired": 682,
+        "original": 54,
+        "other_only": 99,
+        "empty": 529,
+        "other_away": 35
+      }
+    }
+  },
+  "other_radii": {
+    "5": {
+      "departures": 951,
+      "clipped": 26,
+      "observed": 925,
+      "new_instruction": 924,
+      "repeat": {
+        "none": 345,
+        "once": 404,
+        "multiple": 176,
+        "after_instruction": 556,
+        "first_delay_frames": 2152026
+      },
+      "locations": {
+        "moving": 47,
+        "unstable": 0,
+        "unclear": 0,
+        "source": 278,
+        "destination": 422,
+        "third": 178
+      },
+      "locations_with_repeat": {
+        "moving": 47,
+        "unstable": 0,
+        "unclear": 0,
+        "source": 274,
+        "destination": 81,
+        "third": 178
+      },
+      "blocked": 6,
+      "spot": {
+        "paired": 872,
+        "original": 60,
+        "other_only": 151,
+        "empty": 661,
+        "other_away": 73
+      },
+      "isolated": {
+        "paired": 871,
+        "original": 59,
+        "other_only": 151,
+        "empty": 661,
+        "other_away": 73
+      },
+      "same_type": {
+        "paired": 731,
+        "original": 37,
+        "other_only": 105,
+        "empty": 589,
+        "other_away": 40
+      },
+      "isolated_same_type": {
+        "paired": 730,
+        "original": 36,
+        "other_only": 105,
+        "empty": 589,
+        "other_away": 40
+      }
+    },
+    "15": {
+      "departures": 951,
+      "clipped": 26,
+      "observed": 925,
+      "new_instruction": 924,
+      "repeat": {
+        "none": 345,
+        "once": 404,
+        "multiple": 176,
+        "after_instruction": 556,
+        "first_delay_frames": 2152026
+      },
+      "locations": {
+        "moving": 47,
+        "unstable": 0,
+        "unclear": 0,
+        "source": 278,
+        "destination": 422,
+        "third": 178
+      },
+      "locations_with_repeat": {
+        "moving": 47,
+        "unstable": 0,
+        "unclear": 0,
+        "source": 274,
+        "destination": 81,
+        "third": 178
+      },
+      "blocked": 14,
+      "spot": {
+        "paired": 864,
+        "original": 88,
+        "other_only": 372,
+        "empty": 404,
+        "other_away": 250
+      },
+      "isolated": {
+        "paired": 727,
+        "original": 76,
+        "other_only": 300,
+        "empty": 351,
+        "other_away": 198
+      },
+      "same_type": {
+        "paired": 725,
+        "original": 62,
+        "other_only": 148,
+        "empty": 515,
+        "other_away": 72
+      },
+      "isolated_same_type": {
+        "paired": 588,
+        "original": 50,
+        "other_only": 109,
+        "empty": 429,
+        "other_away": 48
+      }
+    }
+  },
+  "common_delays": {
+    "15": {
+      "spot": {
+        "paired": 701,
+        "original": 15,
+        "other_only": 62,
+        "empty": 624,
+        "other_away": 59
+      },
+      "repeated": 56,
+      "source": 27
+    },
+    "30": {
+      "spot": {
+        "paired": 701,
+        "original": 30,
+        "other_only": 124,
+        "empty": 547,
+        "other_away": 100
+      },
+      "repeated": 178,
+      "source": 99
+    },
+    "60": {
+      "spot": {
+        "paired": 701,
+        "original": 54,
+        "other_only": 210,
+        "empty": 437,
+        "other_away": 129
+      },
+      "repeated": 411,
+      "source": 212
+    },
+    "120": {
+      "spot": {
+        "paired": 701,
+        "original": 69,
+        "other_only": 213,
+        "empty": 419,
+        "other_away": 125
+      },
+      "repeated": 598,
+      "source": 242
+    }
+  },
+  "common_radii": {
+    "5": {
+      "spot": {
+        "paired": 864,
+        "original": 60,
+        "other_only": 151,
+        "empty": 653,
+        "other_away": 73
+      },
+      "repeated": 527,
+      "source": 276
+    },
+    "10": {
+      "spot": {
+        "paired": 864,
+        "original": 72,
+        "other_only": 274,
+        "empty": 518,
+        "other_away": 160
+      },
+      "repeated": 527,
+      "source": 276
+    },
+    "15": {
+      "spot": {
+        "paired": 864,
+        "original": 88,
+        "other_only": 372,
+        "empty": 404,
+        "other_away": 250
+      },
+      "repeated": 527,
+      "source": 276
+    }
+  },
+  "variants": {
+    "no_margin": {
+      "departures": 951,
+      "clipped": 26,
+      "observed": 925,
+      "new_instruction": 924,
+      "repeat": {
+        "none": 345,
+        "once": 404,
+        "multiple": 176,
+        "after_instruction": 556,
+        "first_delay_frames": 2152026
+      },
+      "locations": {
+        "moving": 47,
+        "unstable": 0,
+        "unclear": 0,
+        "source": 278,
+        "destination": 422,
+        "third": 178
+      },
+      "locations_with_repeat": {
+        "moving": 47,
+        "unstable": 0,
+        "unclear": 0,
+        "source": 274,
+        "destination": 81,
+        "third": 178
+      },
+      "blocked": 10,
+      "spot": {
+        "paired": 868,
+        "original": 72,
+        "other_only": 274,
+        "empty": 522,
+        "other_away": 160
+      },
+      "isolated": {
+        "paired": 861,
+        "original": 71,
+        "other_only": 273,
+        "empty": 517,
+        "other_away": 160
+      },
+      "same_type": {
+        "paired": 728,
+        "original": 46,
+        "other_only": 126,
+        "empty": 556,
+        "other_away": 47
+      },
+      "isolated_same_type": {
+        "paired": 721,
+        "original": 45,
+        "other_only": 126,
+        "empty": 550,
+        "other_away": 47
+      }
+    },
+    "margin_10cm": {
+      "departures": 952,
+      "clipped": 26,
+      "observed": 926,
+      "new_instruction": 925,
+      "repeat": {
+        "none": 346,
+        "once": 404,
+        "multiple": 176,
+        "after_instruction": 556,
+        "first_delay_frames": 2152026
+      },
+      "locations": {
+        "moving": 47,
+        "unstable": 0,
+        "unclear": 0,
+        "source": 278,
+        "destination": 423,
+        "third": 178
+      },
+      "locations_with_repeat": {
+        "moving": 47,
+        "unstable": 0,
+        "unclear": 0,
+        "source": 274,
+        "destination": 81,
+        "third": 178
+      },
+      "blocked": 10,
+      "spot": {
+        "paired": 869,
+        "original": 72,
+        "other_only": 274,
+        "empty": 523,
+        "other_away": 160
+      },
+      "isolated": {
+        "paired": 862,
+        "original": 71,
+        "other_only": 273,
+        "empty": 518,
+        "other_away": 160
+      },
+      "same_type": {
+        "paired": 729,
+        "original": 46,
+        "other_only": 126,
+        "empty": 557,
+        "other_away": 47
+      },
+      "isolated_same_type": {
+        "paired": 722,
+        "original": 45,
+        "other_only": 126,
+        "empty": 551,
+        "other_away": 47
+      }
+    },
+    "stable_1cm": {
+      "departures": 938,
+      "clipped": 26,
+      "observed": 912,
+      "new_instruction": 912,
+      "repeat": {
+        "none": 339,
+        "once": 397,
+        "multiple": 176,
+        "after_instruction": 549,
+        "first_delay_frames": 2120534
+      },
+      "locations": {
+        "moving": 46,
+        "unstable": 0,
+        "unclear": 0,
+        "source": 272,
+        "destination": 416,
+        "third": 178
+      },
+      "locations_with_repeat": {
+        "moving": 46,
+        "unstable": 0,
+        "unclear": 0,
+        "source": 268,
+        "destination": 81,
+        "third": 178
+      },
+      "blocked": 10,
+      "spot": {
+        "paired": 856,
+        "original": 71,
+        "other_only": 272,
+        "empty": 513,
+        "other_away": 159
+      },
+      "isolated": {
+        "paired": 849,
+        "original": 70,
+        "other_only": 271,
+        "empty": 508,
+        "other_away": 159
+      },
+      "same_type": {
+        "paired": 721,
+        "original": 45,
+        "other_only": 126,
+        "empty": 550,
+        "other_away": 47
+      },
+      "isolated_same_type": {
+        "paired": 714,
+        "original": 44,
+        "other_only": 126,
+        "empty": 544,
+        "other_away": 47
+      }
+    }
+  },
+  "participants": {
+    "p1": {
+      "recordings": 2,
+      "frames": 152100,
+      "instructions": 50,
+      "moves": 173,
+      "missing": 0,
+      "unstable": 2,
+      "unassigned": 3,
+      "fixture_pairs": [
+        [
+          1,
+          50,
+          18
+        ],
+        [
+          55,
+          0,
+          14
+        ],
+        [
+          12,
+          17,
+          1
+        ]
+      ],
+      "duration_frames": 32494,
+      "primary": {
+        "departures": 98,
+        "clipped": 0,
+        "observed": 98,
+        "new_instruction": 98,
+        "repeat": {
+          "none": 44,
+          "once": 40,
+          "multiple": 14,
+          "after_instruction": 47,
+          "first_delay_frames": 178289
+        },
+        "locations": {
+          "moving": 3,
+          "unstable": 0,
+          "unclear": 0,
+          "source": 27,
+          "destination": 52,
+          "third": 16
+        },
+        "locations_with_repeat": {
+          "moving": 3,
+          "unstable": 0,
+          "unclear": 0,
+          "source": 27,
+          "destination": 8,
+          "third": 16
+        },
+        "blocked": 0,
+        "spot": {
+          "paired": 95,
+          "original": 7,
+          "other_only": 26,
+          "empty": 62,
+          "other_away": 15
+        },
+        "isolated": {
+          "paired": 95,
+          "original": 7,
+          "other_only": 26,
+          "empty": 62,
+          "other_away": 15
+        },
+        "same_type": {
+          "paired": 78,
+          "original": 3,
+          "other_only": 9,
+          "empty": 66,
+          "other_away": 2
+        },
+        "isolated_same_type": {
+          "paired": 78,
+          "original": 3,
+          "other_only": 9,
+          "empty": 66,
+          "other_away": 2
+        }
+      }
+    },
+    "p2": {
+      "recordings": 1,
+      "frames": 164400,
+      "instructions": 60,
+      "moves": 216,
+      "missing": 0,
+      "unstable": 0,
+      "unassigned": 0,
+      "fixture_pairs": [
+        [
+          0,
+          69,
+          23
+        ],
+        [
+          75,
+          0,
+          12
+        ],
+        [
+          22,
+          14,
+          1
+        ]
+      ],
+      "duration_frames": 38170,
+      "primary": {
+        "departures": 123,
+        "clipped": 3,
+        "observed": 120,
+        "new_instruction": 120,
+        "repeat": {
+          "none": 43,
+          "once": 54,
+          "multiple": 23,
+          "after_instruction": 73,
+          "first_delay_frames": 304345
+        },
+        "locations": {
+          "moving": 1,
+          "unstable": 0,
+          "unclear": 0,
+          "source": 40,
+          "destination": 57,
+          "third": 22
+        },
+        "locations_with_repeat": {
+          "moving": 1,
+          "unstable": 0,
+          "unclear": 0,
+          "source": 40,
+          "destination": 14,
+          "third": 22
+        },
+        "blocked": 0,
+        "spot": {
+          "paired": 119,
+          "original": 9,
+          "other_only": 36,
+          "empty": 74,
+          "other_away": 21
+        },
+        "isolated": {
+          "paired": 119,
+          "original": 9,
+          "other_only": 36,
+          "empty": 74,
+          "other_away": 21
+        },
+        "same_type": {
+          "paired": 94,
+          "original": 2,
+          "other_only": 17,
+          "empty": 75,
+          "other_away": 6
+        },
+        "isolated_same_type": {
+          "paired": 94,
+          "original": 2,
+          "other_only": 17,
+          "empty": 75,
+          "other_away": 6
+        }
+      }
+    },
+    "p3": {
+      "recordings": 1,
+      "frames": 211200,
+      "instructions": 49,
+      "moves": 192,
+      "missing": 0,
+      "unstable": 3,
+      "unassigned": 1,
+      "fixture_pairs": [
+        [
+          0,
+          45,
+          19
+        ],
+        [
+          49,
+          1,
+          30
+        ],
+        [
+          16,
+          28,
+          0
+        ]
+      ],
+      "duration_frames": 49799,
+      "primary": {
+        "departures": 123,
+        "clipped": 2,
+        "observed": 121,
+        "new_instruction": 120,
+        "repeat": {
+          "none": 68,
+          "once": 50,
+          "multiple": 3,
+          "after_instruction": 53,
+          "first_delay_frames": 222367
+        },
+        "locations": {
+          "moving": 7,
+          "unstable": 0,
+          "unclear": 0,
+          "source": 30,
+          "destination": 68,
+          "third": 16
+        },
+        "locations_with_repeat": {
+          "moving": 7,
+          "unstable": 0,
+          "unclear": 0,
+          "source": 29,
+          "destination": 1,
+          "third": 16
+        },
+        "blocked": 2,
+        "spot": {
+          "paired": 112,
+          "original": 7,
+          "other_only": 33,
+          "empty": 72,
+          "other_away": 19
+        },
+        "isolated": {
+          "paired": 111,
+          "original": 7,
+          "other_only": 33,
+          "empty": 71,
+          "other_away": 19
+        },
+        "same_type": {
+          "paired": 91,
+          "original": 5,
+          "other_only": 17,
+          "empty": 69,
+          "other_away": 7
+        },
+        "isolated_same_type": {
+          "paired": 90,
+          "original": 5,
+          "other_only": 17,
+          "empty": 68,
+          "other_away": 7
+        }
+      }
+    },
+    "p4": {
+      "recordings": 1,
+      "frames": 161600,
+      "instructions": 68,
+      "moves": 254,
+      "missing": 0,
+      "unstable": 0,
+      "unassigned": 0,
+      "fixture_pairs": [
+        [
+          1,
+          72,
+          27
+        ],
+        [
+          69,
+          1,
+          28
+        ],
+        [
+          30,
+          26,
+          0
+        ]
+      ],
+      "duration_frames": 38157,
+      "primary": {
+        "departures": 153,
+        "clipped": 2,
+        "observed": 151,
+        "new_instruction": 151,
+        "repeat": {
+          "none": 43,
+          "once": 69,
+          "multiple": 39,
+          "after_instruction": 106,
+          "first_delay_frames": 390856
+        },
+        "locations": {
+          "moving": 9,
+          "unstable": 0,
+          "unclear": 0,
+          "source": 42,
+          "destination": 60,
+          "third": 40
+        },
+        "locations_with_repeat": {
+          "moving": 9,
+          "unstable": 0,
+          "unclear": 0,
+          "source": 42,
+          "destination": 17,
+          "third": 40
+        },
+        "blocked": 3,
+        "spot": {
+          "paired": 139,
+          "original": 8,
+          "other_only": 50,
+          "empty": 81,
+          "other_away": 27
+        },
+        "isolated": {
+          "paired": 138,
+          "original": 8,
+          "other_only": 50,
+          "empty": 80,
+          "other_away": 27
+        },
+        "same_type": {
+          "paired": 115,
+          "original": 5,
+          "other_only": 24,
+          "empty": 86,
+          "other_away": 7
+        },
+        "isolated_same_type": {
+          "paired": 114,
+          "original": 5,
+          "other_only": 24,
+          "empty": 85,
+          "other_away": 7
+        }
+      }
+    },
+    "p5": {
+      "recordings": 1,
+      "frames": 166700,
+      "instructions": 52,
+      "moves": 210,
+      "missing": 0,
+      "unstable": 0,
+      "unassigned": 0,
+      "fixture_pairs": [
+        [
+          0,
+          49,
+          36
+        ],
+        [
+          54,
+          2,
+          16
+        ],
+        [
+          31,
+          21,
+          1
+        ]
+      ],
+      "duration_frames": 38610,
+      "primary": {
+        "departures": 122,
+        "clipped": 0,
+        "observed": 122,
+        "new_instruction": 122,
+        "repeat": {
+          "none": 49,
+          "once": 47,
+          "multiple": 26,
+          "after_instruction": 72,
+          "first_delay_frames": 271738
+        },
+        "locations": {
+          "moving": 8,
+          "unstable": 0,
+          "unclear": 0,
+          "source": 30,
+          "destination": 54,
+          "third": 30
+        },
+        "locations_with_repeat": {
+          "moving": 8,
+          "unstable": 0,
+          "unclear": 0,
+          "source": 30,
+          "destination": 5,
+          "third": 30
+        },
+        "blocked": 3,
+        "spot": {
+          "paired": 111,
+          "original": 6,
+          "other_only": 27,
+          "empty": 78,
+          "other_away": 18
+        },
+        "isolated": {
+          "paired": 108,
+          "original": 5,
+          "other_only": 26,
+          "empty": 77,
+          "other_away": 18
+        },
+        "same_type": {
+          "paired": 98,
+          "original": 6,
+          "other_only": 11,
+          "empty": 81,
+          "other_away": 5
+        },
+        "isolated_same_type": {
+          "paired": 95,
+          "original": 5,
+          "other_only": 11,
+          "empty": 79,
+          "other_away": 5
+        }
+      }
+    },
+    "p6": {
+      "recordings": 2,
+      "frames": 207300,
+      "instructions": 69,
+      "moves": 261,
+      "missing": 0,
+      "unstable": 0,
+      "unassigned": 2,
+      "fixture_pairs": [
+        [
+          1,
+          78,
+          29
+        ],
+        [
+          78,
+          1,
+          20
+        ],
+        [
+          36,
+          15,
+          1
+        ]
+      ],
+      "duration_frames": 48330,
+      "primary": {
+        "departures": 149,
+        "clipped": 10,
+        "observed": 139,
+        "new_instruction": 139,
+        "repeat": {
+          "none": 45,
+          "once": 73,
+          "multiple": 21,
+          "after_instruction": 92,
+          "first_delay_frames": 362941
+        },
+        "locations": {
+          "moving": 8,
+          "unstable": 0,
+          "unclear": 0,
+          "source": 52,
+          "destination": 54,
+          "third": 25
+        },
+        "locations_with_repeat": {
+          "moving": 8,
+          "unstable": 0,
+          "unclear": 0,
+          "source": 50,
+          "destination": 11,
+          "third": 25
+        },
+        "blocked": 2,
+        "spot": {
+          "paired": 129,
+          "original": 15,
+          "other_only": 47,
+          "empty": 67,
+          "other_away": 26
+        },
+        "isolated": {
+          "paired": 129,
+          "original": 15,
+          "other_only": 47,
+          "empty": 67,
+          "other_away": 26
+        },
+        "same_type": {
+          "paired": 111,
+          "original": 11,
+          "other_only": 23,
+          "empty": 77,
+          "other_away": 8
+        },
+        "isolated_same_type": {
+          "paired": 111,
+          "original": 11,
+          "other_only": 23,
+          "empty": 77,
+          "other_away": 8
+        }
+      }
+    },
+    "p7": {
+      "recordings": 3,
+      "frames": 233300,
+      "instructions": 91,
+      "moves": 321,
+      "missing": 0,
+      "unstable": 1,
+      "unassigned": 0,
+      "fixture_pairs": [
+        [
+          0,
+          96,
+          38
+        ],
+        [
+          102,
+          2,
+          23
+        ],
+        [
+          39,
+          19,
+          1
+        ]
+      ],
+      "duration_frames": 48883,
+      "primary": {
+        "departures": 183,
+        "clipped": 9,
+        "observed": 174,
+        "new_instruction": 174,
+        "repeat": {
+          "none": 53,
+          "once": 71,
+          "multiple": 50,
+          "after_instruction": 113,
+          "first_delay_frames": 421490
+        },
+        "locations": {
+          "moving": 11,
+          "unstable": 0,
+          "unclear": 0,
+          "source": 57,
+          "destination": 77,
+          "third": 29
+        },
+        "locations_with_repeat": {
+          "moving": 11,
+          "unstable": 0,
+          "unclear": 0,
+          "source": 56,
+          "destination": 25,
+          "third": 29
+        },
+        "blocked": 0,
+        "spot": {
+          "paired": 163,
+          "original": 20,
+          "other_only": 55,
+          "empty": 88,
+          "other_away": 34
+        },
+        "isolated": {
+          "paired": 161,
+          "original": 20,
+          "other_only": 55,
+          "empty": 86,
+          "other_away": 34
+        },
+        "same_type": {
+          "paired": 141,
+          "original": 14,
+          "other_only": 25,
+          "empty": 102,
+          "other_away": 12
+        },
+        "isolated_same_type": {
+          "paired": 139,
+          "original": 14,
+          "other_only": 25,
+          "empty": 100,
+          "other_away": 12
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,290 @@
+.panel.angle-tools,
+.angle-tools > div,
+.angle-tip,
+.angle-images figcaption,
+.angle-verdicts p,
+.angle-kicker,
+.angle-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.panel.angle-tools {
+  padding: 13px 20px;
+  gap: 14px 24px;
+  justify-content: space-between;
+}
+.angle-tools > div {
+  gap: 6px;
+}
+.angle-tools button {
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: 580;
+  white-space: nowrap;
+  color: var(--shade);
+  background: #f2f5f9;
+}
+.angle-tools button:hover {
+  background: #e3e9f8;
+}
+.angle-tools button[aria-pressed='true'] {
+  background: var(--blue);
+  color: white;
+}
+.angle-main,
+.angle-report {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1.68fr) minmax(360px, 1fr);
+  align-items: start;
+}
+.panel.angle-gallery {
+  scroll-margin-top: 8px;
+  padding: 0;
+  overflow: hidden;
+}
+.angle-gallery header,
+.angle-tip {
+  padding: 14px 19px;
+}
+.angle-tip {
+  justify-content: space-between;
+}
+.angle-gallery .btn.small {
+  height: 36px;
+  font-size: 13px;
+  padding-inline: 13px;
+}
+.angle-gallery .act-segments {
+  gap: 2px;
+}
+.angle-gallery .act-segments button {
+  padding: 8px 14px;
+}
+.angle-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: #2f3847;
+}
+.angle-images figure {
+  margin: 0;
+  min-width: 0;
+  background: #10192a;
+  color: white;
+}
+.angle-frame {
+  display: grid;
+  place-items: center;
+  height: clamp(290px, 42vh, 470px);
+  background: black;
+  color: #c8d5ed;
+  text-align: center;
+  overflow: hidden;
+}
+.angle-frame svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.angle-frame span {
+  padding: 8px;
+  font-size: 13px;
+}
+.angle-images figcaption {
+  justify-content: space-between;
+  padding: 12px 20px;
+  font-size: 14px;
+}
+.angle-images figcaption span {
+  color: #c7d3e6;
+  font-variant-numeric: tabular-nums;
+}
+.angle-tip span,
+.angle-verdicts p,
+.angle-findings td,
+.angle-findings th,
+.angle-review .angle-missing {
+  font-size: 13px;
+  color: var(--muted);
+}
+.angle-review {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.angle-review h2,
+.angle-findings h3 {
+  margin-bottom: 5px;
+}
+.angle-review .btn {
+  width: 100%;
+}
+.angle-kicker,
+.angle-label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--muted);
+}
+.angle-label {
+  color: #553194;
+  background: #f3edff;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.angle-compare {
+  padding: 13px 15px;
+  background: #f3f6fc;
+  border-radius: 12px;
+}
+.angle-compare .act-row {
+  font-size: 14px;
+  font-weight: 560;
+}
+.angle-compare b {
+  color: var(--blue-dark);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.angle-compare p,
+.angle-verdicts p {
+  font-size: 12px;
+}
+.angle-rail {
+  background: #dae2f2;
+  height: 7px;
+  border-radius: 8px;
+  margin: 9px 0;
+}
+.angle-rail > span {
+  background: var(--blue);
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 8px;
+}
+.angle-verdicts dl {
+  margin: 12px 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.angle-verdicts dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.angle-verdicts dd {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.angle-verdicts p {
+  align-items: flex-start;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.angle-verdicts svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.angle-report {
+  grid-template-columns: minmax(0, 1.3fr) minmax(320px, 1fr);
+  margin: 18px 0;
+  gap: 32px;
+}
+.angle-report table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.angle-report caption {
+  position: absolute;
+  clip-path: inset(100%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.angle-report th,
+.angle-report td {
+  padding: 8px;
+  text-align: right;
+  border-bottom: 1px solid #e0e6f2;
+}
+.angle-report th:first-child {
+  text-align: left;
+}
+.angle-report th[scope='row'],
+.angle-report td:last-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+.angle-findings p + p,
+.angle-findings details p {
+  margin-top: 9px;
+}
+.angle-findings summary {
+  font-weight: 550;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--blue-dark);
+}
+.angle-findings details a {
+  color: var(--blue-dark);
+  text-decoration: underline;
+}
+@media (max-width: 980px) {
+  .angle-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .angle-review {
+    gap: 14px;
+  }
+  .angle-tools > div {
+    width: 100%;
+  }
+  .angle-tools button {
+    flex-grow: 1;
+  }
+}
+@media (max-width: 740px) {
+  .angle-report {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .angle-frame {
+    height: min(54vw, 360px);
+  }
+  .angle-images figcaption {
+    padding: 10px;
+    font-size: 13px;
+    gap: 4px 8px;
+  }
+  .angle-gallery header,
+  .angle-tip,
+  .panel.angle-tools {
+    padding: 12px;
+    gap: 9px;
+  }
+  .angle-gallery .btn.small {
+    padding-inline: 9px;
+  }
+  .angle-tools button,
+  .angle-gallery .act-segments button {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .angle-report th,
+  .angle-report td {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 430px) {
+  .angle-gallery header > *,
+  .angle-gallery .btn.small {
+    width: 100%;
+  }
+}

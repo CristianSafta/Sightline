@@ -1,0 +1,110 @@
+{
+  "schema": "sightline-stills-v1",
+  "key": "41d6f4015327836a6576de6cb5925e052aacc065bc8e21bbcb3a971f3e538290",
+  "cases": [
+    {
+      "ms": 250,
+      "head": [
+        0.110996,
+        0.214776,
+        0.258276,
+        0.434024
+      ],
+      "check": "efe59cf9a4e7037a",
+      "jpeg_sha256": "756ac1078a07fe36b4b24fc6d2b7679d170f1dcac641f470479dd2122f1fdc64",
+      "guide_sha256": "faca18b1ebd71c150ac832ed336aa014bdded863561c5c7a6e83d177bdb5fe40",
+      "prompt_sha256": "8aa6e24120e4f3a07a625958d5892f505defb930c5cc923cf7e3045906313cbc",
+      "answer": {
+        "check": "efe59cf9a4e7037a",
+        "choice": "unknown.unclear"
+      },
+      "gaze": {
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14",
+        "zone": "unknown",
+        "reason": "No clear target in the camera view.",
+        "point": null,
+        "score": 5e-05,
+        "cost_usd": null
+      }
+    },
+    {
+      "ms": 2750,
+      "head": [
+        0.116195,
+        0.216393,
+        0.262899,
+        0.435537
+      ],
+      "check": "1dda1425d502b30b",
+      "jpeg_sha256": "c3d76182cf661346139a7bd6ab58fceaf210314cb40c7917012aabe1c0dc2cdd",
+      "guide_sha256": "059502cc1b79f00bee405864c96699d5c01e0387b52544eaa7f5477660fe4170",
+      "prompt_sha256": "b4760d4bacbf06c0bb6a42933b7a025ee813ea8d41ac4a2c3b289c3e4bb59e77",
+      "answer": {
+        "check": "1dda1425d502b30b",
+        "choice": "unknown.unclear"
+      },
+      "gaze": {
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14",
+        "zone": "unknown",
+        "reason": "No clear target in the camera view.",
+        "point": null,
+        "score": 4e-05,
+        "cost_usd": null
+      }
+    },
+    {
+      "ms": 5250,
+      "head": [
+        0.112974,
+        0.215499,
+        0.260437,
+        0.434031
+      ],
+      "check": "918aac0d027d3390",
+      "jpeg_sha256": "5c1244ac1c950cbd09b20ba2dd9a41b7c742452900fe78d11d68c0dfeacdb7bc",
+      "guide_sha256": "3d27c8edd740b87e4e804211e548cc9a8b0dd7f400b51f1bb4ce81a7edceea98",
+      "prompt_sha256": "bd8ea6cb3c7ced4a46be2490d986506545a3ae393ea38f2dbebfe42983e84059",
+      "answer": {
+        "check": "918aac0d027d3390",
+        "choice": "unknown.unclear"
+      },
+      "gaze": {
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14",
+        "zone": "unknown",
+        "reason": "No clear target in the camera view.",
+        "point": null,
+        "score": 8e-05,
+        "cost_usd": null
+      }
+    },
+    {
+      "ms": 7750,
+      "head": [
+        0.11665,
+        0.213713,
+        0.26365,
+        0.433105
+      ],
+      "check": "f8b31882df354a9b",
+      "jpeg_sha256": "0c93c2c8d08f5d95839374c0560f06ab61cfd8d0ea15406a96be6e4d521ac1c7",
+      "guide_sha256": "94d410f936d2e103127bfb34ddd0807f3e23406dfd11b326cfb5145e94c53e9c",
+      "prompt_sha256": "c4928dd7e0af3122817d6f6771214d1c4b9a24654e74aef8a5f66d5cee731cb4",
+      "answer": {
+        "check": "f8b31882df354a9b",
+        "choice": "unknown.unclear"
+      },
+      "gaze": {
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14",
+        "zone": "unknown",
+        "reason": "No clear target in the camera view.",
+        "point": null,
+        "score": 0.00017,
+        "cost_usd": null
+      }
+    }
+  ]
+}

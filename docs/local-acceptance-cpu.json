@@ -1,0 +1,36 @@
+{
+  "source_sha256": "60f3b8553808f54b883f3cdd1ac4a59f711e0e2a6fcd6579b3cd32b6e12335cd",
+  "normalized_sha256": "d7b18fc5e2e4929a8b3e3dc75fa5a9e53aafab210ab2cf7d1946793e15bf71bc",
+  "ingest_ms": 3875,
+  "flow": {
+    "elapsed_ms": 67187,
+    "tracked": 40,
+    "device": "CPU",
+    "backend": "PyTorch FP32",
+    "version": "dinov2_vitb14_inout@v1.0.0 / optical-flow-v1",
+    "scored": 31,
+    "answered": 13,
+    "correct": 11,
+    "on_shelf_ms": 7000,
+    "dwell_delta_ms": -8500,
+    "false_shelf": 1
+  },
+  "detector": {
+    "elapsed_ms": 139688,
+    "tracked": 40,
+    "device": "CPU",
+    "backend": "PyTorch FP32",
+    "version": "dinov2_vitb14_inout@v1.0.0 / tinylens-dfine-base / spatial-v1",
+    "scored": 31,
+    "answered": 13,
+    "correct": 12,
+    "on_shelf_ms": 6500,
+    "dwell_delta_ms": -9000,
+    "false_shelf": 0
+  },
+  "photo": {
+    "model": "Gaze-LLE",
+    "zone": "unknown",
+    "elapsed_ms": 1219
+  }
+}

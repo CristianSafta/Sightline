@@ -1,0 +1,58 @@
+[
+  {
+    "file": "2025-07-28.zip",
+    "bytes": 2582484641,
+    "sha256": "eef1608ec5b0b90fcc3136dc6d3100aa0d50760766ce164594802ac3d2e18419",
+    "first": 1,
+    "last": 3
+  },
+  {
+    "file": "2025-07-29.zip",
+    "bytes": 6029428455,
+    "sha256": "4d47006c18162c057809ead861c75abe45088bb370f29d4e8acb1281ff4b2c3d",
+    "first": 4,
+    "last": 10
+  },
+  {
+    "file": "2025-07-30.zip",
+    "bytes": 4483823187,
+    "sha256": "7fefef5e0385b58cb579d5f73b4828e04142e0258d7ad8b98cbaae6b92878991",
+    "first": 11,
+    "last": 15
+  },
+  {
+    "file": "2025-07-31.zip",
+    "bytes": 6011806354,
+    "sha256": "e7cf82e67055b3ac4dd7782a66479f418624f5b40df61068a217ab0354af53ea",
+    "first": 16,
+    "last": 22
+  },
+  {
+    "file": "2025-08-01.zip",
+    "bytes": 6872675491,
+    "sha256": "9fb19348d716c77699880acb456df28b471b64f32968c824b6b1aecd73ce1364",
+    "first": 23,
+    "last": 30
+  },
+  {
+    "file": "2025-08-04.zip",
+    "bytes": 7074991801,
+    "sha256": "ff93d1733672e57e2eded1f130cb7974d4e8a2267b960bb76d7c09822fb0b008",
+    "first": 31,
+    "last": 38
+  },
+  {
+    "file": "2025-08-05.zip",
+    "bytes": 7819959660,
+    "sha256": "61fad689762f6468f7aec03b9074af197aab21f88131cba6e09f180a060afbc6",
+    "first": 39,
+    "last": 47
+  },
+  {
+    "file": "2025-08-06.zip",
+    "bytes": 6908237859,
+    "sha256": "0cef7284d6f0ab796ef9e35706d616bcd8b9562ae97c9514e992dcc685f3de45",
+    "first": 48,
+    "last": 55
+  }
+]

@@ -1,0 +1,101 @@
+{
+  "schema": "sightline-hand-clock/1",
+  "source": "MERL Shopping Dataset, Mitsubishi Electric Research Laboratories, 2016. Singh et al. CVPR 2016.",
+  "browser": "159.0.8154.113",
+  "fps": 30,
+  "dimensions": [
+    160,
+    96
+  ],
+  "windows": 552,
+  "code": {
+    "ui/trackVideo.ts": "73202993f0f8bf34647139da4ea4f2b859bef950a7a7fc77025825695f57b54e",
+    "ui/handPictures.ts": "dd74eca975b394b97dbea2edd2b23e447191bbdd3c746a0c5e811f77de44f1bf",
+    "tools/merl/hand_clock.py": "9fcb1c57616e224cbeb22a00a67c275fe50806e69ce31539994fff4c80f9903a",
+    "tools/merl/hand_clock.mjs": "9a0cbec1c418ac68b17d6a62f4e6bf9e0e0190cdea9b737887bc02d6052bfc00",
+    "tools/merl/clock_score.py": "0a32183f5663d5f6443effcbc56eb855a4efdb60adfab5f86d1ca7c38494af66"
+  },
+  "differentDurations": 0,
+  "passes": [
+    {
+      "durations": 202,
+      "frames": 16591,
+      "rechecked": 1010,
+      "windowsWithDifferentSamples": 424,
+      "bothDirections": {
+        "two": {
+          "both": 545,
+          "original": 0,
+          "browser": 3,
+          "neither": 4
+        },
+        "one": {
+          "both": 388,
+          "original": 0,
+          "browser": 0,
+          "neither": 164
+        },
+        "pause": {
+          "both": 545,
+          "original": 0,
+          "browser": 3,
+          "neither": 4
+        },
+        "middle": {
+          "both": 148,
+          "original": 4,
+          "browser": 2,
+          "neither": 398
+        },
+        "even": {
+          "both": 302,
+          "original": 0,
+          "browser": 1,
+          "neither": 249
+        }
+      },
+      "all200": 516,
+      "all300": 484
+    },
+    {
+      "durations": 202,
+      "frames": 16591,
+      "rechecked": 1010,
+      "windowsWithDifferentSamples": 424,
+      "bothDirections": {
+        "two": {
+          "both": 545,
+          "original": 0,
+          "browser": 3,
+          "neither": 4
+        },
+        "one": {
+          "both": 388,
+          "original": 0,
+          "browser": 0,
+          "neither": 164
+        },
+        "pause": {
+          "both": 545,
+          "original": 0,
+          "browser": 3,
+          "neither": 4
+        },
+        "middle": {
+          "both": 148,
+          "original": 4,
+          "browser": 2,
+          "neither": 398
+        },
+        "even": {
+          "both": 302,
+          "original": 0,
+          "browser": 1,
+          "neither": 249
+        }
+      },
+      "all200": 516,
+      "all300": 484
+    }
+  ]
+}

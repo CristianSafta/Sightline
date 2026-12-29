@@ -1,0 +1,639 @@
+{
+  "schema": "sightline-gaze-refresh/1",
+  "protocol": "9973bc6d40f199c26883eee7eb6f2ab0853ac087122c0db0f75d33f992a3e816",
+  "tables": "b1bd49f66839fe39f29ee116f06be93742e8da60e971187e4881bd4647bee2fa",
+  "source": "https://github.com/humans-to-robots-motion/mogaze/tree/31f390670021b6520d8ada830ec6f5e81c008fd3",
+  "attribution": "Kratzer et al., MoGaze, https://arxiv.org/abs/2011.11552",
+  "analysis": "Sightline aggregate counts. Rows are current eye readings. Columns are earlier readings.",
+  "outcomes": [
+    "match",
+    "different",
+    "unclear"
+  ],
+  "missing_gaze_events": 192,
+  "total": {
+    "excluded": {
+      "file_start": 0,
+      "instruction": 1,
+      "previous_motion": 74,
+      "unstable": 21
+    },
+    "pose_excluded": {
+      "translation": 34,
+      "rotation": 9,
+      "both": 1285
+    },
+    "eligible": {
+      "events": 1339,
+      "table": [
+        [
+          91,
+          57,
+          620
+        ],
+        [
+          4,
+          5,
+          16
+        ],
+        [
+          20,
+          17,
+          509
+        ]
+      ],
+      "slots": {
+        "usable": 64023,
+        "current_only": 6644,
+        "earlier_only": 6526,
+        "neither": 3147
+      },
+      "current": {
+        "insufficient": 223,
+        "no_votes": 22,
+        "tie": 6,
+        "no_majority": 295
+      },
+      "earlier": {
+        "insufficient": 223,
+        "no_votes": 326,
+        "tie": 13,
+        "no_majority": 583
+      }
+    },
+    "mild": {
+      "events": 11,
+      "table": [
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8
+        ]
+      ],
+      "slots": {
+        "usable": 368,
+        "current_only": 55,
+        "earlier_only": 120,
+        "neither": 117
+      },
+      "current": {
+        "insufficient": 5,
+        "no_votes": 3,
+        "tie": 0,
+        "no_majority": 0
+      },
+      "earlier": {
+        "insufficient": 5,
+        "no_votes": 3,
+        "tie": 0,
+        "no_majority": 1
+      }
+    }
+  },
+  "participants": {
+    "p1": {
+      "excluded": {
+        "file_start": 0,
+        "instruction": 0,
+        "previous_motion": 2,
+        "unstable": 3
+      },
+      "pose_excluded": {
+        "translation": 11,
+        "rotation": 3,
+        "both": 152
+      },
+      "eligible": {
+        "events": 168,
+        "table": [
+          [
+            13,
+            5,
+            74
+          ],
+          [
+            2,
+            4,
+            1
+          ],
+          [
+            2,
+            8,
+            59
+          ]
+        ],
+        "slots": {
+          "usable": 9300,
+          "current_only": 482,
+          "earlier_only": 270,
+          "neither": 28
+        },
+        "current": {
+          "insufficient": 7,
+          "no_votes": 8,
+          "tie": 1,
+          "no_majority": 53
+        },
+        "earlier": {
+          "insufficient": 7,
+          "no_votes": 56,
+          "tie": 1,
+          "no_majority": 70
+        }
+      },
+      "mild": {
+        "events": 2,
+        "table": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "slots": {
+          "usable": 112,
+          "current_only": 8,
+          "earlier_only": 0,
+          "neither": 0
+        },
+        "current": {
+          "insufficient": 0,
+          "no_votes": 1,
+          "tie": 0,
+          "no_majority": 0
+        },
+        "earlier": {
+          "insufficient": 0,
+          "no_votes": 1,
+          "tie": 0,
+          "no_majority": 1
+        }
+      }
+    },
+    "p2": {
+      "excluded": {
+        "file_start": 0,
+        "instruction": 0,
+        "previous_motion": 8,
+        "unstable": 2
+      },
+      "pose_excluded": {
+        "translation": 0,
+        "rotation": 0,
+        "both": 206
+      },
+      "eligible": {
+        "events": 206,
+        "table": [
+          [
+            20,
+            9,
+            83
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            11,
+            0,
+            81
+          ]
+        ],
+        "slots": {
+          "usable": 11415,
+          "current_only": 564,
+          "earlier_only": 364,
+          "neither": 17
+        },
+        "current": {
+          "insufficient": 6,
+          "no_votes": 3,
+          "tie": 2,
+          "no_majority": 81
+        },
+        "earlier": {
+          "insufficient": 6,
+          "no_votes": 46,
+          "tie": 2,
+          "no_majority": 112
+        }
+      },
+      "mild": {
+        "events": 0,
+        "table": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "slots": {
+          "usable": 0,
+          "current_only": 0,
+          "earlier_only": 0,
+          "neither": 0
+        },
+        "current": {
+          "insufficient": 0,
+          "no_votes": 0,
+          "tie": 0,
+          "no_majority": 0
+        },
+        "earlier": {
+          "insufficient": 0,
+          "no_votes": 0,
+          "tie": 0,
+          "no_majority": 0
+        }
+      }
+    },
+    "p4": {
+      "excluded": {
+        "file_start": 0,
+        "instruction": 0,
+        "previous_motion": 20,
+        "unstable": 0
+      },
+      "pose_excluded": {
+        "translation": 16,
+        "rotation": 0,
+        "both": 218
+      },
+      "eligible": {
+        "events": 234,
+        "table": [
+          [
+            7,
+            14,
+            103
+          ],
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            1,
+            101
+          ]
+        ],
+        "slots": {
+          "usable": 9906,
+          "current_only": 1335,
+          "earlier_only": 2139,
+          "neither": 660
+        },
+        "current": {
+          "insufficient": 50,
+          "no_votes": 4,
+          "tie": 0,
+          "no_majority": 48
+        },
+        "earlier": {
+          "insufficient": 50,
+          "no_votes": 71,
+          "tie": 0,
+          "no_majority": 91
+        }
+      },
+      "mild": {
+        "events": 0,
+        "table": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "slots": {
+          "usable": 0,
+          "current_only": 0,
+          "earlier_only": 0,
+          "neither": 0
+        },
+        "current": {
+          "insufficient": 0,
+          "no_votes": 0,
+          "tie": 0,
+          "no_majority": 0
+        },
+        "earlier": {
+          "insufficient": 0,
+          "no_votes": 0,
+          "tie": 0,
+          "no_majority": 0
+        }
+      }
+    },
+    "p5": {
+      "excluded": {
+        "file_start": 0,
+        "instruction": 0,
+        "previous_motion": 6,
+        "unstable": 1
+      },
+      "pose_excluded": {
+        "translation": 2,
+        "rotation": 1,
+        "both": 197
+      },
+      "eligible": {
+        "events": 203,
+        "table": [
+          [
+            31,
+            9,
+            124
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            4,
+            4,
+            29
+          ]
+        ],
+        "slots": {
+          "usable": 11070,
+          "current_only": 594,
+          "earlier_only": 422,
+          "neither": 94
+        },
+        "current": {
+          "insufficient": 13,
+          "no_votes": 1,
+          "tie": 0,
+          "no_majority": 23
+        },
+        "earlier": {
+          "insufficient": 13,
+          "no_votes": 35,
+          "tie": 1,
+          "no_majority": 105
+        }
+      },
+      "mild": {
+        "events": 3,
+        "table": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "slots": {
+          "usable": 162,
+          "current_only": 7,
+          "earlier_only": 11,
+          "neither": 0
+        },
+        "current": {
+          "insufficient": 0,
+          "no_votes": 1,
+          "tie": 0,
+          "no_majority": 0
+        },
+        "earlier": {
+          "insufficient": 0,
+          "no_votes": 1,
+          "tie": 0,
+          "no_majority": 0
+        }
+      }
+    },
+    "p6": {
+      "excluded": {
+        "file_start": 0,
+        "instruction": 0,
+        "previous_motion": 18,
+        "unstable": 13
+      },
+      "pose_excluded": {
+        "translation": 2,
+        "rotation": 2,
+        "both": 222
+      },
+      "eligible": {
+        "events": 230,
+        "table": [
+          [
+            12,
+            8,
+            85
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            2,
+            0,
+            121
+          ]
+        ],
+        "slots": {
+          "usable": 7399,
+          "current_only": 2322,
+          "earlier_only": 2448,
+          "neither": 1631
+        },
+        "current": {
+          "insufficient": 99,
+          "no_votes": 0,
+          "tie": 0,
+          "no_majority": 24
+        },
+        "earlier": {
+          "insufficient": 99,
+          "no_votes": 39,
+          "tie": 2,
+          "no_majority": 67
+        }
+      },
+      "mild": {
+        "events": 4,
+        "table": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ],
+        "slots": {
+          "usable": 45,
+          "current_only": 21,
+          "earlier_only": 74,
+          "neither": 100
+        },
+        "current": {
+          "insufficient": 4,
+          "no_votes": 0,
+          "tie": 0,
+          "no_majority": 0
+        },
+        "earlier": {
+          "insufficient": 4,
+          "no_votes": 0,
+          "tie": 0,
+          "no_majority": 0
+        }
+      }
+    },
+    "p7": {
+      "excluded": {
+        "file_start": 0,
+        "instruction": 1,
+        "previous_motion": 20,
+        "unstable": 2
+      },
+      "pose_excluded": {
+        "translation": 3,
+        "rotation": 3,
+        "both": 290
+      },
+      "eligible": {
+        "events": 298,
+        "table": [
+          [
+            8,
+            12,
+            151
+          ],
+          [
+            1,
+            0,
+            3
+          ],
+          [
+            1,
+            4,
+            118
+          ]
+        ],
+        "slots": {
+          "usable": 14933,
+          "current_only": 1347,
+          "earlier_only": 883,
+          "neither": 717
+        },
+        "current": {
+          "insufficient": 48,
+          "no_votes": 6,
+          "tie": 3,
+          "no_majority": 66
+        },
+        "earlier": {
+          "insufficient": 48,
+          "no_votes": 79,
+          "tie": 7,
+          "no_majority": 138
+        }
+      },
+      "mild": {
+        "events": 2,
+        "table": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "slots": {
+          "usable": 49,
+          "current_only": 19,
+          "earlier_only": 35,
+          "neither": 17
+        },
+        "current": {
+          "insufficient": 1,
+          "no_votes": 1,
+          "tie": 0,
+          "no_majority": 0
+        },
+        "earlier": {
+          "insufficient": 1,
+          "no_votes": 1,
+          "tie": 0,
+          "no_majority": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "schema": "sightline-field-study-v1",
+  "protocol_sha256": "c4295c6d05eee12909851bed7d0ec13cb0bc2fe1210cb559636addfc5548ce0f",
+  "shard_sha256": "9540041752021c29e6d2b7186d44bc169a0e5f4ee7ee92333fa80396bf74a61e",
+  "panel_sha256": "89daebf6ea0021a109b0fc4ac49a0377aacc7b4019ad382e9d5e538b94d8dad6",
+  "guides_sha256": "9f23263d8288fea2d6f52d67782f1c473377b2a8575b8ba85992413915b38634",
+  "answers_sha256": "62bd92cffd37fd2b189d6ceb1ce47686b3b97473b70fee9da782717645ceba17",
+  "guides": 74,
+  "parsed": 74,
+  "browser": "159.0.8154.113",
+  "ui_sha256": "966cbc69b23cb75a3c91a5cd34827199a5f8a51734b2120560e0e39e15619134",
+  "reports_saved": 0,
+  "reader": "GPT-6.3 Astra in Codex",
+  "prompt": "photo-grid-v1",
+  "detector": "tinylens-dfine-base / spatial-v1",
+  "detector_sha256": "a986481f9bb949bd5976a2d728d8fdca783f9eae626f00388e6e7f8e7def7d2e",
+  "cameras": [
+    {
+      "camera": 0,
+      "selected": 40,
+      "status": {
+        "suggested": 40
+      },
+      "above_half_iou": 40,
+      "skipped": {
+        "A1": 0,
+        "B1": 0,
+        "off": 0
+      },
+      "astra": {
+        "matrix": {
+          "A1": {
+            "A1": 9,
+            "B1": 0,
+            "off": 1,
+            "unknown": 3
+          },
+          "B1": {
+            "A1": 2,
+            "B1": 4,
+            "off": 0,
+            "unknown": 1
+          },
+          "off": {
+            "A1": 1,
+            "B1": 0,
+            "off": 13,
+            "unknown": 6
+          }
+        },
+        "summary": {
+          "correct": 26,
+          "wrong": 4,
+          "withheld": 10,
+          "unprocessed": 0,
+          "lower": {
+            "intended": 7,
+            "assigned": 4,
+            "matched": 4
+          },
+          "outside": 20,
+          "false_shelf": 1
+        },
+        "export_sha256": "e8c7b36eed2b151f2622d82a6b82707b426e7a98dc475fb371a5d17c9f79c889"
+      },
+      "gaze": {
+        "matrix": {
+          "A1": {
+            "A1": 11,
+            "B1": 0,
+            "off": 1,
+            "unknown": 1
+          },
+          "B1": {
+            "A1": 3,
+            "B1": 1,
+            "off": 0,
+            "unknown": 3
+          },
+          "off": {
+            "A1": 3,
+            "B1": 3,
+            "off": 11,
+            "unknown": 3
+          }
+        },
+        "summary": {
+          "correct": 23,
+          "wrong": 10,
+          "withheld": 7,
+          "unprocessed": 0,
+          "lower": {
+            "intended": 7,
+            "assigned": 4,
+            "matched": 1
+          },
+          "outside": 20,
+          "false_shelf": 6
+        },
+        "export_sha256": "84bd6c605d8d320ca14dd98971aeca7463158f4dd6b0ead248a1c9a6757a59e6"
+      }
+    },
+    {
+      "camera": 1,
+      "selected": 38,
+      "status": {
+        "suggested": 34,
+        "multiple": 4
+      },
+      "above_half_iou": 33,
+      "skipped": {
+        "A1": 2,
+        "B1": 0,
+        "off": 2
+      },
+      "astra": {
+        "matrix": {
+          "A1": {
+            "A1": 6,
+            "B1": 0,
+            "off": 0,
+            "unknown": 2
+          },
+          "B1": {
+            "A1": 0,
+            "B1": 7,
+            "off": 0,
+            "unknown": 3
+          },
+          "off": {
+            "A1": 0,
+            "B1": 2,
+            "off": 14,
+            "unknown": 0
+          }
+        },
+        "summary": {
+          "correct": 27,
+          "wrong": 2,
+          "withheld": 5,
+          "unprocessed": 4,
+          "lower": {
+            "intended": 10,
+            "assigned": 9,
+            "matched": 7
+          },
+          "outside": 18,
+          "false_shelf": 2
+        },
+        "export_sha256": "9089df98c4cdc55d14230e5fe3fd0234a99e6eafe3e93eb81cfa85995c15c8de"
+      },
+      "gaze": {
+        "matrix": {
+          "A1": {
+            "A1": 3,
+            "B1": 1,
+            "off": 1,
+            "unknown": 3
+          },
+          "B1": {
+            "A1": 0,
+            "B1": 7,
+            "off": 1,
+            "unknown": 2
+          },
+          "off": {
+            "A1": 0,
+            "B1": 1,
+            "off": 10,
+            "unknown": 5
+          }
+        },
+        "summary": {
+          "correct": 20,
+          "wrong": 4,
+          "withheld": 10,
+          "unprocessed": 4,
+          "lower": {
+            "intended": 10,
+            "assigned": 9,
+            "matched": 7
+          },
+          "outside": 18,
+          "false_shelf": 1
+        },
+        "export_sha256": "c50e52b4b6eb42f6bf1175bd91e2cfb3faaad2266db37cb718b9ff7cb2bc2709"
+      }
+    }
+  ],
+  "participants": [
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      4,
+      1,
+      1
+    ],
+    [
+      4,
+      1,
+      2
+    ],
+    [
+      4,
+      2,
+      0
+    ],
+    [
+      4,
+      2,
+      1
+    ],
+    [
+      4,
+      2,
+      2
+    ],
+    [
+      4,
+      2,
+      3
+    ],
+    [
+      4,
+      2,
+      3
+    ],
+    [
+      4,
+      2,
+      4
+    ],
+    [
+      4,
+      3,
+      0
+    ],
+    [
+      4,
+      3,
+      2
+    ],
+    [
+      4,
+      3,
+      2
+    ],
+    [
+      4,
+      3,
+      3
+    ],
+    [
+      4,
+      3,
+      4
+    ],
+    [
+      4,
+      3,
+      4
+    ],
+    [
+      4,
+      4,
+      0
+    ],
+    [
+      4,
+      4,
+      2
+    ],
+    [
+      4,
+      4,
+      2
+    ],
+    [
+      4,
+      4,
+      3
+    ],
+    [
+      4,
+      4,
+      4
+    ]
+  ],
+  "paired": {
+    "selected": 78,
+    "astra": 53,
+    "gaze": 43,
+    "difference": 0.1282051282051282,
+    "interval": [
+      -0.0375,
+      0.3
+    ]
+  },
+  "totals": {
+    "astra": {
+      "correct": 53,
+      "wrong": 6,
+      "withheld": 15,
+      "unprocessed": 4,
+      "lower": {
+        "intended": 17,
+        "assigned": 13,
+        "matched": 11
+      },
+      "outside": 38,
+      "false_shelf": 3
+    },
+    "gaze": {
+      "correct": 43,
+      "wrong": 14,
+      "withheld": 17,
+      "unprocessed": 4,
+      "lower": {
+        "intended": 17,
+        "assigned": 13,
+        "matched": 8
+      },
+      "outside": 38,
+      "false_shelf": 7
+    }
+  }
+}

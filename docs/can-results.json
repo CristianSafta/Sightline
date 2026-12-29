@@ -1,0 +1,3969 @@
+{
+  "schema": "sightline-transfer/1",
+  "model": "gpt-6.3-astra",
+  "origin": "Codex",
+  "presentations": 78,
+  "protocol": "799ca7cd98a1f71605e18a4e2a5193e8b89ea8d14d3ebefb3ffb1a5f0e122ed1",
+  "crop": [
+    512,
+    132,
+    480,
+    480
+  ],
+  "blocks": {
+    "berry": {
+      "frames": {
+        "0": {
+          "file": "berry-000.webp",
+          "rgb": "de652c6bb86fb4e6982b445759a55fb98400130f934a2dc0eb525cf2a5867b10",
+          "png": "307e62bb95ccd292701611148405ce813be08c4eae35082016a8c7f2c46b1fb3",
+          "webp": "17ef4dc3b69bb07f4d889f57450328ca953c593e9dccea6bda47fc9069dbd444"
+        },
+        "13": {
+          "file": "berry-013.webp",
+          "rgb": "36d52ae464c069fe37e9d34c50d8202ebabfb8b0eb84d3c0267970f8ee288ad5",
+          "png": "d3ef4f19c0e29656987b1960d343d481a1a0139644c772a002d6bc3bbd9ee79f",
+          "webp": "1b4a8be57ff2006718247596ecea4c45169292349cb22fe163b15b5b79946cd6"
+        },
+        "19": {
+          "file": "berry-019.webp",
+          "rgb": "62bc27c57e9ea265d1c9c97811771175bcb255f2f2075a3ac1d8501ee82968c1",
+          "png": "913e8819fb6d343b897dc5e00c631b10cc64285a61bef0ef53f8b6d68b270755",
+          "webp": "0bf96b2a376f51a8ed008c86429510e6e21c469a060335fa17bc1ca6c6afac30"
+        },
+        "32": {
+          "file": "berry-032.webp",
+          "rgb": "1130f405600894f52bced0995b50113cbc0a74345def6515657dd37cf393b62d",
+          "png": "f18983e655d37f7c38eef7066b977c28c817961a275ad092b39e3f16ec7f91f4",
+          "webp": "5454aaec2f8ef682da85de3391db85837106649991b44325daefc692a9280b64"
+        },
+        "46": {
+          "file": "berry-046.webp",
+          "rgb": "a7bf29a9a884870a3dba8ed605cc91ada355f3bce3a348ad58d1829f467db8c8",
+          "png": "bf51afe3e2872289e4d6052dd453b2aa1d847c0c22b01c5faf5c92462b53e117",
+          "webp": "3a27ece523db3d9815bdf4474a3dddf9bbf15cb4d37ab1790de350ff3bc1a846"
+        },
+        "56": {
+          "file": "berry-056.webp",
+          "rgb": "252f155257030850c0cc95e46eda73ce94597061ca3a067fd78f84ef53589d71",
+          "png": "0d06ed7aeba239cd13ab6a24751ba97849446ff27d458aee659be75ef9a0ef7e",
+          "webp": "3f48fe75be7a47b3da98e4627b2c1dcd8699b71c2e4b579c9105e4dc2d6f6684"
+        },
+        "66": {
+          "file": "berry-066.webp",
+          "rgb": "d369005d5ae090d7f9b404446a3cde18708835e1fee11474e6297b1ac7d0ad73",
+          "png": "75f446781d7b3a12643f5cc12090c5a5b7a4cccd919005fd5c83bc4fa8e5f0b5",
+          "webp": "bb1a9fe1eb2730db8b1beadffcefea33bbc7dee81cb5489dd29ec33bf8f4fba9"
+        },
+        "76": {
+          "file": "berry-076.webp",
+          "rgb": "ec3723c99f5ddce8388948db6f1c7eb8a2e71056c52e6ccaf434fd7f761474b3",
+          "png": "1d7122ba866119b40e4f87b5cd9240b9d76f5e1619be20e7280f21d9a7ba60bb",
+          "webp": "69d16ceb029f0c44561007b3c9ea456cbd2f199274033bb9cba1232bd2616783"
+        },
+        "86": {
+          "file": "berry-086.webp",
+          "rgb": "dd0091a87d6452e4829ee7531c51679dc325a3a0dcd45ad45b02ebd07e907045",
+          "png": "b34365bbf0e6fec94518902974cb7c9ca91a5212effa102ece0c1f1308aa8f2f",
+          "webp": "704fadfcddcf80e87a0474bf617d1b3683b2a02cafbe7b21b4b093d6ba28eb36"
+        },
+        "100": {
+          "file": "berry-100.webp",
+          "rgb": "f7b81a8fe2d07ff7420cccac548ac114309bd90201a8e53441a02d725438d6aa",
+          "png": "24ad90b9b6ba248eb4ee5e9e3747b1c0f5693404b168af5c9075ad4333a71b9c",
+          "webp": "e90453a14c450ac58aebac7732a8949fe9ce1070bce93dc984ac68a8b0f6da90"
+        },
+        "113": {
+          "file": "berry-113.webp",
+          "rgb": "088f48045ae77563f1277d7f0c8cae7b445614af3d957e1b2cdf3b188ec43a99",
+          "png": "fa27ef35e70da090c57c11b9e909f0eaf8dfdc89dcb83dd4b001580c4dcc5239",
+          "webp": "6a20b5ad6567f9b3f3fea514255754c509a839471f2374a1c039a09c52362565"
+        },
+        "119": {
+          "file": "berry-119.webp",
+          "rgb": "be0de80e0375dd22c1fe22179f9b7eb12565a3c1cea96f585620c8ed9bc98c72",
+          "png": "30374ac95708fb991e605cd9d4e5d6738506eaa7bea9dcc72b29ffe7f7e0b15f",
+          "webp": "5c4cde60a5376db7eac98b2fd49335591a4a368dbfe2ef17a44760398d64fcb6"
+        },
+        "132": {
+          "file": "berry-132.webp",
+          "rgb": "7cfd0174af1a8426ffe4728c68630b197e530afaaa9229e57d31f479aaf1749f",
+          "png": "4205c6d93284f699899ab419b5a7ea62f96555155fec45529aaef644488ecb02",
+          "webp": "8b4b957ccc2272a91fe72e7290c95026d9d7fcc6e4d28a7a051074e068b35068"
+        }
+      },
+      "answers": {
+        "AA_five": "{\"start\":\"A\",\"end\":\"A\",\"flavour\":\"berry\"}",
+        "BB_approach": "absent",
+        "BB_out": "out",
+        "BA_five": "{\"start\":\"B\",\"end\":\"A\",\"flavour\":\"berry\"}",
+        "BB_in": "in",
+        "BB_pair_in": "in",
+        "AB_five": "{\"start\":\"A\",\"end\":\"B\",\"flavour\":\"berry\"}",
+        "BB_gap": "unknown",
+        "BB_pull": "seen",
+        "BB_two": "{\"start\":\"B\",\"end\":\"B\",\"flavour\":\"berry\"}",
+        "AA_pull": "seen",
+        "BB_pair_out": "out",
+        "AA_gap": "unknown",
+        "AA_approach": "absent",
+        "AA_witness": "yes",
+        "BB_five": "{\"start\":\"B\",\"end\":\"B\",\"flavour\":\"berry\"}",
+        "AA_in": "in",
+        "AA_pair_out": "out",
+        "AA_out": "out",
+        "AA_two": "{\"start\":\"A\",\"end\":\"A\",\"flavour\":\"berry\"}",
+        "BA_two": "{\"start\":\"B\",\"end\":\"A\",\"flavour\":\"berry\"}",
+        "AB_two": "{\"start\":\"A\",\"end\":\"B\",\"flavour\":\"berry\"}",
+        "BB_witness": "yes",
+        "AA_grip": "absent",
+        "BB_grip": "absent",
+        "AA_pair_in": "in"
+      },
+      "trials": {
+        "AA_five": {
+          "task": "position",
+          "source": [
+            0,
+            32,
+            56,
+            32,
+            0
+          ],
+          "indices": [
+            0,
+            32,
+            66,
+            100,
+            132
+          ],
+          "expected": {
+            "start": "A",
+            "end": "A",
+            "flavour": "berry"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "A",
+            "end": "A",
+            "flavour": "berry"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "A",
+              "end": "A",
+              "flavour": "berry"
+            },
+            "modal": "berry",
+            "change": false,
+            "difference": {
+              "A": 0.0,
+              "B": 0.0
+            }
+          }
+        },
+        "BB_approach": {
+          "task": "return",
+          "source": [
+            132,
+            119,
+            113,
+            119,
+            132
+          ],
+          "indices": [
+            0,
+            13,
+            19,
+            13,
+            0
+          ],
+          "expected": "absent",
+          "prompt": "71b4cb3e41a55b5115effe3527500ef661e2dc423cebc967da09e54aaa2c7efc",
+          "answer": "absent",
+          "valid": true,
+          "control": {
+            "answer": "absent",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99994,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99969,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99994,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "BB_out": {
+          "task": "direction",
+          "source": [
+            132,
+            100,
+            86,
+            76,
+            132
+          ],
+          "indices": [
+            0,
+            32,
+            46,
+            56,
+            132
+          ],
+          "expected": "out",
+          "prompt": "3e3de94b232be84dd774928197a095b7cf29c1bec953dcd0a2fea8fb02162486",
+          "answer": "out",
+          "valid": true,
+          "control": {
+            "answer": "out",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99961,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.95238,
+                "x": 762.0,
+                "y": 397.0
+              },
+              {
+                "correlation": 0.77252,
+                "x": 700.0,
+                "y": 408.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "BA_five": {
+          "task": "position",
+          "source": [
+            132,
+            100,
+            66,
+            32,
+            0
+          ],
+          "indices": [
+            0,
+            32,
+            66,
+            100,
+            132
+          ],
+          "expected": {
+            "start": "B",
+            "end": "A",
+            "flavour": "berry"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "B",
+            "end": "A",
+            "flavour": "berry"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "B",
+              "end": "A",
+              "flavour": "berry"
+            },
+            "modal": "berry",
+            "change": true,
+            "difference": {
+              "A": 94.625,
+              "B": 90.862
+            }
+          }
+        },
+        "BB_in": {
+          "task": "direction",
+          "source": [
+            132,
+            76,
+            86,
+            100,
+            132
+          ],
+          "indices": [
+            0,
+            76,
+            86,
+            100,
+            132
+          ],
+          "expected": "in",
+          "prompt": "3e3de94b232be84dd774928197a095b7cf29c1bec953dcd0a2fea8fb02162486",
+          "answer": "in",
+          "valid": true,
+          "control": {
+            "answer": "in",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.77252,
+                "x": 700.0,
+                "y": 408.0
+              },
+              {
+                "correlation": 0.95238,
+                "x": 762.0,
+                "y": 397.0
+              },
+              {
+                "correlation": 0.99961,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "BB_pair_in": {
+          "task": "pair",
+          "source": [
+            76,
+            100
+          ],
+          "indices": [
+            76,
+            100
+          ],
+          "expected": "in",
+          "prompt": "621748c1b6d3fafd53635383cace726a2e957b9beeb14c2ec3367f6e28825ed5",
+          "answer": "in",
+          "valid": true,
+          "control": null
+        },
+        "AB_five": {
+          "task": "position",
+          "source": [
+            0,
+            32,
+            66,
+            100,
+            132
+          ],
+          "indices": [
+            0,
+            32,
+            66,
+            100,
+            132
+          ],
+          "expected": {
+            "start": "A",
+            "end": "B",
+            "flavour": "berry"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "A",
+            "end": "B",
+            "flavour": "berry"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "A",
+              "end": "B",
+              "flavour": "berry"
+            },
+            "modal": "berry",
+            "change": true,
+            "difference": {
+              "A": 94.625,
+              "B": 90.862
+            }
+          }
+        },
+        "BB_gap": {
+          "task": "history",
+          "source": [
+            132,
+            113,
+            100,
+            113,
+            132
+          ],
+          "indices": [
+            0,
+            19,
+            32,
+            19,
+            0
+          ],
+          "expected": "unknown",
+          "prompt": "f0633d43996d3b303a2b0ed286deb85323c87cbfdba6b31fc4fd7771b1f76ec2",
+          "answer": "unknown",
+          "valid": true,
+          "control": {
+            "answer": "unknown",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99969,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99961,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99969,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "BB_pull": {
+          "task": "return",
+          "source": [
+            132,
+            113,
+            76,
+            113,
+            132
+          ],
+          "indices": [
+            0,
+            19,
+            56,
+            113,
+            132
+          ],
+          "expected": "seen",
+          "prompt": "71b4cb3e41a55b5115effe3527500ef661e2dc423cebc967da09e54aaa2c7efc",
+          "answer": "seen",
+          "valid": true,
+          "control": {
+            "answer": "seen",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99969,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.77252,
+                "x": 700.0,
+                "y": 408.0
+              },
+              {
+                "correlation": 0.99969,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "seen"
+          }
+        },
+        "BB_two": {
+          "task": "position",
+          "source": [
+            132,
+            132
+          ],
+          "indices": [
+            0,
+            132
+          ],
+          "expected": {
+            "start": "B",
+            "end": "B",
+            "flavour": "berry"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "B",
+            "end": "B",
+            "flavour": "berry"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "B",
+              "end": "B",
+              "flavour": "berry"
+            },
+            "modal": "berry",
+            "change": false,
+            "difference": {
+              "A": 0.0,
+              "B": 0.0
+            }
+          }
+        },
+        "AA_pull": {
+          "task": "return",
+          "source": [
+            0,
+            19,
+            56,
+            19,
+            0
+          ],
+          "indices": [
+            0,
+            19,
+            56,
+            113,
+            132
+          ],
+          "expected": "seen",
+          "prompt": "71b4cb3e41a55b5115effe3527500ef661e2dc423cebc967da09e54aaa2c7efc",
+          "answer": "seen",
+          "valid": true,
+          "control": {
+            "answer": "seen",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99972,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.83229,
+                "x": 703.0,
+                "y": 238.5
+              },
+              {
+                "correlation": 0.99972,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "seen"
+          }
+        },
+        "BB_pair_out": {
+          "task": "pair",
+          "source": [
+            100,
+            76
+          ],
+          "indices": [
+            32,
+            56
+          ],
+          "expected": "out",
+          "prompt": "621748c1b6d3fafd53635383cace726a2e957b9beeb14c2ec3367f6e28825ed5",
+          "answer": "out",
+          "valid": true,
+          "control": null
+        },
+        "AA_gap": {
+          "task": "history",
+          "source": [
+            0,
+            19,
+            32,
+            19,
+            0
+          ],
+          "indices": [
+            0,
+            19,
+            32,
+            19,
+            0
+          ],
+          "expected": "unknown",
+          "prompt": "f0633d43996d3b303a2b0ed286deb85323c87cbfdba6b31fc4fd7771b1f76ec2",
+          "answer": "unknown",
+          "valid": true,
+          "control": {
+            "answer": "unknown",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99972,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99973,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99972,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "AA_approach": {
+          "task": "return",
+          "source": [
+            0,
+            13,
+            19,
+            13,
+            0
+          ],
+          "indices": [
+            0,
+            13,
+            19,
+            13,
+            0
+          ],
+          "expected": "absent",
+          "prompt": "71b4cb3e41a55b5115effe3527500ef661e2dc423cebc967da09e54aaa2c7efc",
+          "answer": "absent",
+          "valid": true,
+          "control": {
+            "answer": "absent",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99996,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99972,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99996,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "AA_witness": {
+          "task": "history",
+          "source": [
+            0,
+            19,
+            56,
+            19,
+            0
+          ],
+          "indices": [
+            0,
+            19,
+            56,
+            113,
+            132
+          ],
+          "expected": "yes",
+          "prompt": "f0633d43996d3b303a2b0ed286deb85323c87cbfdba6b31fc4fd7771b1f76ec2",
+          "answer": "yes",
+          "valid": true,
+          "control": {
+            "answer": "yes",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99972,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.83229,
+                "x": 703.0,
+                "y": 238.5
+              },
+              {
+                "correlation": 0.99972,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "seen"
+          }
+        },
+        "BB_five": {
+          "task": "position",
+          "source": [
+            132,
+            100,
+            76,
+            100,
+            132
+          ],
+          "indices": [
+            0,
+            32,
+            66,
+            100,
+            132
+          ],
+          "expected": {
+            "start": "B",
+            "end": "B",
+            "flavour": "berry"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "B",
+            "end": "B",
+            "flavour": "berry"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "B",
+              "end": "B",
+              "flavour": "berry"
+            },
+            "modal": "berry",
+            "change": false,
+            "difference": {
+              "A": 0.0,
+              "B": 0.0
+            }
+          }
+        },
+        "AA_in": {
+          "task": "direction",
+          "source": [
+            0,
+            56,
+            46,
+            32,
+            0
+          ],
+          "indices": [
+            0,
+            76,
+            86,
+            100,
+            132
+          ],
+          "expected": "in",
+          "prompt": "3e3de94b232be84dd774928197a095b7cf29c1bec953dcd0a2fea8fb02162486",
+          "answer": "in",
+          "valid": true,
+          "control": {
+            "answer": "in",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.83229,
+                "x": 703.0,
+                "y": 238.5
+              },
+              {
+                "correlation": 0.97213,
+                "x": 765.0,
+                "y": 232.0
+              },
+              {
+                "correlation": 0.99973,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "AA_pair_out": {
+          "task": "pair",
+          "source": [
+            32,
+            56
+          ],
+          "indices": [
+            32,
+            56
+          ],
+          "expected": "out",
+          "prompt": "621748c1b6d3fafd53635383cace726a2e957b9beeb14c2ec3367f6e28825ed5",
+          "answer": "out",
+          "valid": true,
+          "control": null
+        },
+        "AA_out": {
+          "task": "direction",
+          "source": [
+            0,
+            32,
+            46,
+            56,
+            0
+          ],
+          "indices": [
+            0,
+            32,
+            46,
+            56,
+            132
+          ],
+          "expected": "out",
+          "prompt": "3e3de94b232be84dd774928197a095b7cf29c1bec953dcd0a2fea8fb02162486",
+          "answer": "out",
+          "valid": true,
+          "control": {
+            "answer": "out",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99973,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.97213,
+                "x": 765.0,
+                "y": 232.0
+              },
+              {
+                "correlation": 0.83229,
+                "x": 703.0,
+                "y": 238.5
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "AA_two": {
+          "task": "position",
+          "source": [
+            0,
+            0
+          ],
+          "indices": [
+            0,
+            132
+          ],
+          "expected": {
+            "start": "A",
+            "end": "A",
+            "flavour": "berry"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "A",
+            "end": "A",
+            "flavour": "berry"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "A",
+              "end": "A",
+              "flavour": "berry"
+            },
+            "modal": "berry",
+            "change": false,
+            "difference": {
+              "A": 0.0,
+              "B": 0.0
+            }
+          }
+        },
+        "BA_two": {
+          "task": "position",
+          "source": [
+            132,
+            0
+          ],
+          "indices": [
+            0,
+            132
+          ],
+          "expected": {
+            "start": "B",
+            "end": "A",
+            "flavour": "berry"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "B",
+            "end": "A",
+            "flavour": "berry"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "B",
+              "end": "A",
+              "flavour": "berry"
+            },
+            "modal": "berry",
+            "change": true,
+            "difference": {
+              "A": 94.625,
+              "B": 90.862
+            }
+          }
+        },
+        "AB_two": {
+          "task": "position",
+          "source": [
+            0,
+            132
+          ],
+          "indices": [
+            0,
+            132
+          ],
+          "expected": {
+            "start": "A",
+            "end": "B",
+            "flavour": "berry"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "A",
+            "end": "B",
+            "flavour": "berry"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "A",
+              "end": "B",
+              "flavour": "berry"
+            },
+            "modal": "berry",
+            "change": true,
+            "difference": {
+              "A": 94.625,
+              "B": 90.862
+            }
+          }
+        },
+        "BB_witness": {
+          "task": "history",
+          "source": [
+            132,
+            113,
+            76,
+            113,
+            132
+          ],
+          "indices": [
+            0,
+            19,
+            56,
+            113,
+            132
+          ],
+          "expected": "yes",
+          "prompt": "f0633d43996d3b303a2b0ed286deb85323c87cbfdba6b31fc4fd7771b1f76ec2",
+          "answer": "yes",
+          "valid": true,
+          "control": {
+            "answer": "yes",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99969,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.77252,
+                "x": 700.0,
+                "y": 408.0
+              },
+              {
+                "correlation": 0.99969,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "seen"
+          }
+        },
+        "AA_grip": {
+          "task": "return",
+          "source": [
+            0,
+            19,
+            32,
+            19,
+            0
+          ],
+          "indices": [
+            0,
+            19,
+            32,
+            19,
+            0
+          ],
+          "expected": "absent",
+          "prompt": "71b4cb3e41a55b5115effe3527500ef661e2dc423cebc967da09e54aaa2c7efc",
+          "answer": "absent",
+          "valid": true,
+          "control": {
+            "answer": "absent",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99972,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99973,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99972,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "BB_grip": {
+          "task": "return",
+          "source": [
+            132,
+            113,
+            100,
+            113,
+            132
+          ],
+          "indices": [
+            0,
+            19,
+            32,
+            19,
+            0
+          ],
+          "expected": "absent",
+          "prompt": "71b4cb3e41a55b5115effe3527500ef661e2dc423cebc967da09e54aaa2c7efc",
+          "answer": "absent",
+          "valid": true,
+          "control": {
+            "answer": "absent",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99969,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99961,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99969,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "AA_pair_in": {
+          "task": "pair",
+          "source": [
+            56,
+            32
+          ],
+          "indices": [
+            76,
+            100
+          ],
+          "expected": "in",
+          "prompt": "621748c1b6d3fafd53635383cace726a2e957b9beeb14c2ec3367f6e28825ed5",
+          "answer": "in",
+          "valid": true,
+          "control": null
+        }
+      },
+      "summary": {
+        "astra": {
+          "position_two": {
+            "n": 4,
+            "all": 4,
+            "slots": 4,
+            "flavour": 4,
+            "unknown": 0
+          },
+          "position_five": {
+            "n": 4,
+            "all": 4,
+            "slots": 4,
+            "flavour": 4,
+            "unknown": 0
+          },
+          "order": {
+            "n": 4,
+            "hit": 4,
+            "unknown": 0,
+            "pairs": 2
+          },
+          "returns": {
+            "n": 2,
+            "hit": 2,
+            "unknown": 0
+          },
+          "negatives": {
+            "n": 4,
+            "hit": 4,
+            "unknown": 0
+          },
+          "witness": {
+            "n": 2,
+            "hit": 2,
+            "unknown": 0
+          },
+          "gap": {
+            "n": 2,
+            "hit": 2,
+            "unknown": 2
+          },
+          "false_alarms": 0,
+          "gate": true,
+          "pair": {
+            "n": 4,
+            "hit": 4,
+            "unknown": 0,
+            "pairs": 2
+          },
+          "invalid": 0
+        },
+        "tracker": {
+          "position_two": {
+            "n": 4,
+            "all": 4,
+            "slots": 4,
+            "flavour": 4,
+            "unknown": 0,
+            "modal": 4,
+            "difference": 4
+          },
+          "position_five": {
+            "n": 4,
+            "all": 4,
+            "slots": 4,
+            "flavour": 4,
+            "unknown": 0,
+            "modal": 4,
+            "difference": 4
+          },
+          "order": {
+            "n": 4,
+            "hit": 4,
+            "unknown": 0,
+            "pairs": 2
+          },
+          "returns": {
+            "n": 2,
+            "hit": 2,
+            "unknown": 0
+          },
+          "negatives": {
+            "n": 4,
+            "hit": 4,
+            "unknown": 0
+          },
+          "witness": {
+            "n": 2,
+            "hit": 2,
+            "unknown": 0
+          },
+          "gap": {
+            "n": 2,
+            "hit": 2,
+            "unknown": 2
+          },
+          "false_alarms": 0,
+          "gate": true,
+          "middle_hits": 6
+        }
+      }
+    },
+    "apple": {
+      "frames": {
+        "0": {
+          "file": "apple-000.webp",
+          "rgb": "07dafc0bdf4cba4811609ce74b4207a1e75f9428540f19c042b7d5c4f7cf136a",
+          "png": "0f1b62616dfb56896632e791c1746b4c56503158faa989670564fac2ae57325a",
+          "webp": "ab0de71019b3a760975167fcddb01befbf16278e8123170b717e410debb0e420"
+        },
+        "13": {
+          "file": "apple-013.webp",
+          "rgb": "7779ab9c6fb5cdb46eab3fbac625e597f6a5c8b6b4c5a65ed365b42dd898249b",
+          "png": "cc9ad7f0ff6a6e027ccc7d12f71b8497323a144de1d31c36e2d7a4841cc7d118",
+          "webp": "bf0346987de6c8dbacf60f922f71153c24e69d0d10e10a45e992b92ab5181f67"
+        },
+        "19": {
+          "file": "apple-019.webp",
+          "rgb": "848443b96d342c0564176a83e8189d2d8b5831cea4f818fb361f7a4d2ee343cc",
+          "png": "7ee940c0ac8934dc3ff38cf62e41a71c7d5b5da65771d8b8c31fc32ed0d9d0b6",
+          "webp": "bb2be05d3cd5d3d3abbd0781a3b9d94adb90317dcbab53ff5c15bac57e513d6c"
+        },
+        "32": {
+          "file": "apple-032.webp",
+          "rgb": "ab52bc437391195b8c3ae0b2ca860eb6ce484f5268bf781d2195d10ff299bec7",
+          "png": "4e8c32b0acf67eaa97c518fb9370d0dffc3ac642408f72afe64548e87591baa6",
+          "webp": "7100bfc5695b88dd89623a6923ec81c6af0fc5bf8a56f9f4f8af01ee05b519f9"
+        },
+        "46": {
+          "file": "apple-046.webp",
+          "rgb": "7b2954402cb9b4d95af7bc58e2b34fa414d4afe4462a4fb48dd99cbe09d75456",
+          "png": "fb0676042579129b6a0d207fa602fe8c768924654055f6b2e1c20ffc1234425c",
+          "webp": "484d71baa0cbe2e04b982eaa6914f16bd9f6b62ea75d5317c982f4dc2efbcc1b"
+        },
+        "56": {
+          "file": "apple-056.webp",
+          "rgb": "47b23adee9cbb8af74eb53b1705aaacc2b798ce32c2142b8387069814c4b64bc",
+          "png": "a2e8897da89d99b73e8daeaf26c80a6d2dded4f8ddfc95cabebcc79d6a48f8ae",
+          "webp": "4673f0c167a558a83766480f46f8889f8526985cba4c86103045c272a62a76aa"
+        },
+        "66": {
+          "file": "apple-066.webp",
+          "rgb": "dda11136fbebb24015baa7f4194172363914c5d3ae5519a847558cafddedbef2",
+          "png": "da952036b5618473c138a8099b5087718783ffd274fc87e312cc48fb56fbc321",
+          "webp": "b0fdc480871b8fe156c3752e3b0fe7c83f02489182aa35c7a9e2c8ab7571b66c"
+        },
+        "76": {
+          "file": "apple-076.webp",
+          "rgb": "2042ae29af52412379af95358a6f0966caf88c16bb578ac4a1b021210b47bad6",
+          "png": "6748757de7660d8a470fe73802c2b4203527fcb5446dd7b51f7b35abf2a11c77",
+          "webp": "2ea1d9ef0a68ea3aeeef7c561ba91ccaa020894d9a4739b5e29c491ea01be9cb"
+        },
+        "86": {
+          "file": "apple-086.webp",
+          "rgb": "60d0383dd1f9fb6172731efcf022f15b27e87a96cc9ce8b69df00e571d2950ab",
+          "png": "3e4b003b292d37237d0bbf0d41e401a013cc4339cf9a700f892da3f62adff19b",
+          "webp": "8675b853846db5132f075e43a24b0891f61686857b04b7a6dc98a551cafeae0d"
+        },
+        "100": {
+          "file": "apple-100.webp",
+          "rgb": "ddada7fb07796c0874cc54bed7c2fffc600db404d81e544ba2f161a8973f6cf6",
+          "png": "6e42aeb0cd134ed8a7cf2f47e4c65446e5223a4cbbbadd10e2b3ad2a88a28d11",
+          "webp": "7f9fb3da5d599b1f5efdd0427b35e21ec04c7fe61b3849694ce8603215c2cae3"
+        },
+        "113": {
+          "file": "apple-113.webp",
+          "rgb": "3c7f9744278df2b8ea3408a8e984a444b7ea13fddf9d519b9c373b5d5c5810f2",
+          "png": "a598018e5423acc3de1958cd6a8241cd205209dc6a1a05ccec2ab4df9643ad43",
+          "webp": "54c1b4ffd34a4de765490af652fc8afea8bcb81f1abfb0be6c20f6a45a241275"
+        },
+        "119": {
+          "file": "apple-119.webp",
+          "rgb": "d304c8740810000277675062d05ac922d59e8c059e5804ad4b2f02b87f8725a0",
+          "png": "876dfa231341f176b6c68f4aa0471712be3eb0a6c04c9a347454713df76f2091",
+          "webp": "74b2e18cdaea298085030a0bda185a1e830b4e5ab2dc3ade7898a1bcd0aaa28d"
+        },
+        "132": {
+          "file": "apple-132.webp",
+          "rgb": "6f2a5d7b6827e5199895df6d56c61d2c5b95dcf121289cce5ae87aebd0b630f4",
+          "png": "d8ce170b3b154485f414015366d25673f0126626c477e8b4796436e1dfeb4304",
+          "webp": "345e20c9445863b1d6dc24ddd4ffc48d88d0c6c7084139ee70e75da9e37fef19"
+        }
+      },
+      "answers": {
+        "AA_five": "{\"start\":\"A\",\"end\":\"A\",\"flavour\":\"apple\"}",
+        "AA_grip": "absent",
+        "BB_witness": "yes",
+        "BB_pair_in": "in",
+        "AA_gap": "unknown",
+        "BA_five": "{\"start\":\"B\",\"end\":\"A\",\"flavour\":\"apple\"}",
+        "AA_pair_in": "in",
+        "BB_out": "out",
+        "AB_two": "{\"start\":\"A\",\"end\":\"B\",\"flavour\":\"apple\"}",
+        "BB_approach": "absent",
+        "AA_approach": "absent",
+        "BB_five": "{\"start\":\"B\",\"end\":\"B\",\"flavour\":\"apple\"}",
+        "BB_two": "{\"start\":\"B\",\"end\":\"B\",\"flavour\":\"apple\"}",
+        "BB_grip": "absent",
+        "BB_pull": "seen",
+        "BA_two": "{\"start\":\"B\",\"end\":\"A\",\"flavour\":\"apple\"}",
+        "BB_pair_out": "out",
+        "AA_witness": "yes",
+        "BB_gap": "unknown",
+        "AA_out": "out",
+        "AA_in": "in",
+        "AA_two": "{\"start\":\"A\",\"end\":\"A\",\"flavour\":\"apple\"}",
+        "AB_five": "{\"start\":\"A\",\"end\":\"B\",\"flavour\":\"apple\"}",
+        "AA_pull": "seen",
+        "AA_pair_out": "out",
+        "BB_in": "in"
+      },
+      "trials": {
+        "AA_five": {
+          "task": "position",
+          "source": [
+            0,
+            32,
+            56,
+            32,
+            0
+          ],
+          "indices": [
+            0,
+            32,
+            66,
+            100,
+            132
+          ],
+          "expected": {
+            "start": "A",
+            "end": "A",
+            "flavour": "apple"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "A",
+            "end": "A",
+            "flavour": "apple"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "A",
+              "end": "A",
+              "flavour": "apple"
+            },
+            "modal": "apple",
+            "change": false,
+            "difference": {
+              "A": 0.0,
+              "B": 0.0
+            }
+          }
+        },
+        "AA_grip": {
+          "task": "return",
+          "source": [
+            0,
+            19,
+            32,
+            19,
+            0
+          ],
+          "indices": [
+            0,
+            19,
+            32,
+            19,
+            0
+          ],
+          "expected": "absent",
+          "prompt": "71b4cb3e41a55b5115effe3527500ef661e2dc423cebc967da09e54aaa2c7efc",
+          "answer": "absent",
+          "valid": true,
+          "control": {
+            "answer": "absent",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99981,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99976,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99981,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "BB_witness": {
+          "task": "history",
+          "source": [
+            132,
+            113,
+            76,
+            113,
+            132
+          ],
+          "indices": [
+            0,
+            19,
+            56,
+            113,
+            132
+          ],
+          "expected": "yes",
+          "prompt": "f0633d43996d3b303a2b0ed286deb85323c87cbfdba6b31fc4fd7771b1f76ec2",
+          "answer": "yes",
+          "valid": true,
+          "control": {
+            "answer": "yes",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99969,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.76819,
+                "x": 713.0,
+                "y": 408.0
+              },
+              {
+                "correlation": 0.99969,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "seen"
+          }
+        },
+        "BB_pair_in": {
+          "task": "pair",
+          "source": [
+            76,
+            100
+          ],
+          "indices": [
+            76,
+            100
+          ],
+          "expected": "in",
+          "prompt": "621748c1b6d3fafd53635383cace726a2e957b9beeb14c2ec3367f6e28825ed5",
+          "answer": "in",
+          "valid": true,
+          "control": null
+        },
+        "AA_gap": {
+          "task": "history",
+          "source": [
+            0,
+            19,
+            32,
+            19,
+            0
+          ],
+          "indices": [
+            0,
+            19,
+            32,
+            19,
+            0
+          ],
+          "expected": "unknown",
+          "prompt": "f0633d43996d3b303a2b0ed286deb85323c87cbfdba6b31fc4fd7771b1f76ec2",
+          "answer": "unknown",
+          "valid": true,
+          "control": {
+            "answer": "unknown",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99981,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99976,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99981,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "BA_five": {
+          "task": "position",
+          "source": [
+            132,
+            100,
+            66,
+            32,
+            0
+          ],
+          "indices": [
+            0,
+            32,
+            66,
+            100,
+            132
+          ],
+          "expected": {
+            "start": "B",
+            "end": "A",
+            "flavour": "apple"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "B",
+            "end": "A",
+            "flavour": "apple"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "B",
+              "end": "A",
+              "flavour": "apple"
+            },
+            "modal": "apple",
+            "change": true,
+            "difference": {
+              "A": 94.861,
+              "B": 90.918
+            }
+          }
+        },
+        "AA_pair_in": {
+          "task": "pair",
+          "source": [
+            56,
+            32
+          ],
+          "indices": [
+            76,
+            100
+          ],
+          "expected": "in",
+          "prompt": "621748c1b6d3fafd53635383cace726a2e957b9beeb14c2ec3367f6e28825ed5",
+          "answer": "in",
+          "valid": true,
+          "control": null
+        },
+        "BB_out": {
+          "task": "direction",
+          "source": [
+            132,
+            100,
+            86,
+            76,
+            132
+          ],
+          "indices": [
+            0,
+            32,
+            46,
+            56,
+            132
+          ],
+          "expected": "out",
+          "prompt": "3e3de94b232be84dd774928197a095b7cf29c1bec953dcd0a2fea8fb02162486",
+          "answer": "out",
+          "valid": true,
+          "control": {
+            "answer": "out",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99971,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.95402,
+                "x": 763.0,
+                "y": 397.0
+              },
+              {
+                "correlation": 0.76819,
+                "x": 713.0,
+                "y": 408.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "AB_two": {
+          "task": "position",
+          "source": [
+            0,
+            132
+          ],
+          "indices": [
+            0,
+            132
+          ],
+          "expected": {
+            "start": "A",
+            "end": "B",
+            "flavour": "apple"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "A",
+            "end": "B",
+            "flavour": "apple"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "A",
+              "end": "B",
+              "flavour": "apple"
+            },
+            "modal": "apple",
+            "change": true,
+            "difference": {
+              "A": 94.861,
+              "B": 90.918
+            }
+          }
+        },
+        "BB_approach": {
+          "task": "return",
+          "source": [
+            132,
+            119,
+            113,
+            119,
+            132
+          ],
+          "indices": [
+            0,
+            13,
+            19,
+            13,
+            0
+          ],
+          "expected": "absent",
+          "prompt": "71b4cb3e41a55b5115effe3527500ef661e2dc423cebc967da09e54aaa2c7efc",
+          "answer": "absent",
+          "valid": true,
+          "control": {
+            "answer": "absent",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99994,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99969,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99994,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "AA_approach": {
+          "task": "return",
+          "source": [
+            0,
+            13,
+            19,
+            13,
+            0
+          ],
+          "indices": [
+            0,
+            13,
+            19,
+            13,
+            0
+          ],
+          "expected": "absent",
+          "prompt": "71b4cb3e41a55b5115effe3527500ef661e2dc423cebc967da09e54aaa2c7efc",
+          "answer": "absent",
+          "valid": true,
+          "control": {
+            "answer": "absent",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99996,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99981,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99996,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "BB_five": {
+          "task": "position",
+          "source": [
+            132,
+            100,
+            76,
+            100,
+            132
+          ],
+          "indices": [
+            0,
+            32,
+            66,
+            100,
+            132
+          ],
+          "expected": {
+            "start": "B",
+            "end": "B",
+            "flavour": "apple"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "B",
+            "end": "B",
+            "flavour": "apple"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "B",
+              "end": "B",
+              "flavour": "apple"
+            },
+            "modal": "apple",
+            "change": false,
+            "difference": {
+              "A": 0.0,
+              "B": 0.0
+            }
+          }
+        },
+        "BB_two": {
+          "task": "position",
+          "source": [
+            132,
+            132
+          ],
+          "indices": [
+            0,
+            132
+          ],
+          "expected": {
+            "start": "B",
+            "end": "B",
+            "flavour": "apple"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "B",
+            "end": "B",
+            "flavour": "apple"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "B",
+              "end": "B",
+              "flavour": "apple"
+            },
+            "modal": "apple",
+            "change": false,
+            "difference": {
+              "A": 0.0,
+              "B": 0.0
+            }
+          }
+        },
+        "BB_grip": {
+          "task": "return",
+          "source": [
+            132,
+            113,
+            100,
+            113,
+            132
+          ],
+          "indices": [
+            0,
+            19,
+            32,
+            19,
+            0
+          ],
+          "expected": "absent",
+          "prompt": "71b4cb3e41a55b5115effe3527500ef661e2dc423cebc967da09e54aaa2c7efc",
+          "answer": "absent",
+          "valid": true,
+          "control": {
+            "answer": "absent",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99969,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99971,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99969,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "BB_pull": {
+          "task": "return",
+          "source": [
+            132,
+            113,
+            76,
+            113,
+            132
+          ],
+          "indices": [
+            0,
+            19,
+            56,
+            113,
+            132
+          ],
+          "expected": "seen",
+          "prompt": "71b4cb3e41a55b5115effe3527500ef661e2dc423cebc967da09e54aaa2c7efc",
+          "answer": "seen",
+          "valid": true,
+          "control": {
+            "answer": "seen",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99969,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.76819,
+                "x": 713.0,
+                "y": 408.0
+              },
+              {
+                "correlation": 0.99969,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "seen"
+          }
+        },
+        "BA_two": {
+          "task": "position",
+          "source": [
+            132,
+            0
+          ],
+          "indices": [
+            0,
+            132
+          ],
+          "expected": {
+            "start": "B",
+            "end": "A",
+            "flavour": "apple"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "B",
+            "end": "A",
+            "flavour": "apple"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "B",
+              "end": "A",
+              "flavour": "apple"
+            },
+            "modal": "apple",
+            "change": true,
+            "difference": {
+              "A": 94.861,
+              "B": 90.918
+            }
+          }
+        },
+        "BB_pair_out": {
+          "task": "pair",
+          "source": [
+            100,
+            76
+          ],
+          "indices": [
+            32,
+            56
+          ],
+          "expected": "out",
+          "prompt": "621748c1b6d3fafd53635383cace726a2e957b9beeb14c2ec3367f6e28825ed5",
+          "answer": "out",
+          "valid": true,
+          "control": null
+        },
+        "AA_witness": {
+          "task": "history",
+          "source": [
+            0,
+            19,
+            56,
+            19,
+            0
+          ],
+          "indices": [
+            0,
+            19,
+            56,
+            113,
+            132
+          ],
+          "expected": "yes",
+          "prompt": "f0633d43996d3b303a2b0ed286deb85323c87cbfdba6b31fc4fd7771b1f76ec2",
+          "answer": "yes",
+          "valid": true,
+          "control": {
+            "answer": "yes",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99981,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.83342,
+                "x": 703.0,
+                "y": 238.5
+              },
+              {
+                "correlation": 0.99981,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "seen"
+          }
+        },
+        "BB_gap": {
+          "task": "history",
+          "source": [
+            132,
+            113,
+            100,
+            113,
+            132
+          ],
+          "indices": [
+            0,
+            19,
+            32,
+            19,
+            0
+          ],
+          "expected": "unknown",
+          "prompt": "f0633d43996d3b303a2b0ed286deb85323c87cbfdba6b31fc4fd7771b1f76ec2",
+          "answer": "unknown",
+          "valid": true,
+          "control": {
+            "answer": "unknown",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99969,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99971,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99969,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "AA_out": {
+          "task": "direction",
+          "source": [
+            0,
+            32,
+            46,
+            56,
+            0
+          ],
+          "indices": [
+            0,
+            32,
+            46,
+            56,
+            132
+          ],
+          "expected": "out",
+          "prompt": "3e3de94b232be84dd774928197a095b7cf29c1bec953dcd0a2fea8fb02162486",
+          "answer": "out",
+          "valid": true,
+          "control": {
+            "answer": "out",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99976,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.97599,
+                "x": 765.0,
+                "y": 232.0
+              },
+              {
+                "correlation": 0.83342,
+                "x": 703.0,
+                "y": 238.5
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "AA_in": {
+          "task": "direction",
+          "source": [
+            0,
+            56,
+            46,
+            32,
+            0
+          ],
+          "indices": [
+            0,
+            76,
+            86,
+            100,
+            132
+          ],
+          "expected": "in",
+          "prompt": "3e3de94b232be84dd774928197a095b7cf29c1bec953dcd0a2fea8fb02162486",
+          "answer": "in",
+          "valid": true,
+          "control": {
+            "answer": "in",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.83342,
+                "x": 703.0,
+                "y": 238.5
+              },
+              {
+                "correlation": 0.97599,
+                "x": 765.0,
+                "y": 232.0
+              },
+              {
+                "correlation": 0.99976,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "AA_two": {
+          "task": "position",
+          "source": [
+            0,
+            0
+          ],
+          "indices": [
+            0,
+            132
+          ],
+          "expected": {
+            "start": "A",
+            "end": "A",
+            "flavour": "apple"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "A",
+            "end": "A",
+            "flavour": "apple"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "A",
+              "end": "A",
+              "flavour": "apple"
+            },
+            "modal": "apple",
+            "change": false,
+            "difference": {
+              "A": 0.0,
+              "B": 0.0
+            }
+          }
+        },
+        "AB_five": {
+          "task": "position",
+          "source": [
+            0,
+            32,
+            66,
+            100,
+            132
+          ],
+          "indices": [
+            0,
+            32,
+            66,
+            100,
+            132
+          ],
+          "expected": {
+            "start": "A",
+            "end": "B",
+            "flavour": "apple"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "A",
+            "end": "B",
+            "flavour": "apple"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "A",
+              "end": "B",
+              "flavour": "apple"
+            },
+            "modal": "apple",
+            "change": true,
+            "difference": {
+              "A": 94.861,
+              "B": 90.918
+            }
+          }
+        },
+        "AA_pull": {
+          "task": "return",
+          "source": [
+            0,
+            19,
+            56,
+            19,
+            0
+          ],
+          "indices": [
+            0,
+            19,
+            56,
+            113,
+            132
+          ],
+          "expected": "seen",
+          "prompt": "71b4cb3e41a55b5115effe3527500ef661e2dc423cebc967da09e54aaa2c7efc",
+          "answer": "seen",
+          "valid": true,
+          "control": {
+            "answer": "seen",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99981,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.83342,
+                "x": 703.0,
+                "y": 238.5
+              },
+              {
+                "correlation": 0.99981,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "seen"
+          }
+        },
+        "AA_pair_out": {
+          "task": "pair",
+          "source": [
+            32,
+            56
+          ],
+          "indices": [
+            32,
+            56
+          ],
+          "expected": "out",
+          "prompt": "621748c1b6d3fafd53635383cace726a2e957b9beeb14c2ec3367f6e28825ed5",
+          "answer": "out",
+          "valid": true,
+          "control": null
+        },
+        "BB_in": {
+          "task": "direction",
+          "source": [
+            132,
+            76,
+            86,
+            100,
+            132
+          ],
+          "indices": [
+            0,
+            76,
+            86,
+            100,
+            132
+          ],
+          "expected": "in",
+          "prompt": "3e3de94b232be84dd774928197a095b7cf29c1bec953dcd0a2fea8fb02162486",
+          "answer": "in",
+          "valid": true,
+          "control": {
+            "answer": "in",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.76819,
+                "x": 713.0,
+                "y": 408.0
+              },
+              {
+                "correlation": 0.95402,
+                "x": 763.0,
+                "y": 397.0
+              },
+              {
+                "correlation": 0.99971,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "absent"
+          }
+        }
+      },
+      "summary": {
+        "astra": {
+          "position_two": {
+            "n": 4,
+            "all": 4,
+            "slots": 4,
+            "flavour": 4,
+            "unknown": 0
+          },
+          "position_five": {
+            "n": 4,
+            "all": 4,
+            "slots": 4,
+            "flavour": 4,
+            "unknown": 0
+          },
+          "order": {
+            "n": 4,
+            "hit": 4,
+            "unknown": 0,
+            "pairs": 2
+          },
+          "returns": {
+            "n": 2,
+            "hit": 2,
+            "unknown": 0
+          },
+          "negatives": {
+            "n": 4,
+            "hit": 4,
+            "unknown": 0
+          },
+          "witness": {
+            "n": 2,
+            "hit": 2,
+            "unknown": 0
+          },
+          "gap": {
+            "n": 2,
+            "hit": 2,
+            "unknown": 2
+          },
+          "false_alarms": 0,
+          "gate": true,
+          "pair": {
+            "n": 4,
+            "hit": 4,
+            "unknown": 0,
+            "pairs": 2
+          },
+          "invalid": 0
+        },
+        "tracker": {
+          "position_two": {
+            "n": 4,
+            "all": 4,
+            "slots": 4,
+            "flavour": 4,
+            "unknown": 0,
+            "modal": 4,
+            "difference": 4
+          },
+          "position_five": {
+            "n": 4,
+            "all": 4,
+            "slots": 4,
+            "flavour": 4,
+            "unknown": 0,
+            "modal": 4,
+            "difference": 4
+          },
+          "order": {
+            "n": 4,
+            "hit": 4,
+            "unknown": 0,
+            "pairs": 2
+          },
+          "returns": {
+            "n": 2,
+            "hit": 2,
+            "unknown": 0
+          },
+          "negatives": {
+            "n": 4,
+            "hit": 4,
+            "unknown": 0
+          },
+          "witness": {
+            "n": 2,
+            "hit": 2,
+            "unknown": 0
+          },
+          "gap": {
+            "n": 2,
+            "hit": 2,
+            "unknown": 2
+          },
+          "false_alarms": 0,
+          "gate": true,
+          "middle_hits": 6
+        }
+      }
+    },
+    "orange": {
+      "frames": {
+        "0": {
+          "file": "orange-000.webp",
+          "rgb": "b7e1c87b5a6d564266c31f9cd1582ebc8ee2a8d5fde73e8cd858242053457bef",
+          "png": "036ffede67145c2120168e5adf04b25a1f0a4eb77704c20f138ad6a8d4591e45",
+          "webp": "dcef21009b4ad7d444b6ae8272c6be5f95b210d84a4054692fb28416bd24db9c"
+        },
+        "13": {
+          "file": "orange-013.webp",
+          "rgb": "2dee0b06324ccb51126bb602b6b3f471346e4330f644be470db07bf75fa11a54",
+          "png": "e330f049ea5d8aa2592a329fd9ed73f654207aa66305b3f71e8c7a4b6150f5a3",
+          "webp": "bff3a0d712e1504366dbd496bd9aadc688d505ef9a80566482fdbdd2e5c5605f"
+        },
+        "19": {
+          "file": "orange-019.webp",
+          "rgb": "be85d3d573ebbd77335174251fe744d83fa07bced659a3fa7ed52edd6d15151e",
+          "png": "18332fb792c5d6be6b37c7ec34ed0ff78b31c3307616e14e38ab6478d7cb1847",
+          "webp": "1ef49b088985796571849de06c63a0188b74b2001d10ea1e8e68ff548fb69d79"
+        },
+        "32": {
+          "file": "orange-032.webp",
+          "rgb": "979ec8e714404981580240d84a9f49ad8d567d4a713a46ab6469e06a0a256681",
+          "png": "42096a1867b429c971ec8b9906905ec9ccd76ab36611764d7ca3980e81ddbbe4",
+          "webp": "6e639c234b7e7bcabbf16f96a42565b44876217d226b37bb1400fb2ad5169518"
+        },
+        "46": {
+          "file": "orange-046.webp",
+          "rgb": "231297eabcb7ca57b7b07c4c1f75c6df74a2aaae6b2cef467db9258d3bc71617",
+          "png": "09197bd525c4f5dde9aee6342b33bf384f4c1ce4a6e95a09efa7b8e05ce1d5d2",
+          "webp": "5f651cc3c926145449267b333289edfc8439c02fbe0f583790cedbb149b77c34"
+        },
+        "56": {
+          "file": "orange-056.webp",
+          "rgb": "c850fe0eaf8cc3afa5376334815ab8f7a17d21b33264adbbc9ab8d09c515d209",
+          "png": "3701d0988253bcca7145232c5c85eaf329231d52056bf7fb67729a98c1afcf7c",
+          "webp": "b278cbaf47c2baffe71d19ae6eceafe73033371feef18016b3506a5e722a1c19"
+        },
+        "66": {
+          "file": "orange-066.webp",
+          "rgb": "f43856a3ba4545e1d30d53097ad04c1ab61802895ce209743a49f6454c22441c",
+          "png": "c1be75bd093a048f1dfd3ea02f1596709af96d7ebfa3fb7947fe4d5c35087fa5",
+          "webp": "08099a8bd4df5f3b7072f2dd3ac2f5b529c4a9be518241249d0c64c661054f72"
+        },
+        "76": {
+          "file": "orange-076.webp",
+          "rgb": "50bde8b5264b844769c4e3a5750ebd4298c6265cab55729ad473ce7603e24c43",
+          "png": "28d1e795a2db1f42af6d59b2fd36288c5eb0f42409721df4d7c5b496b4bff0f0",
+          "webp": "9d69a8a316bf084754bff90343c9ca962543c75d6b4763253823dbd6a5535915"
+        },
+        "86": {
+          "file": "orange-086.webp",
+          "rgb": "10852b03d27fb7aff1fb60d01cd466bbc4532d7ee6fdfa60bc7003daffc2f363",
+          "png": "eee377a74d560ae2d0a546b13a8a853bb23a20087c5100b2c6b519999fcde384",
+          "webp": "65c63772e70f80adb2dd5f092ff05e97e85c47f0b4a811b3b0b2b8c453c1bcd0"
+        },
+        "100": {
+          "file": "orange-100.webp",
+          "rgb": "0a5d7d61f52083d2bb35a560c9b52b589c5fc670a12b1181c33067e8c8f71997",
+          "png": "7454f264ac21cd07e55be4b64353961b5589269d3e7a51e052454a8ca9b2e92a",
+          "webp": "9a68d594f729494101330f34bcb778c68f32afc91dd9f3324a9e9e309668979f"
+        },
+        "113": {
+          "file": "orange-113.webp",
+          "rgb": "c0757dc7092bd99441ce97baf8f7eceb0e6a590ebe351eb3be4faf953e463a5b",
+          "png": "4d0417e23e4fffe9395a14b5467efeca26e2e0e22798687609ccf36f101947f0",
+          "webp": "bfc6cbe419ae5cc28dfd172201951cc15f1b3cced6673c292a3a416b236aa1a4"
+        },
+        "119": {
+          "file": "orange-119.webp",
+          "rgb": "875b811e7b4b54c1d0065b66c2557f11a5f9b9fb517c3e47a886d4df4468d2f8",
+          "png": "8fbccc9121fa92df81f248c952969b81fd5ab977545c5b4388fa6be2e95515cf",
+          "webp": "9d1ba01d500e7f954569516279ce4c78289700730b88a64a1634bf15f1592861"
+        },
+        "132": {
+          "file": "orange-132.webp",
+          "rgb": "d0554272611c0b9507a0cd4d232fda0f2628ce21fc07f04f2b16aa5e52b0cb05",
+          "png": "7e9fdca1247fd92de563c1af98096d0170787c04c7131d263cd3d356baa95c4c",
+          "webp": "db567d028e2411c5132f5b80079c5edf6d4948a435bacd08ebc028f695a89b0d"
+        }
+      },
+      "answers": {
+        "AA_grip": "absent",
+        "BA_two": "{\"start\":\"B\",\"end\":\"A\",\"flavour\":\"orange\"}",
+        "BB_grip": "absent",
+        "AB_two": "{\"start\":\"A\",\"end\":\"B\",\"flavour\":\"orange\"}",
+        "BB_pull": "seen",
+        "AA_two": "{\"start\":\"A\",\"end\":\"unknown\",\"flavour\":\"orange\"}",
+        "AA_pair_out": "out",
+        "BB_in": "in",
+        "AB_five": "{\"start\":\"A\",\"end\":\"B\",\"flavour\":\"orange\"}",
+        "AA_approach": "absent",
+        "BB_five": "{\"start\":\"B\",\"end\":\"B\",\"flavour\":\"orange\"}",
+        "AA_pull": "seen",
+        "BB_pair_out": "out",
+        "BB_witness": "yes",
+        "AA_gap": "unknown",
+        "BB_two": "{\"start\":\"B\",\"end\":\"B\",\"flavour\":\"orange\"}",
+        "BB_approach": "absent",
+        "AA_five": "{\"start\":\"A\",\"end\":\"A\",\"flavour\":\"orange\"}",
+        "AA_out": "out",
+        "AA_pair_in": "in",
+        "BB_gap": "unknown",
+        "BB_pair_in": "in",
+        "AA_witness": "yes",
+        "BB_out": "out",
+        "AA_in": "in",
+        "BA_five": "{\"start\":\"B\",\"end\":\"A\",\"flavour\":\"orange\"}"
+      },
+      "trials": {
+        "AA_grip": {
+          "task": "return",
+          "source": [
+            0,
+            19,
+            32,
+            19,
+            0
+          ],
+          "indices": [
+            0,
+            19,
+            32,
+            19,
+            0
+          ],
+          "expected": "absent",
+          "prompt": "71b4cb3e41a55b5115effe3527500ef661e2dc423cebc967da09e54aaa2c7efc",
+          "answer": "absent",
+          "valid": true,
+          "control": {
+            "answer": "absent",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.9997,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.9996,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.9997,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "BA_two": {
+          "task": "position",
+          "source": [
+            132,
+            0
+          ],
+          "indices": [
+            0,
+            132
+          ],
+          "expected": {
+            "start": "B",
+            "end": "A",
+            "flavour": "orange"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "B",
+            "end": "A",
+            "flavour": "orange"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "B",
+              "end": "A",
+              "flavour": "orange"
+            },
+            "modal": "orange",
+            "change": true,
+            "difference": {
+              "A": 105.798,
+              "B": 100.808
+            }
+          }
+        },
+        "BB_grip": {
+          "task": "return",
+          "source": [
+            132,
+            113,
+            100,
+            113,
+            132
+          ],
+          "indices": [
+            0,
+            19,
+            32,
+            19,
+            0
+          ],
+          "expected": "absent",
+          "prompt": "71b4cb3e41a55b5115effe3527500ef661e2dc423cebc967da09e54aaa2c7efc",
+          "answer": "absent",
+          "valid": true,
+          "control": {
+            "answer": "absent",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99964,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.9995,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99964,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "AB_two": {
+          "task": "position",
+          "source": [
+            0,
+            132
+          ],
+          "indices": [
+            0,
+            132
+          ],
+          "expected": {
+            "start": "A",
+            "end": "B",
+            "flavour": "orange"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "A",
+            "end": "B",
+            "flavour": "orange"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "A",
+              "end": "B",
+              "flavour": "orange"
+            },
+            "modal": "orange",
+            "change": true,
+            "difference": {
+              "A": 105.798,
+              "B": 100.808
+            }
+          }
+        },
+        "BB_pull": {
+          "task": "return",
+          "source": [
+            132,
+            113,
+            76,
+            113,
+            132
+          ],
+          "indices": [
+            0,
+            19,
+            56,
+            113,
+            132
+          ],
+          "expected": "seen",
+          "prompt": "71b4cb3e41a55b5115effe3527500ef661e2dc423cebc967da09e54aaa2c7efc",
+          "answer": "seen",
+          "valid": true,
+          "control": {
+            "answer": "seen",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99964,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.76379,
+                "x": 713.0,
+                "y": 408.0
+              },
+              {
+                "correlation": 0.99964,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "seen"
+          }
+        },
+        "AA_two": {
+          "task": "position",
+          "source": [
+            0,
+            0
+          ],
+          "indices": [
+            0,
+            132
+          ],
+          "expected": {
+            "start": "A",
+            "end": "A",
+            "flavour": "orange"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "A",
+            "end": "unknown",
+            "flavour": "orange"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "A",
+              "end": "A",
+              "flavour": "orange"
+            },
+            "modal": "orange",
+            "change": false,
+            "difference": {
+              "A": 0.0,
+              "B": 0.0
+            }
+          }
+        },
+        "AA_pair_out": {
+          "task": "pair",
+          "source": [
+            32,
+            56
+          ],
+          "indices": [
+            32,
+            56
+          ],
+          "expected": "out",
+          "prompt": "621748c1b6d3fafd53635383cace726a2e957b9beeb14c2ec3367f6e28825ed5",
+          "answer": "out",
+          "valid": true,
+          "control": null
+        },
+        "BB_in": {
+          "task": "direction",
+          "source": [
+            132,
+            76,
+            86,
+            100,
+            132
+          ],
+          "indices": [
+            0,
+            76,
+            86,
+            100,
+            132
+          ],
+          "expected": "in",
+          "prompt": "3e3de94b232be84dd774928197a095b7cf29c1bec953dcd0a2fea8fb02162486",
+          "answer": "in",
+          "valid": true,
+          "control": {
+            "answer": "in",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.76379,
+                "x": 713.0,
+                "y": 408.0
+              },
+              {
+                "correlation": 0.95003,
+                "x": 763.0,
+                "y": 397.0
+              },
+              {
+                "correlation": 0.9995,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "AB_five": {
+          "task": "position",
+          "source": [
+            0,
+            32,
+            66,
+            100,
+            132
+          ],
+          "indices": [
+            0,
+            32,
+            66,
+            100,
+            132
+          ],
+          "expected": {
+            "start": "A",
+            "end": "B",
+            "flavour": "orange"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "A",
+            "end": "B",
+            "flavour": "orange"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "A",
+              "end": "B",
+              "flavour": "orange"
+            },
+            "modal": "orange",
+            "change": true,
+            "difference": {
+              "A": 105.798,
+              "B": 100.808
+            }
+          }
+        },
+        "AA_approach": {
+          "task": "return",
+          "source": [
+            0,
+            13,
+            19,
+            13,
+            0
+          ],
+          "indices": [
+            0,
+            13,
+            19,
+            13,
+            0
+          ],
+          "expected": "absent",
+          "prompt": "71b4cb3e41a55b5115effe3527500ef661e2dc423cebc967da09e54aaa2c7efc",
+          "answer": "absent",
+          "valid": true,
+          "control": {
+            "answer": "absent",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99994,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.9997,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.99994,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "BB_five": {
+          "task": "position",
+          "source": [
+            132,
+            100,
+            76,
+            100,
+            132
+          ],
+          "indices": [
+            0,
+            32,
+            66,
+            100,
+            132
+          ],
+          "expected": {
+            "start": "B",
+            "end": "B",
+            "flavour": "orange"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "B",
+            "end": "B",
+            "flavour": "orange"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "B",
+              "end": "B",
+              "flavour": "orange"
+            },
+            "modal": "orange",
+            "change": false,
+            "difference": {
+              "A": 0.0,
+              "B": 0.0
+            }
+          }
+        },
+        "AA_pull": {
+          "task": "return",
+          "source": [
+            0,
+            19,
+            56,
+            19,
+            0
+          ],
+          "indices": [
+            0,
+            19,
+            56,
+            113,
+            132
+          ],
+          "expected": "seen",
+          "prompt": "71b4cb3e41a55b5115effe3527500ef661e2dc423cebc967da09e54aaa2c7efc",
+          "answer": "seen",
+          "valid": true,
+          "control": {
+            "answer": "seen",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.9997,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.80157,
+                "x": 703.0,
+                "y": 238.5
+              },
+              {
+                "correlation": 0.9997,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "seen"
+          }
+        },
+        "BB_pair_out": {
+          "task": "pair",
+          "source": [
+            100,
+            76
+          ],
+          "indices": [
+            32,
+            56
+          ],
+          "expected": "out",
+          "prompt": "621748c1b6d3fafd53635383cace726a2e957b9beeb14c2ec3367f6e28825ed5",
+          "answer": "out",
+          "valid": true,
+          "control": null
+        },
+        "BB_witness": {
+          "task": "history",
+          "source": [
+            132,
+            113,
+            76,
+            113,
+            132
+          ],
+          "indices": [
+            0,
+            19,
+            56,
+            113,
+            132
+          ],
+          "expected": "yes",
+          "prompt": "f0633d43996d3b303a2b0ed286deb85323c87cbfdba6b31fc4fd7771b1f76ec2",
+          "answer": "yes",
+          "valid": true,
+          "control": {
+            "answer": "yes",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99964,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.76379,
+                "x": 713.0,
+                "y": 408.0
+              },
+              {
+                "correlation": 0.99964,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "seen"
+          }
+        },
+        "AA_gap": {
+          "task": "history",
+          "source": [
+            0,
+            19,
+            32,
+            19,
+            0
+          ],
+          "indices": [
+            0,
+            19,
+            32,
+            19,
+            0
+          ],
+          "expected": "unknown",
+          "prompt": "f0633d43996d3b303a2b0ed286deb85323c87cbfdba6b31fc4fd7771b1f76ec2",
+          "answer": "unknown",
+          "valid": true,
+          "control": {
+            "answer": "unknown",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.9997,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.9996,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.9997,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "BB_two": {
+          "task": "position",
+          "source": [
+            132,
+            132
+          ],
+          "indices": [
+            0,
+            132
+          ],
+          "expected": {
+            "start": "B",
+            "end": "B",
+            "flavour": "orange"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "B",
+            "end": "B",
+            "flavour": "orange"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "B",
+              "end": "B",
+              "flavour": "orange"
+            },
+            "modal": "orange",
+            "change": false,
+            "difference": {
+              "A": 0.0,
+              "B": 0.0
+            }
+          }
+        },
+        "BB_approach": {
+          "task": "return",
+          "source": [
+            132,
+            119,
+            113,
+            119,
+            132
+          ],
+          "indices": [
+            0,
+            13,
+            19,
+            13,
+            0
+          ],
+          "expected": "absent",
+          "prompt": "71b4cb3e41a55b5115effe3527500ef661e2dc423cebc967da09e54aaa2c7efc",
+          "answer": "absent",
+          "valid": true,
+          "control": {
+            "answer": "absent",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99994,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99964,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99994,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "AA_five": {
+          "task": "position",
+          "source": [
+            0,
+            32,
+            56,
+            32,
+            0
+          ],
+          "indices": [
+            0,
+            32,
+            66,
+            100,
+            132
+          ],
+          "expected": {
+            "start": "A",
+            "end": "A",
+            "flavour": "orange"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "A",
+            "end": "A",
+            "flavour": "orange"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "A",
+              "end": "A",
+              "flavour": "orange"
+            },
+            "modal": "orange",
+            "change": false,
+            "difference": {
+              "A": 0.0,
+              "B": 0.0
+            }
+          }
+        },
+        "AA_out": {
+          "task": "direction",
+          "source": [
+            0,
+            32,
+            46,
+            56,
+            0
+          ],
+          "indices": [
+            0,
+            32,
+            46,
+            56,
+            132
+          ],
+          "expected": "out",
+          "prompt": "3e3de94b232be84dd774928197a095b7cf29c1bec953dcd0a2fea8fb02162486",
+          "answer": "out",
+          "valid": true,
+          "control": {
+            "answer": "out",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.9996,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.97007,
+                "x": 765.0,
+                "y": 232.0
+              },
+              {
+                "correlation": 0.80157,
+                "x": 703.0,
+                "y": 238.5
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "AA_pair_in": {
+          "task": "pair",
+          "source": [
+            56,
+            32
+          ],
+          "indices": [
+            76,
+            100
+          ],
+          "expected": "in",
+          "prompt": "621748c1b6d3fafd53635383cace726a2e957b9beeb14c2ec3367f6e28825ed5",
+          "answer": "in",
+          "valid": true,
+          "control": null
+        },
+        "BB_gap": {
+          "task": "history",
+          "source": [
+            132,
+            113,
+            100,
+            113,
+            132
+          ],
+          "indices": [
+            0,
+            19,
+            32,
+            19,
+            0
+          ],
+          "expected": "unknown",
+          "prompt": "f0633d43996d3b303a2b0ed286deb85323c87cbfdba6b31fc4fd7771b1f76ec2",
+          "answer": "unknown",
+          "valid": true,
+          "control": {
+            "answer": "unknown",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99964,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.9995,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.99964,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "BB_pair_in": {
+          "task": "pair",
+          "source": [
+            76,
+            100
+          ],
+          "indices": [
+            76,
+            100
+          ],
+          "expected": "in",
+          "prompt": "621748c1b6d3fafd53635383cace726a2e957b9beeb14c2ec3367f6e28825ed5",
+          "answer": "in",
+          "valid": true,
+          "control": null
+        },
+        "AA_witness": {
+          "task": "history",
+          "source": [
+            0,
+            19,
+            56,
+            19,
+            0
+          ],
+          "indices": [
+            0,
+            19,
+            56,
+            113,
+            132
+          ],
+          "expected": "yes",
+          "prompt": "f0633d43996d3b303a2b0ed286deb85323c87cbfdba6b31fc4fd7771b1f76ec2",
+          "answer": "yes",
+          "valid": true,
+          "control": {
+            "answer": "yes",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.9997,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.80157,
+                "x": 703.0,
+                "y": 238.5
+              },
+              {
+                "correlation": 0.9997,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "seen"
+          }
+        },
+        "BB_out": {
+          "task": "direction",
+          "source": [
+            132,
+            100,
+            86,
+            76,
+            132
+          ],
+          "indices": [
+            0,
+            32,
+            46,
+            56,
+            132
+          ],
+          "expected": "out",
+          "prompt": "3e3de94b232be84dd774928197a095b7cf29c1bec953dcd0a2fea8fb02162486",
+          "answer": "out",
+          "valid": true,
+          "control": {
+            "answer": "out",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.9995,
+                "x": 784.0,
+                "y": 398.0
+              },
+              {
+                "correlation": 0.95003,
+                "x": 763.0,
+                "y": 397.0
+              },
+              {
+                "correlation": 0.76379,
+                "x": 713.0,
+                "y": 408.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 784.0,
+                "y": 398.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "AA_in": {
+          "task": "direction",
+          "source": [
+            0,
+            56,
+            46,
+            32,
+            0
+          ],
+          "indices": [
+            0,
+            76,
+            86,
+            100,
+            132
+          ],
+          "expected": "in",
+          "prompt": "3e3de94b232be84dd774928197a095b7cf29c1bec953dcd0a2fea8fb02162486",
+          "answer": "in",
+          "valid": true,
+          "control": {
+            "answer": "in",
+            "track": [
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 0.80157,
+                "x": 703.0,
+                "y": 238.5
+              },
+              {
+                "correlation": 0.97007,
+                "x": 765.0,
+                "y": 232.0
+              },
+              {
+                "correlation": 0.9996,
+                "x": 786.0,
+                "y": 235.0
+              },
+              {
+                "correlation": 1.0,
+                "x": 786.0,
+                "y": 235.0
+              }
+            ],
+            "middle": "absent"
+          }
+        },
+        "BA_five": {
+          "task": "position",
+          "source": [
+            132,
+            100,
+            66,
+            32,
+            0
+          ],
+          "indices": [
+            0,
+            32,
+            66,
+            100,
+            132
+          ],
+          "expected": {
+            "start": "B",
+            "end": "A",
+            "flavour": "orange"
+          },
+          "prompt": "8cf9fc4f4aee148521cae0d40c4245884c5407f5a0ae5938186e6c2cd6282377",
+          "answer": {
+            "start": "B",
+            "end": "A",
+            "flavour": "orange"
+          },
+          "valid": true,
+          "control": {
+            "answer": {
+              "start": "B",
+              "end": "A",
+              "flavour": "orange"
+            },
+            "modal": "orange",
+            "change": true,
+            "difference": {
+              "A": 105.798,
+              "B": 100.808
+            }
+          }
+        }
+      },
+      "summary": {
+        "astra": {
+          "position_two": {
+            "n": 4,
+            "all": 3,
+            "slots": 3,
+            "flavour": 4,
+            "unknown": 1
+          },
+          "position_five": {
+            "n": 4,
+            "all": 4,
+            "slots": 4,
+            "flavour": 4,
+            "unknown": 0
+          },
+          "order": {
+            "n": 4,
+            "hit": 4,
+            "unknown": 0,
+            "pairs": 2
+          },
+          "returns": {
+            "n": 2,
+            "hit": 2,
+            "unknown": 0
+          },
+          "negatives": {
+            "n": 4,
+            "hit": 4,
+            "unknown": 0
+          },
+          "witness": {
+            "n": 2,
+            "hit": 2,
+            "unknown": 0
+          },
+          "gap": {
+            "n": 2,
+            "hit": 2,
+            "unknown": 2
+          },
+          "false_alarms": 0,
+          "gate": true,
+          "pair": {
+            "n": 4,
+            "hit": 4,
+            "unknown": 0,
+            "pairs": 2
+          },
+          "invalid": 0
+        },
+        "tracker": {
+          "position_two": {
+            "n": 4,
+            "all": 4,
+            "slots": 4,
+            "flavour": 4,
+            "unknown": 0,
+            "modal": 4,
+            "difference": 4
+          },
+          "position_five": {
+            "n": 4,
+            "all": 4,
+            "slots": 4,
+            "flavour": 4,
+            "unknown": 0,
+            "modal": 4,
+            "difference": 4
+          },
+          "order": {
+            "n": 4,
+            "hit": 4,
+            "unknown": 0,
+            "pairs": 2
+          },
+          "returns": {
+            "n": 2,
+            "hit": 2,
+            "unknown": 0
+          },
+          "negatives": {
+            "n": 4,
+            "hit": 4,
+            "unknown": 0
+          },
+          "witness": {
+            "n": 2,
+            "hit": 2,
+            "unknown": 0
+          },
+          "gap": {
+            "n": 2,
+            "hit": 2,
+            "unknown": 2
+          },
+          "false_alarms": 0,
+          "gate": true,
+          "middle_hits": 6
+        }
+      }
+    }
+  }
+}

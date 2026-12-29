@@ -1,0 +1,107 @@
+{
+  "extension_seed": 864137,
+  "extension": {
+    "images": 452,
+    "participants": 30,
+    "bootstrap_seed": 712301,
+    "astra": {
+      "total": 452,
+      "answered": 451,
+      "correct": 307,
+      "on_answered": 279,
+      "on_correct": 158,
+      "on_total": 280,
+      "false_shelf": 23,
+      "row": 365,
+      "column": 333,
+      "bay": 401
+    },
+    "gaze": {
+      "total": 452,
+      "answered": 351,
+      "correct": 209,
+      "on_answered": 202,
+      "on_correct": 92,
+      "on_total": 280,
+      "false_shelf": 32,
+      "row": 248,
+      "column": 222,
+      "bay": 278
+    },
+    "joint": {
+      "answered": 350,
+      "astra_correct": 245,
+      "gaze_correct": 209,
+      "agreement": 215,
+      "difference_ci": [
+        0.045180722891566265,
+        0.1604946393762183
+      ]
+    },
+    "cascade": {
+      "total": 452,
+      "answered": 452,
+      "correct": 271,
+      "on_answered": 280,
+      "on_correct": 136,
+      "on_total": 280,
+      "false_shelf": 37,
+      "row": 327,
+      "column": 295,
+      "bay": 369
+    },
+    "routed": 101
+  },
+  "full": {
+    "images": 512,
+    "participants": 30,
+    "bootstrap_seed": 712301,
+    "astra": {
+      "total": 512,
+      "answered": 511,
+      "correct": 352,
+      "on_answered": 316,
+      "on_correct": 183,
+      "on_total": 317,
+      "false_shelf": 26,
+      "row": 417,
+      "column": 379,
+      "bay": 455
+    },
+    "gaze": {
+      "total": 512,
+      "answered": 396,
+      "correct": 239,
+      "on_answered": 227,
+      "on_correct": 104,
+      "on_total": 317,
+      "false_shelf": 34,
+      "row": 286,
+      "column": 253,
+      "bay": 317
+    },
+    "joint": {
+      "answered": 395,
+      "astra_correct": 279,
+      "gaze_correct": 239,
+      "agreement": 245,
+      "difference_ci": [
+        0.043806028686687586,
+        0.158810063844086
+      ]
+    },
+    "cascade": {
+      "total": 512,
+      "answered": 512,
+      "correct": 312,
+      "on_answered": 317,
+      "on_correct": 157,
+      "on_total": 317,
+      "false_shelf": 40,
+      "row": 377,
+      "column": 337,
+      "bay": 421
+    },
+    "routed": 116
+  }
+}

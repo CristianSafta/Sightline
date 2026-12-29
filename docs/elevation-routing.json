@@ -1,0 +1,472 @@
+{
+  "schema": "sightline-elevation-routing/1",
+  "source": "Sightline analysis of Gaze4HRI, Sezer et al., CC BY 4.0, https://gazeforhri.github.io/",
+  "protocol": "99e6033a686082f0abb9d666a364f974ebdf9852b9d0e59e6740903d8c3ca8f6",
+  "seed": 931721,
+  "draws": 20000,
+  "differences": "Rule minus Intel 2 degrees. Count difference and paired 95% participant percentile bounds as proportions of all 150 changed or 50 control pairs.",
+  "rules": {
+    "intel": {
+      "all": {
+        "right": 137,
+        "wrong": 8,
+        "unclear": 5,
+        "requests": 0,
+        "pairs": 150,
+        "people": 50,
+        "gained": 56,
+        "lost": 0
+      },
+      "small": {
+        "right": 56,
+        "wrong": 7,
+        "unclear": 0,
+        "requests": 0,
+        "pairs": 63,
+        "people": 35,
+        "gained": 56,
+        "lost": 0
+      },
+      "failed": {
+        "right": 0,
+        "wrong": 0,
+        "unclear": 5,
+        "requests": 0,
+        "pairs": 5,
+        "people": 2,
+        "gained": 0,
+        "lost": 0
+      },
+      "opposes": {
+        "right": 27,
+        "wrong": 1,
+        "unclear": 0,
+        "requests": 0,
+        "pairs": 28,
+        "people": 21,
+        "gained": 8,
+        "lost": 0
+      },
+      "same": {
+        "direction": 48,
+        "unclear": 2,
+        "requests": 0,
+        "pairs": 50,
+        "people": 50
+      },
+      "difference": {
+        "right": {
+          "count": 56,
+          "lower": 0.27333333,
+          "upper": 0.47333333
+        },
+        "wrong": {
+          "count": 7,
+          "lower": 0.01333333,
+          "upper": 0.08666667
+        },
+        "direction": {
+          "count": 48,
+          "lower": 0.9,
+          "upper": 1.0
+        }
+      }
+    },
+    "intel2": {
+      "all": {
+        "right": 81,
+        "wrong": 1,
+        "unclear": 68,
+        "requests": 0,
+        "pairs": 150,
+        "people": 50,
+        "gained": 0,
+        "lost": 0
+      },
+      "small": {
+        "right": 0,
+        "wrong": 0,
+        "unclear": 63,
+        "requests": 0,
+        "pairs": 63,
+        "people": 35,
+        "gained": 0,
+        "lost": 0
+      },
+      "failed": {
+        "right": 0,
+        "wrong": 0,
+        "unclear": 5,
+        "requests": 0,
+        "pairs": 5,
+        "people": 2,
+        "gained": 0,
+        "lost": 0
+      },
+      "opposes": {
+        "right": 19,
+        "wrong": 0,
+        "unclear": 9,
+        "requests": 0,
+        "pairs": 28,
+        "people": 21,
+        "gained": 0,
+        "lost": 0
+      },
+      "same": {
+        "direction": 0,
+        "unclear": 50,
+        "requests": 0,
+        "pairs": 50,
+        "people": 50
+      },
+      "difference": {
+        "right": {
+          "count": 0,
+          "lower": 0.0,
+          "upper": 0.0
+        },
+        "wrong": {
+          "count": 0,
+          "lower": 0.0,
+          "upper": 0.0
+        },
+        "direction": {
+          "count": 0,
+          "lower": 0.0,
+          "upper": 0.0
+        }
+      }
+    },
+    "astra": {
+      "all": {
+        "right": 143,
+        "wrong": 0,
+        "unclear": 7,
+        "requests": 150,
+        "pairs": 150,
+        "people": 50,
+        "gained": 63,
+        "lost": 1
+      },
+      "small": {
+        "right": 57,
+        "wrong": 0,
+        "unclear": 6,
+        "requests": 63,
+        "pairs": 63,
+        "people": 35,
+        "gained": 57,
+        "lost": 0
+      },
+      "failed": {
+        "right": 5,
+        "wrong": 0,
+        "unclear": 0,
+        "requests": 5,
+        "pairs": 5,
+        "people": 2,
+        "gained": 5,
+        "lost": 0
+      },
+      "opposes": {
+        "right": 26,
+        "wrong": 0,
+        "unclear": 2,
+        "requests": 28,
+        "pairs": 28,
+        "people": 21,
+        "gained": 8,
+        "lost": 1
+      },
+      "same": {
+        "direction": 1,
+        "unclear": 49,
+        "requests": 50,
+        "pairs": 50,
+        "people": 50
+      },
+      "difference": {
+        "right": {
+          "count": 62,
+          "lower": 0.31333333,
+          "upper": 0.51333333
+        },
+        "wrong": {
+          "count": -1,
+          "lower": -0.02,
+          "upper": 0.0
+        },
+        "direction": {
+          "count": 1,
+          "lower": 0.0,
+          "upper": 0.06
+        }
+      }
+    },
+    "fill": {
+      "all": {
+        "right": 143,
+        "wrong": 1,
+        "unclear": 6,
+        "requests": 68,
+        "pairs": 150,
+        "people": 50,
+        "gained": 62,
+        "lost": 0
+      },
+      "small": {
+        "right": 57,
+        "wrong": 0,
+        "unclear": 6,
+        "requests": 63,
+        "pairs": 63,
+        "people": 35,
+        "gained": 57,
+        "lost": 0
+      },
+      "failed": {
+        "right": 5,
+        "wrong": 0,
+        "unclear": 0,
+        "requests": 5,
+        "pairs": 5,
+        "people": 2,
+        "gained": 5,
+        "lost": 0
+      },
+      "opposes": {
+        "right": 27,
+        "wrong": 0,
+        "unclear": 1,
+        "requests": 9,
+        "pairs": 28,
+        "people": 21,
+        "gained": 8,
+        "lost": 0
+      },
+      "same": {
+        "direction": 1,
+        "unclear": 49,
+        "requests": 50,
+        "pairs": 50,
+        "people": 50
+      },
+      "difference": {
+        "right": {
+          "count": 62,
+          "lower": 0.32,
+          "upper": 0.50666667
+        },
+        "wrong": {
+          "count": 0,
+          "lower": 0.0,
+          "upper": 0.0
+        },
+        "direction": {
+          "count": 1,
+          "lower": 0.0,
+          "upper": 0.06
+        }
+      }
+    },
+    "small": {
+      "all": {
+        "right": 132,
+        "wrong": 1,
+        "unclear": 17,
+        "requests": 63,
+        "pairs": 150,
+        "people": 50,
+        "gained": 51,
+        "lost": 0
+      },
+      "small": {
+        "right": 51,
+        "wrong": 0,
+        "unclear": 12,
+        "requests": 63,
+        "pairs": 63,
+        "people": 35,
+        "gained": 51,
+        "lost": 0
+      },
+      "failed": {
+        "right": 0,
+        "wrong": 0,
+        "unclear": 5,
+        "requests": 0,
+        "pairs": 5,
+        "people": 2,
+        "gained": 0,
+        "lost": 0
+      },
+      "opposes": {
+        "right": 26,
+        "wrong": 0,
+        "unclear": 2,
+        "requests": 9,
+        "pairs": 28,
+        "people": 21,
+        "gained": 7,
+        "lost": 0
+      },
+      "same": {
+        "direction": 1,
+        "unclear": 49,
+        "requests": 48,
+        "pairs": 50,
+        "people": 50
+      },
+      "difference": {
+        "right": {
+          "count": 51,
+          "lower": 0.24666667,
+          "upper": 0.43333333
+        },
+        "wrong": {
+          "count": 0,
+          "lower": 0.0,
+          "upper": 0.0
+        },
+        "direction": {
+          "count": 1,
+          "lower": 0.0,
+          "upper": 0.06
+        }
+      }
+    },
+    "agree": {
+      "all": {
+        "right": 131,
+        "wrong": 0,
+        "unclear": 19,
+        "requests": 145,
+        "pairs": 150,
+        "people": 50,
+        "gained": 51,
+        "lost": 1
+      },
+      "small": {
+        "right": 51,
+        "wrong": 0,
+        "unclear": 12,
+        "requests": 63,
+        "pairs": 63,
+        "people": 35,
+        "gained": 51,
+        "lost": 0
+      },
+      "failed": {
+        "right": 0,
+        "wrong": 0,
+        "unclear": 5,
+        "requests": 0,
+        "pairs": 5,
+        "people": 2,
+        "gained": 0,
+        "lost": 0
+      },
+      "opposes": {
+        "right": 25,
+        "wrong": 0,
+        "unclear": 3,
+        "requests": 28,
+        "pairs": 28,
+        "people": 21,
+        "gained": 7,
+        "lost": 1
+      },
+      "same": {
+        "direction": 1,
+        "unclear": 49,
+        "requests": 48,
+        "pairs": 50,
+        "people": 50
+      },
+      "difference": {
+        "right": {
+          "count": 50,
+          "lower": 0.24,
+          "upper": 0.42666667
+        },
+        "wrong": {
+          "count": -1,
+          "lower": -0.02,
+          "upper": 0.0
+        },
+        "direction": {
+          "count": 1,
+          "lower": 0.0,
+          "upper": 0.06
+        }
+      }
+    },
+    "strong": {
+      "all": {
+        "right": 80,
+        "wrong": 0,
+        "unclear": 70,
+        "requests": 82,
+        "pairs": 150,
+        "people": 50,
+        "gained": 0,
+        "lost": 1
+      },
+      "small": {
+        "right": 0,
+        "wrong": 0,
+        "unclear": 63,
+        "requests": 0,
+        "pairs": 63,
+        "people": 35,
+        "gained": 0,
+        "lost": 0
+      },
+      "failed": {
+        "right": 0,
+        "wrong": 0,
+        "unclear": 5,
+        "requests": 0,
+        "pairs": 5,
+        "people": 2,
+        "gained": 0,
+        "lost": 0
+      },
+      "opposes": {
+        "right": 18,
+        "wrong": 0,
+        "unclear": 10,
+        "requests": 19,
+        "pairs": 28,
+        "people": 21,
+        "gained": 0,
+        "lost": 1
+      },
+      "same": {
+        "direction": 0,
+        "unclear": 50,
+        "requests": 0,
+        "pairs": 50,
+        "people": 50
+      },
+      "difference": {
+        "right": {
+          "count": -1,
+          "lower": -0.02,
+          "upper": 0.0
+        },
+        "wrong": {
+          "count": -1,
+          "lower": -0.02,
+          "upper": 0.0
+        },
+        "direction": {
+          "count": 0,
+          "lower": 0.0,
+          "upper": 0.0
+        }
+      }
+    }
+  }
+}

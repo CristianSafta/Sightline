@@ -1,0 +1,94 @@
+{
+  "plate_sha256": "bad6d905d188bed29fced692afbb085ac60923aa68e0bf2e46c49250f7c02dba",
+  "preview_sha256": {
+    "upper_rest.png": "55cea6bd7e47320e13b9357a12f748501f14c3f61562726c4aff9db24a60b281",
+    "upper_upper.png": "275eb67eb4dd456d6ee87ff796820b1809e61f0f8aeaad96f210fdba1a4c79c6",
+    "upper_lower.png": "bb88886bd373117db60af925de8f50cc30d7be96db421eb5534253664712b4f8",
+    "lower_rest.png": "e381dffdfbca285e878318f594827559431edca8da134c26d89195f6b19d8cbd",
+    "lower_upper.png": "c2aa2f76e21f268c41f0726d42400be25651be9a1ceb61e6581e32b92f3938e5",
+    "lower_lower.png": "c544b4ec08d24955c8b37c6505f8f88b7287fc41375b520a65188c1046f8caa6"
+  },
+  "measurements_sha256": "1adcd001445d5f0b65669babf8aaff51ec28ef515f5e60d54e7e09bdaa554173",
+  "background": "Every fully transparent foreground pixel and all x >= 704 match the master shelf.",
+  "appearance": "Absolute channel differences on 0\u2013255 RGB. The head rectangle includes background. Differences can arise from occlusion, shading, sampling or denoising.",
+  "visibility": {
+    "upper_rest.png": {
+      "head_vs_same_pose_rest": {
+        "channel_mean": 0.0,
+        "channel_max": 0,
+        "changed_pixels_over_20": 0
+      },
+      "near_eye_32x24_vs_rest": {
+        "channel_mean": 0.0,
+        "channel_max": 0,
+        "changed_pixels_over_20": 0
+      },
+      "full_image_changed_pixels": 0
+    },
+    "upper_upper.png": {
+      "head_vs_same_pose_rest": {
+        "channel_mean": 0.11240381883977422,
+        "channel_max": 15,
+        "changed_pixels_over_20": 0
+      },
+      "near_eye_32x24_vs_rest": {
+        "channel_mean": 0.1111111111111111,
+        "channel_max": 1,
+        "changed_pixels_over_20": 0
+      },
+      "full_image_changed_pixels": 68837
+    },
+    "upper_lower.png": {
+      "head_vs_same_pose_rest": {
+        "channel_mean": 0.03190188595353663,
+        "channel_max": 2,
+        "changed_pixels_over_20": 0
+      },
+      "near_eye_32x24_vs_rest": {
+        "channel_mean": 0.055121527777777776,
+        "channel_max": 1,
+        "changed_pixels_over_20": 0
+      },
+      "full_image_changed_pixels": 62991
+    },
+    "lower_rest.png": {
+      "head_vs_same_pose_rest": {
+        "channel_mean": 0.0,
+        "channel_max": 0,
+        "changed_pixels_over_20": 0
+      },
+      "near_eye_32x24_vs_rest": {
+        "channel_mean": 0.0,
+        "channel_max": 0,
+        "changed_pixels_over_20": 0
+      },
+      "full_image_changed_pixels": 0
+    },
+    "lower_upper.png": {
+      "head_vs_same_pose_rest": {
+        "channel_mean": 0.41137871976022267,
+        "channel_max": 29,
+        "changed_pixels_over_20": 45
+      },
+      "near_eye_32x24_vs_rest": {
+        "channel_mean": 2.3793402777777777,
+        "channel_max": 17,
+        "changed_pixels_over_20": 0
+      },
+      "full_image_changed_pixels": 70477
+    },
+    "lower_lower.png": {
+      "head_vs_same_pose_rest": {
+        "channel_mean": 0.04788053949903661,
+        "channel_max": 6,
+        "changed_pixels_over_20": 0
+      },
+      "near_eye_32x24_vs_rest": {
+        "channel_mean": 0.17100694444444445,
+        "channel_max": 4,
+        "changed_pixels_over_20": 0
+      },
+      "full_image_changed_pixels": 63653
+    }
+  }
+}

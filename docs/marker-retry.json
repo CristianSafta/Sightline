@@ -1,0 +1,514 @@
+{
+  "schema": "sightline-markers/1",
+  "qr_lab_revision": "c99d6ca46657c0995b3a323138794f56db549a9e",
+  "compiler": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+  "sha256": "681cc5b515d190046b7fec329e3f48d5fbb41db4f8c8db64cbe1f0ad40c5a148",
+  "setup_sha256": "90eca9b670a0e9a526f433db35f4a00e62c0c94d9bc7ab9dfed07a36923cda01",
+  "pose_sha256": "17d4b72a62aaa21201e805efd093d02d905089008b9b27b4aa956512a846bf85",
+  "master_size": [
+    1280,
+    720
+  ],
+  "records": [
+    {
+      "name": "1280-lossless",
+      "width": 1280,
+      "height": 720,
+      "expectation": "complete",
+      "found": [
+        "TL",
+        "TR",
+        "BR",
+        "BL"
+      ],
+      "duplicates": [],
+      "reason": null,
+      "attempts": 1,
+      "centres_px": [
+        [
+          419.12608,
+          116.44262
+        ],
+        [
+          1188.8835,
+          143.10899
+        ],
+        [
+          1157.21109,
+          636.99382
+        ],
+        [
+          428.70326,
+          500.51143
+        ]
+      ],
+      "errors_px": [
+        0.48103,
+        0.03712,
+        0.06116,
+        0.04737
+      ],
+      "max_error_px": 0.48103,
+      "camera_error_mm": 2.56094,
+      "camera_rms_px": 0.14979
+    },
+    {
+      "name": "1280-jpeg90",
+      "width": 1280,
+      "height": 720,
+      "expectation": "complete",
+      "found": [
+        "TL",
+        "TR",
+        "BR",
+        "BL"
+      ],
+      "duplicates": [],
+      "reason": null,
+      "attempts": 1,
+      "centres_px": [
+        [
+          419.13528,
+          116.42034
+        ],
+        [
+          1188.8798,
+          143.10881
+        ],
+        [
+          1157.21377,
+          636.99219
+        ],
+        [
+          428.70494,
+          500.50606
+        ]
+      ],
+      "errors_px": [
+        0.50198,
+        0.04082,
+        0.06358,
+        0.04628
+      ],
+      "max_error_px": 0.50198,
+      "camera_error_mm": 2.57501,
+      "camera_rms_px": 0.15765
+    },
+    {
+      "name": "1280-jpeg60",
+      "width": 1280,
+      "height": 720,
+      "expectation": "complete",
+      "found": [
+        "TL",
+        "TR",
+        "BR",
+        "BL"
+      ],
+      "duplicates": [],
+      "reason": null,
+      "attempts": 1,
+      "centres_px": [
+        [
+          419.12823,
+          116.42848
+        ],
+        [
+          1188.87374,
+          143.11493
+        ],
+        [
+          1157.21575,
+          636.968
+        ],
+        [
+          428.70144,
+          500.52402
+        ]
+      ],
+      "errors_px": [
+        0.49139,
+        0.0466,
+        0.06697,
+        0.05375
+      ],
+      "max_error_px": 0.49139,
+      "camera_error_mm": 2.52245,
+      "camera_rms_px": 0.16211
+    },
+    {
+      "name": "960-lossless",
+      "width": 960,
+      "height": 540,
+      "expectation": "complete",
+      "found": [
+        "TL",
+        "TR",
+        "BR",
+        "BL"
+      ],
+      "duplicates": [],
+      "reason": null,
+      "attempts": 2,
+      "centres_px": [
+        [
+          418.80741,
+          116.61885
+        ],
+        [
+          1188.91117,
+          143.15665
+        ],
+        [
+          1157.26612,
+          636.96909
+        ],
+        [
+          428.71232,
+          500.44378
+        ]
+      ],
+      "errors_px": [
+        0.13157,
+        0.04393,
+        0.11636,
+        0.06515
+      ],
+      "max_error_px": 0.13157,
+      "camera_error_mm": 0.83587,
+      "camera_rms_px": 0.06282
+    },
+    {
+      "name": "960-jpeg90",
+      "width": 960,
+      "height": 540,
+      "expectation": "complete",
+      "found": [
+        "TL",
+        "TR",
+        "BR",
+        "BL"
+      ],
+      "duplicates": [],
+      "reason": null,
+      "attempts": 2,
+      "centres_px": [
+        [
+          418.81303,
+          116.60918
+        ],
+        [
+          1188.9148,
+          143.15467
+        ],
+        [
+          1157.25991,
+          636.96901
+        ],
+        [
+          428.7137,
+          500.43338
+        ]
+      ],
+      "errors_px": [
+        0.14276,
+        0.04136,
+        0.11021,
+        0.07334
+      ],
+      "max_error_px": 0.14276,
+      "camera_error_mm": 0.82356,
+      "camera_rms_px": 0.06169
+    },
+    {
+      "name": "960-jpeg60",
+      "width": 960,
+      "height": 540,
+      "expectation": "complete",
+      "found": [
+        "TL",
+        "TR",
+        "BR",
+        "BL"
+      ],
+      "duplicates": [],
+      "reason": null,
+      "attempts": 2,
+      "centres_px": [
+        [
+          418.85246,
+          116.57384
+        ],
+        [
+          1188.91964,
+          143.15532
+        ],
+        [
+          1157.25767,
+          636.95139
+        ],
+        [
+          428.73802,
+          500.42664
+        ]
+      ],
+      "errors_px": [
+        0.19364,
+        0.04164,
+        0.11181,
+        0.09588
+      ],
+      "max_error_px": 0.19364,
+      "camera_error_mm": 0.72553,
+      "camera_rms_px": 0.07125
+    },
+    {
+      "name": "640-lossless",
+      "width": 640,
+      "height": 360,
+      "expectation": "complete",
+      "found": [
+        "TL",
+        "TR",
+        "BR",
+        "BL"
+      ],
+      "duplicates": [],
+      "reason": null,
+      "attempts": 2,
+      "centres_px": [
+        [
+          418.90793,
+          116.65458
+        ],
+        [
+          1188.88426,
+          143.17208
+        ],
+        [
+          1157.20144,
+          636.947
+        ],
+        [
+          428.7736,
+          500.24555
+        ]
+      ],
+      "errors_px": [
+        0.18285,
+        0.06864,
+        0.06278,
+        0.26502
+      ],
+      "max_error_px": 0.26502,
+      "camera_error_mm": 1.22269,
+      "camera_rms_px": 0.06443
+    },
+    {
+      "name": "640-jpeg90",
+      "width": 640,
+      "height": 360,
+      "expectation": "complete",
+      "found": [
+        "TL",
+        "TR",
+        "BR",
+        "BL"
+      ],
+      "duplicates": [],
+      "reason": null,
+      "attempts": 2,
+      "centres_px": [
+        [
+          418.62465,
+          116.89666
+        ],
+        [
+          1188.88563,
+          143.18302
+        ],
+        [
+          1157.21277,
+          636.93789
+        ],
+        [
+          428.78975,
+          500.264
+        ]
+      ],
+      "errors_px": [
+        0.20151,
+        0.07753,
+        0.07731,
+        0.25596
+      ],
+      "max_error_px": 0.25596,
+      "camera_error_mm": 3.28404,
+      "camera_rms_px": 0.10899
+    },
+    {
+      "name": "640-jpeg60",
+      "width": 640,
+      "height": 360,
+      "expectation": "complete",
+      "found": [
+        "TL",
+        "TR",
+        "BR",
+        "BL"
+      ],
+      "duplicates": [],
+      "reason": null,
+      "attempts": 2,
+      "centres_px": [
+        [
+          419.02225,
+          116.61665
+        ],
+        [
+          1188.89662,
+          143.16838
+        ],
+        [
+          1157.20985,
+          636.89056
+        ],
+        [
+          428.71585,
+          500.22416
+        ]
+      ],
+      "errors_px": [
+        0.30272,
+        0.05962,
+        0.11058,
+        0.2675
+      ],
+      "max_error_px": 0.30272,
+      "camera_error_mm": 0.81901,
+      "camera_rms_px": 0.08912
+    },
+    {
+      "name": "480-lossless",
+      "width": 480,
+      "height": 270,
+      "expectation": "complete",
+      "found": [
+        "TR",
+        "BR"
+      ],
+      "duplicates": [],
+      "reason": "missing",
+      "attempts": 2
+    },
+    {
+      "name": "480-jpeg90",
+      "width": 480,
+      "height": 270,
+      "expectation": "complete",
+      "found": [
+        "TR",
+        "BR"
+      ],
+      "duplicates": [],
+      "reason": "missing",
+      "attempts": 2
+    },
+    {
+      "name": "480-jpeg60",
+      "width": 480,
+      "height": 270,
+      "expectation": "complete",
+      "found": [
+        "TR",
+        "BR"
+      ],
+      "duplicates": [],
+      "reason": "missing",
+      "attempts": 2
+    },
+    {
+      "name": "no-tags",
+      "width": 1280,
+      "height": 720,
+      "expectation": "missing",
+      "found": [],
+      "duplicates": [],
+      "reason": "missing",
+      "attempts": 2
+    },
+    {
+      "name": "omit-TL",
+      "width": 1280,
+      "height": 720,
+      "expectation": "missing",
+      "found": [
+        "TR",
+        "BR",
+        "BL"
+      ],
+      "duplicates": [],
+      "reason": "missing",
+      "attempts": 2
+    },
+    {
+      "name": "omit-TR",
+      "width": 1280,
+      "height": 720,
+      "expectation": "missing",
+      "found": [
+        "TL",
+        "BR",
+        "BL"
+      ],
+      "duplicates": [],
+      "reason": "missing",
+      "attempts": 2
+    },
+    {
+      "name": "omit-BR",
+      "width": 1280,
+      "height": 720,
+      "expectation": "missing",
+      "found": [
+        "TL",
+        "TR",
+        "BL"
+      ],
+      "duplicates": [],
+      "reason": "missing",
+      "attempts": 2
+    },
+    {
+      "name": "omit-BL",
+      "width": 1280,
+      "height": 720,
+      "expectation": "missing",
+      "found": [
+        "TL",
+        "TR",
+        "BR"
+      ],
+      "duplicates": [],
+      "reason": "missing",
+      "attempts": 2
+    },
+    {
+      "name": "repeat-TL",
+      "width": 1280,
+      "height": 720,
+      "expectation": "duplicate",
+      "found": [
+        "TL",
+        "TR",
+        "BR",
+        "BL"
+      ],
+      "duplicates": [
+        "TL"
+      ],
+      "reason": "duplicate",
+      "attempts": 1
+    }
+  ]
+}

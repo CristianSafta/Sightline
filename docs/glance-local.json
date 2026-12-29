@@ -1,0 +1,726 @@
+{
+  "schema": "sightline-glance-local/1",
+  "protocol": "e8e63c47803ffc823e207ddcd3180413f9e1f8b5e1244aa08fc63631a80d7699",
+  "model": "Gaze-LLE ViT-B/14 in-out",
+  "weights": [
+    "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "451f76e5a1fa14429283d8612785d9aa94362f4754cb8a27d650482e3a2ac00e"
+  ],
+  "backend": "PyTorch CPU FP32",
+  "head_grid": 32,
+  "heat_grid": 64,
+  "threshold": 0.14,
+  "outputs": {
+    "aisle-up-N-A": {
+      "px": [
+        830.0,
+        365.625
+      ],
+      "strength": 0.2054852843284607,
+      "inside": 0.015658974647521973,
+      "boxes": {
+        "A": 0.17285719513893127,
+        "B": 0.20515918731689453
+      }
+    },
+    "aisle-up-N-B": {
+      "px": [
+        790.0,
+        421.875
+      ],
+      "strength": 0.22906015813350677,
+      "inside": 0.01442039292305708,
+      "boxes": {
+        "A": 0.14758414030075073,
+        "B": 0.22906015813350677
+      }
+    },
+    "aisle-up-A-A": {
+      "px": [
+        790.0,
+        264.375
+      ],
+      "strength": 0.7556131482124329,
+      "inside": 0.6378850340843201,
+      "boxes": {
+        "A": 0.7556131482124329,
+        "B": 0.025787899270653725
+      }
+    },
+    "aisle-up-A-B": {
+      "px": [
+        790.0,
+        264.375
+      ],
+      "strength": 0.756579577922821,
+      "inside": 0.4824759066104889,
+      "boxes": {
+        "A": 0.756579577922821,
+        "B": 0.03646673262119293
+      }
+    },
+    "aisle-up-B-A": {
+      "px": [
+        770.0,
+        421.875
+      ],
+      "strength": 0.7771862745285034,
+      "inside": 0.8103431463241577,
+      "boxes": {
+        "A": 0.16518494486808777,
+        "B": 0.7771862745285034
+      }
+    },
+    "aisle-up-B-B": {
+      "px": [
+        770.0,
+        421.875
+      ],
+      "strength": 0.7802205681800842,
+      "inside": 0.7570194005966187,
+      "boxes": {
+        "A": 0.15874899923801422,
+        "B": 0.7802205681800842
+      }
+    },
+    "aisle-mid-N-A": {
+      "px": [
+        790.0,
+        421.875
+      ],
+      "strength": 0.26407545804977417,
+      "inside": 0.02405592054128647,
+      "boxes": {
+        "A": 0.14157892763614655,
+        "B": 0.26407545804977417
+      }
+    },
+    "aisle-mid-N-B": {
+      "px": [
+        770.0,
+        421.875
+      ],
+      "strength": 0.26964980363845825,
+      "inside": 0.023550182580947876,
+      "boxes": {
+        "A": 0.12167686969041824,
+        "B": 0.26964980363845825
+      }
+    },
+    "aisle-mid-A-A": {
+      "px": [
+        790.0,
+        264.375
+      ],
+      "strength": 0.7573009729385376,
+      "inside": 0.5530064105987549,
+      "boxes": {
+        "A": 0.7573009729385376,
+        "B": 0.047262005507946014
+      }
+    },
+    "aisle-mid-A-B": {
+      "px": [
+        790.0,
+        264.375
+      ],
+      "strength": 0.7513447403907776,
+      "inside": 0.4517791271209717,
+      "boxes": {
+        "A": 0.7513447403907776,
+        "B": 0.06670502573251724
+      }
+    },
+    "aisle-mid-B-A": {
+      "px": [
+        770.0,
+        421.875
+      ],
+      "strength": 0.7896014451980591,
+      "inside": 0.8787654638290405,
+      "boxes": {
+        "A": 0.1538674533367157,
+        "B": 0.7896014451980591
+      }
+    },
+    "aisle-mid-B-B": {
+      "px": [
+        770.0,
+        421.875
+      ],
+      "strength": 0.7916564345359802,
+      "inside": 0.844852089881897,
+      "boxes": {
+        "A": 0.14731156826019287,
+        "B": 0.7916564345359802
+      }
+    },
+    "aisle-down-N-A": {
+      "px": [
+        770.0,
+        421.875
+      ],
+      "strength": 0.26738688349723816,
+      "inside": 0.03619275614619255,
+      "boxes": {
+        "A": 0.10580354928970337,
+        "B": 0.26738688349723816
+      }
+    },
+    "aisle-down-N-B": {
+      "px": [
+        770.0,
+        421.875
+      ],
+      "strength": 0.25662100315093994,
+      "inside": 0.04014123976230621,
+      "boxes": {
+        "A": 0.08928634226322174,
+        "B": 0.25662100315093994
+      }
+    },
+    "aisle-down-A-A": {
+      "px": [
+        790.0,
+        264.375
+      ],
+      "strength": 0.7602390050888062,
+      "inside": 0.5668959617614746,
+      "boxes": {
+        "A": 0.7602390050888062,
+        "B": 0.05670768395066261
+      }
+    },
+    "aisle-down-A-B": {
+      "px": [
+        790.0,
+        264.375
+      ],
+      "strength": 0.7546775937080383,
+      "inside": 0.4627302885055542,
+      "boxes": {
+        "A": 0.7546775937080383,
+        "B": 0.07356339693069458
+      }
+    },
+    "aisle-down-B-A": {
+      "px": [
+        770.0,
+        421.875
+      ],
+      "strength": 0.7849881649017334,
+      "inside": 0.8902961611747742,
+      "boxes": {
+        "A": 0.1480253040790558,
+        "B": 0.7849881649017334
+      }
+    },
+    "aisle-down-B-B": {
+      "px": [
+        770.0,
+        421.875
+      ],
+      "strength": 0.7862777709960938,
+      "inside": 0.8517513871192932,
+      "boxes": {
+        "A": 0.143736332654953,
+        "B": 0.7862777709960938
+      }
+    },
+    "side-up-N-A": {
+      "px": [
+        830.0,
+        264.375
+      ],
+      "strength": 0.29595786333084106,
+      "inside": 0.19480381906032562,
+      "boxes": {
+        "A": 0.29595786333084106,
+        "B": 0.12463613599538803
+      }
+    },
+    "side-up-N-B": {
+      "px": [
+        810.0,
+        455.625
+      ],
+      "strength": 0.15233242511749268,
+      "inside": 0.10056236386299133,
+      "boxes": {
+        "A": 0.14172494411468506,
+        "B": 0.15233242511749268
+      }
+    },
+    "side-up-A-A": {
+      "px": [
+        810.0,
+        241.875
+      ],
+      "strength": 0.7526358366012573,
+      "inside": 0.8366510272026062,
+      "boxes": {
+        "A": 0.7526358366012573,
+        "B": 0.036069463938474655
+      }
+    },
+    "side-up-A-B": {
+      "px": [
+        810.0,
+        241.875
+      ],
+      "strength": 0.75706946849823,
+      "inside": 0.6598213911056519,
+      "boxes": {
+        "A": 0.75706946849823,
+        "B": 0.04978339374065399
+      }
+    },
+    "side-up-B-A": {
+      "px": [
+        810.0,
+        399.375
+      ],
+      "strength": 0.7015290260314941,
+      "inside": 0.9722035527229309,
+      "boxes": {
+        "A": 0.23714564740657806,
+        "B": 0.7015290260314941
+      }
+    },
+    "side-up-B-B": {
+      "px": [
+        810.0,
+        399.375
+      ],
+      "strength": 0.7218945026397705,
+      "inside": 0.9605318307876587,
+      "boxes": {
+        "A": 0.22015804052352905,
+        "B": 0.7218945026397705
+      }
+    },
+    "side-mid-N-A": {
+      "px": [
+        830.0,
+        264.375
+      ],
+      "strength": 0.2194993793964386,
+      "inside": 0.13426896929740906,
+      "boxes": {
+        "A": 0.2194993793964386,
+        "B": 0.13560663163661957
+      }
+    },
+    "side-mid-N-B": {
+      "px": [
+        810.0,
+        455.625
+      ],
+      "strength": 0.14728210866451263,
+      "inside": 0.09589474648237228,
+      "boxes": {
+        "A": 0.14461012184619904,
+        "B": 0.14728210866451263
+      }
+    },
+    "side-mid-A-A": {
+      "px": [
+        830.0,
+        241.875
+      ],
+      "strength": 0.7427600026130676,
+      "inside": 0.7845925688743591,
+      "boxes": {
+        "A": 0.7427600026130676,
+        "B": 0.043532248586416245
+      }
+    },
+    "side-mid-A-B": {
+      "px": [
+        830.0,
+        241.875
+      ],
+      "strength": 0.7437822818756104,
+      "inside": 0.6656765341758728,
+      "boxes": {
+        "A": 0.7437822818756104,
+        "B": 0.05255937948822975
+      }
+    },
+    "side-mid-B-A": {
+      "px": [
+        810.0,
+        399.375
+      ],
+      "strength": 0.7082453370094299,
+      "inside": 0.9693655967712402,
+      "boxes": {
+        "A": 0.22589385509490967,
+        "B": 0.7082453370094299
+      }
+    },
+    "side-mid-B-B": {
+      "px": [
+        810.0,
+        399.375
+      ],
+      "strength": 0.7176222801208496,
+      "inside": 0.9613621830940247,
+      "boxes": {
+        "A": 0.21956835687160492,
+        "B": 0.7176222801208496
+      }
+    },
+    "side-down-N-A": {
+      "px": [
+        810.0,
+        455.625
+      ],
+      "strength": 0.1514849066734314,
+      "inside": 0.12706966698169708,
+      "boxes": {
+        "A": 0.11662953346967697,
+        "B": 0.1514849066734314
+      }
+    },
+    "side-down-N-B": {
+      "px": [
+        790.0,
+        466.875
+      ],
+      "strength": 0.15422020852565765,
+      "inside": 0.13136814534664154,
+      "boxes": {
+        "A": 0.0968218445777893,
+        "B": 0.15422020852565765
+      }
+    },
+    "side-down-A-A": {
+      "px": [
+        830.0,
+        264.375
+      ],
+      "strength": 0.7471132874488831,
+      "inside": 0.7850673794746399,
+      "boxes": {
+        "A": 0.7471132874488831,
+        "B": 0.05166028439998627
+      }
+    },
+    "side-down-A-B": {
+      "px": [
+        830.0,
+        264.375
+      ],
+      "strength": 0.749048113822937,
+      "inside": 0.7456672191619873,
+      "boxes": {
+        "A": 0.749048113822937,
+        "B": 0.05472236126661301
+      }
+    },
+    "side-down-B-A": {
+      "px": [
+        810.0,
+        399.375
+      ],
+      "strength": 0.7160226702690125,
+      "inside": 0.9726357460021973,
+      "boxes": {
+        "A": 0.20776839554309845,
+        "B": 0.7160226702690125
+      }
+    },
+    "side-down-B-B": {
+      "px": [
+        810.0,
+        399.375
+      ],
+      "strength": 0.7178289890289307,
+      "inside": 0.9688383936882019,
+      "boxes": {
+        "A": 0.20415006577968597,
+        "B": 0.7178289890289307
+      }
+    }
+  },
+  "box": {
+    "aisle-up-N-A": "B",
+    "aisle-up-N-B": "B",
+    "aisle-up-A-A": "A",
+    "aisle-up-A-B": "A",
+    "aisle-up-B-A": "B",
+    "aisle-up-B-B": "B",
+    "aisle-mid-N-A": "B",
+    "aisle-mid-N-B": "B",
+    "aisle-mid-A-A": "A",
+    "aisle-mid-A-B": "A",
+    "aisle-mid-B-A": "B",
+    "aisle-mid-B-B": "B",
+    "aisle-down-N-A": "B",
+    "aisle-down-N-B": "B",
+    "aisle-down-A-A": "A",
+    "aisle-down-A-B": "A",
+    "aisle-down-B-A": "B",
+    "aisle-down-B-B": "B",
+    "side-up-N-A": "A",
+    "side-up-N-B": "B",
+    "side-up-A-A": "A",
+    "side-up-A-B": "A",
+    "side-up-B-A": "B",
+    "side-up-B-B": "B",
+    "side-mid-N-A": "A",
+    "side-mid-N-B": "B",
+    "side-mid-A-A": "A",
+    "side-mid-A-B": "A",
+    "side-mid-B-A": "B",
+    "side-mid-B-B": "B",
+    "side-down-N-A": "B",
+    "side-down-N-B": "B",
+    "side-down-A-A": "A",
+    "side-down-A-B": "A",
+    "side-down-B-A": "B",
+    "side-down-B-B": "B"
+  },
+  "point": {
+    "aisle-up-N-A": "U",
+    "aisle-up-N-B": "U",
+    "aisle-up-A-A": "A",
+    "aisle-up-A-B": "U",
+    "aisle-up-B-A": "B",
+    "aisle-up-B-B": "B",
+    "aisle-mid-N-A": "U",
+    "aisle-mid-N-B": "U",
+    "aisle-mid-A-A": "A",
+    "aisle-mid-A-B": "U",
+    "aisle-mid-B-A": "B",
+    "aisle-mid-B-B": "B",
+    "aisle-down-N-A": "U",
+    "aisle-down-N-B": "U",
+    "aisle-down-A-A": "A",
+    "aisle-down-A-B": "U",
+    "aisle-down-B-A": "B",
+    "aisle-down-B-B": "B",
+    "side-up-N-A": "U",
+    "side-up-N-B": "U",
+    "side-up-A-A": "A",
+    "side-up-A-B": "A",
+    "side-up-B-A": "B",
+    "side-up-B-B": "B",
+    "side-mid-N-A": "U",
+    "side-mid-N-B": "U",
+    "side-mid-A-A": "A",
+    "side-mid-A-B": "A",
+    "side-mid-B-A": "B",
+    "side-mid-B-B": "B",
+    "side-down-N-A": "U",
+    "side-down-N-B": "U",
+    "side-down-A-A": "A",
+    "side-down-A-B": "A",
+    "side-down-B-A": "B",
+    "side-down-B-B": "B"
+  },
+  "summary": {
+    "box": {
+      "total": {
+        "n": 36,
+        "correct": 20,
+        "answered": 36,
+        "upper": 14,
+        "lower": 22,
+        "unclear": 0,
+        "elsewhere": 0
+      },
+      "camera": {
+        "aisle": {
+          "n": 18,
+          "correct": 9,
+          "answered": 18,
+          "upper": 6,
+          "lower": 12,
+          "unclear": 0,
+          "elsewhere": 0,
+          "pairs": {
+            "n": 9,
+            "tracks": 0,
+            "reverse": 0,
+            "same": 9,
+            "incomplete": 0
+          }
+        },
+        "side": {
+          "n": 18,
+          "correct": 11,
+          "answered": 18,
+          "upper": 8,
+          "lower": 10,
+          "unclear": 0,
+          "elsewhere": 0,
+          "pairs": {
+            "n": 9,
+            "tracks": 2,
+            "reverse": 0,
+            "same": 7,
+            "incomplete": 0
+          }
+        }
+      },
+      "arms": {
+        "rest": {
+          "n": 12,
+          "correct": 8,
+          "answered": 12,
+          "upper": 2,
+          "lower": 10,
+          "unclear": 0,
+          "elsewhere": 0
+        },
+        "aligned": {
+          "n": 12,
+          "correct": 12,
+          "answered": 12,
+          "upper": 6,
+          "lower": 6,
+          "unclear": 0,
+          "elsewhere": 0
+        },
+        "opposed": {
+          "n": 12,
+          "correct": 0,
+          "answered": 12,
+          "upper": 6,
+          "lower": 6,
+          "unclear": 0,
+          "elsewhere": 0
+        }
+      },
+      "follows_arm": 24,
+      "pairs": {
+        "eyes": {
+          "n": 18,
+          "tracks": 2,
+          "reverse": 0,
+          "same": 16,
+          "incomplete": 0
+        },
+        "arm": {
+          "n": 12,
+          "tracks": 12,
+          "reverse": 0,
+          "same": 0,
+          "incomplete": 0
+        },
+        "head": {
+          "n": 12,
+          "tracks": 1,
+          "reverse": 0,
+          "same": 11,
+          "incomplete": 0
+        }
+      }
+    },
+    "point": {
+      "total": {
+        "n": 36,
+        "correct": 12,
+        "answered": 21,
+        "upper": 9,
+        "lower": 12,
+        "unclear": 15,
+        "elsewhere": 0
+      },
+      "camera": {
+        "aisle": {
+          "n": 18,
+          "correct": 6,
+          "answered": 9,
+          "upper": 3,
+          "lower": 6,
+          "unclear": 9,
+          "elsewhere": 0,
+          "pairs": {
+            "n": 9,
+            "tracks": 0,
+            "reverse": 0,
+            "same": 3,
+            "incomplete": 6
+          }
+        },
+        "side": {
+          "n": 18,
+          "correct": 6,
+          "answered": 12,
+          "upper": 6,
+          "lower": 6,
+          "unclear": 6,
+          "elsewhere": 0,
+          "pairs": {
+            "n": 9,
+            "tracks": 0,
+            "reverse": 0,
+            "same": 6,
+            "incomplete": 3
+          }
+        }
+      },
+      "arms": {
+        "rest": {
+          "n": 12,
+          "correct": 0,
+          "answered": 0,
+          "upper": 0,
+          "lower": 0,
+          "unclear": 12,
+          "elsewhere": 0
+        },
+        "aligned": {
+          "n": 12,
+          "correct": 12,
+          "answered": 12,
+          "upper": 6,
+          "lower": 6,
+          "unclear": 0,
+          "elsewhere": 0
+        },
+        "opposed": {
+          "n": 12,
+          "correct": 0,
+          "answered": 9,
+          "upper": 3,
+          "lower": 6,
+          "unclear": 3,
+          "elsewhere": 0
+        }
+      },
+      "follows_arm": 21,
+      "pairs": {
+        "eyes": {
+          "n": 18,
+          "tracks": 0,
+          "reverse": 0,
+          "same": 9,
+          "incomplete": 9
+        },
+        "arm": {
+          "n": 12,
+          "tracks": 9,
+          "reverse": 0,
+          "same": 0,
+          "incomplete": 3
+        },
+        "head": {
+          "n": 12,
+          "tracks": 0,
+          "reverse": 0,
+          "same": 7,
+          "incomplete": 5
+        }
+      }
+    },
+    "change": {
+      "eyes": 0.029417763,
+      "arm": 1.266238221,
+      "head": 0.055776583
+    }
+  }
+}

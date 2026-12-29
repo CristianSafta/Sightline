@@ -1,0 +1,211 @@
+.field-study {
+  scroll-margin-top: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.field-study:focus:not(:focus-visible) {
+  outline: 0;
+}
+.field-study .field-lower {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr 1fr;
+  margin: 20px 0 24px;
+  padding: 20px;
+  background: var(--soft);
+  border-radius: 12px;
+  gap: 16px 32px;
+  align-items: center;
+}
+.field-lower p,
+.field-lower span,
+.field-study .field-caption {
+  font-size: 13px;
+  color: var(--shade);
+}
+.field-lower p {
+  margin-top: 5px;
+}
+.field-lower b {
+  color: var(--ink);
+}
+.field-strip {
+  display: flex;
+  gap: 4px;
+  height: 16px;
+  margin: 11px 0 7px;
+}
+.field-strip i {
+  flex: 1;
+  background: var(--right);
+  border-radius: 3px;
+}
+.field-strip i.field-wrong {
+  background: var(--wrong);
+}
+.field-study .survey-key {
+  margin-block: 12px 10px;
+}
+.field-study .field-result {
+  margin-top: 17px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.field-study p {
+  text-wrap: pretty;
+}
+.field-all .btn {
+  font-size: 13px;
+}
+.field-all .btn[aria-pressed='true'] {
+  color: var(--blue-dark);
+  background: var(--pale);
+  border-color: #bbceff;
+}
+.field-fallback {
+  margin-top: 18px;
+  padding: 17px 19px;
+  border: 1px solid #cdddfc;
+  border-left: 4px solid var(--blue);
+  background: #f6f9ff;
+  border-radius: 10px;
+  display: grid;
+  gap: 10px;
+  font-size: 13px;
+}
+.field-fallback b {
+  color: var(--ink);
+}
+.field-fallback .text-btn {
+  justify-self: start;
+  text-align: left;
+  white-space: normal;
+  font-size: 13px;
+  margin-top: 2px;
+}
+.field-impact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 26px;
+  color: var(--shade);
+}
+.field-impact b {
+  font-size: 20px;
+  margin-right: 3px;
+  vertical-align: middle;
+  letter-spacing: -0.04em;
+}
+.field-impact span:first-child b {
+  color: #0b6857;
+}
+.field-tables {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 32px;
+  margin: 16px 0;
+}
+.field-tables table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.field-tables caption {
+  text-align: left;
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+.field-tables th,
+.field-tables td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+.field-tables th {
+  font-weight: 570;
+  color: var(--shade);
+}
+.field-tables th:first-child {
+  text-align: left;
+}
+.field-tables .field-match {
+  background: var(--pale);
+  color: var(--blue-dark);
+  font-weight: 650;
+}
+.field-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-top: 18px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  flex-wrap: wrap;
+}
+.field-tools .text-btn {
+  font-size: 13px;
+}
+@media (max-width: 1000px) {
+  .field-study .field-lower {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 20px;
+  }
+  .field-lower > div:first-child {
+    grid-column: 1/-1;
+  }
+  .field-tables {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 610px) {
+  .field-study .field-lower {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
+  }
+  .field-study .switcher {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    width: 100%;
+  }
+  .field-study .switcher button {
+    font-size: 12px;
+    padding: 9px 4px;
+  }
+  .field-study .survey-key {
+    column-gap: 10px;
+  }
+  .field-study .survey-stacks > div {
+    grid-template-columns: auto auto;
+  }
+  .field-study .survey-bar {
+    grid-column: 1/-1;
+  }
+  .field-strip {
+    margin: 8px 0 5px;
+    height: 12px;
+  }
+  .field-tables th,
+  .field-tables td {
+    padding: 7px 2px;
+    font-size: clamp(10px, 2.8vw, 13px);
+  }
+}
+@media (max-width: 390px) {
+  .field-study .survey-key {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 7px 10px;
+  }
+  .field-study .survey-stacks > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .field-study .survey-bar {
+    width: 100%;
+    order: 1;
+  }
+  .field-tools .text-btn {
+    white-space: normal;
+    text-align: left;
+  }
+}

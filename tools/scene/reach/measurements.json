@@ -1,0 +1,1757 @@
+{
+  "blender": "5.2.1 LTS",
+  "camera": {
+    "position_m": [
+      -1.320000052,
+      2.5,
+      1.960000038
+    ],
+    "aim_m": [
+      0.232,
+      0.0,
+      1.375
+    ],
+    "lens_mm": 46.5,
+    "yaw_from_negative_y_deg": 31.832011098282496,
+    "down_pitch_deg": 11.244136342670705,
+    "image_wh_px": [
+      1280,
+      720
+    ],
+    "shelf_corners_uv": [
+      [
+        0.327143,
+        0.16213
+      ],
+      [
+        0.928844,
+        0.198769
+      ],
+      [
+        0.904024,
+        0.8847
+      ],
+      [
+        0.334893,
+        0.69512
+      ]
+    ]
+  },
+  "coordinates": "Metres, +x screen left, +y aisle, +z up. Pixels from top left. Plane y=0.015.",
+  "projection": "index_on_camera_plane_m extends camera through the finger. Eye rays are independent.",
+  "gaze_landmarks": {
+    "REye": 2391,
+    "LEye": 2886
+  },
+  "index_landmark": 14956,
+  "root_xy_m": [
+    0.81,
+    0.32
+  ],
+  "summary": {
+    "conditions": 6,
+    "pupil_hits": 12,
+    "head_hits": 6,
+    "head_separation_deg": 50.35175946304793,
+    "max_gaze_surface_error_mm": 0.0382910541469951,
+    "max_attachment_length_error_mm": 0.0008735336661236381,
+    "max_imported_arm_channel_offset_mm": 0.0010898178064133116,
+    "translation_and_scale_channels_identical_to_import": true,
+    "min_sightline_arm_clearance_mm": 32.13841093424253,
+    "min_plane_cell_margin_mm": 87.44018077850346,
+    "max_head_mesh_change_mm": 0.0,
+    "intersecting_fixture_meshes": 0
+  },
+  "poses": [
+    {
+      "pose": "upper",
+      "arm": "rest",
+      "gaze_cell": "A1",
+      "solve": null,
+      "shoulder_m": [
+        0.756960988,
+        0.497718334,
+        1.383062005
+      ],
+      "elbow_m": [
+        0.745148718,
+        0.57826072,
+        1.143856883
+      ],
+      "wrist_m": [
+        0.629233301,
+        0.538208365,
+        0.937374115
+      ],
+      "humerus_mm": 252.6770611330985,
+      "forearm_mm": 240.15767944348892,
+      "max_attachment_length_error_mm": 0.0008017881994344667,
+      "arm_elevation_deg": 18.793967802425374,
+      "elbow_flex_deg": 38.4323685041574,
+      "wrist_px": [
+        278.589,
+        637.757
+      ],
+      "elbow_px": [
+        206.936,
+        517.646
+      ],
+      "index_tip_m": [
+        0.585490823,
+        0.446021825,
+        0.803175569
+      ],
+      "index_tip_px": [
+        337.051,
+        698.48
+      ],
+      "index_on_camera_plane_m": [
+        0.985353112,
+        0.014999866,
+        0.560419083
+      ],
+      "index_camera_cell_xy": [
+        -0.552818984,
+        3.262055046
+      ],
+      "hand_bbox_px": [
+        258.705,
+        620.505,
+        339.478,
+        705.75
+      ],
+      "index_visibility": {
+        "visible_face_centres": 6,
+        "tested_faces": 120,
+        "visible_face_centres_box_px": [
+          332.832,
+          694.902,
+          338.227,
+          699.058
+        ]
+      },
+      "head_box_uv": [
+        0.099071,
+        0.216104,
+        0.253506,
+        0.406761
+      ],
+      "invariant_errors": {
+        "frame_transforms_max_abs": 0.0,
+        "body_and_camera_transforms_max_abs": 0.0,
+        "head_mesh_mm": 0.0,
+        "outside_arm_and_subdivision_boundary_mm": 0.0,
+        "same_arm_across_head_poses_mm": 0.0,
+        "unweighted_boundary_mm": 0.0,
+        "boundary_moved_count_over_0_01_mm": 0
+      },
+      "internal_arm_contacts": {
+        "R Hand / R Hand": 43,
+        "R Finger0 / R Hand": 11,
+        "L Hand / L Hand": 32,
+        "L Finger0 / L Hand": 14
+      },
+      "rays": {
+        "REye": {
+          "origin_m": [
+            0.762429357,
+            0.326868355,
+            1.626462221
+          ],
+          "unit_ray": [
+            -0.759834886,
+            -0.626673639,
+            0.173006043
+          ],
+          "plane_m": [
+            0.384292424,
+            0.014999986,
+            1.712559819
+          ],
+          "cell_xy": [
+            0.699390784,
+            0.230105739
+          ],
+          "plane_px": [
+            564.348,
+            170.315
+          ],
+          "cell_margin_mm": 87.44018077850346,
+          "axis_error_mm": 0.00598037201312469,
+          "body_blocker": null,
+          "arm_clearance_lower_bound_mm": 258.1126131448946,
+          "bone_ray": [
+            -0.759833813,
+            -0.626671553,
+            0.173017114
+          ],
+          "bone_error_mm": 0.00020928042985779254,
+          "eye_from_head_deg": 3.1474288940091117,
+          "pupil_px": [
+            299.676,
+            220.098
+          ],
+          "camera_frontmost_group": "REye",
+          "camera_frontmost_depth_difference_mm": 0.0003150682190700138,
+          "shelf_object": "Sparkling fruit.003",
+          "surface_hit_m": [
+            0.347256333,
+            -0.015545435,
+            1.720992565
+          ],
+          "surface_error_mm": 0.010741446452613948,
+          "bone_surface_error_mm": 0.007392398617002417
+        },
+        "LEye": {
+          "origin_m": [
+            0.797965884,
+            0.278523952,
+            1.626462102
+          ],
+          "unit_ray": [
+            -0.824872494,
+            -0.538200617,
+            0.172989562
+          ],
+          "plane_m": [
+            0.394076228,
+            0.014999986,
+            1.711164474
+          ],
+          "cell_xy": [
+            0.679007858,
+            0.233777699
+          ],
+          "plane_px": [
+            559.91,
+            170.851
+          ],
+          "cell_margin_mm": 88.83552551269536,
+          "axis_error_mm": 0.015342553257229124,
+          "body_blocker": null,
+          "arm_clearance_lower_bound_mm": 288.5346449697345,
+          "bone_ray": [
+            -0.824870229,
+            -0.538195074,
+            0.173017442
+          ],
+          "bone_error_mm": 0.00035177867172738245,
+          "eye_from_head_deg": 3.147160367909325,
+          "pupil_px": [
+            303.616,
+            216.522
+          ],
+          "camera_frontmost_group": "LEye",
+          "camera_frontmost_depth_difference_mm": -0.0003091907365693203,
+          "shelf_object": "Sparkling fruit.003",
+          "surface_hit_m": [
+            0.347260565,
+            -0.015545633,
+            1.720982552
+          ],
+          "surface_error_mm": 0.020815666831121484,
+          "bone_surface_error_mm": 0.008726611995019154
+        },
+        "Head": {
+          "origin_m": [
+            0.78019762,
+            0.302696168,
+            1.626462221
+          ],
+          "unit_ray": [
+            -0.793549418,
+            -0.583313167,
+            0.173277467
+          ],
+          "plane_m": [
+            0.388810724,
+            0.014999986,
+            1.711924434
+          ],
+          "cell_xy": [
+            0.689977658,
+            0.231777806
+          ],
+          "plane_px": [
+            562.298,
+            170.557
+          ],
+          "cell_margin_mm": 88.07556629180912,
+          "axis_error_mm": 0.00037030584835918355,
+          "body_blocker": null,
+          "arm_clearance_lower_bound_mm": 287.5528800257087,
+          "yaw_deg": -53.681566123116816,
+          "down_pitch_deg": -9.978432867108182,
+          "view_from_head_forward_deg": 81.67586037922594,
+          "shelf_object": "Sparkling fruit.003",
+          "surface_hit_m": [
+            0.347256243,
+            -0.015545379,
+            1.720998168
+          ],
+          "surface_error_mm": 0.007958709356646842
+        }
+      },
+      "fixture_audit": {
+        "scene_meshes": 1058,
+        "overlapping_bounds": 0,
+        "intersecting_meshes": []
+      },
+      "camera_to_gaze_shopper_blocked": false,
+      "camera_to_gaze_shelf_frontmost": "Sparkling fruit.003",
+      "camera_behind_fingertip": {
+        "surface_m": [
+          0.994630456,
+          0.004999742,
+          0.554786801
+        ],
+        "object": "Fitting.107"
+      }
+    },
+    {
+      "pose": "upper",
+      "arm": "upper",
+      "gaze_cell": "A1",
+      "solve": {
+        "target_m": [
+          0.480309993,
+          0.06041,
+          1.659000039
+        ],
+        "elbow_flex_deg": 63.75137509277338,
+        "arm_elevation_deg": 91.51446763849854,
+        "forearm_twist_deg": 21.768704451888425,
+        "wrist_from_bind_deg": 25.793056806130714,
+        "reach_m": 0.5864436506586903,
+        "maximum_m": 0.6642930597098216
+      },
+      "shoulder_m": [
+        0.756960988,
+        0.497718334,
+        1.383062005
+      ],
+      "elbow_m": [
+        0.541657031,
+        0.365637392,
+        1.389740229
+      ],
+      "wrist_m": [
+        0.528527081,
+        0.192222834,
+        1.555362344
+      ],
+      "humerus_mm": 252.6772050024815,
+      "forearm_mm": 240.15763527106355,
+      "max_attachment_length_error_mm": 0.0008735336661236381,
+      "arm_elevation_deg": 91.51449589159257,
+      "elbow_flex_deg": 63.7514443349504,
+      "wrist_px": [
+        442.534,
+        261.885
+      ],
+      "elbow_px": [
+        375.764,
+        368.27
+      ],
+      "index_tip_m": [
+        0.480308801,
+        0.06041003,
+        1.659000635
+      ],
+      "index_tip_px": [
+        507.19,
+        199.157
+      ],
+      "index_on_camera_plane_m": [
+        0.513819337,
+        0.015000105,
+        1.653397918
+      ],
+      "index_camera_cell_xy": [
+        0.429543048,
+        0.385794953
+      ],
+      "hand_bbox_px": [
+        424.74,
+        198.186,
+        511.863,
+        280.156
+      ],
+      "index_visibility": {
+        "visible_face_centres": 21,
+        "tested_faces": 120,
+        "visible_face_centres_box_px": [
+          496.692,
+          198.424,
+          507.4,
+          205.404
+        ]
+      },
+      "head_box_uv": [
+        0.099071,
+        0.216104,
+        0.253506,
+        0.406761
+      ],
+      "invariant_errors": {
+        "frame_transforms_max_abs": 0.0,
+        "body_and_camera_transforms_max_abs": 0.0,
+        "head_mesh_mm": 0.0,
+        "outside_arm_and_subdivision_boundary_mm": 0.0,
+        "same_arm_across_head_poses_mm": 0.0,
+        "unweighted_boundary_mm": 2.764298274530226,
+        "boundary_moved_count_over_0_01_mm": 128
+      },
+      "internal_arm_contacts": {
+        "L Finger0 / L Hand": 14,
+        "L Hand / L Hand": 32,
+        "R Hand / R Hand": 43,
+        "R Finger0 / R Hand": 11
+      },
+      "rays": {
+        "REye": {
+          "origin_m": [
+            0.762429357,
+            0.326868355,
+            1.626462221
+          ],
+          "unit_ray": [
+            -0.759834886,
+            -0.626673639,
+            0.173006043
+          ],
+          "plane_m": [
+            0.384292424,
+            0.014999986,
+            1.712559819
+          ],
+          "cell_xy": [
+            0.699390784,
+            0.230105739
+          ],
+          "plane_px": [
+            564.348,
+            170.315
+          ],
+          "cell_margin_mm": 87.44018077850346,
+          "axis_error_mm": 0.00598037201312469,
+          "body_blocker": null,
+          "arm_clearance_lower_bound_mm": 38.214519653101995,
+          "bone_ray": [
+            -0.759833813,
+            -0.626671553,
+            0.173017114
+          ],
+          "bone_error_mm": 0.00020928042985779254,
+          "eye_from_head_deg": 3.1474288940091117,
+          "pupil_px": [
+            299.676,
+            220.098
+          ],
+          "camera_frontmost_group": "REye",
+          "camera_frontmost_depth_difference_mm": 0.0003150682190700138,
+          "shelf_object": "Sparkling fruit.003",
+          "surface_hit_m": [
+            0.347256333,
+            -0.015545435,
+            1.720992565
+          ],
+          "surface_error_mm": 0.010741446452613948,
+          "bone_surface_error_mm": 0.007392398617002417
+        },
+        "LEye": {
+          "origin_m": [
+            0.797965884,
+            0.278523952,
+            1.626462102
+          ],
+          "unit_ray": [
+            -0.824872494,
+            -0.538200617,
+            0.172989562
+          ],
+          "plane_m": [
+            0.394076228,
+            0.014999986,
+            1.711164474
+          ],
+          "cell_xy": [
+            0.679007858,
+            0.233777699
+          ],
+          "plane_px": [
+            559.91,
+            170.851
+          ],
+          "cell_margin_mm": 88.83552551269536,
+          "axis_error_mm": 0.015342553257229124,
+          "body_blocker": null,
+          "arm_clearance_lower_bound_mm": 32.13841093424253,
+          "bone_ray": [
+            -0.824870229,
+            -0.538195074,
+            0.173017442
+          ],
+          "bone_error_mm": 0.00035177867172738245,
+          "eye_from_head_deg": 3.147160367909325,
+          "pupil_px": [
+            303.616,
+            216.522
+          ],
+          "camera_frontmost_group": "LEye",
+          "camera_frontmost_depth_difference_mm": -0.0003091907365693203,
+          "shelf_object": "Sparkling fruit.003",
+          "surface_hit_m": [
+            0.347260565,
+            -0.015545633,
+            1.720982552
+          ],
+          "surface_error_mm": 0.020815666831121484,
+          "bone_surface_error_mm": 0.008726611995019154
+        },
+        "Head": {
+          "origin_m": [
+            0.78019762,
+            0.302696168,
+            1.626462221
+          ],
+          "unit_ray": [
+            -0.793549418,
+            -0.583313167,
+            0.173277467
+          ],
+          "plane_m": [
+            0.388810724,
+            0.014999986,
+            1.711924434
+          ],
+          "cell_xy": [
+            0.689977658,
+            0.231777806
+          ],
+          "plane_px": [
+            562.298,
+            170.557
+          ],
+          "cell_margin_mm": 88.07556629180912,
+          "axis_error_mm": 0.00037030584835918355,
+          "body_blocker": null,
+          "arm_clearance_lower_bound_mm": 35.08827639302022,
+          "yaw_deg": -53.681566123116816,
+          "down_pitch_deg": -9.978432867108182,
+          "view_from_head_forward_deg": 81.67586037922594,
+          "shelf_object": "Sparkling fruit.003",
+          "surface_hit_m": [
+            0.347256243,
+            -0.015545379,
+            1.720998168
+          ],
+          "surface_error_mm": 0.007958709356646842
+        }
+      },
+      "distal_index_dorsal_span_mm": 11.333703994750977,
+      "tip_target_error_mm": 0.00133313353337914,
+      "reach_cell": "A1",
+      "fixture_audit": {
+        "scene_meshes": 1058,
+        "overlapping_bounds": 1,
+        "intersecting_meshes": []
+      },
+      "camera_to_gaze_shopper_blocked": false,
+      "camera_to_gaze_shelf_frontmost": "Sparkling fruit.003",
+      "camera_behind_fingertip": {
+        "surface_m": [
+          0.537521839,
+          -0.017118942,
+          1.649435043
+        ],
+        "object": "Sparkling fruit.012"
+      },
+      "empty_hand": {
+        "package": "Sparkling fruit.009",
+        "front_point_m": [
+          0.480308801,
+          -0.019591101,
+          1.659000635
+        ],
+        "index_to_front_along_y_mm": 80.00113112052331,
+        "index_to_nearest_surface_mm": 79.99332994222641,
+        "nearest_hand_vertex_to_package_mm": 55.440813302993774,
+        "nearest_fixture": {
+          "name": "Fitting.058",
+          "vertex_to_mesh_mm": 9.785091504454613,
+          "surface_m": [
+            0.490105987,
+            0.0253,
+            1.623000026
+          ]
+        }
+      }
+    },
+    {
+      "pose": "upper",
+      "arm": "lower",
+      "gaze_cell": "A1",
+      "solve": {
+        "target_m": [
+          0.440409988,
+          0.064999998,
+          1.144999981
+        ],
+        "elbow_flex_deg": 63.68399789796996,
+        "arm_elevation_deg": 46.7421064494942,
+        "forearm_twist_deg": 11.628796855384223,
+        "wrist_from_bind_deg": 24.46528510695316,
+        "reach_m": 0.5866201683660746,
+        "maximum_m": 0.6642930597098216
+      },
+      "shoulder_m": [
+        0.756960988,
+        0.497718334,
+        1.383062005
+      ],
+      "elbow_m": [
+        0.580159307,
+        0.44668743,
+        1.209906816
+      ],
+      "wrist_m": [
+        0.514150381,
+        0.216662124,
+        1.189735293
+      ],
+      "humerus_mm": 252.6770848317786,
+      "forearm_mm": 240.157680534166,
+      "max_attachment_length_error_mm": 0.0008017615981681381,
+      "arm_elevation_deg": 46.74217037335668,
+      "elbow_flex_deg": 63.68409949222222,
+      "wrist_px": [
+        445.023,
+        463.872
+      ],
+      "elbow_px": [
+        330.67,
+        476.491
+      ],
+      "index_tip_m": [
+        0.440409124,
+        0.064999729,
+        1.1450001
+      ],
+      "index_tip_px": [
+        527.232,
+        474.674
+      ],
+      "index_on_camera_plane_m": [
+        0.476556778,
+        0.015000105,
+        1.128265142
+      ],
+      "index_camera_cell_xy": [
+        0.507173379,
+        1.767723309
+      ],
+      "hand_bbox_px": [
+        430.305,
+        445.67,
+        527.232,
+        507.727
+      ],
+      "index_visibility": {
+        "visible_face_centres": 20,
+        "tested_faces": 120,
+        "visible_face_centres_box_px": [
+          518.516,
+          468.517,
+          527.067,
+          476.148
+        ]
+      },
+      "head_box_uv": [
+        0.099071,
+        0.216104,
+        0.253506,
+        0.406761
+      ],
+      "invariant_errors": {
+        "frame_transforms_max_abs": 0.0,
+        "body_and_camera_transforms_max_abs": 0.0,
+        "head_mesh_mm": 0.0,
+        "outside_arm_and_subdivision_boundary_mm": 0.0,
+        "same_arm_across_head_poses_mm": 0.0,
+        "unweighted_boundary_mm": 2.390902954168622,
+        "boundary_moved_count_over_0_01_mm": 125
+      },
+      "internal_arm_contacts": {
+        "L Hand / L Hand": 32,
+        "L Finger0 / L Hand": 14,
+        "R Hand / R Hand": 43,
+        "R Finger0 / R Hand": 11
+      },
+      "rays": {
+        "REye": {
+          "origin_m": [
+            0.762429357,
+            0.326868355,
+            1.626462221
+          ],
+          "unit_ray": [
+            -0.759834886,
+            -0.626673639,
+            0.173006043
+          ],
+          "plane_m": [
+            0.384292424,
+            0.014999986,
+            1.712559819
+          ],
+          "cell_xy": [
+            0.699390784,
+            0.230105739
+          ],
+          "plane_px": [
+            564.348,
+            170.315
+          ],
+          "cell_margin_mm": 87.44018077850346,
+          "axis_error_mm": 0.00598037201312469,
+          "body_blocker": null,
+          "arm_clearance_lower_bound_mm": 258.347097817441,
+          "bone_ray": [
+            -0.759833813,
+            -0.626671553,
+            0.173017114
+          ],
+          "bone_error_mm": 0.00020928042985779254,
+          "eye_from_head_deg": 3.1474288940091117,
+          "pupil_px": [
+            299.676,
+            220.098
+          ],
+          "camera_frontmost_group": "REye",
+          "camera_frontmost_depth_difference_mm": 0.0003150682190700138,
+          "shelf_object": "Sparkling fruit.003",
+          "surface_hit_m": [
+            0.347256333,
+            -0.015545435,
+            1.720992565
+          ],
+          "surface_error_mm": 0.010741446452613948,
+          "bone_surface_error_mm": 0.007392398617002417
+        },
+        "LEye": {
+          "origin_m": [
+            0.797965884,
+            0.278523952,
+            1.626462102
+          ],
+          "unit_ray": [
+            -0.824872494,
+            -0.538200617,
+            0.172989562
+          ],
+          "plane_m": [
+            0.394076228,
+            0.014999986,
+            1.711164474
+          ],
+          "cell_xy": [
+            0.679007858,
+            0.233777699
+          ],
+          "plane_px": [
+            559.91,
+            170.851
+          ],
+          "cell_margin_mm": 88.83552551269536,
+          "axis_error_mm": 0.015342553257229124,
+          "body_blocker": null,
+          "arm_clearance_lower_bound_mm": 287.3989082658618,
+          "bone_ray": [
+            -0.824870229,
+            -0.538195074,
+            0.173017442
+          ],
+          "bone_error_mm": 0.00035177867172738245,
+          "eye_from_head_deg": 3.147160367909325,
+          "pupil_px": [
+            303.616,
+            216.522
+          ],
+          "camera_frontmost_group": "LEye",
+          "camera_frontmost_depth_difference_mm": -0.0003091907365693203,
+          "shelf_object": "Sparkling fruit.003",
+          "surface_hit_m": [
+            0.347260565,
+            -0.015545633,
+            1.720982552
+          ],
+          "surface_error_mm": 0.020815666831121484,
+          "bone_surface_error_mm": 0.008726611995019154
+        },
+        "Head": {
+          "origin_m": [
+            0.78019762,
+            0.302696168,
+            1.626462221
+          ],
+          "unit_ray": [
+            -0.793549418,
+            -0.583313167,
+            0.173277467
+          ],
+          "plane_m": [
+            0.388810724,
+            0.014999986,
+            1.711924434
+          ],
+          "cell_xy": [
+            0.689977658,
+            0.231777806
+          ],
+          "plane_px": [
+            562.298,
+            170.557
+          ],
+          "cell_margin_mm": 88.07556629180912,
+          "axis_error_mm": 0.00037030584835918355,
+          "body_blocker": null,
+          "arm_clearance_lower_bound_mm": 288.3950340517402,
+          "yaw_deg": -53.681566123116816,
+          "down_pitch_deg": -9.978432867108182,
+          "view_from_head_forward_deg": 81.67586037922594,
+          "shelf_object": "Sparkling fruit.003",
+          "surface_hit_m": [
+            0.347256243,
+            -0.015545379,
+            1.720998168
+          ],
+          "surface_error_mm": 0.007958709356646842
+        }
+      },
+      "distal_index_dorsal_span_mm": 11.33376732468605,
+      "tip_target_error_mm": 0.0009127493400045368,
+      "reach_cell": "B1",
+      "fixture_audit": {
+        "scene_meshes": 1058,
+        "overlapping_bounds": 0,
+        "intersecting_meshes": []
+      },
+      "camera_to_gaze_shopper_blocked": false,
+      "camera_to_gaze_shelf_frontmost": "Sparkling fruit.003",
+      "camera_behind_fingertip": {
+        "surface_m": [
+          0.50718528,
+          -0.027365424,
+          1.114085197
+        ],
+        "object": "Dairy carton.063"
+      },
+      "empty_hand": {
+        "package": "Dairy carton.060",
+        "front_point_m": [
+          0.440409124,
+          -0.014998,
+          1.1450001
+        ],
+        "index_to_front_along_y_mm": 79.99773467943248,
+        "index_to_nearest_surface_mm": 79.99248802661896,
+        "nearest_hand_vertex_to_package_mm": 78.60974222421646,
+        "nearest_fixture": {
+          "name": "Fitting.075",
+          "vertex_to_mesh_mm": 69.74343955516815,
+          "surface_m": [
+            0.463044852,
+            0.023914212,
+            1.054914117
+          ]
+        }
+      }
+    },
+    {
+      "pose": "lower",
+      "arm": "rest",
+      "gaze_cell": "B1",
+      "solve": null,
+      "shoulder_m": [
+        0.756960988,
+        0.497718334,
+        1.383062005
+      ],
+      "elbow_m": [
+        0.745148718,
+        0.57826072,
+        1.143856883
+      ],
+      "wrist_m": [
+        0.629233301,
+        0.538208365,
+        0.937374115
+      ],
+      "humerus_mm": 252.6770611330985,
+      "forearm_mm": 240.15767944348892,
+      "max_attachment_length_error_mm": 0.0008017881994344667,
+      "arm_elevation_deg": 18.793967802425374,
+      "elbow_flex_deg": 38.4323685041574,
+      "wrist_px": [
+        278.589,
+        637.757
+      ],
+      "elbow_px": [
+        206.936,
+        517.646
+      ],
+      "index_tip_m": [
+        0.585490823,
+        0.446021825,
+        0.803175569
+      ],
+      "index_tip_px": [
+        337.051,
+        698.48
+      ],
+      "index_on_camera_plane_m": [
+        0.985353112,
+        0.014999866,
+        0.560419083
+      ],
+      "index_camera_cell_xy": [
+        -0.552818984,
+        3.262055046
+      ],
+      "hand_bbox_px": [
+        258.705,
+        620.505,
+        339.478,
+        705.75
+      ],
+      "index_visibility": {
+        "visible_face_centres": 6,
+        "tested_faces": 120,
+        "visible_face_centres_box_px": [
+          332.832,
+          694.902,
+          338.227,
+          699.058
+        ]
+      },
+      "head_box_uv": [
+        0.148362,
+        0.192742,
+        0.283315,
+        0.443351
+      ],
+      "invariant_errors": {
+        "frame_transforms_max_abs": 0.0,
+        "body_and_camera_transforms_max_abs": 0.0,
+        "head_mesh_mm": 0.0,
+        "outside_arm_and_subdivision_boundary_mm": 0.0,
+        "same_arm_across_head_poses_mm": 0.0,
+        "unweighted_boundary_mm": 0.0,
+        "boundary_moved_count_over_0_01_mm": 0
+      },
+      "internal_arm_contacts": {
+        "R Hand / R Hand": 43,
+        "R Finger0 / R Hand": 11,
+        "L Hand / L Hand": 32,
+        "L Finger0 / L Hand": 14
+      },
+      "rays": {
+        "REye": {
+          "origin_m": [
+            0.720103323,
+            0.290788382,
+            1.536310792
+          ],
+          "unit_ray": [
+            -0.568824649,
+            -0.508209109,
+            -0.646654427
+          ],
+          "plane_m": [
+            0.411420882,
+            0.014999986,
+            1.185392618
+          ],
+          "cell_xy": [
+            0.642873163,
+            1.617387847
+          ],
+          "plane_px": [
+            554.959,
+            450.16
+          ],
+          "cell_margin_mm": 145.39261817932137,
+          "axis_error_mm": 0.019849364706372975,
+          "body_blocker": null,
+          "arm_clearance_lower_bound_mm": 202.17180203342508,
+          "bone_ray": [
+            -0.568842232,
+            -0.508219838,
+            -0.646630168
+          ],
+          "bone_error_mm": 0.00022351741790771484,
+          "eye_from_head_deg": 2.750275186468065,
+          "pupil_px": [
+            331.473,
+            276.32
+          ],
+          "camera_frontmost_group": "REye",
+          "camera_frontmost_depth_difference_mm": 0.0004095581664920189,
+          "shelf_object": "Dairy carton.057",
+          "surface_hit_m": [
+            0.364439577,
+            -0.026974861,
+            1.131983161
+          ],
+          "surface_error_mm": 0.020011359433100135,
+          "bone_surface_error_mm": 0.010230197934210745
+        },
+        "LEye": {
+          "origin_m": [
+            0.757185161,
+            0.243618891,
+            1.536310792
+          ],
+          "unit_ray": [
+            -0.628120124,
+            -0.432759315,
+            -0.646671891
+          ],
+          "plane_m": [
+            0.42536068,
+            0.014999986,
+            1.194685698
+          ],
+          "cell_xy": [
+            0.613831917,
+            1.592932375
+          ],
+          "plane_px": [
+            548.837,
+            444.419
+          ],
+          "cell_margin_mm": 154.68569755554208,
+          "axis_error_mm": 0.03404480660675475,
+          "body_blocker": null,
+          "arm_clearance_lower_bound_mm": 237.5945445051621,
+          "bone_ray": [
+            -0.628149152,
+            -0.432779551,
+            -0.646630049
+          ],
+          "bone_error_mm": 0.00022940046069533604,
+          "eye_from_head_deg": 2.7500332625211588,
+          "pupil_px": [
+            333.748,
+            271.722
+          ],
+          "camera_frontmost_group": "Head",
+          "camera_frontmost_depth_difference_mm": 72.36965245833149,
+          "shelf_object": "Dairy carton.057",
+          "surface_hit_m": [
+            0.364436984,
+            -0.026974965,
+            1.131962657
+          ],
+          "surface_error_mm": 0.0382910541469951,
+          "bone_surface_error_mm": 0.011738826566109833
+        },
+        "Head": {
+          "origin_m": [
+            0.738644242,
+            0.267203629,
+            1.536310792
+          ],
+          "unit_ray": [
+            -0.599185467,
+            -0.471042097,
+            -0.647376478
+          ],
+          "plane_m": [
+            0.417830586,
+            0.015000015,
+            1.189694881
+          ],
+          "cell_xy": [
+            0.629519612,
+            1.606066101
+          ],
+          "plane_px": [
+            552.142,
+            447.503
+          ],
+          "cell_margin_mm": 149.69488143920907,
+          "axis_error_mm": 0.00037490563468364253,
+          "body_blocker": null,
+          "arm_clearance_lower_bound_mm": 221.64590992406193,
+          "yaw_deg": -51.82778783234953,
+          "down_pitch_deg": 40.34408585719231,
+          "view_from_head_forward_deg": 91.72895084571788,
+          "shelf_object": "Dairy carton.057",
+          "surface_hit_m": [
+            0.364436656,
+            -0.026974948,
+            1.132006645
+          ],
+          "surface_error_mm": 0.010688828423299277
+        }
+      },
+      "fixture_audit": {
+        "scene_meshes": 1058,
+        "overlapping_bounds": 0,
+        "intersecting_meshes": []
+      },
+      "camera_to_gaze_shopper_blocked": false,
+      "camera_to_gaze_shelf_frontmost": "Dairy carton.057",
+      "camera_behind_fingertip": {
+        "surface_m": [
+          0.994630456,
+          0.004999742,
+          0.554786801
+        ],
+        "object": "Fitting.107"
+      }
+    },
+    {
+      "pose": "lower",
+      "arm": "upper",
+      "gaze_cell": "B1",
+      "solve": {
+        "target_m": [
+          0.480309993,
+          0.06041,
+          1.659000039
+        ],
+        "elbow_flex_deg": 63.75137509277338,
+        "arm_elevation_deg": 91.51446763849854,
+        "forearm_twist_deg": 21.768704451888425,
+        "wrist_from_bind_deg": 25.793056806130714,
+        "reach_m": 0.5864436506586903,
+        "maximum_m": 0.6642930597098216
+      },
+      "shoulder_m": [
+        0.756960988,
+        0.497718334,
+        1.383062005
+      ],
+      "elbow_m": [
+        0.541657031,
+        0.365637392,
+        1.389740229
+      ],
+      "wrist_m": [
+        0.528527081,
+        0.192222834,
+        1.555362344
+      ],
+      "humerus_mm": 252.6772050024815,
+      "forearm_mm": 240.15763527106355,
+      "max_attachment_length_error_mm": 0.0008735336661236381,
+      "arm_elevation_deg": 91.51449589159257,
+      "elbow_flex_deg": 63.7514443349504,
+      "wrist_px": [
+        442.534,
+        261.885
+      ],
+      "elbow_px": [
+        375.764,
+        368.27
+      ],
+      "index_tip_m": [
+        0.480308801,
+        0.06041003,
+        1.659000635
+      ],
+      "index_tip_px": [
+        507.19,
+        199.157
+      ],
+      "index_on_camera_plane_m": [
+        0.513819337,
+        0.015000105,
+        1.653397918
+      ],
+      "index_camera_cell_xy": [
+        0.429543048,
+        0.385794953
+      ],
+      "hand_bbox_px": [
+        424.74,
+        198.186,
+        511.863,
+        280.156
+      ],
+      "index_visibility": {
+        "visible_face_centres": 21,
+        "tested_faces": 120,
+        "visible_face_centres_box_px": [
+          496.692,
+          198.424,
+          507.4,
+          205.404
+        ]
+      },
+      "head_box_uv": [
+        0.148362,
+        0.192742,
+        0.283315,
+        0.443351
+      ],
+      "invariant_errors": {
+        "frame_transforms_max_abs": 0.0,
+        "body_and_camera_transforms_max_abs": 0.0,
+        "head_mesh_mm": 0.0,
+        "outside_arm_and_subdivision_boundary_mm": 0.0,
+        "same_arm_across_head_poses_mm": 0.0,
+        "unweighted_boundary_mm": 2.764298274530226,
+        "boundary_moved_count_over_0_01_mm": 128
+      },
+      "internal_arm_contacts": {
+        "L Finger0 / L Hand": 14,
+        "L Hand / L Hand": 32,
+        "R Finger0 / R Hand": 11,
+        "R Hand / R Hand": 43
+      },
+      "rays": {
+        "REye": {
+          "origin_m": [
+            0.720103323,
+            0.290788382,
+            1.536310792
+          ],
+          "unit_ray": [
+            -0.568824649,
+            -0.508209109,
+            -0.646654427
+          ],
+          "plane_m": [
+            0.411420882,
+            0.014999986,
+            1.185392618
+          ],
+          "cell_xy": [
+            0.642873163,
+            1.617387847
+          ],
+          "plane_px": [
+            554.959,
+            450.16
+          ],
+          "cell_margin_mm": 145.39261817932137,
+          "axis_error_mm": 0.019849364706372975,
+          "body_blocker": null,
+          "arm_clearance_lower_bound_mm": 81.21668498659204,
+          "bone_ray": [
+            -0.568842232,
+            -0.508219838,
+            -0.646630168
+          ],
+          "bone_error_mm": 0.00022351741790771484,
+          "eye_from_head_deg": 2.750275186468065,
+          "pupil_px": [
+            331.473,
+            276.32
+          ],
+          "camera_frontmost_group": "REye",
+          "camera_frontmost_depth_difference_mm": 0.0004095581664920189,
+          "shelf_object": "Dairy carton.057",
+          "surface_hit_m": [
+            0.364439577,
+            -0.026974861,
+            1.131983161
+          ],
+          "surface_error_mm": 0.020011359433100135,
+          "bone_surface_error_mm": 0.010230197934210745
+        },
+        "LEye": {
+          "origin_m": [
+            0.757185161,
+            0.243618891,
+            1.536310792
+          ],
+          "unit_ray": [
+            -0.628120124,
+            -0.432759315,
+            -0.646671891
+          ],
+          "plane_m": [
+            0.42536068,
+            0.014999986,
+            1.194685698
+          ],
+          "cell_xy": [
+            0.613831917,
+            1.592932375
+          ],
+          "plane_px": [
+            548.837,
+            444.419
+          ],
+          "cell_margin_mm": 154.68569755554208,
+          "axis_error_mm": 0.03404480660675475,
+          "body_blocker": null,
+          "arm_clearance_lower_bound_mm": 120.13355604319081,
+          "bone_ray": [
+            -0.628149152,
+            -0.432779551,
+            -0.646630049
+          ],
+          "bone_error_mm": 0.00022940046069533604,
+          "eye_from_head_deg": 2.7500332625211588,
+          "pupil_px": [
+            333.748,
+            271.722
+          ],
+          "camera_frontmost_group": "Head",
+          "camera_frontmost_depth_difference_mm": 72.36965245833149,
+          "shelf_object": "Dairy carton.057",
+          "surface_hit_m": [
+            0.364436984,
+            -0.026974965,
+            1.131962657
+          ],
+          "surface_error_mm": 0.0382910541469951,
+          "bone_surface_error_mm": 0.011738826566109833
+        },
+        "Head": {
+          "origin_m": [
+            0.738644242,
+            0.267203629,
+            1.536310792
+          ],
+          "unit_ray": [
+            -0.599185467,
+            -0.471042097,
+            -0.647376478
+          ],
+          "plane_m": [
+            0.417830586,
+            0.015000015,
+            1.189694881
+          ],
+          "cell_xy": [
+            0.629519612,
+            1.606066101
+          ],
+          "plane_px": [
+            552.142,
+            447.503
+          ],
+          "cell_margin_mm": 149.69488143920907,
+          "axis_error_mm": 0.00037490563468364253,
+          "body_blocker": null,
+          "arm_clearance_lower_bound_mm": 100.77692158892933,
+          "yaw_deg": -51.82778783234953,
+          "down_pitch_deg": 40.34408585719231,
+          "view_from_head_forward_deg": 91.72895084571788,
+          "shelf_object": "Dairy carton.057",
+          "surface_hit_m": [
+            0.364436656,
+            -0.026974948,
+            1.132006645
+          ],
+          "surface_error_mm": 0.010688828423299277
+        }
+      },
+      "distal_index_dorsal_span_mm": 11.333703994750977,
+      "tip_target_error_mm": 0.00133313353337914,
+      "reach_cell": "A1",
+      "fixture_audit": {
+        "scene_meshes": 1058,
+        "overlapping_bounds": 1,
+        "intersecting_meshes": []
+      },
+      "camera_to_gaze_shopper_blocked": false,
+      "camera_to_gaze_shelf_frontmost": "Dairy carton.057",
+      "camera_behind_fingertip": {
+        "surface_m": [
+          0.537521839,
+          -0.017118942,
+          1.649435043
+        ],
+        "object": "Sparkling fruit.012"
+      },
+      "empty_hand": {
+        "package": "Sparkling fruit.009",
+        "front_point_m": [
+          0.480308801,
+          -0.019591101,
+          1.659000635
+        ],
+        "index_to_front_along_y_mm": 80.00113112052331,
+        "index_to_nearest_surface_mm": 79.99332994222641,
+        "nearest_hand_vertex_to_package_mm": 55.440813302993774,
+        "nearest_fixture": {
+          "name": "Fitting.058",
+          "vertex_to_mesh_mm": 9.785091504454613,
+          "surface_m": [
+            0.490105987,
+            0.0253,
+            1.623000026
+          ]
+        }
+      }
+    },
+    {
+      "pose": "lower",
+      "arm": "lower",
+      "gaze_cell": "B1",
+      "solve": {
+        "target_m": [
+          0.440409988,
+          0.064999998,
+          1.144999981
+        ],
+        "elbow_flex_deg": 63.68399789796996,
+        "arm_elevation_deg": 46.7421064494942,
+        "forearm_twist_deg": 11.628796855384223,
+        "wrist_from_bind_deg": 24.46528510695316,
+        "reach_m": 0.5866201683660746,
+        "maximum_m": 0.6642930597098216
+      },
+      "shoulder_m": [
+        0.756960988,
+        0.497718334,
+        1.383062005
+      ],
+      "elbow_m": [
+        0.580159307,
+        0.44668743,
+        1.209906816
+      ],
+      "wrist_m": [
+        0.514150381,
+        0.216662124,
+        1.189735293
+      ],
+      "humerus_mm": 252.6770848317786,
+      "forearm_mm": 240.157680534166,
+      "max_attachment_length_error_mm": 0.0008017615981681381,
+      "arm_elevation_deg": 46.74217037335668,
+      "elbow_flex_deg": 63.68409949222222,
+      "wrist_px": [
+        445.023,
+        463.872
+      ],
+      "elbow_px": [
+        330.67,
+        476.491
+      ],
+      "index_tip_m": [
+        0.440409124,
+        0.064999729,
+        1.1450001
+      ],
+      "index_tip_px": [
+        527.232,
+        474.674
+      ],
+      "index_on_camera_plane_m": [
+        0.476556778,
+        0.015000105,
+        1.128265142
+      ],
+      "index_camera_cell_xy": [
+        0.507173379,
+        1.767723309
+      ],
+      "hand_bbox_px": [
+        430.305,
+        445.67,
+        527.232,
+        507.727
+      ],
+      "index_visibility": {
+        "visible_face_centres": 20,
+        "tested_faces": 120,
+        "visible_face_centres_box_px": [
+          518.516,
+          468.517,
+          527.067,
+          476.148
+        ]
+      },
+      "head_box_uv": [
+        0.148362,
+        0.192742,
+        0.283315,
+        0.443351
+      ],
+      "invariant_errors": {
+        "frame_transforms_max_abs": 0.0,
+        "body_and_camera_transforms_max_abs": 0.0,
+        "head_mesh_mm": 0.0,
+        "outside_arm_and_subdivision_boundary_mm": 0.0,
+        "same_arm_across_head_poses_mm": 0.0,
+        "unweighted_boundary_mm": 2.390902954168622,
+        "boundary_moved_count_over_0_01_mm": 125
+      },
+      "internal_arm_contacts": {
+        "L Hand / L Hand": 32,
+        "L Finger0 / L Hand": 14,
+        "R Finger0 / R Hand": 11,
+        "R Hand / R Hand": 43
+      },
+      "rays": {
+        "REye": {
+          "origin_m": [
+            0.720103323,
+            0.290788382,
+            1.536310792
+          ],
+          "unit_ray": [
+            -0.568824649,
+            -0.508209109,
+            -0.646654427
+          ],
+          "plane_m": [
+            0.411420882,
+            0.014999986,
+            1.185392618
+          ],
+          "cell_xy": [
+            0.642873163,
+            1.617387847
+          ],
+          "plane_px": [
+            554.959,
+            450.16
+          ],
+          "cell_margin_mm": 145.39261817932137,
+          "axis_error_mm": 0.019849364706372975,
+          "body_blocker": null,
+          "arm_clearance_lower_bound_mm": 65.13678233766626,
+          "bone_ray": [
+            -0.568842232,
+            -0.508219838,
+            -0.646630168
+          ],
+          "bone_error_mm": 0.00022351741790771484,
+          "eye_from_head_deg": 2.750275186468065,
+          "pupil_px": [
+            331.473,
+            276.32
+          ],
+          "camera_frontmost_group": "REye",
+          "camera_frontmost_depth_difference_mm": 0.0004095581664920189,
+          "shelf_object": "Dairy carton.057",
+          "surface_hit_m": [
+            0.364439577,
+            -0.026974861,
+            1.131983161
+          ],
+          "surface_error_mm": 0.020011359433100135,
+          "bone_surface_error_mm": 0.010230197934210745
+        },
+        "LEye": {
+          "origin_m": [
+            0.757185161,
+            0.243618891,
+            1.536310792
+          ],
+          "unit_ray": [
+            -0.628120124,
+            -0.432759315,
+            -0.646671891
+          ],
+          "plane_m": [
+            0.42536068,
+            0.014999986,
+            1.194685698
+          ],
+          "cell_xy": [
+            0.613831917,
+            1.592932375
+          ],
+          "plane_px": [
+            548.837,
+            444.419
+          ],
+          "cell_margin_mm": 154.68569755554208,
+          "axis_error_mm": 0.03404480660675475,
+          "body_blocker": null,
+          "arm_clearance_lower_bound_mm": 68.39815488962635,
+          "bone_ray": [
+            -0.628149152,
+            -0.432779551,
+            -0.646630049
+          ],
+          "bone_error_mm": 0.00022940046069533604,
+          "eye_from_head_deg": 2.7500332625211588,
+          "pupil_px": [
+            333.748,
+            271.722
+          ],
+          "camera_frontmost_group": "Head",
+          "camera_frontmost_depth_difference_mm": 72.36965245833149,
+          "shelf_object": "Dairy carton.057",
+          "surface_hit_m": [
+            0.364436984,
+            -0.026974965,
+            1.131962657
+          ],
+          "surface_error_mm": 0.0382910541469951,
+          "bone_surface_error_mm": 0.011738826566109833
+        },
+        "Head": {
+          "origin_m": [
+            0.738644242,
+            0.267203629,
+            1.536310792
+          ],
+          "unit_ray": [
+            -0.599185467,
+            -0.471042097,
+            -0.647376478
+          ],
+          "plane_m": [
+            0.417830586,
+            0.015000015,
+            1.189694881
+          ],
+          "cell_xy": [
+            0.629519612,
+            1.606066101
+          ],
+          "plane_px": [
+            552.142,
+            447.503
+          ],
+          "cell_margin_mm": 149.69488143920907,
+          "axis_error_mm": 0.00037490563468364253,
+          "body_blocker": null,
+          "arm_clearance_lower_bound_mm": 66.65055789426151,
+          "yaw_deg": -51.82778783234953,
+          "down_pitch_deg": 40.34408585719231,
+          "view_from_head_forward_deg": 91.72895084571788,
+          "shelf_object": "Dairy carton.057",
+          "surface_hit_m": [
+            0.364436656,
+            -0.026974948,
+            1.132006645
+          ],
+          "surface_error_mm": 0.010688828423299277
+        }
+      },
+      "distal_index_dorsal_span_mm": 11.33376732468605,
+      "tip_target_error_mm": 0.0009127493400045368,
+      "reach_cell": "B1",
+      "fixture_audit": {
+        "scene_meshes": 1058,
+        "overlapping_bounds": 0,
+        "intersecting_meshes": []
+      },
+      "camera_to_gaze_shopper_blocked": false,
+      "camera_to_gaze_shelf_frontmost": "Dairy carton.057",
+      "camera_behind_fingertip": {
+        "surface_m": [
+          0.50718528,
+          -0.027365424,
+          1.114085197
+        ],
+        "object": "Dairy carton.063"
+      },
+      "empty_hand": {
+        "package": "Dairy carton.060",
+        "front_point_m": [
+          0.440409124,
+          -0.014998,
+          1.1450001
+        ],
+        "index_to_front_along_y_mm": 79.99773467943248,
+        "index_to_nearest_surface_mm": 79.99248802661896,
+        "nearest_hand_vertex_to_package_mm": 78.60974222421646,
+        "nearest_fixture": {
+          "name": "Fitting.075",
+          "vertex_to_mesh_mm": 69.74343955516815,
+          "surface_m": [
+            0.463044852,
+            0.023914212,
+            1.054914117
+          ]
+        }
+      }
+    }
+  ],
+  "grasp_screening": {
+    "upper": {
+      "package": "Sparkling fruit.009",
+      "body_box_px": [
+        525.126,
+        133.469,
+        558.359,
+        215.245
+      ],
+      "package_body_dimensions_mm": [
+        60.872882843,
+        60.872859955,
+        149.000045776
+      ],
+      "cap_above_box_mm": 0,
+      "top_to_shelf_underside_mm": 17.99997234344497,
+      "neighbors": [
+        {
+          "name": "Sparkling fruit.006",
+          "lateral_gap_mm": 5.249589681625366,
+          "front_setback_mm": 42.95013099908829
+        },
+        {
+          "name": "Sparkling fruit.012",
+          "lateral_gap_mm": 6.0485005378723145,
+          "front_setback_mm": -4.0626199916005135
+        }
+      ],
+      "shoulder_to_front_point_mm": 648.2959098657032,
+      "shoulder_to_body_centre_mm": 689.0381544920249,
+      "finger_path_length_limit_mm": 667.3057972164058,
+      "centre_px": [
+        541.791,
+        174.241
+      ],
+      "centre_if_pulled_150mm_toward_aisle_px": [
+        493.819,
+        180.232
+      ]
+    },
+    "lower": {
+      "package": "Dairy carton.060",
+      "body_box_px": [
+        536.271,
+        429.322,
+        585.249,
+        514.625
+      ],
+      "package_body_dimensions_mm": [
+        72.673202515,
+        62.788360596,
+        147.000076294
+      ],
+      "cap_above_box_mm": 18.0,
+      "top_to_shelf_underside_mm": 1.9999990463257684,
+      "neighbors": [
+        {
+          "name": "Dairy carton.057",
+          "lateral_gap_mm": 2.4272799491882324,
+          "front_setback_mm": 10.97535528242588
+        },
+        {
+          "name": "Dairy carton.063",
+          "lateral_gap_mm": 6.00317120552063,
+          "front_setback_mm": 11.31492480635643
+        }
+      ],
+      "shoulder_to_front_point_mm": 647.8862688752324,
+      "shoulder_to_body_centre_mm": 679.8315169685476,
+      "finger_path_length_limit_mm": 667.3057972164058,
+      "centre_px": [
+        560.925,
+        471.599
+      ],
+      "centre_if_pulled_150mm_toward_aisle_px": [
+        515.099,
+        489.525
+      ]
+    }
+  }
+}

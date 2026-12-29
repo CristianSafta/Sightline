@@ -1,0 +1,1191 @@
+{
+  "schema": "sightline-kit-lift/1",
+  "protocol": "a4b70eb9c7fd0381d2e00685e888cd3e988d515814c840f24a3c1a9a16937b42",
+  "files": {
+    "bimacs_rgbd_data_ground_truth.zip": "0624c16ffe733ad57cea43620545801bba91881ec1e6a10b4118aee37c6ce0e0",
+    "bimacs_derived_data_3d_objects.zip": "c4218502a10550888c1d864e8055fa675e5362f3f1f0d81f3e4f251f4a0cdf92"
+  },
+  "source": "https://bimanual-actions.humanoids.kit.edu/original_dataset",
+  "credit": "KIT Bimanual Actions Dataset, Dreher, Wächter and Asfour (2020). CC0 annotations and derived data.",
+  "counts": {
+    "calibration": {
+      "hold": 80,
+      "lift": 80,
+      "takes": 40
+    },
+    "omitted": {
+      "hold": 309,
+      "hold_lift": 12,
+      "lift": 493,
+      "other": 122,
+      "takes": 220,
+      "unfinished": 38
+    },
+    "test": {
+      "hold": 340,
+      "hold_lift": 55,
+      "lift": 696,
+      "other": 292,
+      "takes": 280,
+      "unfinished": 42
+    }
+  },
+  "thresholds": {
+    "right": 1,
+    "proximity": 0,
+    "hand": 30,
+    "object": 20,
+    "joint": 20
+  },
+  "calibration": {
+    "n": 160,
+    "methods": {
+      "proximity": {
+        "lift": {
+          "lift": 78,
+          "hold": 2,
+          "unknown": 0
+        },
+        "hold": {
+          "lift": 75,
+          "hold": 5,
+          "unknown": 0
+        }
+      },
+      "hand": {
+        "lift": {
+          "lift": 69,
+          "hold": 11,
+          "unknown": 0
+        },
+        "hold": {
+          "lift": 0,
+          "hold": 80,
+          "unknown": 0
+        }
+      },
+      "object": {
+        "lift": {
+          "lift": 39,
+          "hold": 5,
+          "unknown": 36
+        },
+        "hold": {
+          "lift": 0,
+          "hold": 79,
+          "unknown": 1
+        }
+      },
+      "joint": {
+        "lift": {
+          "lift": 37,
+          "hold": 7,
+          "unknown": 36
+        },
+        "hold": {
+          "lift": 0,
+          "hold": 79,
+          "unknown": 1
+        }
+      },
+      "right": {
+        "lift": {
+          "lift": 40,
+          "hold": 40,
+          "unknown": 0
+        },
+        "hold": {
+          "lift": 0,
+          "hold": 80,
+          "unknown": 0
+        }
+      }
+    }
+  },
+  "test": {
+    "all": {
+      "n": 1036,
+      "methods": {
+        "proximity": {
+          "lift": {
+            "lift": 625,
+            "hold": 70,
+            "unknown": 1
+          },
+          "hold": {
+            "lift": 293,
+            "hold": 47,
+            "unknown": 0
+          }
+        },
+        "hand": {
+          "lift": {
+            "lift": 243,
+            "hold": 453,
+            "unknown": 0
+          },
+          "hold": {
+            "lift": 28,
+            "hold": 312,
+            "unknown": 0
+          }
+        },
+        "object": {
+          "lift": {
+            "lift": 126,
+            "hold": 379,
+            "unknown": 191
+          },
+          "hold": {
+            "lift": 16,
+            "hold": 287,
+            "unknown": 37
+          }
+        },
+        "joint": {
+          "lift": {
+            "lift": 95,
+            "hold": 410,
+            "unknown": 191
+          },
+          "hold": {
+            "lift": 6,
+            "hold": 297,
+            "unknown": 37
+          }
+        },
+        "right": {
+          "lift": {
+            "lift": 332,
+            "hold": 364,
+            "unknown": 0
+          },
+          "hold": {
+            "lift": 137,
+            "hold": 203,
+            "unknown": 0
+          }
+        }
+      }
+    },
+    "measurable": {
+      "n": 808,
+      "methods": {
+        "proximity": {
+          "lift": {
+            "lift": 460,
+            "hold": 45,
+            "unknown": 0
+          },
+          "hold": {
+            "lift": 263,
+            "hold": 40,
+            "unknown": 0
+          }
+        },
+        "hand": {
+          "lift": {
+            "lift": 163,
+            "hold": 342,
+            "unknown": 0
+          },
+          "hold": {
+            "lift": 21,
+            "hold": 282,
+            "unknown": 0
+          }
+        },
+        "object": {
+          "lift": {
+            "lift": 126,
+            "hold": 379,
+            "unknown": 0
+          },
+          "hold": {
+            "lift": 16,
+            "hold": 287,
+            "unknown": 0
+          }
+        },
+        "joint": {
+          "lift": {
+            "lift": 95,
+            "hold": 410,
+            "unknown": 0
+          },
+          "hold": {
+            "lift": 6,
+            "hold": 297,
+            "unknown": 0
+          }
+        },
+        "right": {
+          "lift": {
+            "lift": 227,
+            "hold": 278,
+            "unknown": 0
+          },
+          "hold": {
+            "lift": 122,
+            "hold": 181,
+            "unknown": 0
+          }
+        }
+      }
+    },
+    "sustained": {
+      "n": 877,
+      "methods": {
+        "proximity": {
+          "lift": {
+            "lift": 503,
+            "hold": 50,
+            "unknown": 1
+          },
+          "hold": {
+            "lift": 281,
+            "hold": 42,
+            "unknown": 0
+          }
+        },
+        "hand": {
+          "lift": {
+            "lift": 217,
+            "hold": 337,
+            "unknown": 0
+          },
+          "hold": {
+            "lift": 26,
+            "hold": 297,
+            "unknown": 0
+          }
+        },
+        "object": {
+          "lift": {
+            "lift": 114,
+            "hold": 273,
+            "unknown": 167
+          },
+          "hold": {
+            "lift": 14,
+            "hold": 274,
+            "unknown": 35
+          }
+        },
+        "joint": {
+          "lift": {
+            "lift": 84,
+            "hold": 303,
+            "unknown": 167
+          },
+          "hold": {
+            "lift": 5,
+            "hold": 283,
+            "unknown": 35
+          }
+        },
+        "right": {
+          "lift": {
+            "lift": 283,
+            "hold": 271,
+            "unknown": 0
+          },
+          "hold": {
+            "lift": 131,
+            "hold": 192,
+            "unknown": 0
+          }
+        }
+      }
+    },
+    "early": {
+      "n": 1036,
+      "methods": {
+        "proximity": {
+          "lift": {
+            "lift": 597,
+            "hold": 99,
+            "unknown": 0
+          },
+          "hold": {
+            "lift": 289,
+            "hold": 51,
+            "unknown": 0
+          }
+        },
+        "hand": {
+          "lift": {
+            "lift": 90,
+            "hold": 606,
+            "unknown": 0
+          },
+          "hold": {
+            "lift": 52,
+            "hold": 287,
+            "unknown": 1
+          }
+        },
+        "object": {
+          "lift": {
+            "lift": 62,
+            "hold": 458,
+            "unknown": 176
+          },
+          "hold": {
+            "lift": 27,
+            "hold": 238,
+            "unknown": 75
+          }
+        },
+        "joint": {
+          "lift": {
+            "lift": 18,
+            "hold": 502,
+            "unknown": 176
+          },
+          "hold": {
+            "lift": 5,
+            "hold": 260,
+            "unknown": 75
+          }
+        },
+        "right": {
+          "lift": {
+            "lift": 332,
+            "hold": 364,
+            "unknown": 0
+          },
+          "hold": {
+            "lift": 137,
+            "hold": 203,
+            "unknown": 0
+          }
+        }
+      }
+    },
+    "late": {
+      "n": 1036,
+      "methods": {
+        "proximity": {
+          "lift": {
+            "lift": 597,
+            "hold": 99,
+            "unknown": 0
+          },
+          "hold": {
+            "lift": 297,
+            "hold": 43,
+            "unknown": 0
+          }
+        },
+        "hand": {
+          "lift": {
+            "lift": 393,
+            "hold": 303,
+            "unknown": 0
+          },
+          "hold": {
+            "lift": 22,
+            "hold": 318,
+            "unknown": 0
+          }
+        },
+        "object": {
+          "lift": {
+            "lift": 156,
+            "hold": 360,
+            "unknown": 180
+          },
+          "hold": {
+            "lift": 16,
+            "hold": 275,
+            "unknown": 49
+          }
+        },
+        "joint": {
+          "lift": {
+            "lift": 142,
+            "hold": 374,
+            "unknown": 180
+          },
+          "hold": {
+            "lift": 8,
+            "hold": 283,
+            "unknown": 49
+          }
+        },
+        "right": {
+          "lift": {
+            "lift": 332,
+            "hold": 364,
+            "unknown": 0
+          },
+          "hold": {
+            "lift": 137,
+            "hold": 203,
+            "unknown": 0
+          }
+        }
+      }
+    },
+    "pairs": {
+      "n": 151,
+      "methods": {
+        "proximity": {
+          "both": 15,
+          "stronger": 18,
+          "weaker": 13,
+          "tie": 120,
+          "unknown": 0
+        },
+        "hand": {
+          "both": 37,
+          "stronger": 96,
+          "weaker": 55,
+          "tie": 0,
+          "unknown": 0
+        },
+        "object": {
+          "both": 13,
+          "stronger": 48,
+          "weaker": 44,
+          "tie": 0,
+          "unknown": 59
+        },
+        "joint": {
+          "both": 12,
+          "stronger": 58,
+          "weaker": 34,
+          "tie": 0,
+          "unknown": 59
+        },
+        "right": {
+          "both": 0,
+          "stronger": 0,
+          "weaker": 0,
+          "tie": 151,
+          "unknown": 0
+        }
+      }
+    },
+    "person": {
+      "3": {
+        "n": 286,
+        "methods": {
+          "proximity": {
+            "lift": {
+              "lift": 137,
+              "hold": 33,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 83,
+              "hold": 33,
+              "unknown": 0
+            }
+          },
+          "hand": {
+            "lift": {
+              "lift": 71,
+              "hold": 99,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 13,
+              "hold": 103,
+              "unknown": 0
+            }
+          },
+          "object": {
+            "lift": {
+              "lift": 29,
+              "hold": 97,
+              "unknown": 44
+            },
+            "hold": {
+              "lift": 4,
+              "hold": 105,
+              "unknown": 7
+            }
+          },
+          "joint": {
+            "lift": {
+              "lift": 25,
+              "hold": 101,
+              "unknown": 44
+            },
+            "hold": {
+              "lift": 0,
+              "hold": 109,
+              "unknown": 7
+            }
+          },
+          "right": {
+            "lift": {
+              "lift": 74,
+              "hold": 96,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 93,
+              "hold": 23,
+              "unknown": 0
+            }
+          }
+        }
+      },
+      "4": {
+        "n": 235,
+        "methods": {
+          "proximity": {
+            "lift": {
+              "lift": 157,
+              "hold": 25,
+              "unknown": 1
+            },
+            "hold": {
+              "lift": 44,
+              "hold": 8,
+              "unknown": 0
+            }
+          },
+          "hand": {
+            "lift": {
+              "lift": 67,
+              "hold": 116,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 5,
+              "hold": 47,
+              "unknown": 0
+            }
+          },
+          "object": {
+            "lift": {
+              "lift": 31,
+              "hold": 101,
+              "unknown": 51
+            },
+            "hold": {
+              "lift": 4,
+              "hold": 42,
+              "unknown": 6
+            }
+          },
+          "joint": {
+            "lift": {
+              "lift": 26,
+              "hold": 106,
+              "unknown": 51
+            },
+            "hold": {
+              "lift": 3,
+              "hold": 43,
+              "unknown": 6
+            }
+          },
+          "right": {
+            "lift": {
+              "lift": 85,
+              "hold": 98,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 16,
+              "hold": 36,
+              "unknown": 0
+            }
+          }
+        }
+      },
+      "5": {
+        "n": 250,
+        "methods": {
+          "proximity": {
+            "lift": {
+              "lift": 174,
+              "hold": 2,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 74,
+              "hold": 0,
+              "unknown": 0
+            }
+          },
+          "hand": {
+            "lift": {
+              "lift": 52,
+              "hold": 124,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 0,
+              "hold": 74,
+              "unknown": 0
+            }
+          },
+          "object": {
+            "lift": {
+              "lift": 33,
+              "hold": 91,
+              "unknown": 52
+            },
+            "hold": {
+              "lift": 3,
+              "hold": 60,
+              "unknown": 11
+            }
+          },
+          "joint": {
+            "lift": {
+              "lift": 23,
+              "hold": 101,
+              "unknown": 52
+            },
+            "hold": {
+              "lift": 1,
+              "hold": 62,
+              "unknown": 11
+            }
+          },
+          "right": {
+            "lift": {
+              "lift": 78,
+              "hold": 98,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 3,
+              "hold": 71,
+              "unknown": 0
+            }
+          }
+        }
+      },
+      "6": {
+        "n": 265,
+        "methods": {
+          "proximity": {
+            "lift": {
+              "lift": 157,
+              "hold": 10,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 92,
+              "hold": 6,
+              "unknown": 0
+            }
+          },
+          "hand": {
+            "lift": {
+              "lift": 53,
+              "hold": 114,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 10,
+              "hold": 88,
+              "unknown": 0
+            }
+          },
+          "object": {
+            "lift": {
+              "lift": 33,
+              "hold": 90,
+              "unknown": 44
+            },
+            "hold": {
+              "lift": 5,
+              "hold": 80,
+              "unknown": 13
+            }
+          },
+          "joint": {
+            "lift": {
+              "lift": 21,
+              "hold": 102,
+              "unknown": 44
+            },
+            "hold": {
+              "lift": 2,
+              "hold": 83,
+              "unknown": 13
+            }
+          },
+          "right": {
+            "lift": {
+              "lift": 95,
+              "hold": 72,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 25,
+              "hold": 73,
+              "unknown": 0
+            }
+          }
+        }
+      }
+    },
+    "task": {
+      "3": {
+        "n": 76,
+        "methods": {
+          "proximity": {
+            "lift": {
+              "lift": 73,
+              "hold": 1,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 2,
+              "hold": 0,
+              "unknown": 0
+            }
+          },
+          "hand": {
+            "lift": {
+              "lift": 42,
+              "hold": 32,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 0,
+              "hold": 2,
+              "unknown": 0
+            }
+          },
+          "object": {
+            "lift": {
+              "lift": 30,
+              "hold": 22,
+              "unknown": 22
+            },
+            "hold": {
+              "lift": 0,
+              "hold": 2,
+              "unknown": 0
+            }
+          },
+          "joint": {
+            "lift": {
+              "lift": 24,
+              "hold": 28,
+              "unknown": 22
+            },
+            "hold": {
+              "lift": 0,
+              "hold": 2,
+              "unknown": 0
+            }
+          },
+          "right": {
+            "lift": {
+              "lift": 41,
+              "hold": 33,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 1,
+              "hold": 1,
+              "unknown": 0
+            }
+          }
+        }
+      },
+      "4": {
+        "n": 88,
+        "methods": {
+          "proximity": {
+            "lift": {
+              "lift": 68,
+              "hold": 10,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 0,
+              "hold": 10,
+              "unknown": 0
+            }
+          },
+          "hand": {
+            "lift": {
+              "lift": 44,
+              "hold": 34,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 1,
+              "hold": 9,
+              "unknown": 0
+            }
+          },
+          "object": {
+            "lift": {
+              "lift": 33,
+              "hold": 27,
+              "unknown": 18
+            },
+            "hold": {
+              "lift": 0,
+              "hold": 10,
+              "unknown": 0
+            }
+          },
+          "joint": {
+            "lift": {
+              "lift": 28,
+              "hold": 32,
+              "unknown": 18
+            },
+            "hold": {
+              "lift": 0,
+              "hold": 10,
+              "unknown": 0
+            }
+          },
+          "right": {
+            "lift": {
+              "lift": 20,
+              "hold": 58,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 10,
+              "hold": 0,
+              "unknown": 0
+            }
+          }
+        }
+      },
+      "5": {
+        "n": 269,
+        "methods": {
+          "proximity": {
+            "lift": {
+              "lift": 169,
+              "hold": 8,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 89,
+              "hold": 3,
+              "unknown": 0
+            }
+          },
+          "hand": {
+            "lift": {
+              "lift": 66,
+              "hold": 111,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 1,
+              "hold": 91,
+              "unknown": 0
+            }
+          },
+          "object": {
+            "lift": {
+              "lift": 29,
+              "hold": 107,
+              "unknown": 41
+            },
+            "hold": {
+              "lift": 6,
+              "hold": 72,
+              "unknown": 14
+            }
+          },
+          "joint": {
+            "lift": {
+              "lift": 23,
+              "hold": 113,
+              "unknown": 41
+            },
+            "hold": {
+              "lift": 0,
+              "hold": 78,
+              "unknown": 14
+            }
+          },
+          "right": {
+            "lift": {
+              "lift": 97,
+              "hold": 80,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 34,
+              "hold": 58,
+              "unknown": 0
+            }
+          }
+        }
+      },
+      "6": {
+        "n": 198,
+        "methods": {
+          "proximity": {
+            "lift": {
+              "lift": 99,
+              "hold": 15,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 82,
+              "hold": 2,
+              "unknown": 0
+            }
+          },
+          "hand": {
+            "lift": {
+              "lift": 31,
+              "hold": 83,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 2,
+              "hold": 82,
+              "unknown": 0
+            }
+          },
+          "object": {
+            "lift": {
+              "lift": 12,
+              "hold": 72,
+              "unknown": 30
+            },
+            "hold": {
+              "lift": 3,
+              "hold": 79,
+              "unknown": 2
+            }
+          },
+          "joint": {
+            "lift": {
+              "lift": 8,
+              "hold": 76,
+              "unknown": 30
+            },
+            "hold": {
+              "lift": 1,
+              "hold": 81,
+              "unknown": 2
+            }
+          },
+          "right": {
+            "lift": {
+              "lift": 62,
+              "hold": 52,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 25,
+              "hold": 59,
+              "unknown": 0
+            }
+          }
+        }
+      },
+      "7": {
+        "n": 136,
+        "methods": {
+          "proximity": {
+            "lift": {
+              "lift": 100,
+              "hold": 9,
+              "unknown": 1
+            },
+            "hold": {
+              "lift": 17,
+              "hold": 9,
+              "unknown": 0
+            }
+          },
+          "hand": {
+            "lift": {
+              "lift": 34,
+              "hold": 76,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 12,
+              "hold": 14,
+              "unknown": 0
+            }
+          },
+          "object": {
+            "lift": {
+              "lift": 15,
+              "hold": 52,
+              "unknown": 43
+            },
+            "hold": {
+              "lift": 5,
+              "hold": 13,
+              "unknown": 8
+            }
+          },
+          "joint": {
+            "lift": {
+              "lift": 9,
+              "hold": 58,
+              "unknown": 43
+            },
+            "hold": {
+              "lift": 5,
+              "hold": 13,
+              "unknown": 8
+            }
+          },
+          "right": {
+            "lift": {
+              "lift": 52,
+              "hold": 58,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 20,
+              "hold": 6,
+              "unknown": 0
+            }
+          }
+        }
+      },
+      "8": {
+        "n": 189,
+        "methods": {
+          "proximity": {
+            "lift": {
+              "lift": 77,
+              "hold": 19,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 73,
+              "hold": 20,
+              "unknown": 0
+            }
+          },
+          "hand": {
+            "lift": {
+              "lift": 4,
+              "hold": 92,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 12,
+              "hold": 81,
+              "unknown": 0
+            }
+          },
+          "object": {
+            "lift": {
+              "lift": 0,
+              "hold": 86,
+              "unknown": 10
+            },
+            "hold": {
+              "lift": 2,
+              "hold": 80,
+              "unknown": 11
+            }
+          },
+          "joint": {
+            "lift": {
+              "lift": 0,
+              "hold": 86,
+              "unknown": 10
+            },
+            "hold": {
+              "lift": 0,
+              "hold": 82,
+              "unknown": 11
+            }
+          },
+          "right": {
+            "lift": {
+              "lift": 28,
+              "hold": 68,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 31,
+              "hold": 62,
+              "unknown": 0
+            }
+          }
+        }
+      },
+      "9": {
+        "n": 80,
+        "methods": {
+          "proximity": {
+            "lift": {
+              "lift": 39,
+              "hold": 8,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 30,
+              "hold": 3,
+              "unknown": 0
+            }
+          },
+          "hand": {
+            "lift": {
+              "lift": 22,
+              "hold": 25,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 0,
+              "hold": 33,
+              "unknown": 0
+            }
+          },
+          "object": {
+            "lift": {
+              "lift": 7,
+              "hold": 13,
+              "unknown": 27
+            },
+            "hold": {
+              "lift": 0,
+              "hold": 31,
+              "unknown": 2
+            }
+          },
+          "joint": {
+            "lift": {
+              "lift": 3,
+              "hold": 17,
+              "unknown": 27
+            },
+            "hold": {
+              "lift": 0,
+              "hold": 31,
+              "unknown": 2
+            }
+          },
+          "right": {
+            "lift": {
+              "lift": 32,
+              "hold": 15,
+              "unknown": 0
+            },
+            "hold": {
+              "lift": 16,
+              "hold": 17,
+              "unknown": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

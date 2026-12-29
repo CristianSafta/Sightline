@@ -1,0 +1,4227 @@
+{
+  "schema": "sightline-turn-pairs/1",
+  "model": "gpt-6.3-astra",
+  "source": "Gaze4HRI by Sezer et al. https://gazeforhri.github.io/ \u00b7 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ \u00b7 Pairs, covers and lower detail by Sightline",
+  "sha256": {
+    "protocol": "efbfbfff491a79e9984c5299c0538f0cc3219884ec357ab61285522638aeb675",
+    "source": "8c4a39eb2ecd90bfdd2736dc52720e0fb819d500f7eefe7488d68255d961180d",
+    "records": "5a84dca70a347e271be33bfeb5795a10c8cc546c28456c0ce999272a84a6009f",
+    "crops": "18e9e8a7f25d7368655d690891869481f61c4c8077306070497356a587a5787c",
+    "order": "cfce6aa44fde99e7ed23976637cd422be35f7830b9fce7cd79264c42377929a5"
+  },
+  "audit": {
+    "presentations": 984,
+    "letters": {
+      "A": 265,
+      "B": 285,
+      "U": 434
+    },
+    "failed": []
+  },
+  "legend": {
+    "group": "Repeated observations can be linked to the source using the public assignment.",
+    "poses": "Earlier then later. m middle, l left, r right head instruction.",
+    "edges": "Every four-character code and four-entry list follows 22, 25, 52, 55. Earlier marker first. Only 25 and 52 have a known change. H5 is the steeper instructed ray.",
+    "answers": "Screen side A left, B right, U no clear difference, X failed presentation or format.",
+    "head": "Measured head pitch. A earlier, B later, U tie. This convention is independent of the assigned screen side.",
+    "cameraHead": "Measured head pitch in camera coordinates. Same earlier/later convention as head.",
+    "close": "Marker elevation difference at most one degree in world and camera coordinates.",
+    "steady": "Camera moved at most 1 mm and rotated at most one degree.",
+    "longer": "The 25 time gap is longer than the 52 gap.",
+    "earlierBothOverOne": "On 52 measured head pitch points to H2 by more than a degree in both world and camera coordinates.",
+    "headRelativeFlip": "On 52 heading toward H2 is steeper in head coordinates only.",
+    "timing": "Triples give minimum, median, maximum. Delay in seconds. Angles in degrees. Matched residuals compare H5-later with H5-earlier on different participants."
+  },
+  "timing": {
+    "gapEarlier": [
+      48.691929,
+      127.962383,
+      456.607683
+    ],
+    "gapLater": [
+      95.337268,
+      185.185241,
+      550.008815
+    ],
+    "delayDifference": [
+      -3.693068,
+      56.909362,
+      130.716382
+    ],
+    "worldChange": [
+      7.180311,
+      10.285383,
+      14.329889
+    ],
+    "cameraChange": [
+      7.218178,
+      10.283954,
+      14.172217
+    ],
+    "absoluteDelayResidual": [
+      0.031355,
+      1.794212,
+      4.619588
+    ],
+    "absolutePitchResidual": [
+      0.174331,
+      1.734118,
+      1.910838
+    ],
+    "absoluteRotationResidual": [
+      1.04452,
+      2.725301,
+      4.523765
+    ],
+    "signedPitchResidual": -0.1291,
+    "steadyLaterMinusEarlier": 5
+  },
+  "rows": [
+    {
+      "group": "01",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "ABAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "AABU"
+      }
+    },
+    {
+      "group": "01",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "ABAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "ABAU"
+      }
+    },
+    {
+      "group": "01",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBAB",
+        "cameraHead": "BBAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BABU",
+        "eyes": "UUUU",
+        "lower": "BABU",
+        "quarter": "BUBU",
+        "eighth": "UUUU"
+      }
+    },
+    {
+      "group": "02",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AABB",
+        "cameraHead": "AABB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UUAU"
+      }
+    },
+    {
+      "group": "02",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "ABBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "02",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "03",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBAA",
+        "cameraHead": "BBAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "03",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBAA",
+        "cameraHead": "BBAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "AABU",
+        "eyes": "UUUU",
+        "lower": "BABB",
+        "quarter": "UABB",
+        "eighth": "UABU"
+      }
+    },
+    {
+      "group": "03",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBAB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "ABAU"
+      }
+    },
+    {
+      "group": "04",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "04",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBAA",
+        "cameraHead": "BBBA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "BBAU",
+        "eyes": "UUUU",
+        "lower": "BBAA",
+        "quarter": "ABAU",
+        "eighth": "BBBU"
+      }
+    },
+    {
+      "group": "04",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "AABB"
+      }
+    },
+    {
+      "group": "05",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "ABAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UBAU",
+        "eyes": "UUUU",
+        "lower": "UBAU",
+        "quarter": "UBUU",
+        "eighth": "UBUU"
+      }
+    },
+    {
+      "group": "05",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BABB"
+      }
+    },
+    {
+      "group": "05",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UUAU"
+      }
+    },
+    {
+      "group": "06",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BBAU"
+      }
+    },
+    {
+      "group": "06",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UABB"
+      }
+    },
+    {
+      "group": "06",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU",
+        "eyes": "UUUU",
+        "lower": "UBAU",
+        "quarter": "BBAU",
+        "eighth": "UBUU"
+      }
+    },
+    {
+      "group": "07",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": true,
+        "longer": true,
+        "close": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "BABB"
+      }
+    },
+    {
+      "group": "07",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "ABAA"
+      }
+    },
+    {
+      "group": "07",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "AABU"
+      }
+    },
+    {
+      "group": "08",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "ABAA"
+      }
+    },
+    {
+      "group": "08",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UUBU"
+      }
+    },
+    {
+      "group": "08",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BBUB",
+        "eyes": "UBBU",
+        "lower": "UBAU",
+        "quarter": "BBAB",
+        "eighth": "BBBB"
+      }
+    },
+    {
+      "group": "09",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "09",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "09",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BABA"
+      }
+    },
+    {
+      "group": "10",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "ABAB",
+        "cameraHead": "ABAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "AABA"
+      }
+    },
+    {
+      "group": "10",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "ABAA",
+        "cameraHead": "ABAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "10",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBAA",
+        "cameraHead": "BBAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UUBB"
+      }
+    },
+    {
+      "group": "11",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "ABAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "BBAB"
+      }
+    },
+    {
+      "group": "11",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "ABBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "AAUU"
+      }
+    },
+    {
+      "group": "11",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "ABAA",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "BBUA"
+      }
+    },
+    {
+      "group": "12",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BABB",
+        "eyes": "UUUU",
+        "lower": "BABB",
+        "quarter": "BABU",
+        "eighth": "UABU"
+      }
+    },
+    {
+      "group": "12",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBAB",
+        "cameraHead": "BBAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "12",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBAB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "13",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UAUA",
+        "eyes": "UUUU",
+        "lower": "UAUA",
+        "quarter": "UUUU",
+        "eighth": "UUUU"
+      }
+    },
+    {
+      "group": "13",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBUB"
+      }
+    },
+    {
+      "group": "13",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "14",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BBUB"
+      }
+    },
+    {
+      "group": "14",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "14",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AABA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UBAA"
+      }
+    },
+    {
+      "group": "15",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UBAU",
+        "eyes": "UUUU",
+        "lower": "UBAU",
+        "quarter": "BBAU",
+        "eighth": "UUUU"
+      }
+    },
+    {
+      "group": "15",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "15",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "16",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BBUU",
+        "eyes": "UUUU",
+        "lower": "BBUU",
+        "quarter": "UBUU",
+        "eighth": "UUUU"
+      }
+    },
+    {
+      "group": "16",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "BBAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABB"
+      }
+    },
+    {
+      "group": "16",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBAA",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAA"
+      }
+    },
+    {
+      "group": "17",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BUBU"
+      }
+    },
+    {
+      "group": "17",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "17",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "BAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "AAUU",
+        "eyes": "UAAU",
+        "lower": "AAUU",
+        "quarter": "AAAU",
+        "eighth": "AAAA"
+      }
+    },
+    {
+      "group": "18",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": false,
+        "close": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "ABAB"
+      }
+    },
+    {
+      "group": "18",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "BBAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "AABA",
+        "eyes": "UAUU",
+        "lower": "AABU",
+        "quarter": "AABU",
+        "eighth": "AUUU"
+      }
+    },
+    {
+      "group": "18",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BBAA"
+      }
+    },
+    {
+      "group": "19",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "19",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "ABAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "19",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "20",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBAB",
+        "cameraHead": "BBAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "20",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAA",
+        "eyes": "UUAA",
+        "lower": "UBAA",
+        "quarter": "UBAA",
+        "eighth": "UUAU"
+      }
+    },
+    {
+      "group": "20",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABB"
+      }
+    },
+    {
+      "group": "21",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "ABAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "21",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU",
+        "eyes": "UUUU",
+        "lower": "UBAB",
+        "quarter": "ABAU",
+        "eighth": "UBAU"
+      }
+    },
+    {
+      "group": "21",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "22",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BABB"
+      }
+    },
+    {
+      "group": "22",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAB",
+        "cameraHead": "ABBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "22",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "AABU"
+      }
+    },
+    {
+      "group": "23",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBAA",
+        "cameraHead": "BBAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "23",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "BBAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BABU"
+      }
+    },
+    {
+      "group": "23",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "ABAU"
+      }
+    },
+    {
+      "group": "24",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "ABAU"
+      }
+    },
+    {
+      "group": "24",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "AABA"
+      }
+    },
+    {
+      "group": "24",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "BBUB"
+      }
+    },
+    {
+      "group": "25",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "ABAB",
+        "cameraHead": "ABAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "25",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "ABAA",
+        "cameraHead": "ABAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "25",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "ABAA",
+        "cameraHead": "ABAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "26",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU",
+        "eyes": "UUUU",
+        "lower": "ABAU",
+        "quarter": "BBAA",
+        "eighth": "BBAA"
+      }
+    },
+    {
+      "group": "26",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "AABA"
+      }
+    },
+    {
+      "group": "26",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "BBAB"
+      }
+    },
+    {
+      "group": "27",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "AAUA"
+      }
+    },
+    {
+      "group": "27",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "ABAB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "BBAB"
+      }
+    },
+    {
+      "group": "27",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "ABAA",
+        "cameraHead": "ABAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "BABA"
+      }
+    },
+    {
+      "group": "28",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBAA",
+        "cameraHead": "BBAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "28",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": true,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "BABB"
+      }
+    },
+    {
+      "group": "28",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BBAB"
+      }
+    },
+    {
+      "group": "29",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "ABAB",
+        "cameraHead": "ABAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UAUA"
+      }
+    },
+    {
+      "group": "29",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "BBUB"
+      }
+    },
+    {
+      "group": "29",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UUUU"
+      }
+    },
+    {
+      "group": "30",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UUBU"
+      }
+    },
+    {
+      "group": "30",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "ABAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "30",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "ABAA",
+        "cameraHead": "ABAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "31",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "ABAU"
+      }
+    },
+    {
+      "group": "31",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBBA",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "31",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BBAU"
+      }
+    },
+    {
+      "group": "32",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "ABAA"
+      }
+    },
+    {
+      "group": "32",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "ABAA",
+        "cameraHead": "BBAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "32",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAB",
+        "eyes": "UBUB",
+        "lower": "BBAB",
+        "quarter": "BBUB",
+        "eighth": "BBUU"
+      }
+    },
+    {
+      "group": "33",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BABU",
+        "eyes": "UUUU",
+        "lower": "BABU",
+        "quarter": "UUBU",
+        "eighth": "UUUU"
+      }
+    },
+    {
+      "group": "33",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBAB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UUAU"
+      }
+    },
+    {
+      "group": "33",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "ABAB",
+        "cameraHead": "ABAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "34",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABB"
+      }
+    },
+    {
+      "group": "34",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBAA",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "ABAU"
+      }
+    },
+    {
+      "group": "34",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "35",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "35",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABB"
+      }
+    },
+    {
+      "group": "35",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "BBAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "36",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "36",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "AAUU"
+      }
+    },
+    {
+      "group": "36",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BBUU"
+      }
+    },
+    {
+      "group": "37",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "AABU"
+      }
+    },
+    {
+      "group": "37",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BBAB"
+      }
+    },
+    {
+      "group": "37",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "38",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBAB",
+        "cameraHead": "BBAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "38",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "AAUU",
+        "eyes": "UUUU",
+        "lower": "AAUU",
+        "quarter": "AAUU",
+        "eighth": "AAUU"
+      }
+    },
+    {
+      "group": "38",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BBUU"
+      }
+    },
+    {
+      "group": "39",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "39",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBAA",
+        "cameraHead": "BBAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "AAUU",
+        "eyes": "UUUU",
+        "lower": "AAUA",
+        "quarter": "AAUA",
+        "eighth": "AAUU"
+      }
+    },
+    {
+      "group": "39",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "BBAB"
+      }
+    },
+    {
+      "group": "40",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BABU"
+      }
+    },
+    {
+      "group": "40",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "ABAA",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UBUU",
+        "eyes": "UUUU",
+        "lower": "BBUU",
+        "quarter": "UBUU",
+        "eighth": "UUUU"
+      }
+    },
+    {
+      "group": "40",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UAUU"
+      }
+    },
+    {
+      "group": "41",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "41",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBAB",
+        "cameraHead": "BBAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "41",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "AABA"
+      }
+    },
+    {
+      "group": "42",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "ABAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "AABU",
+        "eyes": "UUUU",
+        "lower": "AABU",
+        "quarter": "UAUU",
+        "eighth": "UUUU"
+      }
+    },
+    {
+      "group": "42",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "42",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "ABAA",
+        "cameraHead": "ABAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BABU"
+      }
+    },
+    {
+      "group": "43",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BABU"
+      }
+    },
+    {
+      "group": "43",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "BBAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "43",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "AABB"
+      }
+    },
+    {
+      "group": "44",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UBAB"
+      }
+    },
+    {
+      "group": "44",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "AAUA"
+      }
+    },
+    {
+      "group": "44",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BBAU",
+        "eyes": "UBUU",
+        "lower": "BBAU",
+        "quarter": "BBUU",
+        "eighth": "BBBB"
+      }
+    },
+    {
+      "group": "45",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "45",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "ABAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BABA"
+      }
+    },
+    {
+      "group": "45",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBAB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "ABAB"
+      }
+    },
+    {
+      "group": "46",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBAA",
+        "cameraHead": "BBAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "46",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBAA",
+        "cameraHead": "BBAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "46",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBAA",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABU",
+        "eyes": "UUUU",
+        "lower": "UABU",
+        "quarter": "UABU",
+        "eighth": "AAUU"
+      }
+    },
+    {
+      "group": "47",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "ABBB",
+        "cameraHead": "ABAB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "47",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UBAB"
+      }
+    },
+    {
+      "group": "47",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "48",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BBAU"
+      }
+    },
+    {
+      "group": "48",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BABB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UABU"
+      }
+    },
+    {
+      "group": "48",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "49",
+      "poses": "ml",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "AAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UAUU"
+      }
+    },
+    {
+      "group": "49",
+      "poses": "mr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "ABAA",
+        "cameraHead": "ABAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "answers": {
+        "visible": "UBUU"
+      }
+    },
+    {
+      "group": "49",
+      "poses": "lr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UAUU",
+        "eyes": "UUUU",
+        "lower": "UUUU",
+        "quarter": "UUUU",
+        "eighth": "UAUU"
+      }
+    },
+    {
+      "group": "50",
+      "poses": "ml",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BAAA",
+        "cameraHead": "AAAA",
+        "earlierBothOverOne": false,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "UBAU"
+      }
+    },
+    {
+      "group": "50",
+      "poses": "mr",
+      "earlierLeft": false,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "BABU"
+      }
+    },
+    {
+      "group": "50",
+      "poses": "lr",
+      "earlierLeft": true,
+      "geometry": {
+        "head": "BBBB",
+        "cameraHead": "BBBB",
+        "earlierBothOverOne": true,
+        "headRelativeFlip": false,
+        "longer": true,
+        "close": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "steady": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "answers": {
+        "visible": "ABAU"
+      }
+    }
+  ]
+}

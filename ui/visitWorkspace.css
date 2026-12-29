@@ -1,0 +1,547 @@
+.vw-main,
+.vw-counts,
+.vw-mark-control,
+.vw-import,
+.vw-choice-list,
+.vw-start-end {
+  display: grid;
+  gap: 13px;
+}
+.vw-main {
+  gap: var(--gap);
+  scroll-margin-top: 12px;
+}
+.vw-open {
+  display: flex;
+  gap: var(--gap);
+}
+.vw-start,
+.vw-instructions,
+.vw-card,
+.vw-busy {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 15px;
+  padding: var(--sh-gutter);
+}
+.vw-start {
+  flex: 1;
+  min-height: 275px;
+}
+.vw-start p {
+  font-size: 14px;
+}
+.vw-start h2 {
+  font-size: 23px;
+}
+.vw-start .sh-kicker,
+.vw-green,
+.vw-scrub,
+.vw-consent,
+.vw-main summary:has(svg) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.vw-start .sh-kicker {
+  color: var(--blue);
+}
+.vw-start-end {
+  margin-top: auto;
+  align-content: end;
+}
+.vw-start-end select {
+  width: 100%;
+  font-size: 13px;
+}
+.vw-busy {
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+}
+.vw-busy progress {
+  width: min(100%, 270px);
+  accent-color: var(--blue);
+}
+.vw-card {
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+.vw-card > .text-btn {
+  align-self: flex-start;
+  margin: 0 16px 16px;
+}
+.vw-preview {
+  background: #182333;
+  position: relative;
+  overflow: hidden;
+  min-height: 120px;
+  display: grid;
+  place-items: center;
+  max-height: 62vh;
+}
+.vw-marking {
+  cursor: crosshair;
+  user-select: none;
+}
+.vw-marking:focus-visible {
+  outline-offset: -4px;
+}
+.vw-inner {
+  position: relative;
+  max-width: 100%;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  max-height: 62vh;
+}
+.vw-preview img {
+  display: block;
+  max-height: 62vh;
+  max-width: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+.vw-preview > .vw-inner img {
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+  max-height: 62vh;
+}
+.vw-pin {
+  position: absolute;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  background: #172340;
+  color: white;
+  border: 2px solid white;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  box-shadow: 0 0 1px 2px #13255454;
+  pointer-events: none;
+}
+.vw-pin[data-chosen='true'] {
+  background: var(--blue);
+}
+.vw-scrub {
+  gap: 10px;
+  padding: 12px 16px;
+}
+.vw-scrub input {
+  flex: 1;
+}
+.vw-scrub .mono {
+  width: 55px;
+  text-align: right;
+}
+.vw-frames {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+  padding: 0 16px 16px;
+}
+.vw-frames button {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: white;
+  padding-bottom: 6px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.vw-frames button b {
+  font-size: 12px;
+}
+.vw-frames button small {
+  font-size: 11px;
+}
+.vw-frames button[aria-pressed='true'] {
+  background: var(--pale);
+  color: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue);
+}
+.vw-frames button > div {
+  background: #182333;
+  aspect-ratio: 16/9;
+  position: relative;
+  margin-bottom: 3px;
+}
+.vw-frames img {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.vw-frames button span {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  color: white;
+  background: #10786c;
+  display: grid;
+  place-items: center;
+  border: 1px solid white;
+  border-radius: 50%;
+  height: 18px;
+  width: 18px;
+}
+.vw-read {
+  padding: 13px 16px;
+}
+.vw-green {
+  color: #147462;
+  font-size: 12px;
+}
+.vw-instructions h2 {
+  font-size: 21px;
+}
+.vw-instructions h3 {
+  font-size: 15px;
+}
+.vw-instructions .tiny {
+  font-size: 12px;
+}
+.vw-instructions .sh-choices button {
+  font-size: 13px;
+}
+.vw-instructions .vw-times button {
+  font-size: 12px;
+  padding-inline: 5px;
+  align-self: stretch;
+}
+.vw-instructions .sh-choices button svg.lucide {
+  height: 15px;
+  width: 15px;
+}
+.vw-instructions p + p {
+  margin: 0;
+}
+.vw-mark-control {
+  border-block: 1px solid var(--border);
+  padding-block: 14px;
+  gap: 10px;
+}
+.vw-choice-list fieldset {
+  padding: 0;
+  border: none;
+  margin: 0;
+}
+.vw-choice-list legend {
+  font-size: 12px;
+  color: var(--shade);
+  font-weight: 600;
+  margin-bottom: 7px;
+  padding: 0;
+}
+.vw-choice-list fieldset > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.vw-choice-list fieldset:last-child > div {
+  grid-template-columns: repeat(2, 1fr);
+}
+.vw-choice-list button {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 515;
+  line-height: 1.25;
+  text-align: center;
+  padding: 9px 4px;
+  color: #38485e;
+}
+.vw-choice-list button:hover {
+  background: var(--soft);
+}
+.vw-choice-list button[aria-pressed='true'] {
+  color: var(--blue-dark);
+  background: var(--pale);
+  border-color: #719bfa;
+}
+.vw-consent {
+  align-items: start;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.vw-consent input {
+  flex: none;
+}
+.vw-answer-field {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--shade);
+}
+.vw-answer-field textarea {
+  width: 100%;
+  min-height: 55px;
+  font:
+    12px/1.4 Jet,
+    monospace;
+}
+.vw-final .vw-card {
+  position: sticky;
+  top: 12px;
+}
+.vw-counts {
+  gap: 15px;
+}
+.vw-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.vw-summary > div {
+  padding: 13px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+.vw-summary strong {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+.vw-summary strong span {
+  font-size: 17px;
+  color: var(--muted);
+}
+.vw-summary p {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.vw-counts .vw-matrix td,
+.vw-counts .vw-matrix th {
+  text-align: center;
+  padding: 10px;
+}
+.vw-counts .vw-matrix th:first-child {
+  text-align: left;
+}
+.vw-matrix .vw-agree {
+  font-weight: 640;
+  color: var(--blue-dark);
+  background: var(--pale);
+}
+.vw-counts table th {
+  position: static;
+}
+.vw-scroll {
+  overflow-x: auto;
+}
+.vw-saved {
+  padding: var(--pad);
+  margin-bottom: 20px;
+}
+.vw-saved-row {
+  margin-top: 13px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border);
+}
+.vw-saved .vw-counts {
+  max-width: 740px;
+  margin-bottom: 16px;
+}
+.vw-more {
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+}
+@media (max-width: 840px) {
+  .vw-final .vw-card {
+    position: static;
+  }
+  .vw-start .sh-kicker {
+    font-size: 10px;
+  }
+  .vw-start h2 {
+    font-size: 19px;
+  }
+  .vw-start p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 620px) {
+  .vw-open {
+    flex-direction: column;
+  }
+  .vw-start {
+    min-height: 0;
+  }
+  .vw-start h2 {
+    font-size: 18px;
+  }
+  .vw-start-end {
+    gap: 9px;
+  }
+  .vw-frames {
+    gap: 6px;
+    padding: 0 10px 12px;
+  }
+  .vw-frames button small {
+    font-size: 10px;
+    display: block;
+  }
+  .vw-frames button b {
+    font-size: 11px;
+  }
+  .vw-frames button {
+    line-height: 1.2;
+  }
+  .vw-frames button span {
+    top: 1px;
+    right: 1px;
+    width: 14px;
+    height: 14px;
+  }
+  .vw-summary {
+    gap: 5px;
+  }
+  .vw-summary > div {
+    padding: 9px;
+  }
+  .vw-summary p {
+    font-size: 11px;
+  }
+  .vw-summary strong {
+    font-size: 20px;
+  }
+  .vw-summary strong span {
+    font-size: 14px;
+  }
+  .vw-scrub {
+    gap: 4px;
+    padding: 8px;
+  }
+  .vw-counts .vw-matrix td,
+  .vw-counts .vw-matrix th {
+    padding: 8px 4px;
+    font-size: 11px;
+  }
+  .vw-choice-list button {
+    font-size: 11px;
+  }
+  .vw-instructions .sh-choices button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  .vw-read {
+    padding-inline: 10px;
+  }
+  .vw-read .text-btn,
+  .vw-read .tiny {
+    font-size: 11px;
+  }
+  .vw-preview {
+    max-height: 52vh;
+  }
+  .vw-preview img,
+  .vw-preview > .vw-inner img,
+  .vw-inner {
+    max-height: 52vh;
+  }
+  .vw-main .vw-card > .text-btn {
+    font-size: 12px;
+    margin: 0 10px 10px;
+  }
+}
+.vw-window {
+  border-top: 1px solid #e3e9f1;
+  margin-top: 12px;
+  padding-top: 12px;
+  font-size: 13px;
+}
+.vw-window summary {
+  color: var(--blue-dark);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-weight: 600;
+  cursor: pointer;
+}
+.vw-window summary:after {
+  content: '+';
+  font-size: 16px;
+  margin-left: auto;
+}
+.vw-window[open] > summary:after,
+.vw-reason[open] > summary:after {
+  content: '−';
+}
+.vw-window label {
+  display: grid;
+  grid-template-columns: 40px minmax(70px, 1fr) 60px;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.vw-window label input {
+  width: 100%;
+  cursor: ew-resize;
+  accent-color: var(--blue);
+}
+.vw-window label span {
+  text-align: right;
+}
+.vw-window small,
+.vw-window p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+.vw-window small {
+  font-weight: 500;
+  font-size: 12px;
+}
+.vw-window .sh-line {
+  margin: 6px 0;
+}
+.vw-reason {
+  margin-top: 10px;
+}
+.vw-track {
+  position: relative;
+  margin: 16px 7px;
+  height: 6px;
+  background: #e4eaf4;
+  border-radius: 5px;
+}
+.vw-track span,
+.vw-track i {
+  position: absolute;
+  display: block;
+  background: var(--blue);
+}
+.vw-track span {
+  inset: 0;
+  opacity: 0.37;
+}
+.vw-track i {
+  width: 6px;
+  height: 12px;
+  top: -3px;
+  border-radius: 4px;
+  transform: translateX(-50%);
+}
+
+.vw-remark {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+}
+.vw-remark .text-btn {
+  padding: 4px 0;
+  font-size: 12px;
+}
+.vw-remark button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,389 @@
+.fixture-challenge,
+.fixture-review,
+.fixture-report,
+.fixture-data {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.fixture-review {
+  scroll-margin: 12px;
+}
+.fixture-challenge p,
+.fixture-review p,
+.fixture-report p {
+  font-size: 13px;
+  line-height: 1.55;
+  margin-top: 5px;
+}
+.fixture-choices,
+.fixture-findings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.fixture-source,
+.fixture-example {
+  background: #f6f8fb;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  gap: 14px;
+}
+.fixture-source {
+  background: var(--pale);
+  border-color: #c9d7fe;
+}
+.fixture-choices header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.fixture-choices button {
+  margin-top: auto;
+  min-height: 37px;
+}
+.fixture-choices [data-mark='same'] {
+  background: #edf9f5;
+  border-color: #9acfc0;
+}
+.fixture-choices [data-mark='different'] {
+  background: #fff7ed;
+  border-color: #f1c997;
+}
+.fixture-schematic {
+  display: grid;
+  gap: 3px;
+  padding: 13px 12px;
+  background: #223147;
+  border-radius: 10px;
+  border: 3px solid #415069;
+  box-shadow: inset 0 3px 13px #080f2180;
+  width: 100%;
+  max-width: 300px;
+  align-self: center;
+}
+.fixture-schematic > div {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: flex-end;
+  position: relative;
+  height: 30px;
+  padding: 0 3px 4px;
+  border-bottom: 3px solid #8596ad;
+}
+.fixture-schematic i {
+  width: 10%;
+  height: 22px;
+  border-radius: 4px 4px 2px 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset -2px 0 #15314b30,
+    inset 2px 1px #ffffff29;
+}
+.fixture-schematic i:before {
+  content: '';
+  width: 60%;
+  height: 4px;
+  border-radius: 2px;
+  background: #ffffffb8;
+}
+.fixture-schematic i[data-missing='true'] {
+  box-shadow: none;
+  border: 1px dashed #8092a9;
+}
+.fixture-schematic i[data-missing='true']:before {
+  display: none;
+}
+.fixture-answer {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--pale);
+}
+.fixture-answer button,
+.fixture-pager button {
+  flex-shrink: 0;
+}
+.fixture-pager,
+.fixture-shortcuts,
+.fixture-slot h3,
+.fixture-visual figcaption,
+.fixture-visual figcaption span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fixture-shortcuts,
+.fixture-visual figcaption {
+  gap: 10px 20px;
+  flex-wrap: wrap;
+}
+.fixture-shortcuts .text-btn {
+  font-size: 13px;
+}
+.fixture-match {
+  display: grid;
+  gap: clamp(18px, 3vw, 46px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+}
+.fixture-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.fixture-visual > svg {
+  background: #f5f8fb;
+  border-radius: 12px;
+  width: 100%;
+  max-height: 542px;
+  border: 1px solid var(--border);
+}
+.fixture-visual figcaption {
+  color: var(--muted);
+  font-size: 12px;
+  justify-content: center;
+}
+.fixture-visual figcaption span:before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+  background: var(--blue);
+}
+.fixture-visual figcaption span:nth-child(2):before {
+  border: 2px solid #10857a;
+  background: none;
+}
+.fixture-visual figcaption span:last-child:before {
+  background: #c0792a;
+  width: 14px;
+  height: 3px;
+  border-radius: 3px;
+}
+.fixture-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 16px 0;
+  border-block: 1px solid var(--border);
+}
+.fixture-numbers dt,
+.fixture-flags span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.fixture-numbers dd {
+  margin-top: 4px;
+  font-size: clamp(18px, 1.75vw, 26px);
+  font-weight: 620;
+  letter-spacing: -0.04em;
+}
+.fixture-data > p {
+  margin-top: -7px;
+}
+.fixture-slot {
+  background: #f7f9fc;
+  border-radius: 12px;
+  padding: 14px 17px;
+  display: grid;
+  gap: 11px;
+  font-size: 13px;
+}
+.fixture-slot select {
+  width: auto;
+}
+.fixture-flags {
+  display: grid;
+  gap: 6px;
+}
+.fixture-flags > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.fixture-decision {
+  padding: 15px 17px;
+  border-radius: 11px;
+  background: var(--pale);
+  color: #183b85;
+}
+.fixture-decision p {
+  color: inherit;
+}
+.fixture-decision[data-result='different'] {
+  color: #7e4204;
+  background: #fff3e1;
+}
+.fixture-decision[data-result='same'] {
+  color: #165d52;
+  background: #e7f7f0;
+}
+.fixture-findings {
+  padding-block: 16px;
+  border-block: 1px solid var(--border);
+}
+.fixture-findings b {
+  font-size: 23px;
+  color: var(--blue-dark);
+  letter-spacing: -0.035em;
+}
+.fixture-report small {
+  color: var(--muted);
+}
+.fixture-report a {
+  color: var(--blue-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.fixture-report summary {
+  font-weight: 580;
+}
+.fixture-report details p {
+  margin-top: 12px;
+}
+@media (max-width: 1000px) {
+  .fixture-example,
+  .fixture-source {
+    padding: 13px;
+  }
+  .fixture-schematic > div {
+    gap: 3px;
+  }
+}
+@media (max-width: 850px) {
+  .fixture-match {
+    grid-template-columns: 1fr;
+  }
+  .fixture-visual > svg {
+    max-height: 432px;
+  }
+  .fixture-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fixture-source {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .fixture-source .fixture-schematic {
+    grid-area: 1/1 / span 2/2;
+  }
+  .fixture-source header {
+    align-self: end;
+  }
+  .fixture-source > div:last-child {
+    align-self: start;
+  }
+  .fixture-schematic > div {
+    height: 24px;
+  }
+  .fixture-schematic i {
+    height: 17px;
+  }
+  .fixture-findings {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .fixture-challenge .fixture-schematic {
+    padding: 7px 5px;
+    gap: 2px;
+    border-width: 2px;
+    border-radius: 7px;
+  }
+  .fixture-schematic > div {
+    gap: 2px;
+    height: 17px;
+    padding: 0 1px 2px;
+    border-bottom-width: 2px;
+  }
+  .fixture-schematic i {
+    height: 12px;
+    border-radius: 2px;
+  }
+  .fixture-schematic i:before {
+    height: 2px;
+  }
+  .fixture-source,
+  .fixture-example {
+    padding: 10px;
+    gap: 9px;
+  }
+  .fixture-example header {
+    flex-wrap: wrap;
+  }
+  .fixture-choices strong {
+    font-size: 13px;
+  }
+  .fixture-choices p {
+    font-size: 12px;
+  }
+  .fixture-choices .btn {
+    padding-inline: 3px;
+    font-size: 12px;
+  }
+  .fixture-choices .text-btn {
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .fixture-answer {
+    flex-wrap: wrap;
+  }
+  .fixture-numbers dt {
+    font-size: 11px;
+  }
+  .fixture-numbers dd {
+    font-size: 17px;
+  }
+  .fixture-pager {
+    width: 100%;
+  }
+  .fixture-shortcuts {
+    gap: 10px 15px;
+  }
+  .fixture-visual figcaption {
+    font-size: 11px;
+  }
+  .fixture-challenge .tiny {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+@media (max-width: 375px) {
+  .fixture-choices {
+    gap: 7px;
+  }
+  .fixture-source,
+  .fixture-example {
+    padding: 7px;
+    gap: 6px;
+  }
+  .fixture-source p,
+  .fixture-example p {
+    font-size: 11px;
+  }
+  .fixture-source h3,
+  .fixture-example h3,
+  .fixture-choices strong {
+    font-size: 12px;
+  }
+  .fixture-schematic > div {
+    gap: 1px;
+  }
+  .fixture-numbers dd {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "A-reachA": {
+    "file": "visit-A-reachA.mp4",
+    "sha256": "d90b5fafd71543c798afe3a4917213f8d66f317c08b108cc47580b93d709c687"
+  },
+  "B-reachA": {
+    "file": "visit-B-reachA.mp4",
+    "sha256": "7edb2d496f9c5201a52744da52366c24dec1d6a0eb9b58a78c18d9f94a1640f0"
+  },
+  "A-reachB": {
+    "file": "visit-A-reachB.mp4",
+    "sha256": "7acf3ca6318a26b6dd8b81639f66022b4fb1e6c217ef24d2d55d1b410a7fa326"
+  },
+  "B-reachB": {
+    "file": "visit-B-reachB.mp4",
+    "sha256": "94c4a5fcde0017f40747c632ef28b251f9e39c1bba3c8d7852a162d70113b59e"
+  },
+  "A-gripA": {
+    "file": "visit-A-gripA.mp4",
+    "sha256": "902cb3193ccf6136e61ca3f1173e9d69728159e5e1c28443804afb870164c3a1"
+  },
+  "B-gripA": {
+    "file": "visit-B-gripA.mp4",
+    "sha256": "0bdfed9780e8d05df3f857f9b25a52248aff20bd193be9fb535f41e8eea264e1"
+  },
+  "A-gripB": {
+    "file": "visit-A-gripB.mp4",
+    "sha256": "fbd84fced1a67dd0fc4b61d6f393f7e8490ba03aaa1a7b333aa77f07d72cb2c3"
+  },
+  "B-gripB": {
+    "file": "visit-B-gripB.mp4",
+    "sha256": "4b9f9d329e2c765c974f1bcfd3604a1d6753837c88b32cf11880956a0172d4b4"
+  },
+  "A-approachA": {
+    "file": "visit-A-approachA.mp4",
+    "sha256": "ee06488441b86e695ec60b35662f2a0a15ece37492ac1633f71542b67fb19e51"
+  },
+  "B-approachA": {
+    "file": "visit-B-approachA.mp4",
+    "sha256": "c82ae7357106f3bea8758a3f80d2eec709ebba9c3e89c68a9787e03e21f537b5"
+  },
+  "A-approachB": {
+    "file": "visit-A-approachB.mp4",
+    "sha256": "12e62e29e2e289f319aab6ec4c60ecd3d38fb36fa5625039e9678172d4152c0d"
+  },
+  "B-approachB": {
+    "file": "visit-B-approachB.mp4",
+    "sha256": "7c0e47093ea62eda0538caa0a9b431f28925835790f760f162283f233a956fa8"
+  },
+  "A-idle": {
+    "file": "visit-A-idle.mp4",
+    "sha256": "2f6417217c68d0ad423fee1043ccfcb92dd45dc17125ec82abb8dd194af494e9"
+  },
+  "B-idle": {
+    "file": "visit-B-idle.mp4",
+    "sha256": "20b258168ecea317add52d419abcfffd474ef9c4c6f9100279ecff0bf79b2b78"
+  }
+}

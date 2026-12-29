@@ -1,0 +1,1092 @@
+{
+  "reference": [
+    "A3",
+    "A3",
+    "A3",
+    "A3",
+    "unknown",
+    "A2",
+    "A2",
+    "A2",
+    "A2",
+    "A2",
+    "unknown",
+    "B2",
+    "B2",
+    "B2",
+    "unknown",
+    "B3",
+    "B3",
+    "B3",
+    "unknown",
+    "off",
+    "off",
+    "off",
+    "unknown",
+    "unknown",
+    "A2",
+    "A2",
+    "A2",
+    "A2",
+    "A2",
+    "unknown",
+    "A1",
+    "A1",
+    "unknown",
+    "B1",
+    "B1",
+    "unknown",
+    "B2",
+    "B2",
+    "B2",
+    "B2"
+  ],
+  "windows_ms": [
+    [
+      0,
+      500
+    ],
+    [
+      500,
+      1000
+    ],
+    [
+      1000,
+      1500
+    ],
+    [
+      1500,
+      2000
+    ],
+    [
+      2000,
+      2500
+    ],
+    [
+      2500,
+      3000
+    ],
+    [
+      3000,
+      3500
+    ],
+    [
+      3500,
+      4000
+    ],
+    [
+      4000,
+      4500
+    ],
+    [
+      4500,
+      5000
+    ],
+    [
+      5000,
+      5500
+    ],
+    [
+      5500,
+      6000
+    ],
+    [
+      6000,
+      6500
+    ],
+    [
+      6500,
+      7000
+    ],
+    [
+      7000,
+      7500
+    ],
+    [
+      7500,
+      8000
+    ],
+    [
+      8000,
+      8500
+    ],
+    [
+      8500,
+      9000
+    ],
+    [
+      9000,
+      9500
+    ],
+    [
+      9500,
+      10000
+    ],
+    [
+      10000,
+      10500
+    ],
+    [
+      10500,
+      11000
+    ],
+    [
+      11000,
+      11500
+    ],
+    [
+      11500,
+      12000
+    ],
+    [
+      12000,
+      12500
+    ],
+    [
+      12500,
+      13000
+    ],
+    [
+      13000,
+      13500
+    ],
+    [
+      13500,
+      14000
+    ],
+    [
+      14000,
+      14500
+    ],
+    [
+      14500,
+      15000
+    ],
+    [
+      15000,
+      15500
+    ],
+    [
+      15500,
+      16000
+    ],
+    [
+      16000,
+      16500
+    ],
+    [
+      16500,
+      17000
+    ],
+    [
+      17000,
+      17500
+    ],
+    [
+      17500,
+      18000
+    ],
+    [
+      18000,
+      18500
+    ],
+    [
+      18500,
+      19000
+    ],
+    [
+      19000,
+      19500
+    ],
+    [
+      19500,
+      20000
+    ]
+  ],
+  "studies": {
+    "demo": {
+      "sha256": "5e6b8581d33ad6fa6dc4f25f2cdd2a1d3979c64ba73783ff2c80cc9a2f00f814",
+      "layout": {
+        "corners": [
+          [
+            0.327143,
+            0.16213
+          ],
+          [
+            0.928844,
+            0.198769
+          ],
+          [
+            0.904024,
+            0.8847
+          ],
+          [
+            0.334893,
+            0.69512
+          ]
+        ],
+        "head": [
+          0.051327,
+          0.276271,
+          0.253083,
+          0.526118
+        ],
+        "rows": 2,
+        "cols": 3,
+        "names": {
+          "A1": "Green apple",
+          "A2": "Blood orange",
+          "A3": "Raspberry",
+          "B1": "Oat milk",
+          "B2": "Almond milk",
+          "B3": "Coconut milk"
+        }
+      },
+      "runs": {
+        "video": {
+          "model": "GPT-6.3 Astra · Codex video",
+          "version": "shelf-grid-v1",
+          "elapsed_ms": null,
+          "metadata": {
+            "source": "codex_video_review",
+            "clip_check": "80f564a811edf268",
+            "verified_frames": false,
+            "session_model": "gpt-6.3-astra",
+            "protocol": "sightline-codex-video-v1",
+            "frame_interval_ms": 250,
+            "plugin": "Video Understanding",
+            "reported_frames": 80,
+            "reported_images": 89,
+            "reported_pages": 29,
+            "notes": "Blinded Codex video review with reader-recorded plugin timestamps. No API receipt or measured cost.",
+            "fixture_key": "17155d27d1a8f2e7372d7d0b2dc1a5efa27c1eb946ba569711a4e22f0a75a541"
+          },
+          "metrics": {
+            "correct": 31,
+            "answered": 31,
+            "scored": 31,
+            "away": 3,
+            "false_shelf": 0,
+            "on_shelf_ms": 14500,
+            "dwell_delta_ms": 0
+          },
+          "zones": [
+            "A3",
+            "A3",
+            "A3",
+            "A3",
+            "unknown",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "unknown",
+            "B2",
+            "B2",
+            "B2",
+            "unknown",
+            "B3",
+            "B3",
+            "B3",
+            "unknown",
+            "off",
+            "off",
+            "off",
+            "unknown",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "unknown",
+            "A1",
+            "A1",
+            "unknown",
+            "B1",
+            "B1",
+            "unknown",
+            "B2",
+            "B2",
+            "B2",
+            "B2"
+          ]
+        },
+        "frames": {
+          "model": "GPT-6.3 Astra · Codex frames",
+          "version": "shelf-grid-v1",
+          "elapsed_ms": null,
+          "metadata": {
+            "source": "codex_frame_review",
+            "clip_check": "80f564a811edf268",
+            "verified_frames": false,
+            "session_model": "gpt-6.3-astra",
+            "protocol": "sightline-frames-v1",
+            "supplied_frames": 80,
+            "frame_interval_ms": 250,
+            "notes": "Blinded Codex reading. Session model inherited by an isolated reader. No API receipt or independent frame-use log.",
+            "fixture_key": "17155d27d1a8f2e7372d7d0b2dc1a5efa27c1eb946ba569711a4e22f0a75a541"
+          },
+          "metrics": {
+            "correct": 31,
+            "answered": 31,
+            "scored": 31,
+            "away": 3,
+            "false_shelf": 0,
+            "on_shelf_ms": 14500,
+            "dwell_delta_ms": 0
+          },
+          "zones": [
+            "A3",
+            "A3",
+            "A3",
+            "A3",
+            "unknown",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "unknown",
+            "B2",
+            "B2",
+            "B2",
+            "unknown",
+            "B3",
+            "B3",
+            "B3",
+            "unknown",
+            "off",
+            "off",
+            "off",
+            "unknown",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "unknown",
+            "A1",
+            "A1",
+            "unknown",
+            "B1",
+            "B1",
+            "unknown",
+            "B2",
+            "B2",
+            "B2",
+            "B2"
+          ]
+        },
+        "flow": {
+          "model": "Gaze-LLE",
+          "version": "dinov2_vitb14_inout@v1.0.0 / optical-flow-v1",
+          "elapsed_ms": 15469,
+          "metadata": {
+            "device": "Intel GPU",
+            "backend": "OpenVINO FP16",
+            "sample_ms": 500,
+            "tracking": "flow",
+            "tracked_samples": 40,
+            "inferred_frames": 40,
+            "inference_ms": 2011,
+            "score_definition": "Peak heatmap response times in-frame score, uncalibrated.",
+            "minimum_score": 0.14,
+            "backbone_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+            "decoder_sha256": "451f76e5a1fa14429283d8612785d9aa94362f4754cb8a27d650482e3a2ac00e",
+            "fixture_key": "17155d27d1a8f2e7372d7d0b2dc1a5efa27c1eb946ba569711a4e22f0a75a541"
+          },
+          "metrics": {
+            "correct": 10,
+            "answered": 13,
+            "scored": 31,
+            "away": 3,
+            "false_shelf": 1,
+            "on_shelf_ms": 7000,
+            "dwell_delta_ms": -8500
+          },
+          "zones": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A1",
+            "A1",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "B1",
+            "off",
+            "off",
+            "off",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A1",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ]
+        },
+        "detector": {
+          "model": "Gaze-LLE",
+          "version": "dinov2_vitb14_inout@v1.0.0 / tinylens-dfine-base / spatial-v1",
+          "elapsed_ms": 40390,
+          "metadata": {
+            "device": "Intel GPU",
+            "backend": "OpenVINO FP16",
+            "sample_ms": 500,
+            "tracking": "detector",
+            "tracked_samples": 40,
+            "detector_sha256": "a986481f9bb949bd5976a2d728d8fdca783f9eae626f00388e6e7f8e7def7d2e",
+            "detector_device": "Intel GPU",
+            "detector_backend": "OpenVINO FP16",
+            "minimum_detection": 0.4,
+            "inferred_frames": 40,
+            "inference_ms": 2918,
+            "score_definition": "Peak heatmap response times in-frame score, uncalibrated.",
+            "minimum_score": 0.14,
+            "backbone_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+            "decoder_sha256": "451f76e5a1fa14429283d8612785d9aa94362f4754cb8a27d650482e3a2ac00e",
+            "fixture_key": "17155d27d1a8f2e7372d7d0b2dc1a5efa27c1eb946ba569711a4e22f0a75a541"
+          },
+          "metrics": {
+            "correct": 11,
+            "answered": 13,
+            "scored": 31,
+            "away": 3,
+            "false_shelf": 0,
+            "on_shelf_ms": 6500,
+            "dwell_delta_ms": -9000
+          },
+          "zones": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A1",
+            "A1",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "off",
+            "off",
+            "off",
+            "off",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A1",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "rotation": {
+      "sha256": "45c93d37011b90b5b5e4ba31f4a0cf37633ed5998d3fd5aa07b24c69438d9fec",
+      "layout": {
+        "corners": [
+          [
+            0.327143,
+            0.16213
+          ],
+          [
+            0.928844,
+            0.198769
+          ],
+          [
+            0.904024,
+            0.8847
+          ],
+          [
+            0.334893,
+            0.69512
+          ]
+        ],
+        "head": [
+          0.051327,
+          0.276271,
+          0.253083,
+          0.526118
+        ],
+        "rows": 2,
+        "cols": 3,
+        "names": {
+          "A1": "Blood orange",
+          "A2": "Raspberry",
+          "A3": "Green apple",
+          "B1": "Almond milk",
+          "B2": "Coconut milk",
+          "B3": "Oat milk"
+        }
+      },
+      "runs": {
+        "video": {
+          "model": "GPT-6.3 Astra · Codex video",
+          "version": "shelf-grid-v1",
+          "elapsed_ms": null,
+          "metadata": {
+            "source": "codex_video_review",
+            "clip_check": "a7f7e9fce81496a7",
+            "verified_frames": false,
+            "session_model": "gpt-6.3-astra",
+            "protocol": "sightline-codex-video-v1",
+            "frame_interval_ms": 250,
+            "plugin": "Video Understanding",
+            "reported_frames": 80,
+            "reported_images": 93,
+            "reported_pages": 33,
+            "notes": "Blinded Codex video review with reader-recorded plugin timestamps. No API receipt or measured cost.",
+            "fixture_key": "167d05c3796ab01622a593ac8e8425e56af95f52ba1816bd254f62827a58462c"
+          },
+          "metrics": {
+            "correct": 31,
+            "answered": 31,
+            "scored": 31,
+            "away": 3,
+            "false_shelf": 0,
+            "on_shelf_ms": 14500,
+            "dwell_delta_ms": 0
+          },
+          "zones": [
+            "A3",
+            "A3",
+            "A3",
+            "A3",
+            "unknown",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "unknown",
+            "B2",
+            "B2",
+            "B2",
+            "unknown",
+            "B3",
+            "B3",
+            "B3",
+            "unknown",
+            "off",
+            "off",
+            "off",
+            "unknown",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "unknown",
+            "A1",
+            "A1",
+            "unknown",
+            "B1",
+            "B1",
+            "unknown",
+            "B2",
+            "B2",
+            "B2",
+            "B2"
+          ]
+        },
+        "frames": {
+          "model": "GPT-6.3 Astra · Codex frames",
+          "version": "shelf-grid-v1",
+          "elapsed_ms": null,
+          "metadata": {
+            "source": "codex_frame_review",
+            "clip_check": "a7f7e9fce81496a7",
+            "verified_frames": false,
+            "session_model": "gpt-6.3-astra",
+            "protocol": "sightline-frames-v1",
+            "supplied_frames": 80,
+            "frame_interval_ms": 250,
+            "notes": "Blinded Codex reading. Session model inherited by an isolated reader. No API receipt or independent frame-use log.",
+            "fixture_key": "167d05c3796ab01622a593ac8e8425e56af95f52ba1816bd254f62827a58462c"
+          },
+          "metrics": {
+            "correct": 31,
+            "answered": 31,
+            "scored": 31,
+            "away": 3,
+            "false_shelf": 0,
+            "on_shelf_ms": 14500,
+            "dwell_delta_ms": 0
+          },
+          "zones": [
+            "A3",
+            "A3",
+            "A3",
+            "A3",
+            "unknown",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "unknown",
+            "B2",
+            "B2",
+            "B2",
+            "unknown",
+            "B3",
+            "B3",
+            "B3",
+            "unknown",
+            "off",
+            "off",
+            "off",
+            "unknown",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "unknown",
+            "A1",
+            "A1",
+            "unknown",
+            "B1",
+            "B1",
+            "unknown",
+            "B2",
+            "B2",
+            "B2",
+            "B2"
+          ]
+        },
+        "flow": {
+          "model": "Gaze-LLE",
+          "version": "dinov2_vitb14_inout@v1.0.0 / optical-flow-v1",
+          "elapsed_ms": 11922,
+          "metadata": {
+            "device": "Intel GPU",
+            "backend": "OpenVINO FP16",
+            "sample_ms": 500,
+            "tracking": "flow",
+            "tracked_samples": 40,
+            "inferred_frames": 40,
+            "inference_ms": 2137,
+            "score_definition": "Peak heatmap response times in-frame score, uncalibrated.",
+            "minimum_score": 0.14,
+            "backbone_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+            "decoder_sha256": "451f76e5a1fa14429283d8612785d9aa94362f4754cb8a27d650482e3a2ac00e",
+            "fixture_key": "167d05c3796ab01622a593ac8e8425e56af95f52ba1816bd254f62827a58462c"
+          },
+          "metrics": {
+            "correct": 10,
+            "answered": 15,
+            "scored": 31,
+            "away": 3,
+            "false_shelf": 1,
+            "on_shelf_ms": 8000,
+            "dwell_delta_ms": -7500
+          },
+          "zones": [
+            "unknown",
+            "unknown",
+            "A2",
+            "unknown",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "off",
+            "B1",
+            "off",
+            "off",
+            "off",
+            "A2",
+            "A2",
+            "A1",
+            "A1",
+            "A2",
+            "A2",
+            "A1",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "A2",
+            "unknown",
+            "unknown"
+          ]
+        },
+        "detector": {
+          "model": "Gaze-LLE",
+          "version": "dinov2_vitb14_inout@v1.0.0 / tinylens-dfine-base / spatial-v1",
+          "elapsed_ms": 29125,
+          "metadata": {
+            "device": "Intel GPU",
+            "backend": "OpenVINO FP16",
+            "sample_ms": 500,
+            "tracking": "detector",
+            "tracked_samples": 40,
+            "detector_sha256": "a986481f9bb949bd5976a2d728d8fdca783f9eae626f00388e6e7f8e7def7d2e",
+            "detector_device": "Intel GPU",
+            "detector_backend": "OpenVINO FP16",
+            "minimum_detection": 0.4,
+            "inferred_frames": 40,
+            "inference_ms": 2078,
+            "score_definition": "Peak heatmap response times in-frame score, uncalibrated.",
+            "minimum_score": 0.14,
+            "backbone_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+            "decoder_sha256": "451f76e5a1fa14429283d8612785d9aa94362f4754cb8a27d650482e3a2ac00e",
+            "fixture_key": "167d05c3796ab01622a593ac8e8425e56af95f52ba1816bd254f62827a58462c"
+          },
+          "metrics": {
+            "correct": 10,
+            "answered": 14,
+            "scored": 31,
+            "away": 3,
+            "false_shelf": 1,
+            "on_shelf_ms": 7500,
+            "dwell_delta_ms": -8000
+          },
+          "zones": [
+            "unknown",
+            "unknown",
+            "A2",
+            "unknown",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "A2",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "off",
+            "B1",
+            "off",
+            "off",
+            "off",
+            "A2",
+            "A2",
+            "A1",
+            "A1",
+            "A2",
+            "A2",
+            "A1",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ]
+        }
+      }
+    }
+  },
+  "swap": {
+    "video": {
+      "eligible": 31,
+      "both": 31,
+      "unchanged": 31,
+      "changed": 0,
+      "both_right": 31,
+      "states": [
+        "same",
+        "same",
+        "same",
+        "same",
+        "transition",
+        "same",
+        "same",
+        "same",
+        "same",
+        "same",
+        "transition",
+        "same",
+        "same",
+        "same",
+        "transition",
+        "same",
+        "same",
+        "same",
+        "transition",
+        "same",
+        "same",
+        "same",
+        "transition",
+        "transition",
+        "same",
+        "same",
+        "same",
+        "same",
+        "same",
+        "transition",
+        "same",
+        "same",
+        "transition",
+        "same",
+        "same",
+        "transition",
+        "same",
+        "same",
+        "same",
+        "same"
+      ]
+    },
+    "frames": {
+      "eligible": 31,
+      "both": 31,
+      "unchanged": 31,
+      "changed": 0,
+      "both_right": 31,
+      "states": [
+        "same",
+        "same",
+        "same",
+        "same",
+        "transition",
+        "same",
+        "same",
+        "same",
+        "same",
+        "same",
+        "transition",
+        "same",
+        "same",
+        "same",
+        "transition",
+        "same",
+        "same",
+        "same",
+        "transition",
+        "same",
+        "same",
+        "same",
+        "transition",
+        "transition",
+        "same",
+        "same",
+        "same",
+        "same",
+        "same",
+        "transition",
+        "same",
+        "same",
+        "transition",
+        "same",
+        "same",
+        "transition",
+        "same",
+        "same",
+        "same",
+        "same"
+      ]
+    },
+    "flow": {
+      "eligible": 31,
+      "both": 13,
+      "unchanged": 9,
+      "changed": 4,
+      "both_right": 8,
+      "states": [
+        "withheld",
+        "withheld",
+        "withheld",
+        "withheld",
+        "transition",
+        "same",
+        "same",
+        "same",
+        "changed",
+        "changed",
+        "transition",
+        "withheld",
+        "withheld",
+        "withheld",
+        "transition",
+        "withheld",
+        "withheld",
+        "withheld",
+        "transition",
+        "same",
+        "same",
+        "same",
+        "transition",
+        "transition",
+        "same",
+        "changed",
+        "changed",
+        "same",
+        "same",
+        "transition",
+        "withheld",
+        "withheld",
+        "transition",
+        "withheld",
+        "withheld",
+        "transition",
+        "withheld",
+        "withheld",
+        "withheld",
+        "withheld"
+      ]
+    },
+    "detector": {
+      "eligible": 31,
+      "both": 13,
+      "unchanged": 8,
+      "changed": 5,
+      "both_right": 8,
+      "states": [
+        "withheld",
+        "withheld",
+        "withheld",
+        "withheld",
+        "transition",
+        "same",
+        "same",
+        "same",
+        "changed",
+        "changed",
+        "transition",
+        "withheld",
+        "withheld",
+        "withheld",
+        "transition",
+        "withheld",
+        "withheld",
+        "withheld",
+        "transition",
+        "changed",
+        "same",
+        "same",
+        "transition",
+        "transition",
+        "same",
+        "changed",
+        "changed",
+        "same",
+        "same",
+        "transition",
+        "withheld",
+        "withheld",
+        "transition",
+        "withheld",
+        "withheld",
+        "transition",
+        "withheld",
+        "withheld",
+        "withheld",
+        "withheld"
+      ]
+    }
+  },
+  "rig": {
+    "shelf": {
+      "frames": 336,
+      "axis_misses": 0,
+      "frames_with_one_pupil_outside": 15,
+      "frames_with_both_pupils_outside": 0,
+      "individual_pupil_misses": 15,
+      "max_pupil_miss_mm": 16.782025098800666,
+      "mean_hit_misses": 0,
+      "max_mean_hit_miss_mm": 0.0
+    },
+    "shelf_midpoints": {
+      "frames": 28,
+      "axis_misses": 0,
+      "frames_with_one_pupil_outside": 2,
+      "frames_with_both_pupils_outside": 0,
+      "individual_pupil_misses": 2,
+      "max_pupil_miss_mm": 6.217742562294015,
+      "mean_hit_misses": 0,
+      "max_mean_hit_miss_mm": 0.0
+    },
+    "phone": {
+      "frames": 36,
+      "axis_misses": 0,
+      "frames_with_one_pupil_outside": 29,
+      "frames_with_both_pupils_outside": 7,
+      "individual_pupil_misses": 43,
+      "max_pupil_miss_mm": 21.515737354755398,
+      "mean_hit_misses": 0,
+      "max_mean_hit_miss_mm": 0.0
+    },
+    "phone_midpoints": {
+      "frames": 3,
+      "axis_misses": 0,
+      "frames_with_one_pupil_outside": 3,
+      "frames_with_both_pupils_outside": 0,
+      "individual_pupil_misses": 3,
+      "max_pupil_miss_mm": 20.836661636829373,
+      "mean_hit_misses": 0,
+      "max_mean_hit_miss_mm": 0.0
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "bootstrap_seed": 712301,
+  "draws": 10000,
+  "strata": {
+    "control": {
+      "all": {
+        "answered": 408,
+        "astra_correct": 228,
+        "gaze_correct": 169,
+        "both_correct": 112,
+        "astra_only": 116,
+        "gaze_only": 57,
+        "both_wrong": 123,
+        "contributing_participants": 11,
+        "valid_draws": 10000,
+        "difference_ci": [
+          0.07226506802519012,
+          0.2344632768361582
+        ]
+      },
+      "on": {
+        "answered": 352,
+        "astra_correct": 199,
+        "gaze_correct": 129,
+        "both_correct": 88,
+        "astra_only": 111,
+        "gaze_only": 41,
+        "both_wrong": 112,
+        "contributing_participants": 11,
+        "valid_draws": 10000,
+        "difference_ci": [
+          0.09999376558603493,
+          0.3122679840866106
+        ]
+      },
+      "off": {
+        "answered": 56,
+        "astra_correct": 29,
+        "gaze_correct": 40,
+        "both_correct": 24,
+        "astra_only": 5,
+        "gaze_only": 16,
+        "both_wrong": 11,
+        "contributing_participants": 8,
+        "valid_draws": 10000,
+        "difference_ci": [
+          -0.4,
+          0.0
+        ]
+      }
+    },
+    "detector": {
+      "all": {
+        "answered": 402,
+        "astra_correct": 223,
+        "gaze_correct": 170,
+        "both_correct": 112,
+        "astra_only": 111,
+        "gaze_only": 58,
+        "both_wrong": 121,
+        "contributing_participants": 11,
+        "valid_draws": 10000,
+        "difference_ci": [
+          0.04773256129312215,
+          0.23357664233576642
+        ]
+      },
+      "on": {
+        "answered": 351,
+        "astra_correct": 196,
+        "gaze_correct": 132,
+        "both_correct": 89,
+        "astra_only": 107,
+        "gaze_only": 43,
+        "both_wrong": 112,
+        "contributing_participants": 11,
+        "valid_draws": 10000,
+        "difference_ci": [
+          0.07526679602231386,
+          0.3050220275220275
+        ]
+      },
+      "off": {
+        "answered": 51,
+        "astra_correct": 27,
+        "gaze_correct": 38,
+        "both_correct": 23,
+        "astra_only": 4,
+        "gaze_only": 15,
+        "both_wrong": 9,
+        "contributing_participants": 7,
+        "valid_draws": 10000,
+        "difference_ci": [
+          -0.37142857142857144,
+          -0.02857142857142857
+        ]
+      }
+    },
+    "flow": {
+      "all": {
+        "answered": 117,
+        "astra_correct": 65,
+        "gaze_correct": 56,
+        "both_correct": 36,
+        "astra_only": 29,
+        "gaze_only": 20,
+        "both_wrong": 32,
+        "contributing_participants": 9,
+        "valid_draws": 10000,
+        "difference_ci": [
+          -0.1188118811881188,
+          0.22777953586497887
+        ]
+      },
+      "on": {
+        "answered": 108,
+        "astra_correct": 59,
+        "gaze_correct": 47,
+        "both_correct": 30,
+        "astra_only": 29,
+        "gaze_only": 17,
+        "both_wrong": 32,
+        "contributing_participants": 9,
+        "valid_draws": 10000,
+        "difference_ci": [
+          -0.0967741935483871,
+          0.2740770609318996
+        ]
+      },
+      "off": {
+        "answered": 9,
+        "astra_correct": 6,
+        "gaze_correct": 9,
+        "both_correct": 6,
+        "astra_only": 0,
+        "gaze_only": 3,
+        "both_wrong": 0,
+        "contributing_participants": 5,
+        "valid_draws": 9986,
+        "difference_ci": [
+          -1.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "predictions": {
+    "astra": {
+      "all": {
+        "total": 672,
+        "cell": 523,
+        "off": 124,
+        "unknown": 25
+      },
+      "labelled": {
+        "total": 579,
+        "cell": 491,
+        "off": 69,
+        "unknown": 19
+      },
+      "unlabelled": {
+        "total": 93,
+        "cell": 32,
+        "off": 55,
+        "unknown": 6
+      }
+    },
+    "detector": {
+      "all": {
+        "total": 672,
+        "cell": 335,
+        "off": 110,
+        "unknown": 227
+      },
+      "labelled": {
+        "total": 579,
+        "cell": 320,
+        "off": 91,
+        "unknown": 168
+      },
+      "unlabelled": {
+        "total": 93,
+        "cell": 15,
+        "off": 19,
+        "unknown": 59
+      }
+    },
+    "flow": {
+      "all": {
+        "total": 672,
+        "cell": 104,
+        "off": 25,
+        "unknown": 543
+      },
+      "labelled": {
+        "total": 579,
+        "cell": 97,
+        "off": 22,
+        "unknown": 460
+      },
+      "unlabelled": {
+        "total": 93,
+        "cell": 7,
+        "off": 3,
+        "unknown": 83
+      }
+    }
+  }
+}

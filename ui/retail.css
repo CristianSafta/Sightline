@@ -1,0 +1,424 @@
+.photo-dashboard {
+  font-variant-numeric: tabular-nums;
+}
+.survey-filters {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 17px;
+  flex-wrap: wrap;
+}
+.survey-filters .switcher:last-child {
+  margin-left: auto;
+}
+.survey-filters select {
+  width: auto;
+  min-height: 36px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--shade);
+  font-weight: 550;
+  border-radius: 9px;
+  background: white;
+  padding: 5px 12px;
+}
+.survey-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(385px, 1fr);
+  gap: var(--gap);
+}
+.survey-map {
+  display: flex;
+  flex-direction: column;
+}
+.survey-map > p {
+  font-size: 13px;
+  margin-top: 5px;
+}
+.survey-parts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-block: 20px;
+}
+.survey-parts > * {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 11px 16px;
+  border-radius: 11px;
+  background: var(--soft);
+  color: var(--shade);
+  text-align: left;
+}
+.survey-parts span {
+  grid-column: span 2;
+  font-size: 13px;
+}
+.survey-parts b {
+  font-size: clamp(22px, 1.9vw, 29px);
+  font-weight: 660;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.survey-parts > div:first-child {
+  background: var(--pale);
+}
+.survey-parts > div:first-child b {
+  color: var(--blue-dark);
+}
+.survey-parts small {
+  font-size: 12px;
+  color: var(--shade);
+}
+.survey-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  flex: 1;
+}
+.survey-tiles button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: flex-end;
+  min-height: 95px;
+  gap: 4px 7px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  text-align: left;
+}
+.survey-tiles span {
+  grid-column: span 2;
+  align-self: flex-start;
+  font:
+    600 14px Jet,
+    monospace;
+}
+.survey-tiles b {
+  font-weight: 665;
+  letter-spacing: -0.04em;
+  font-size: clamp(25px, 2.25vw, 36px);
+  line-height: 1.1;
+}
+.survey-tiles small {
+  font-size: 13px;
+  font-weight: 560;
+  color: inherit;
+}
+.survey-map button[aria-pressed='true'] {
+  outline: 2px solid #152f62;
+  outline-offset: 2px;
+}
+.survey-map button[aria-pressed]:hover {
+  box-shadow: inset 0 0 0 2px #294383;
+}
+.survey-map button[aria-pressed]:focus-visible {
+  outline: 3px solid #1749b4;
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 3px white,
+    inset 0 0 0 2px white;
+}
+.survey-hint {
+  display: flex;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 12.5px;
+  align-items: flex-start;
+  margin-top: 19px;
+}
+.survey-hint svg {
+  flex: none;
+  color: var(--blue);
+  width: 17px;
+  height: 17px;
+}
+.survey-trace .switcher {
+  margin: 18px 0 12px;
+}
+.survey-trace p {
+  min-height: 44px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.survey-trace p b {
+  color: var(--ink);
+  font-weight: 650;
+}
+.survey-bars {
+  display: grid;
+  gap: 6px;
+}
+.survey-bars > div {
+  display: grid;
+  grid-template-columns: 85px 1fr 32px 57px;
+  align-items: center;
+  gap: 10px;
+  border-radius: 7px;
+  padding: 5px 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.survey-bars > div span:first-child {
+  font-weight: 570;
+  color: var(--shade);
+}
+.survey-bars > div b {
+  font-weight: 610;
+  color: var(--ink);
+}
+.survey-bars > div b,
+.survey-bars > div span:last-child {
+  text-align: right;
+}
+.survey-bars > div > div {
+  height: 10px;
+  background: #eef1f6;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.survey-bars i {
+  display: block;
+  background: #879cbb;
+  height: 100%;
+  border-radius: inherit;
+}
+.survey-bars > div.exact {
+  background: var(--pale);
+}
+.survey-bars > div.exact > div {
+  background: #d3e0f9;
+}
+.survey-bars > .exact i {
+  background: var(--blue);
+}
+.survey-bars > div.exact :is(b, span) {
+  color: #1543c1;
+  font-weight: 640;
+}
+.survey-handoff {
+  margin-top: var(--gap);
+  --right: #2354e7;
+  --wrong: #ae5418;
+  --unanswered: repeating-linear-gradient(-45deg, #e0e6ee, #e0e6ee 3px, #f3f6fa 3px, #f3f6fa 6px);
+}
+.survey-handoff p {
+  max-width: 940px;
+  margin-top: 8px;
+}
+.survey-handoff details {
+  margin-top: 20px;
+  font-size: 13px;
+}
+.survey-handoff summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--blue);
+}
+.survey-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-block: 20px 14px;
+}
+.survey-key span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--shade);
+  font-size: 12px;
+}
+.survey-key span:before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+.survey-key span:first-child:before,
+.survey-bar i:first-child {
+  background: var(--right);
+}
+.survey-key span:nth-child(2):before,
+.survey-bar i:nth-child(2) {
+  background: var(--wrong);
+}
+.survey-key span:nth-child(3):before,
+.survey-bar i:nth-child(3) {
+  background: var(--unanswered);
+  color: var(--shade);
+}
+.survey-key span:nth-child(4):before,
+.survey-bar i:nth-child(4) {
+  background: #56647e;
+}
+.survey-stacks {
+  display: grid;
+  gap: 10px;
+}
+.survey-stacks > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 160px 1fr 157px;
+  gap: 18px;
+}
+.survey-stacks h3 {
+  font-size: 14px;
+}
+.survey-stacks span {
+  font-size: 13px;
+  color: var(--shade);
+}
+.survey-bar {
+  display: flex;
+  height: 28px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.survey-bar i {
+  display: grid;
+  place-content: center;
+  color: white;
+  font:
+    600 13px Inter,
+    sans-serif;
+  overflow: hidden;
+}
+@media (max-width: 1080px) {
+  .survey-parts > * {
+    padding: 10px;
+  }
+  .survey-tiles button {
+    padding: 12px;
+  }
+  .survey-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(358px, 1fr);
+  }
+  .survey-bars > div {
+    gap: 7px;
+    grid-template-columns: 80px 1fr 25px 51px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 925px) {
+  .survey-grid {
+    grid-template-columns: 1fr;
+  }
+  .survey-parts,
+  .survey-tiles {
+    gap: 9px;
+  }
+  .survey-stacks > div {
+    grid-template-columns: 145px 1fr 150px;
+    gap: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .survey-filters {
+    gap: 9px;
+  }
+  .survey-filters select {
+    margin-left: auto;
+    order: 3;
+  }
+  .survey-filters .switcher:last-child {
+    margin-left: 0;
+  }
+  .survey-filters .switcher:first-child {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto auto auto;
+  }
+  .survey-stacks > div {
+    grid-template-columns: auto auto;
+    gap: 7px;
+  }
+  .survey-stacks > div span {
+    text-align: right;
+  }
+  .survey-bar {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .survey-stacks {
+    gap: 16px;
+  }
+}
+@media (max-width: 560px) {
+  .survey-filters .switcher button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .survey-filters select {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .survey-parts > * {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 9px;
+  }
+  .survey-parts span,
+  .survey-map > p {
+    font-size: 12px;
+  }
+  .survey-tiles button {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    padding: 11px;
+  }
+  .survey-tiles span,
+  .survey-tiles small {
+    font-size: 12px;
+  }
+  .survey-map > .section-top {
+    flex-wrap: wrap;
+  }
+  .survey-map .text-btn {
+    font-size: 12px;
+  }
+  .survey-trace p {
+    min-height: 0;
+  }
+  .survey-stacks > div h3 {
+    font-size: 13px;
+  }
+  .survey-stacks > div span {
+    font-size: 12px;
+  }
+  .survey-tiles,
+  .survey-parts {
+    gap: 8px;
+  }
+}
+@media (max-width: 415px) {
+  .survey-filters .switcher button {
+    font-size: 11px;
+    padding: 8px 5px;
+  }
+  .survey-parts span,
+  .survey-parts small {
+    font-size: 11px;
+  }
+  .survey-bars > div {
+    grid-template-columns: 69px minmax(20px, 1fr) 22px 43px;
+    font-size: 11.5px;
+    gap: 5px;
+  }
+  .survey-key {
+    gap: 10px;
+  }
+  .survey-key span {
+    font-size: 11px;
+  }
+  .survey-stacks > div span {
+    font-size: 11px;
+  }
+  .survey-parts > * {
+    padding-inline: 6px;
+  }
+}

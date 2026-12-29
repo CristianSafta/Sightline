@@ -1,0 +1,795 @@
+{
+  "dataset": "GOO-Real",
+  "model": "Gaze-LLE",
+  "split": "testdense",
+  "shard": 3,
+  "revision": "ac7a9a5369490e6a7106797c4de25967b176a978",
+  "images": 512,
+  "subjects": 30,
+  "cameras": 2,
+  "setup": "Still images with annotated head boxes. The right bay is marked in each camera view.",
+  "median_ms": 2358.9,
+  "p95_ms": 9027.7,
+  "threads": 3,
+  "threshold": 0.14,
+  "grids": [
+    {
+      "rows": 1,
+      "cols": 1,
+      "accuracy": 0.80051,
+      "coverage": 0.77344,
+      "correct": 317,
+      "answered": 396,
+      "withheld_reasons": {
+        "No clear target in the camera view.": 60,
+        "The target signal is too weak.": 18,
+        "Predicted target overlaps the marked head.": 38
+      },
+      "accuracy_ci": [
+        0.73131,
+        0.86386
+      ],
+      "positive_accuracy": 0.80176,
+      "positive_correct": 182,
+      "positive_answered": 227,
+      "positive_count": 317,
+      "positive_accuracy_ci": [
+        0.71966,
+        0.87783
+      ],
+      "false_shelf_rate": 0.17436,
+      "false_shelf_count": 34,
+      "confusion": {
+        "labels": [
+          "A1",
+          "off",
+          "unknown"
+        ],
+        "matrix": [
+          [
+            182,
+            45,
+            90
+          ],
+          [
+            34,
+            135,
+            26
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "control_accuracy": 0.65657,
+      "control_positive_accuracy": 0.88106
+    },
+    {
+      "rows": 1,
+      "cols": 3,
+      "accuracy": 0.63889,
+      "coverage": 0.77344,
+      "correct": 253,
+      "answered": 396,
+      "withheld_reasons": {
+        "No clear target in the camera view.": 60,
+        "The target signal is too weak.": 18,
+        "Predicted target overlaps the marked head.": 38
+      },
+      "accuracy_ci": [
+        0.56308,
+        0.71496
+      ],
+      "positive_accuracy": 0.51982,
+      "positive_correct": 118,
+      "positive_answered": 227,
+      "positive_count": 317,
+      "positive_accuracy_ci": [
+        0.42353,
+        0.61275
+      ],
+      "false_shelf_rate": 0.17436,
+      "false_shelf_count": 34,
+      "confusion": {
+        "labels": [
+          "A1",
+          "A2",
+          "A3",
+          "off",
+          "unknown"
+        ],
+        "matrix": [
+          [
+            58,
+            5,
+            0,
+            25,
+            22
+          ],
+          [
+            34,
+            51,
+            0,
+            18,
+            37
+          ],
+          [
+            6,
+            19,
+            9,
+            2,
+            31
+          ],
+          [
+            27,
+            7,
+            0,
+            135,
+            26
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "control_accuracy": 0.42424,
+      "control_positive_accuracy": 0.34802
+    },
+    {
+      "rows": 2,
+      "cols": 1,
+      "accuracy": 0.72222,
+      "coverage": 0.77344,
+      "correct": 286,
+      "answered": 396,
+      "withheld_reasons": {
+        "No clear target in the camera view.": 60,
+        "The target signal is too weak.": 18,
+        "Predicted target overlaps the marked head.": 38
+      },
+      "accuracy_ci": [
+        0.63829,
+        0.8072
+      ],
+      "positive_accuracy": 0.6652,
+      "positive_correct": 151,
+      "positive_answered": 227,
+      "positive_count": 317,
+      "positive_accuracy_ci": [
+        0.56168,
+        0.77275
+      ],
+      "false_shelf_rate": 0.17436,
+      "false_shelf_count": 34,
+      "confusion": {
+        "labels": [
+          "A1",
+          "B1",
+          "off",
+          "unknown"
+        ],
+        "matrix": [
+          [
+            92,
+            21,
+            24,
+            48
+          ],
+          [
+            10,
+            59,
+            21,
+            42
+          ],
+          [
+            13,
+            21,
+            135,
+            26
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "control_accuracy": 0.5101,
+      "control_positive_accuracy": 0.53304
+    },
+    {
+      "rows": 2,
+      "cols": 3,
+      "accuracy": 0.60354,
+      "coverage": 0.77344,
+      "correct": 239,
+      "answered": 396,
+      "withheld_reasons": {
+        "No clear target in the camera view.": 60,
+        "The target signal is too weak.": 18,
+        "Predicted target overlaps the marked head.": 38
+      },
+      "accuracy_ci": [
+        0.5239,
+        0.6869
+      ],
+      "positive_accuracy": 0.45815,
+      "positive_correct": 104,
+      "positive_answered": 227,
+      "positive_count": 317,
+      "positive_accuracy_ci": [
+        0.36281,
+        0.55959
+      ],
+      "false_shelf_rate": 0.17436,
+      "false_shelf_count": 34,
+      "confusion": {
+        "labels": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "off",
+          "unknown"
+        ],
+        "matrix": [
+          [
+            30,
+            3,
+            0,
+            5,
+            0,
+            0,
+            20,
+            9
+          ],
+          [
+            17,
+            29,
+            0,
+            5,
+            5,
+            0,
+            4,
+            19
+          ],
+          [
+            1,
+            7,
+            5,
+            3,
+            2,
+            1,
+            0,
+            20
+          ],
+          [
+            1,
+            1,
+            0,
+            22,
+            1,
+            0,
+            5,
+            13
+          ],
+          [
+            3,
+            2,
+            0,
+            9,
+            15,
+            0,
+            14,
+            18
+          ],
+          [
+            1,
+            2,
+            0,
+            1,
+            8,
+            3,
+            2,
+            11
+          ],
+          [
+            11,
+            2,
+            0,
+            16,
+            5,
+            0,
+            135,
+            26
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "control_accuracy": 0.38384,
+      "control_positive_accuracy": 0.163
+    },
+    {
+      "rows": 4,
+      "cols": 4,
+      "accuracy": 0.47727,
+      "coverage": 0.77344,
+      "correct": 189,
+      "answered": 396,
+      "withheld_reasons": {
+        "No clear target in the camera view.": 60,
+        "The target signal is too weak.": 18,
+        "Predicted target overlaps the marked head.": 38
+      },
+      "accuracy_ci": [
+        0.40502,
+        0.55644
+      ],
+      "positive_accuracy": 0.23789,
+      "positive_correct": 54,
+      "positive_answered": 227,
+      "positive_count": 317,
+      "positive_accuracy_ci": [
+        0.17427,
+        0.31141
+      ],
+      "false_shelf_rate": 0.17436,
+      "false_shelf_count": 34,
+      "confusion": {
+        "labels": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "off",
+          "unknown"
+        ],
+        "matrix": [
+          [
+            4,
+            3,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            4
+          ],
+          [
+            6,
+            13,
+            1,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            6
+          ],
+          [
+            0,
+            7,
+            2,
+            0,
+            1,
+            6,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            3
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            3,
+            4,
+            0,
+            0,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            12,
+            1,
+            0,
+            4,
+            2,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            4,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            1,
+            8
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            2,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            3,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            3,
+            1,
+            0,
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            4,
+            1,
+            0,
+            0,
+            2,
+            1,
+            1,
+            0,
+            9,
+            8
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            0,
+            1,
+            3,
+            4,
+            0,
+            5,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            1,
+            4
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            7,
+            2,
+            0,
+            0,
+            12,
+            3,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            135,
+            26
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "control_accuracy": 0.38384,
+      "control_positive_accuracy": 0.04405
+    }
+  ],
+  "sweep": [
+    {
+      "threshold": 0.0,
+      "accuracy": 0.59903,
+      "coverage": 0.80859,
+      "positive_accuracy": 0.45679,
+      "false_shelf_rate": 0.17436
+    },
+    {
+      "threshold": 0.1,
+      "accuracy": 0.59903,
+      "coverage": 0.80859,
+      "positive_accuracy": 0.45679,
+      "false_shelf_rate": 0.17436
+    },
+    {
+      "threshold": 0.14,
+      "accuracy": 0.60354,
+      "coverage": 0.77344,
+      "positive_accuracy": 0.45815,
+      "false_shelf_rate": 0.17436
+    },
+    {
+      "threshold": 0.2,
+      "accuracy": 0.60942,
+      "coverage": 0.70508,
+      "positive_accuracy": 0.46154,
+      "false_shelf_rate": 0.14872
+    },
+    {
+      "threshold": 0.3,
+      "accuracy": 0.64344,
+      "coverage": 0.47656,
+      "positive_accuracy": 0.51908,
+      "false_shelf_rate": 0.12308
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.67742,
+      "coverage": 0.30273,
+      "positive_accuracy": 0.59091,
+      "false_shelf_rate": 0.07179
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.65556,
+      "coverage": 0.17578,
+      "positive_accuracy": 0.53061,
+      "false_shelf_rate": 0.04103
+    }
+  ]
+}

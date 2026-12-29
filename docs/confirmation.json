@@ -1,0 +1,745 @@
+{
+  "schema": "sightline-confirmation-v1",
+  "protocol_sha256": "afafe7d63c12677e9827c5aca60fdef813ab05f9a93265126972d6a9c729caa6",
+  "shard_sha256": "9540041752021c29e6d2b7186d44bc169a0e5f4ee7ee92333fa80396bf74a61e",
+  "panel_sha256": "fd1e09d5652a3153d61f7844145db8c5c63737224d65a6c54ff4c3087e356f13",
+  "guides_sha256": "c241420a41ab087368624fb304b02063023196ff6d1603e939dd565a3dee6cd0",
+  "answers_sha256": "655c207af6e90f4ecaf9c21ed5e32f4acff821437d6e423d43443edb45dd27cc",
+  "browser": "159.0.8154.113",
+  "prepare_ui_sha256": "a661a6cf7e55b9eddf4a200300726e32d63a5db14f8391e77954e46b81532e6c",
+  "paired_ui_sha256": "a549e8cac4c3347172a4ba0080882bec6548e1be0754335840f23ad285adcabb",
+  "reader": "GPT-6.3 Astra in Codex",
+  "prompt": "photo-grid-v1",
+  "detector": "tinylens-dfine-base / spatial-v1",
+  "detector_sha256": "a986481f9bb949bd5976a2d728d8fdca783f9eae626f00388e6e7f8e7def7d2e",
+  "guides": 147,
+  "parsed": 147,
+  "reports_saved": 0,
+  "cameras": [
+    {
+      "camera": 0,
+      "status": {
+        "suggested": 78,
+        "multiple": 2
+      },
+      "above_half_iou": 78,
+      "exports": {
+        "check": "2e2deadfd06067af104392f7f6ffb72d80b0e0dd57eb19523d9af50e9d7658cc",
+        "pairs": "f06961d17d1e58b4e9e9231d02acdb37765511555f11c31b7a6912c88fa1844f"
+      },
+      "report": {
+        "schema": "sightline-camera-paired-v1",
+        "rows": 2,
+        "cols": 3,
+        "methods": {
+          "local": {
+            "model": "Gaze-LLE",
+            "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14"
+          },
+          "manual": {
+            "model": "Manual import (unverified)",
+            "version": "photo-grid-v1"
+          }
+        },
+        "selected": 80,
+        "selected_known": 80,
+        "missing": 2,
+        "missing_manual": 2,
+        "missing_local": 0,
+        "selected_by_target": {
+          "A1": 8,
+          "A2": 5,
+          "A3": 5,
+          "B1": 6,
+          "B2": 7,
+          "B3": 7,
+          "off": 42,
+          "unknown": 0
+        },
+        "missing_by_target": {
+          "A1": 0,
+          "A2": 0,
+          "A3": 0,
+          "B1": 0,
+          "B2": 0,
+          "B3": 0,
+          "off": 2,
+          "unknown": 0
+        },
+        "joint": [
+          {
+            "target": "A1",
+            "local": "A1",
+            "manual": "A1",
+            "count": 1
+          },
+          {
+            "target": "A1",
+            "local": "A1",
+            "manual": "unknown",
+            "count": 4
+          },
+          {
+            "target": "A1",
+            "local": "off",
+            "manual": "unknown",
+            "count": 1
+          },
+          {
+            "target": "A1",
+            "local": "unknown",
+            "manual": "unknown",
+            "count": 2
+          },
+          {
+            "target": "A2",
+            "local": "A1",
+            "manual": "unknown",
+            "count": 3
+          },
+          {
+            "target": "A2",
+            "local": "A2",
+            "manual": "unknown",
+            "count": 1
+          },
+          {
+            "target": "A2",
+            "local": "unknown",
+            "manual": "A2",
+            "count": 1
+          },
+          {
+            "target": "A3",
+            "local": "A1",
+            "manual": "A2",
+            "count": 1
+          },
+          {
+            "target": "A3",
+            "local": "A2",
+            "manual": "unknown",
+            "count": 1
+          },
+          {
+            "target": "A3",
+            "local": "A3",
+            "manual": "A3",
+            "count": 1
+          },
+          {
+            "target": "A3",
+            "local": "unknown",
+            "manual": "A2",
+            "count": 1
+          },
+          {
+            "target": "A3",
+            "local": "unknown",
+            "manual": "unknown",
+            "count": 1
+          },
+          {
+            "target": "B1",
+            "local": "B1",
+            "manual": "B1",
+            "count": 1
+          },
+          {
+            "target": "B1",
+            "local": "B1",
+            "manual": "unknown",
+            "count": 2
+          },
+          {
+            "target": "B1",
+            "local": "off",
+            "manual": "off",
+            "count": 1
+          },
+          {
+            "target": "B1",
+            "local": "off",
+            "manual": "unknown",
+            "count": 1
+          },
+          {
+            "target": "B1",
+            "local": "unknown",
+            "manual": "unknown",
+            "count": 1
+          },
+          {
+            "target": "B2",
+            "local": "B1",
+            "manual": "B2",
+            "count": 1
+          },
+          {
+            "target": "B2",
+            "local": "B1",
+            "manual": "unknown",
+            "count": 3
+          },
+          {
+            "target": "B2",
+            "local": "B2",
+            "manual": "unknown",
+            "count": 1
+          },
+          {
+            "target": "B2",
+            "local": "unknown",
+            "manual": "A2",
+            "count": 1
+          },
+          {
+            "target": "B2",
+            "local": "unknown",
+            "manual": "unknown",
+            "count": 1
+          },
+          {
+            "target": "B3",
+            "local": "B1",
+            "manual": "B2",
+            "count": 1
+          },
+          {
+            "target": "B3",
+            "local": "B2",
+            "manual": "B2",
+            "count": 1
+          },
+          {
+            "target": "B3",
+            "local": "off",
+            "manual": "B3",
+            "count": 1
+          },
+          {
+            "target": "B3",
+            "local": "unknown",
+            "manual": "B2",
+            "count": 1
+          },
+          {
+            "target": "B3",
+            "local": "unknown",
+            "manual": "B3",
+            "count": 1
+          },
+          {
+            "target": "B3",
+            "local": "unknown",
+            "manual": "unknown",
+            "count": 2
+          },
+          {
+            "target": "off",
+            "local": "A1",
+            "manual": "off",
+            "count": 1
+          },
+          {
+            "target": "off",
+            "local": "A1",
+            "manual": "unknown",
+            "count": 6
+          },
+          {
+            "target": "off",
+            "local": "A2",
+            "manual": "unknown",
+            "count": 1
+          },
+          {
+            "target": "off",
+            "local": "B1",
+            "manual": "off",
+            "count": 3
+          },
+          {
+            "target": "off",
+            "local": "B1",
+            "manual": "unknown",
+            "count": 1
+          },
+          {
+            "target": "off",
+            "local": "off",
+            "manual": "off",
+            "count": 21
+          },
+          {
+            "target": "off",
+            "local": "off",
+            "manual": "unknown",
+            "count": 1
+          },
+          {
+            "target": "off",
+            "local": "unknown",
+            "manual": "off",
+            "count": 5
+          },
+          {
+            "target": "off",
+            "local": "unknown",
+            "manual": "unknown",
+            "count": 1
+          }
+        ],
+        "completed": 78,
+        "unscorable": 0,
+        "scorable": 78,
+        "outside": 40,
+        "policies": {
+          "local": {
+            "correct": 33,
+            "wrong": 27,
+            "withheld": 18,
+            "falseShelf": 12,
+            "wrongCell": 11,
+            "missedShelf": 4,
+            "consulted": 0
+          },
+          "fill": {
+            "correct": 40,
+            "wrong": 30,
+            "withheld": 8,
+            "falseShelf": 12,
+            "wrongCell": 14,
+            "missedShelf": 4,
+            "consulted": 18
+          },
+          "check": {
+            "correct": 32,
+            "wrong": 8,
+            "withheld": 38,
+            "falseShelf": 0,
+            "wrongCell": 4,
+            "missedShelf": 4,
+            "consulted": 52
+          },
+          "manual": {
+            "correct": 37,
+            "wrong": 7,
+            "withheld": 34,
+            "falseShelf": 0,
+            "wrongCell": 6,
+            "missedShelf": 1,
+            "consulted": 78
+          }
+        },
+        "diagnostics": {
+          "extraConsultations": 34,
+          "wrongRemoved": 22,
+          "correctLost": 8,
+          "sharedWrong": 2,
+          "sharedWrongShelf": 1
+        }
+      }
+    },
+    {
+      "camera": 1,
+      "status": {
+        "suggested": 69,
+        "multiple": 6,
+        "missing": 1
+      },
+      "above_half_iou": 68,
+      "exports": {
+        "check": "beb5f3411c79aa47dea2c22c2c8c4365a6521f589e7eb5ca48614085758987f9",
+        "pairs": "e87acf80ba0f877b309cd40d9296d2af4c23098124c62c2951df1f1fdffbcab7"
+      },
+      "report": {
+        "schema": "sightline-camera-paired-v1",
+        "rows": 2,
+        "cols": 3,
+        "methods": {
+          "local": {
+            "model": "Gaze-LLE",
+            "version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14"
+          },
+          "manual": {
+            "model": "Manual import (unverified)",
+            "version": "photo-grid-v1"
+          }
+        },
+        "selected": 76,
+        "selected_known": 76,
+        "missing": 7,
+        "missing_manual": 7,
+        "missing_local": 0,
+        "selected_by_target": {
+          "A1": 4,
+          "A2": 16,
+          "A3": 5,
+          "B1": 4,
+          "B2": 15,
+          "B3": 5,
+          "off": 27,
+          "unknown": 0
+        },
+        "missing_by_target": {
+          "A1": 1,
+          "A2": 1,
+          "A3": 1,
+          "B1": 2,
+          "B2": 1,
+          "B3": 0,
+          "off": 1,
+          "unknown": 0
+        },
+        "joint": [
+          {
+            "target": "A1",
+            "local": "A1",
+            "manual": "A1",
+            "count": 1
+          },
+          {
+            "target": "A1",
+            "local": "A1",
+            "manual": "A2",
+            "count": 1
+          },
+          {
+            "target": "A1",
+            "local": "A1",
+            "manual": "off",
+            "count": 1
+          },
+          {
+            "target": "A2",
+            "local": "A2",
+            "manual": "A2",
+            "count": 7
+          },
+          {
+            "target": "A2",
+            "local": "A2",
+            "manual": "unknown",
+            "count": 2
+          },
+          {
+            "target": "A2",
+            "local": "B1",
+            "manual": "unknown",
+            "count": 1
+          },
+          {
+            "target": "A2",
+            "local": "B2",
+            "manual": "unknown",
+            "count": 1
+          },
+          {
+            "target": "A2",
+            "local": "off",
+            "manual": "unknown",
+            "count": 1
+          },
+          {
+            "target": "A2",
+            "local": "unknown",
+            "manual": "unknown",
+            "count": 3
+          },
+          {
+            "target": "A3",
+            "local": "B2",
+            "manual": "A2",
+            "count": 1
+          },
+          {
+            "target": "A3",
+            "local": "unknown",
+            "manual": "A2",
+            "count": 1
+          },
+          {
+            "target": "A3",
+            "local": "unknown",
+            "manual": "unknown",
+            "count": 2
+          },
+          {
+            "target": "B1",
+            "local": "off",
+            "manual": "off",
+            "count": 2
+          },
+          {
+            "target": "B2",
+            "local": "A2",
+            "manual": "unknown",
+            "count": 1
+          },
+          {
+            "target": "B2",
+            "local": "B1",
+            "manual": "B2",
+            "count": 1
+          },
+          {
+            "target": "B2",
+            "local": "B1",
+            "manual": "unknown",
+            "count": 1
+          },
+          {
+            "target": "B2",
+            "local": "B2",
+            "manual": "B2",
+            "count": 2
+          },
+          {
+            "target": "B2",
+            "local": "B2",
+            "manual": "unknown",
+            "count": 3
+          },
+          {
+            "target": "B2",
+            "local": "off",
+            "manual": "unknown",
+            "count": 1
+          },
+          {
+            "target": "B2",
+            "local": "unknown",
+            "manual": "unknown",
+            "count": 5
+          },
+          {
+            "target": "B3",
+            "local": "B2",
+            "manual": "unknown",
+            "count": 1
+          },
+          {
+            "target": "B3",
+            "local": "unknown",
+            "manual": "A2",
+            "count": 2
+          },
+          {
+            "target": "B3",
+            "local": "unknown",
+            "manual": "unknown",
+            "count": 2
+          },
+          {
+            "target": "off",
+            "local": "A1",
+            "manual": "off",
+            "count": 1
+          },
+          {
+            "target": "off",
+            "local": "B1",
+            "manual": "unknown",
+            "count": 2
+          },
+          {
+            "target": "off",
+            "local": "B2",
+            "manual": "B2",
+            "count": 3
+          },
+          {
+            "target": "off",
+            "local": "B2",
+            "manual": "unknown",
+            "count": 2
+          },
+          {
+            "target": "off",
+            "local": "off",
+            "manual": "B2",
+            "count": 1
+          },
+          {
+            "target": "off",
+            "local": "off",
+            "manual": "off",
+            "count": 10
+          },
+          {
+            "target": "off",
+            "local": "unknown",
+            "manual": "A2",
+            "count": 1
+          },
+          {
+            "target": "off",
+            "local": "unknown",
+            "manual": "B2",
+            "count": 1
+          },
+          {
+            "target": "off",
+            "local": "unknown",
+            "manual": "off",
+            "count": 4
+          },
+          {
+            "target": "off",
+            "local": "unknown",
+            "manual": "unknown",
+            "count": 1
+          }
+        ],
+        "completed": 69,
+        "unscorable": 0,
+        "scorable": 69,
+        "outside": 26,
+        "policies": {
+          "local": {
+            "correct": 28,
+            "wrong": 19,
+            "withheld": 22,
+            "falseShelf": 8,
+            "wrongCell": 7,
+            "missedShelf": 4,
+            "consulted": 0
+          },
+          "fill": {
+            "correct": 32,
+            "wrong": 24,
+            "withheld": 13,
+            "falseShelf": 10,
+            "wrongCell": 10,
+            "missedShelf": 4,
+            "consulted": 22
+          },
+          "check": {
+            "correct": 25,
+            "wrong": 12,
+            "withheld": 32,
+            "falseShelf": 5,
+            "wrongCell": 3,
+            "missedShelf": 4,
+            "consulted": 54
+          },
+          "manual": {
+            "correct": 26,
+            "wrong": 14,
+            "withheld": 29,
+            "falseShelf": 6,
+            "wrongCell": 5,
+            "missedShelf": 3,
+            "consulted": 69
+          }
+        },
+        "diagnostics": {
+          "extraConsultations": 32,
+          "wrongRemoved": 12,
+          "correctLost": 7,
+          "sharedWrong": 5,
+          "sharedWrongShelf": 3
+        }
+      }
+    }
+  ],
+  "participant_counts": [
+    [
+      4,
+      0,
+      0,
+      1
+    ],
+    [
+      8,
+      0,
+      0,
+      2
+    ],
+    [
+      8,
+      0,
+      2,
+      1
+    ],
+    [
+      8,
+      1,
+      0,
+      1
+    ],
+    [
+      8,
+      1,
+      1,
+      2
+    ],
+    [
+      8,
+      1,
+      2,
+      1
+    ],
+    [
+      8,
+      2,
+      0,
+      4
+    ],
+    [
+      8,
+      2,
+      1,
+      2
+    ],
+    [
+      8,
+      2,
+      2,
+      1
+    ],
+    [
+      8,
+      2,
+      3,
+      1
+    ],
+    [
+      8,
+      3,
+      0,
+      1
+    ],
+    [
+      8,
+      3,
+      1,
+      2
+    ],
+    [
+      8,
+      5,
+      0,
+      1
+    ]
+  ],
+  "paired": {
+    "wrongRemoved": {
+      "count": 34,
+      "per_selected": 0.21794871794871795,
+      "interval": [
+        0.15384615384615385,
+        0.28378378378378377
+      ]
+    },
+    "correctLost": {
+      "count": 15,
+      "per_selected": 0.09615384615384616,
+      "interval": [
+        0.05,
+        0.14743589743589744
+      ]
+    }
+  }
+}

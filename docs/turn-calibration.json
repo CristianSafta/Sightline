@@ -1,0 +1,128 @@
+{
+  "schema": "sightline-turn-calibration/1",
+  "source": "Gaze4HRI, Sezer et al., CC BY 4.0, https://gazeforhri.github.io/",
+  "sample": {
+    "people": 50,
+    "frames": 300,
+    "blocks": 150,
+    "changes": 300,
+    "controls": 300
+  },
+  "rows": [
+    {
+      "mm": 0,
+      "independent": {
+        "minimumMarginDeg": 7.18031,
+        "orderedChanges": 300,
+        "closeControls": 242,
+        "blocksByCloseControls": [
+          15,
+          28,
+          107
+        ]
+      },
+      "shared": {
+        "minimumMarginDeg": 7.18031,
+        "orderedChanges": 300,
+        "closeControls": 242,
+        "blocksByCloseControls": [
+          15,
+          28,
+          107
+        ]
+      }
+    },
+    {
+      "mm": 1,
+      "independent": {
+        "minimumMarginDeg": 7.042354,
+        "orderedChanges": 300,
+        "closeControls": 228,
+        "blocksByCloseControls": [
+          21,
+          30,
+          99
+        ]
+      },
+      "shared": {
+        "minimumMarginDeg": 7.156565,
+        "orderedChanges": 300,
+        "closeControls": 241,
+        "blocksByCloseControls": [
+          16,
+          27,
+          107
+        ]
+      }
+    },
+    {
+      "mm": 5,
+      "independent": {
+        "minimumMarginDeg": 6.490522,
+        "orderedChanges": 300,
+        "closeControls": 87,
+        "blocksByCloseControls": [
+          81,
+          51,
+          18
+        ]
+      },
+      "shared": {
+        "minimumMarginDeg": 7.059882,
+        "orderedChanges": 300,
+        "closeControls": 227,
+        "blocksByCloseControls": [
+          19,
+          35,
+          96
+        ]
+      }
+    },
+    {
+      "mm": 10,
+      "independent": {
+        "minimumMarginDeg": 5.800708,
+        "orderedChanges": 300,
+        "closeControls": 0,
+        "blocksByCloseControls": [
+          150,
+          0,
+          0
+        ]
+      },
+      "shared": {
+        "minimumMarginDeg": 6.931548,
+        "orderedChanges": 300,
+        "closeControls": 203,
+        "blocksByCloseControls": [
+          29,
+          39,
+          82
+        ]
+      }
+    },
+    {
+      "mm": 20,
+      "independent": {
+        "minimumMarginDeg": 4.4209,
+        "orderedChanges": 300,
+        "closeControls": 0,
+        "blocksByCloseControls": [
+          150,
+          0,
+          0
+        ]
+      },
+      "shared": {
+        "minimumMarginDeg": 6.627288,
+        "orderedChanges": 300,
+        "closeControls": 125,
+        "blocksByCloseControls": [
+          58,
+          59,
+          33
+        ]
+      }
+    }
+  ]
+}

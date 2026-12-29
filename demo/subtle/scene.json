@@ -1,0 +1,87 @@
+{
+  "title": "Chilled drinks \u00b7 Steady head",
+  "duration_ms": 10000,
+  "layout": {
+    "corners": [
+      [
+        0.327143,
+        0.16213
+      ],
+      [
+        0.928844,
+        0.198769
+      ],
+      [
+        0.904024,
+        0.8847
+      ],
+      [
+        0.334893,
+        0.69512
+      ]
+    ],
+    "head": [
+      0.111569,
+      0.215356,
+      0.258766,
+      0.434719
+    ],
+    "rows": 2,
+    "cols": 3,
+    "names": {
+      "A1": "Green apple",
+      "A2": "Blood orange",
+      "A3": "Raspberry",
+      "B1": "Oat milk",
+      "B2": "Almond milk",
+      "B3": "Coconut milk"
+    }
+  },
+  "labels": [
+    {
+      "start_ms": 0,
+      "end_ms": 1000,
+      "zone": "A2"
+    },
+    {
+      "start_ms": 1000,
+      "end_ms": 1500,
+      "zone": "unknown"
+    },
+    {
+      "start_ms": 1500,
+      "end_ms": 3500,
+      "zone": "B2"
+    },
+    {
+      "start_ms": 3500,
+      "end_ms": 4000,
+      "zone": "unknown"
+    },
+    {
+      "start_ms": 4000,
+      "end_ms": 6000,
+      "zone": "B3"
+    },
+    {
+      "start_ms": 6000,
+      "end_ms": 6500,
+      "zone": "unknown"
+    },
+    {
+      "start_ms": 6500,
+      "end_ms": 8500,
+      "zone": "A3"
+    },
+    {
+      "start_ms": 8500,
+      "end_ms": 9000,
+      "zone": "unknown"
+    },
+    {
+      "start_ms": 9000,
+      "end_ms": 10000,
+      "zone": "A2"
+    }
+  ]
+}

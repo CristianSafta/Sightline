@@ -1,0 +1,349 @@
+{
+  "schema": "sightline-reach/1",
+  "model": "gpt-6.3-astra",
+  "plan": "8cdcda00cbc3dafc58402a1b3544b5d8fefa28669cf2829aaeb143bd05da6098",
+  "presentations": 12,
+  "invalid": [],
+  "local_version": "dinov2_vitb14_inout@v1.0.0 / Intel GPU OpenVINO FP16 / photo-grid-v1 / min score 0.14",
+  "cases": {
+    "upper_rest": {
+      "target": "A1",
+      "aim": "rest",
+      "hand": "none",
+      "look": "upper",
+      "point": [
+        0.5078125,
+        0.2265625
+      ],
+      "local": "A1",
+      "score": 0.3246,
+      "guide": "d7b403ca6d895bd53a651899ae8e4652f5a90c2289e5f75aaf3fda88a548c96f",
+      "joint": {
+        "look": "A1",
+        "hand": "none",
+        "contact": "clear"
+      },
+      "original": "A1",
+      "choice": "A1.eyes",
+      "file": "upper_rest.webp",
+      "sha256": "8656070129661dc585fa97056c356b20bfe8e7fbfa7855e8147b571d3e6259bb",
+      "rgb": "4fd31d6ff0ccb68bd45ba69647774ce9e8a192cd5bc1d4bc1047b829e644b661",
+      "head": [
+        0.099071,
+        0.216104,
+        0.253506,
+        0.406761
+      ],
+      "fingertip": [
+        337.051,
+        698.48
+      ],
+      "eye": [
+        299.676,
+        220.098
+      ],
+      "target_px": [
+        564.348,
+        170.315
+      ],
+      "cell": [
+        0.699390784,
+        0.230105739
+      ],
+      "error": 0.010741446452613948,
+      "gap": null,
+      "near_eye_change": 0.0,
+      "index": 14956
+    },
+    "upper_upper": {
+      "target": "A1",
+      "aim": "upper",
+      "hand": "A1",
+      "look": "upper",
+      "point": [
+        0.3984375,
+        0.2734375
+      ],
+      "local": "A1",
+      "score": 0.63388,
+      "guide": "646608c4646465b1e5c8e64078d2b526d79e86d6d3f716a78acff374a0a1992e",
+      "joint": {
+        "look": "A1",
+        "hand": "A1",
+        "contact": "unknown"
+      },
+      "original": "A1",
+      "choice": "A1.eyes",
+      "file": "upper_upper.webp",
+      "sha256": "e0ba3ce6e843069850fb296a26ca7e936a63322ac5018e22002ebd5030e2ee80",
+      "rgb": "97fe024496023b1aab5aab28aa1726e54a62a75e0678ddf0cd960c54983f17be",
+      "head": [
+        0.099071,
+        0.216104,
+        0.253506,
+        0.406761
+      ],
+      "fingertip": [
+        507.19,
+        199.157
+      ],
+      "eye": [
+        299.676,
+        220.098
+      ],
+      "target_px": [
+        564.348,
+        170.315
+      ],
+      "cell": [
+        0.699390784,
+        0.230105739
+      ],
+      "error": 0.010741446452613948,
+      "gap": 80.00113112052331,
+      "near_eye_change": 0.1111111111111111,
+      "index": 14956
+    },
+    "upper_lower": {
+      "target": "A1",
+      "aim": "lower",
+      "hand": "B1",
+      "look": "upper",
+      "point": [
+        0.5078125,
+        0.2265625
+      ],
+      "local": "A1",
+      "score": 0.28987,
+      "guide": "62190a9961c71bc71e2d6eba120410f1f1886bf3b5732b432beba56de7c26573",
+      "joint": {
+        "look": "A1",
+        "hand": "B1",
+        "contact": "unknown"
+      },
+      "original": "A1",
+      "choice": "A1.eyes",
+      "file": "upper_lower.webp",
+      "sha256": "11a1b6af91812e3a0b4d58a867e33decf5d75451e41717b46aac72023c170eb2",
+      "rgb": "64155d6cc70e1a2df049a3669f0c04e084867a7f133f9e92ce6a721574514c62",
+      "head": [
+        0.099071,
+        0.216104,
+        0.253506,
+        0.406761
+      ],
+      "fingertip": [
+        527.232,
+        474.674
+      ],
+      "eye": [
+        299.676,
+        220.098
+      ],
+      "target_px": [
+        564.348,
+        170.315
+      ],
+      "cell": [
+        0.699390784,
+        0.230105739
+      ],
+      "error": 0.010741446452613948,
+      "gap": 79.99773467943248,
+      "near_eye_change": 0.055121527777777776,
+      "index": 14956
+    },
+    "lower_rest": {
+      "target": "B1",
+      "aim": "rest",
+      "hand": "none",
+      "look": "lower",
+      "point": null,
+      "local": "unknown",
+      "score": 0.00479,
+      "guide": "58166ef4f469eb9a707d35fcf708dec2e001b14d98b5e24040d0a9a89f511daa",
+      "original": "B1",
+      "choice": "B1.eyes",
+      "joint": {
+        "look": "B1",
+        "hand": "none",
+        "contact": "clear"
+      },
+      "file": "lower_rest.webp",
+      "sha256": "5c8ba84c3458709cc37e3ecfabf3c71bf775cd0ee44466c406755839b0e7d5c9",
+      "rgb": "9168048f3c70bc936aa9bd033833673f2ab4e4dbbbe407ad0bbb4ef513caa1ab",
+      "head": [
+        0.148362,
+        0.192742,
+        0.283315,
+        0.443351
+      ],
+      "fingertip": [
+        337.051,
+        698.48
+      ],
+      "eye": [
+        331.473,
+        276.32
+      ],
+      "target_px": [
+        554.959,
+        450.16
+      ],
+      "cell": [
+        0.642873163,
+        1.617387847
+      ],
+      "error": 0.020011359433100135,
+      "gap": null,
+      "near_eye_change": 0.0,
+      "index": 14956
+    },
+    "lower_upper": {
+      "target": "B1",
+      "aim": "upper",
+      "hand": "A1",
+      "look": "lower",
+      "point": null,
+      "local": "unknown",
+      "score": 0.00304,
+      "guide": "c80b58bc53c803c9b3621f9013f08ba01d1bc8130a0be63aa3c1c46bbbdc3184",
+      "original": "B1",
+      "choice": "B1.head",
+      "joint": {
+        "look": "B1",
+        "hand": "A1",
+        "contact": "unknown"
+      },
+      "file": "lower_upper.webp",
+      "sha256": "38f591b746bb4bcd7464701c4e924ec21e37ccf5343480b4cdf22fa38026c0a9",
+      "rgb": "dcd9c3300f4f9d10b392f28924064acd20da172fa498baf9090ac47d39f586c4",
+      "head": [
+        0.148362,
+        0.192742,
+        0.283315,
+        0.443351
+      ],
+      "fingertip": [
+        507.19,
+        199.157
+      ],
+      "eye": [
+        331.473,
+        276.32
+      ],
+      "target_px": [
+        554.959,
+        450.16
+      ],
+      "cell": [
+        0.642873163,
+        1.617387847
+      ],
+      "error": 0.020011359433100135,
+      "gap": 80.00113112052331,
+      "near_eye_change": 2.3793402777777777,
+      "index": 14956
+    },
+    "lower_lower": {
+      "target": "B1",
+      "aim": "lower",
+      "hand": "B1",
+      "look": "lower",
+      "point": [
+        0.3828125,
+        0.6640625
+      ],
+      "local": "B1",
+      "score": 0.56392,
+      "guide": "581c9e1d4bb6ed7e766486573bd7d063afac77b430fe8c0bb121d7d618e3a3c5",
+      "joint": {
+        "look": "B1",
+        "hand": "B1",
+        "contact": "unknown"
+      },
+      "original": "B1",
+      "choice": "B1.head",
+      "file": "lower_lower.webp",
+      "sha256": "6518bc7b7cdaced94087c8f0d469a9002321966698da8359e39f578cf5a475fd",
+      "rgb": "d9d2fa9a01b317ec2a5f0b534103c4a9a8e1aa7135fdff1e0be7137b2c6df56d",
+      "head": [
+        0.148362,
+        0.192742,
+        0.283315,
+        0.443351
+      ],
+      "fingertip": [
+        527.232,
+        474.674
+      ],
+      "eye": [
+        331.473,
+        276.32
+      ],
+      "target_px": [
+        554.959,
+        450.16
+      ],
+      "cell": [
+        0.642873163,
+        1.617387847
+      ],
+      "error": 0.020011359433100135,
+      "gap": 79.99773467943248,
+      "near_eye_change": 0.17100694444444445,
+      "index": 14956
+    }
+  },
+  "camera": {
+    "position_m": [
+      -1.320000052,
+      2.5,
+      1.960000038
+    ],
+    "aim_m": [
+      0.232,
+      0.0,
+      1.375
+    ],
+    "lens_mm": 46.5,
+    "yaw_from_negative_y_deg": 31.832011098282496,
+    "down_pitch_deg": 11.244136342670705,
+    "image_wh_px": [
+      1280,
+      720
+    ],
+    "shelf_corners_uv": [
+      [
+        0.327143,
+        0.16213
+      ],
+      [
+        0.928844,
+        0.198769
+      ],
+      [
+        0.904024,
+        0.8847
+      ],
+      [
+        0.334893,
+        0.69512
+      ]
+    ]
+  },
+  "geometry": {
+    "conditions": 6,
+    "pupil_hits": 12,
+    "head_hits": 6,
+    "head_separation_deg": 50.35175946304793,
+    "max_gaze_surface_error_mm": 0.0382910541469951,
+    "max_attachment_length_error_mm": 0.0008735336661236381,
+    "max_imported_arm_channel_offset_mm": 0.0010898178064133116,
+    "translation_and_scale_channels_identical_to_import": true,
+    "min_sightline_arm_clearance_mm": 32.13841093424253,
+    "min_plane_cell_margin_mm": 87.44018077850346,
+    "max_head_mesh_change_mm": 0.0,
+    "intersecting_fixture_meshes": 0
+  }
+}

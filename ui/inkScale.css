@@ -1,0 +1,141 @@
+.ink-test {
+  background: #f6f9ff;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #dce6f9;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+details.ink-test {
+  display: block;
+}
+details.ink-test[open] > * + * {
+  margin-top: 12px;
+}
+.ink-test .section-top {
+  gap: 10px;
+}
+.ink-test .section-top h3 {
+  font-size: 15px;
+}
+.ink-test .switcher {
+  background: #e8eef9;
+  max-width: 100%;
+}
+.ink-test .switcher button {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+.ink-test p {
+  font-size: 13px;
+}
+.ink-test summary {
+  font-weight: 540;
+  color: var(--blue-dark);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ink-test.operator > summary {
+  font-size: 14px;
+}
+.ink-input {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.ink-input label {
+  font-size: 12px;
+}
+.ink-input input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+}
+.ink-reading {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ink-reading > div {
+  padding: 10px 12px;
+  background: white;
+  border: 1px solid #d9e2f2;
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ink-reading span {
+  width: 100%;
+  color: var(--muted);
+}
+.ink-reading b {
+  font-size: 18px;
+  font-weight: 625;
+}
+.ink-reading strong {
+  color: var(--blue-dark);
+  font-weight: 600;
+  font-size: 14px;
+}
+.ink-cards table {
+  width: 100%;
+  font-size: 12px;
+  margin-top: 10px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.ink-cards th,
+.ink-cards td {
+  text-align: right;
+  padding: 6px 3px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  border-bottom: 1px solid var(--border);
+}
+.ink-cards th {
+  font-weight: 560;
+}
+.ink-cards th:first-child {
+  text-align: left;
+}
+.ink-cards p {
+  margin-top: 8px;
+}
+@media (max-width: 460px) {
+  .ink-input {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ink-input label:last-child {
+    grid-column: 1/-1;
+  }
+  .ink-test {
+    padding: 10px;
+  }
+  .ink-reading {
+    gap: 6px;
+  }
+  .ink-reading > div {
+    padding: 8px;
+    overflow-wrap: anywhere;
+  }
+  .ink-reading b {
+    font-size: 15px;
+  }
+  .ink-cards table {
+    font-size: 11px;
+  }
+  .ink-cards td,
+  .ink-cards th {
+    padding: 6px 1px;
+  }
+  .ink-test .switcher button {
+    padding: 6px;
+    font-size: 11px;
+  }
+}

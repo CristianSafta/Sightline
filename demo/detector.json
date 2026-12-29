@@ -1,0 +1,635 @@
+{
+  "model": "Gaze-LLE",
+  "version": "dinov2_vitb14_inout@v1.0.0 / tinylens-dfine-base / spatial-v1",
+  "observations": [
+    {
+      "start_ms": 0,
+      "end_ms": 500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.103271484375,
+        0.27880859375,
+        0.246337890625,
+        0.5185546875
+      ],
+      "score": 0.10412
+    },
+    {
+      "start_ms": 500,
+      "end_ms": 1000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.095947265625,
+        0.275390625,
+        0.24169921875,
+        0.51318359375
+      ],
+      "score": 0.11769
+    },
+    {
+      "start_ms": 1000,
+      "end_ms": 1500,
+      "zone": "unknown",
+      "reason": "The target signal is too weak.",
+      "point": null,
+      "head": [
+        0.0999755859375,
+        0.2760009765625,
+        0.2437744140625,
+        0.5150146484375
+      ],
+      "score": 0.12469
+    },
+    {
+      "start_ms": 1500,
+      "end_ms": 2000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.113525390625,
+        0.28125,
+        0.252197265625,
+        0.51904296875
+      ],
+      "score": 0.11049
+    },
+    {
+      "start_ms": 2000,
+      "end_ms": 2500,
+      "zone": "A2",
+      "reason": "The strongest target falls in A2.",
+      "point": [
+        0.5703125,
+        0.3828125
+      ],
+      "head": [
+        0.100830078125,
+        0.28515625,
+        0.26416015625,
+        0.5263671875
+      ],
+      "score": 0.22768
+    },
+    {
+      "start_ms": 2500,
+      "end_ms": 3000,
+      "zone": "A2",
+      "reason": "The strongest target falls in A2.",
+      "point": [
+        0.5234375,
+        0.2421875
+      ],
+      "head": [
+        0.09832763671875,
+        0.2799072265625,
+        0.27227783203125,
+        0.5228271484375
+      ],
+      "score": 0.30637
+    },
+    {
+      "start_ms": 3000,
+      "end_ms": 3500,
+      "zone": "A2",
+      "reason": "The strongest target falls in A2.",
+      "point": [
+        0.5703125,
+        0.2421875
+      ],
+      "head": [
+        0.096923828125,
+        0.2779541015625,
+        0.266357421875,
+        0.5208740234375
+      ],
+      "score": 0.24083
+    },
+    {
+      "start_ms": 3500,
+      "end_ms": 4000,
+      "zone": "A2",
+      "reason": "The strongest target falls in A2.",
+      "point": [
+        0.5390625,
+        0.2421875
+      ],
+      "head": [
+        0.089111328125,
+        0.2750244140625,
+        0.26318359375,
+        0.5189208984375
+      ],
+      "score": 0.25286
+    },
+    {
+      "start_ms": 4000,
+      "end_ms": 4500,
+      "zone": "A1",
+      "reason": "The strongest target falls in A1.",
+      "point": [
+        0.4296875,
+        0.3828125
+      ],
+      "head": [
+        0.0859375,
+        0.2744140625,
+        0.26123046875,
+        0.515625
+      ],
+      "score": 0.20687
+    },
+    {
+      "start_ms": 4500,
+      "end_ms": 5000,
+      "zone": "A2",
+      "reason": "The strongest target falls in A2.",
+      "point": [
+        0.5703125,
+        0.3828125
+      ],
+      "head": [
+        0.08203125,
+        0.2774658203125,
+        0.2587890625,
+        0.5174560546875
+      ],
+      "score": 0.15727
+    },
+    {
+      "start_ms": 5000,
+      "end_ms": 5500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.10009765625,
+        0.27978515625,
+        0.266845703125,
+        0.52783203125
+      ],
+      "score": 0.0909
+    },
+    {
+      "start_ms": 5500,
+      "end_ms": 6000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.13323974609375,
+        0.26708984375,
+        0.29010009765625,
+        0.533203125
+      ],
+      "score": 0.00362
+    },
+    {
+      "start_ms": 6000,
+      "end_ms": 6500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.1376953125,
+        0.2646484375,
+        0.29638671875,
+        0.5341796875
+      ],
+      "score": 0.00161
+    },
+    {
+      "start_ms": 6500,
+      "end_ms": 7000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.1435546875,
+        0.26171875,
+        0.301513671875,
+        0.53271484375
+      ],
+      "score": 0.01954
+    },
+    {
+      "start_ms": 7000,
+      "end_ms": 7500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.138671875,
+        0.2685546875,
+        0.3056640625,
+        0.5283203125
+      ],
+      "score": 0.08205
+    },
+    {
+      "start_ms": 7500,
+      "end_ms": 8000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.142578125,
+        0.2801513671875,
+        0.291015625,
+        0.5313720703125
+      ],
+      "score": 0.02124
+    },
+    {
+      "start_ms": 8000,
+      "end_ms": 8500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.126708984375,
+        0.2838134765625,
+        0.2841796875,
+        0.5355224609375
+      ],
+      "score": 0.00777
+    },
+    {
+      "start_ms": 8500,
+      "end_ms": 9000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.120849609375,
+        0.2823486328125,
+        0.26806640625,
+        0.5321044921875
+      ],
+      "score": 0.05543
+    },
+    {
+      "start_ms": 9000,
+      "end_ms": 9500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.130615234375,
+        0.283203125,
+        0.2744140625,
+        0.5400390625
+      ],
+      "score": 0.39054
+    },
+    {
+      "start_ms": 9500,
+      "end_ms": 10000,
+      "zone": "off",
+      "reason": "The strongest target falls outside the shelf.",
+      "point": [
+        0.3828125,
+        0.7265625
+      ],
+      "head": [
+        0.176513671875,
+        0.27392578125,
+        0.31982421875,
+        0.5615234375
+      ],
+      "score": 0.75478
+    },
+    {
+      "start_ms": 10000,
+      "end_ms": 10500,
+      "zone": "off",
+      "reason": "The strongest target falls outside the shelf.",
+      "point": [
+        0.3984375,
+        0.7421875
+      ],
+      "head": [
+        0.19732666015625,
+        0.287109375,
+        0.33197021484375,
+        0.5625
+      ],
+      "score": 0.67082
+    },
+    {
+      "start_ms": 10500,
+      "end_ms": 11000,
+      "zone": "off",
+      "reason": "The strongest target falls outside the shelf.",
+      "point": [
+        0.3984375,
+        0.7421875
+      ],
+      "head": [
+        0.2034912109375,
+        0.27978515625,
+        0.3424072265625,
+        0.564453125
+      ],
+      "score": 0.73829
+    },
+    {
+      "start_ms": 11000,
+      "end_ms": 11500,
+      "zone": "off",
+      "reason": "The strongest target falls outside the shelf.",
+      "point": [
+        0.4140625,
+        0.7578125
+      ],
+      "head": [
+        0.188232421875,
+        0.265625,
+        0.334228515625,
+        0.55810546875
+      ],
+      "score": 0.54489
+    },
+    {
+      "start_ms": 11500,
+      "end_ms": 12000,
+      "zone": "A2",
+      "reason": "The strongest target falls in A2.",
+      "point": [
+        0.5703125,
+        0.2265625
+      ],
+      "head": [
+        0.099609375,
+        0.275390625,
+        0.27099609375,
+        0.51318359375
+      ],
+      "score": 0.35891
+    },
+    {
+      "start_ms": 12000,
+      "end_ms": 12500,
+      "zone": "A2",
+      "reason": "The strongest target falls in A2.",
+      "point": [
+        0.5390625,
+        0.2421875
+      ],
+      "head": [
+        0.0711669921875,
+        0.28466796875,
+        0.2408447265625,
+        0.5234375
+      ],
+      "score": 0.33303
+    },
+    {
+      "start_ms": 12500,
+      "end_ms": 13000,
+      "zone": "A2",
+      "reason": "The strongest target falls in A2.",
+      "point": [
+        0.5703125,
+        0.2265625
+      ],
+      "head": [
+        0.0628662109375,
+        0.28271484375,
+        0.2315673828125,
+        0.5205078125
+      ],
+      "score": 0.31214
+    },
+    {
+      "start_ms": 13000,
+      "end_ms": 13500,
+      "zone": "A2",
+      "reason": "The strongest target falls in A2.",
+      "point": [
+        0.5703125,
+        0.2421875
+      ],
+      "head": [
+        0.0670166015625,
+        0.28173828125,
+        0.2315673828125,
+        0.521484375
+      ],
+      "score": 0.30179
+    },
+    {
+      "start_ms": 13500,
+      "end_ms": 14000,
+      "zone": "A2",
+      "reason": "The strongest target falls in A2.",
+      "point": [
+        0.5703125,
+        0.2421875
+      ],
+      "head": [
+        0.070556640625,
+        0.2822265625,
+        0.239501953125,
+        0.52783203125
+      ],
+      "score": 0.31202
+    },
+    {
+      "start_ms": 14000,
+      "end_ms": 14500,
+      "zone": "A2",
+      "reason": "The strongest target falls in A2.",
+      "point": [
+        0.5390625,
+        0.2421875
+      ],
+      "head": [
+        0.07879638671875,
+        0.2833251953125,
+        0.24688720703125,
+        0.5233154296875
+      ],
+      "score": 0.32453
+    },
+    {
+      "start_ms": 14500,
+      "end_ms": 15000,
+      "zone": "A1",
+      "reason": "The strongest target falls in A1.",
+      "point": [
+        0.4140625,
+        0.3828125
+      ],
+      "head": [
+        0.0869140625,
+        0.2818603515625,
+        0.251953125,
+        0.5277099609375
+      ],
+      "score": 0.3217
+    },
+    {
+      "start_ms": 15000,
+      "end_ms": 15500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.10888671875,
+        0.2777099609375,
+        0.262451171875,
+        0.5289306640625
+      ],
+      "score": 0.10608
+    },
+    {
+      "start_ms": 15500,
+      "end_ms": 16000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.10791015625,
+        0.27587890625,
+        0.261962890625,
+        0.525390625
+      ],
+      "score": 0.15549
+    },
+    {
+      "start_ms": 16000,
+      "end_ms": 16500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.11761474609375,
+        0.2735595703125,
+        0.26422119140625,
+        0.5233154296875
+      ],
+      "score": 0.08133
+    },
+    {
+      "start_ms": 16500,
+      "end_ms": 17000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.13427734375,
+        0.26318359375,
+        0.2705078125,
+        0.5234375
+      ],
+      "score": 0.07485
+    },
+    {
+      "start_ms": 17000,
+      "end_ms": 17500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.12445068359375,
+        0.26513671875,
+        0.26324462890625,
+        0.525390625
+      ],
+      "score": 0.07908
+    },
+    {
+      "start_ms": 17500,
+      "end_ms": 18000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.11370849609375,
+        0.26904296875,
+        0.26910400390625,
+        0.525390625
+      ],
+      "score": 0.03288
+    },
+    {
+      "start_ms": 18000,
+      "end_ms": 18500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.10302734375,
+        0.2744140625,
+        0.2685546875,
+        0.52392578125
+      ],
+      "score": 0.12446
+    },
+    {
+      "start_ms": 18500,
+      "end_ms": 19000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.112060546875,
+        0.2742919921875,
+        0.280517578125,
+        0.5235595703125
+      ],
+      "score": 0.15513
+    },
+    {
+      "start_ms": 19000,
+      "end_ms": 19500,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.12646484375,
+        0.27197265625,
+        0.29248046875,
+        0.5244140625
+      ],
+      "score": 0.052
+    },
+    {
+      "start_ms": 19500,
+      "end_ms": 20000,
+      "zone": "unknown",
+      "reason": "No clear target in the camera view.",
+      "point": null,
+      "head": [
+        0.1318359375,
+        0.2708740234375,
+        0.298828125,
+        0.5260009765625
+      ],
+      "score": 0.03405
+    }
+  ],
+  "metadata": {
+    "device": "Intel GPU",
+    "backend": "OpenVINO FP16",
+    "sample_ms": 500,
+    "tracking": "detector",
+    "tracked_samples": 40,
+    "detector_sha256": "a986481f9bb949bd5976a2d728d8fdca783f9eae626f00388e6e7f8e7def7d2e",
+    "detector_device": "Intel GPU",
+    "detector_backend": "OpenVINO FP16",
+    "minimum_detection": 0.4,
+    "inferred_frames": 40,
+    "inference_ms": 3088,
+    "score_definition": "Peak heatmap response times in-frame score, uncalibrated.",
+    "minimum_score": 0.14,
+    "backbone_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "decoder_sha256": "451f76e5a1fa14429283d8612785d9aa94362f4754cb8a27d650482e3a2ac00e",
+    "fixture_key": "ef9ba13ea8ec28d71a57da1f8648ff48cc2dd6c4458fa42a452860203a8b7d8a"
+  }
+}
