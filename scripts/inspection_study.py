@@ -119,7 +119,16 @@ def verify(root=ROOT):
     need(sha(data) == ARCHIVE, "Inspection readings changed")
     study = json.loads(data, object_pairs_hook=unique)
     replies = {r["key"]: r["raw"] for r in study["views"].values()}
-    need(dump(grade(packets(root), replies)) == data, "Inspection score mismatch")
+    entries = packets(root)
+    # Source WebPs and the prompt already matched their pinned digests in packets().
+    # A different PNG encoder can give identical pixels a different reader key.
+    for entry in entries.values():
+        need(
+            entry["png"] == study["views"][entry["view"]]["png"],
+            "Inspection PNG bytes differ from the recorded input. "
+            "Use the locked Windows environment for byte-exact replay.",
+        )
+    need(dump(grade(entries, replies)) == data, "Inspection score mismatch")
     return study["exact"]
 
 

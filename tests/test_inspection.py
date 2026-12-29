@@ -6,6 +6,7 @@ from dataclasses import replace
 import pytest
 from fastapi.testclient import TestClient
 
+from scripts import inspection_study
 from scripts.inspection_study import parse, verify
 from sightline.app import create_app
 from sightline.inspection.examples import installed, validate
@@ -51,6 +52,15 @@ def test_check_views():
         '{"A":"berry","B":"empty","note":"x"}',
     ):
         assert locate(parse(reply)) == "unknown"
+
+
+def test_different_png_encoding_is_diagnosed_before_matching_replies(monkeypatch):
+    entries = inspection_study.packets()
+    entry = entries.pop(next(iter(entries)))
+    entries["different-key"] = {**entry, "png": "0" * 64}
+    monkeypatch.setattr(inspection_study, "packets", lambda root: entries)
+    with pytest.raises(ValueError, match="Inspection PNG bytes differ"):
+        verify()
 
 
 def test_plan_times_and_ambiguity():

@@ -15,8 +15,9 @@ concurrency:
 
 jobs:
   verify:
-    name: Build, test and replay evidence
-    runs-on: ubuntu-24.04
+    # The reader packets were encoded on Windows. PNG bytes are part of their IDs.
+    name: Build, test and replay evidence (Windows)
+    runs-on: windows-2025
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -32,6 +33,7 @@ jobs:
           version: '0.12.15'
           enable-cache: false
       - name: Install locked dependencies
+        shell: bash
         run: |
           uv python install 3.12
           uv sync --locked
@@ -40,3 +42,23 @@ jobs:
         run: pnpm verify --no-browser
       - name: Check for unintended changes to versioned files
         run: git diff --exit-code HEAD
+
+  api:
+    name: Local API and library (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          version: '0.12.15'
+          enable-cache: false
+      - run: uv sync --locked
+      - name: Exercise imports, queues, persistence and reports
+        run: >-
+          uv run --no-sync python -m pytest -q
+          tests/test_system.py tests/test_demo.py tests/test_customer_counts.py
+          tests/test_photos.py tests/test_queue.py tests/test_shelf_reports.py
+          tests/test_history.py tests/test_astra.py tests/test_metrics.py
