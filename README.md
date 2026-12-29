@@ -4,9 +4,11 @@
 
 Sightline is a local research app for reviewing short retail videos and photos. Mark a shelf, inspect the frames behind a decision, and count the first apparent look, the reach and the product movement together. A reviewer can leave any observation unclear. Sightline does not need a shopper ID across visits.
 
-[Run locally](#run-locally) · [Two-minute walkthrough](docs/demo.md) · [Documentation](docs/README.md) · [Architecture](docs/architecture.md) · [Evidence and limits](docs/evidence.md)
+**[Download the 4 MB demo](https://github.com/CristianSafta/Sightline/releases/download/v0.1.0/Sightline-pairs.html)** and open it in desktop Chrome or Edge. Choose **Play both**, then **Apple first**. The two visits run on a shared clock and work offline.
 
-![Sightline shows a first look toward Berry followed by a reach for Apple, with the film and five supporting pictures](docs/images/shopper.png)
+[Full preview and app downloads](https://github.com/CristianSafta/Sightline/releases/tag/v0.1.0) · [Run locally](#run-locally) · [Walkthrough](docs/demo.md) · [Documentation](docs/README.md) · [Architecture](docs/architecture.md) · [Evidence](docs/evidence.md)
+
+![Sightline pairs a first look toward Berry with a reach for Apple. The two paths cross as both shoppers reach for the opposite row.](docs/images/shopper.png)
 
 ## Run locally
 
@@ -44,7 +46,7 @@ The 14 scripted visits combine two openings and seven endings. They demonstrate 
 
 ## Other ways to run Sightline
 
-These are generated files. After installing dependencies and building the UI, run the command from the repository root. Outputs go to `release/`.
+The [research preview](https://github.com/CristianSafta/Sightline/releases/tag/v0.1.0) includes the compact demo, full offline HTML and local app ZIP with checksums. To rebuild any of the following outputs, install dependencies, build the UI and run the command from the repository root. Outputs go to `release/`.
 
 | Output | Command | Use |
 | --- | --- | --- |
@@ -55,7 +57,7 @@ These are generated files. After installing dependencies and building the UI, ru
 
 ## Verify the build
 
-From the repository root, install the development dependencies and run the same checks as GitHub Actions.
+From the repository root, install the development dependencies and run the same non-browser checks as the [Windows CI job](https://github.com/CristianSafta/Sightline/actions/workflows/verify.yml). The separate Linux job tests the local API and library. For byte-exact image replay, use Windows x64.
 
 ```sh
 uv sync --frozen --inexact
