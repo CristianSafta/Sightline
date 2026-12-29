@@ -35,6 +35,33 @@ def require(ok, why):
         raise ValueError(why)
 
 
+def replay_matches(actual, recorded):
+    """Compare archived trials, allowing one unit in a rounded template score only."""
+    if actual == recorded:
+        return True
+    if isinstance(actual, list) and isinstance(recorded, list):
+        return len(actual) == len(recorded) and all(
+            replay_matches(a, b) for a, b in zip(actual, recorded, strict=True)
+        )
+    if (
+        not isinstance(actual, dict)
+        or not isinstance(recorded, dict)
+        or actual.keys() != recorded.keys()
+    ):
+        return False
+    for key, value in actual.items():
+        if key == "correlation" and {"x", "y"} <= actual.keys():
+            # OpenCV CPU paths can round matchTemplate differently at the fifth decimal.
+            # Coordinates (including a withheld location) and all decisions still match exactly.
+            if not isinstance(value, float) or not isinstance(recorded[key], float):
+                return False
+            if not abs(value - recorded[key]) <= 0.00001 + 1e-15:
+                return False
+        elif not replay_matches(value, recorded[key]):
+            return False
+    return True
+
+
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 

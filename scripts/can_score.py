@@ -22,6 +22,7 @@ from scripts.can_study import (
     parse,
     plan,
     prompts,
+    replay_matches,
     require,
     route,
     sha,
@@ -218,7 +219,10 @@ def verify(root=ROOT):
     )
     result = {}
     for flavour, block in content["blocks"].items():
-        require(public_trials(root, flavour, block["answers"]) == block, "Transfer results changed")
+        require(
+            replay_matches(public_trials(root, flavour, block["answers"]), block),
+            "Transfer results changed",
+        )
         result[flavour] = block["summary"]
     return result
 

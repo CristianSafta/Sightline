@@ -1,7 +1,25 @@
 import pytest
 
+from scripts.can_study import replay_matches
 from scripts.path_score import judge, totals
 from scripts.path_study import EVEN, GAP, STORIES, check_answer, choose, decide, sequence, target
+
+
+def test_template_replay_tolerates_only_one_decimal_step_in_the_diagnostic():
+    point = {"x": 730.0, "y": 220.0, "correlation": 0.83888, "change": 1.5}
+    recorded = {"track": [point], "answer": "return"}
+    other_cpu = dict(point, correlation=0.83887)
+    assert replay_matches(dict(recorded, track=[other_cpu]), recorded)
+    for changed in (
+        dict(other_cpu, correlation=0.83886),
+        dict(other_cpu, x=730.00001),
+        dict(other_cpu, y=None),
+        dict(other_cpu, change=1.50001),
+    ):
+        assert not replay_matches(dict(recorded, track=[changed]), recorded)
+    assert not replay_matches(dict(recorded, track=[]), recorded)
+    assert not replay_matches(dict(recorded, answer="unknown"), recorded)
+    assert not replay_matches({"correlation": 0.83887}, {"correlation": 0.83888})
 
 
 @pytest.mark.parametrize("slot", ["A", "B"])

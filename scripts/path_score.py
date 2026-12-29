@@ -6,7 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from scripts.can_study import encode_png, freeze, require, sha
+from scripts.can_study import encode_png, freeze, replay_matches, require, sha
 from scripts.path_study import (
     GAP,
     LAST,
@@ -171,7 +171,7 @@ def verify(root=ROOT):
     data = json.loads(raw)
     rows = [{k: r[k] for k in ("text", "commands", "previews", "verified")} for r in data["inputs"]]
     calc = summarize(root, design(root), rows)
-    require(calc == data, "Path replay mismatch")
+    require(replay_matches(calc, data), "Path replay mismatch")
     return dict(
         cases=len(calc["cases"]),
         presentations=len(rows),

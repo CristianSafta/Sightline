@@ -53,6 +53,8 @@ There are **four distinct picture pairs** without timestamps. Different timings 
 
 ## Reproduce the checks
 
+The [transfer study](can.md) and this replay compare archived inputs, image signatures, coordinates, selected frames, responses and outcomes exactly. OpenCV can round the normalized template correlation differently across CPU implementations. The [comparison](../scripts/can_study.py) allows a difference of 0.00001 in that five-decimal diagnostic alone. A change in whether the tracker returned a coordinate still fails the audit.
+
 The [plan and prompts](path-protocol.md), [geometry](can-path.json), [first replies](path-results.json) and [control replies](path-control.json) ship with the source. After local setup, run these commands from its root.
 
 ```powershell
