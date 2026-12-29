@@ -25,3 +25,15 @@ Thumbs.db
 *.tsbuildinfo
 *.sqlite*
 *.db
+# Local keys, model weights and research inputs
+*.pem
+*.key
+*.p12
+*.pfx
+*.onnx
+*.pt
+*.pth
+*.safetensors
+*.parquet
+*.blend
+*.blend1

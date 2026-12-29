@@ -41,7 +41,7 @@ The measured print size is an independent physical observation. The detected cen
 
 ## Reproduce
 
-From the [source checkout](../README.md#open-it), use the locked environment and installed Node dependencies.
+From the [source checkout](../README.md#run-locally), use the locked environment and installed Node dependencies.
 
 ```sh
 uv run --no-sync python -m scripts.markers --trials

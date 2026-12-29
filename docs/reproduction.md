@@ -17,6 +17,8 @@ Pick the checks you need. Run commands from the project root in a fresh working 
 
 ## Verify the app and saved evidence
 
+Use Windows x64 for the complete byte-for-byte replay. Some reader keys include the digest of a generated PNG. A different compression library can produce different file bytes from the same pixels. The GitHub Actions workflow runs the full non-browser checks on Windows and separate API and library tests on Linux. See [testing and troubleshooting](../CONTRIBUTING.md#testing) for the two verification commands.
+
 ```sh
 uv sync --frozen
 pnpm install --frozen-lockfile

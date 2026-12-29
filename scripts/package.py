@@ -45,6 +45,8 @@ ROOT_FILES = (
     "uv.lock",
     "vite.config.ts",
     "README.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
     "PROJECT_CONTEXT.md",
     "Start Sightline.cmd",
     "public/mark.svg",
@@ -130,6 +132,11 @@ CODE = {
     "dist/assets": ("index-*.js", "index-*.css", "*.woff2"),
 }
 DOCS = (
+    "README",
+    "api",
+    "architecture",
+    "credits",
+    "evidence",
     "field-guide",
     "customer",
     "customer-protocol",
@@ -517,18 +524,32 @@ def verify(path: Path):
 
 
 def check_links(files: dict[str, bytes]):
-    """Check case-sensitive local Markdown paths inside the actual ZIP payload."""
+    """Check local paths and heading links against the actual ZIP payload."""
+    headings = {}
+    for name, content in files.items():
+        if name.endswith(".md"):
+            # The guides use ATX headings and GitHub's lowercase, hyphenated anchors.
+            titles = re.findall(r"^#{1,6} +(.+)$", content.decode("utf-8"), re.MULTILINE)
+            headings[name] = {
+                re.sub(r"[^\w -]", "", t.lower()).strip().replace(" ", "-") for t in titles
+            }
     for name, content in files.items():
         if not name.endswith(".md"):
             continue
         for href in re.findall(r"\]\(([^)]+)\)", content.decode("utf-8")):
             link = urlsplit(href)
-            if link.scheme in {"http", "https", "mailto"} or (not link.path and link.fragment):
+            if link.scheme in {"http", "https", "mailto"}:
                 continue
-            path = posixpath.normpath(posixpath.join(posixpath.dirname(name), unquote(link.path)))
+            path = (
+                posixpath.normpath(posixpath.join(posixpath.dirname(name), unquote(link.path)))
+                if link.path
+                else name
+            )
             valid_path(path)
             if path not in files and not any(f.startswith(path + "/") for f in files):
                 raise ValueError(f"Missing local link in {name} to {href}")
+            if link.fragment and path in headings and unquote(link.fragment) not in headings[path]:
+                raise ValueError(f"Missing Markdown heading in {name} to {href}")
 
 
 def local_archive():

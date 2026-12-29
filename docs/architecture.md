@@ -1,0 +1,76 @@
+# Architecture
+
+Sightline runs on one operator’s computer. The browser owns interactive review. A single Python process owns the installed library and optional inference. A reviewer can also open a self-contained build without that process.
+
+```mermaid
+flowchart LR
+    U["React UI"] -->|"Installed mode"| A["FastAPI on loopback"]
+    U -->|"Review mode"| P["Read-only snapshot and demo assets"]
+    U -->|"Explicit download"| X["Reports or reader packets"]
+    A --> S["SQLite and local media"]
+    A --> W["One analysis worker"]
+    W --> G["Gaze-LLE on CPU or Intel GPU"]
+    W -->|"Approved live request"| O["OpenAI"]
+    W --> S
+    D["Bundled media and saved readings"] --> P
+    D --> A
+```
+
+The diagram describes application data. Installing packages, optional weights and opening links are separate network operations. See [data handling](../SECURITY.md) before importing recordings.
+
+## Follow a change through the code
+
+| Responsibility | Entry points | What to check |
+| --- | --- | --- |
+| Navigation and UI state | [main.tsx](../ui/main.tsx), [Shopper](../ui/Shopper.tsx), [Photos](../ui/Photos.tsx), [Workspace](../ui/Workspace.tsx) | Reopening a view, unsaved drafts and portable mode |
+| Browser transport | [api.ts](../ui/api.ts), [portable.ts](../ui/portable.ts) | Header handling, error messages, read-only data and asset URLs |
+| Startup and routing | [launcher](../sightline/__main__.py), [app factory](../sightline/app.py), [file lock](../sightline/files.py) | Port reservation, ownership of the data directory and shutdown |
+| Video pipeline | [media](../sightline/media.py), [sampling](../sightline/sampling.py), [geometry](../sightline/geometry.py), [contracts](../sightline/contracts.py) | Timestamps, camera coordinates and complete coverage of the clip |
+| Inference | [worker](../sightline/jobs.py), [local model](../sightline/gaze), [Astra adapter](../sightline/astra) | Queue capacity, cancellation, provider evidence and cleanup |
+| Persistence and scoring | [store](../sightline/storage.py), [metrics](../sightline/metrics.py), [shelf reports](../sightline/shelf_reports.py) | Revisions, transaction boundaries and denominators |
+| Calibration | [marker worker](../ui/markerWorker.ts), [pose solver](../ui/pose.ts), [Rust adapters](../spatial) | Image coordinates, physical units, module versions and notices |
+| Research and distribution | [tools](../tools), [release audit](../scripts/audit_release.py), [packager](../scripts/package.py) | Protocols, reproducible inputs, asset integrity and packaged links |
+
+## Three paths through the application
+
+### Shopper
+
+The [browser review](../ui/visitReview.ts) selects five pictures. A reviewer labels the opening look, reach and product outcome separately. The [draft](../ui/visitReport.ts) supports corrections until the first save attempt. Local media stays in the tab. The [customer report endpoint](../sightline/customer_counts.py) receives only counts, the reader and source categories, and a save ID.
+
+A retry with the same ID and counts returns the existing record. A changed payload with the same ID conflicts. This matters if SQLite commits a save but the browser loses the response. Saved counts cannot reconstruct the pictures. See [the draft lifecycle](engineering.md#a-visit-that-can-be-corrected-before-it-is-saved).
+
+### Photos
+
+The installed [photo API](../sightline/photos/__init__.py) checks the JPEG and layout, then prepares a guide or returns a prediction. A per-process secret binds [result receipts](../sightline/photos/reports.py) to the photo, calibration, dimensions, method and outcome. Only consistent, distinct photos can contribute to one saved report. Restarting the server invalidates unsaved receipts. Saved summaries remain available through [history](../sightline/photos/history.py).
+
+The [browser-only path](../ui/browserPhoto.ts) supports manual exercises without a library. [Photo surveys](photos.md) explains which features require the installed application.
+
+### Video workspace
+
+1. The server normalizes a recording to silent H.264 at 12 fps with a maximum long edge of 1,280 pixels. Bundled films keep their original time base.
+2. A study binds the media to a fixed shelf grid and initial head box. Multiple studies can share one media record. A reference label edit increments the study revision.
+3. Each run uses ordered 500 ms windows. The last window can be shorter. A 1,250 ms clip has midpoints at 250, 750 and 1,125 ms. The [result validator](../sightline/contracts.py) rejects missing windows and invalid zones.
+4. The worker executes one estimate at a time. At most five jobs can occupy the worker and queue together. A photo estimate needs an idle worker. A manual video answer is parsed during the request. SQLite prevents two active runs of the same method on one study.
+5. The study view scores completed results against the current reference. A [saved shelf report](shelf-reports.md) captures a separate snapshot. Deleting the final study releases the imported video. Saved reports have independent deletion controls.
+
+**Scoring example.** A reference of `[A1, off, unknown, B1]` and predictions of `[A1, unknown, A2, B2]` give three scorable windows, two answers and one correct answer. Coverage is 2/3 and accuracy is 1/2. A missing reference (`null`) means unreviewed. An explicit `unknown` means reviewed but unresolved. A clear look away (`off`) is scorable. See [metric definitions](engineering.md#why-two-denominators-matter).
+
+## Startup, storage and recovery
+
+The launcher reserves the port before opening the data directory. The OS lock covers schema initialization, demo installation, request handling, cleanup and worker shutdown. A second process needs both a different port and a different directory. The lock file can remain after exit.
+
+SQLite uses write-ahead logging, foreign keys and explicit write transactions. The core relationship is `media → studies → runs`. The `pending_files` table records file work that cannot participate in a SQL transaction. Removal stages files on the same volume, commits the database changes, then purges staged files. Startup restores interrupted removals when the media row still exists. Pending jobs become failed after restart and require an operator decision before retrying.
+
+The other persistent tables hold photo, shelf and shopper reports and the [inspection practice journal](../sightline/inspection/journal.py). See [recovery details](engineering.md#recover-from-interrupted-work) and [backup instructions](../SECURITY.md#backup-and-restore).
+
+## Deployment boundaries
+
+| Build | How data is served | State |
+| --- | --- | --- |
+| Installed | FastAPI serves `dist/` and the [local API](api.md) | Local library and optional analysis |
+| Development | Vite serves the UI and proxies `/api` to FastAPI | Same library rules as the installed app |
+| Standalone HTML | [showcase.py](../scripts/showcase.py) embeds assets and a snapshot from a temporary library | Read-only examples, browser drafts and downloads |
+| Static site | [site.py](../scripts/site.py) separates the snapshot and on-demand media | Same review interface with static file requests |
+| Compact comparison | [pairs.py](../scripts/pairs.py) embeds one synchronized movie | Four scripted visits and playback controls |
+
+The offline builder requires one JavaScript entry and one CSS entry so it can inline them and bind the script to the page’s content policy. Vite may warn about the resulting bundle size. A change to chunking needs matching changes to the offline and static builders and their browser tests.
