@@ -1,10 +1,25 @@
 # Share a read-only web preview
 
-The [static builder](../scripts/site.py) produces `release/Sightline-site.zip`. The archive has an index at its root plus a media directory. It is separate from the all-in-one offline file and the installed application. The commands below create and test a local artifact. They do not publish anything.
+Use the static preview to share recorded reports and experiments. Visitors can play and seek through the sample films. For new model runs or a saved report library, use the [installed app](../README.md#run-locally) on a trusted computer.
+
+## Deploy the release
+
+1. [Download Sightline-site.zip](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/Sightline-site.zip) and extract it into an empty directory. You should see `index.html` and `media/` side by side.
+2. Set that directory as the publish directory on an HTTPS static host. Skip the host's build step. Preserve the filenames and disable HTML rewriting or injected scripts. The page checks its embedded script against a content security policy.
+3. Open the published URL with a trailing slash, for example `https://example.org/sightline/`. Check that the example plays and select **Put back** to seek to the return. Switch to **PaGE**, then open **Experiments** and compare films C and D.
+
+Only the extracted public files belong on the host. Keep the project checkout, `.local/`, the local app ZIP and the API private.
+
+| Symptom | What to check |
+| --- | --- |
+| The page says to use a server | Open the HTTPS URL or [offline HTML](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/Sightline.html). Opening the extracted `index.html` with `file://` bypasses the host. |
+| The page opens but playback fails | Check that a request for `media/…mp4` serves `video/mp4`. A fallback that returns `index.html` for every missing file can hide a bad path. |
+| Seeking restarts the movie | In the browser network panel, look for a byte-range request with a `206 Partial Content` response. Enable range support on the host or proxy. |
+| The console reports a blocked script | Serve the generated HTML unchanged. Check whether the host adds analytics or minifies the embedded script. |
 
 ## Build and test
 
-From the project root after [developer setup](../README.md#verify-the-build), use the full `pnpm verify` to test an isolated copy. To make just the hostable archive, run the following.
+To create your own `release/Sightline-site.zip`, complete the [source setup](../README.md#from-source) and run the commands below from the project root. The [static builder](../scripts/site.py) uses Chrome for thumbnails. Set `PLAYWRIGHT_CHANNEL=chrome` if the browser is outside the default Windows location. The check runs locally.
 
 ```sh
 pnpm build
@@ -24,14 +39,12 @@ For a current size comparison, use the cold byte count printed by `scripts/check
 
 ## Hosting boundaries
 
-Use an HTTPS static host or a local development server on loopback. Serve the **contents of the site ZIP only** from the root of the site or a directory with a trailing slash. Keep the relative paths, support ordinary media types and HTTP byte ranges for seeking. Keep the HTML unmodified. The content security policy checks the embedded app script. Uploaded filenames for the user's pictures never enter the public media paths.
-
 For a local check, run the following in the project folder. The command validates an existing ZIP, extracts it to a temporary directory and serves only that directory.
 
 ```sh
 uv run --no-sync python -m scripts.site --preview
 ```
 
-Open [the loopback preview](http://127.0.0.1:8766/) and stop the server with Ctrl+C. Add `--output path/to/Sightline-site.zip` to try a different trusted local build. The check detects inconsistent media. Only run a ZIP from a trusted source. Opening the extracted index by double-clicking will show a hint to use the standalone file instead.
+Open [the loopback preview](http://127.0.0.1:8766/) and stop the server with Ctrl+C. Add `--port 8877` if 8766 is in use. Add `--output path/to/Sightline-site.zip` to try a different trusted local build. The check detects inconsistent media. Only run a ZIP from a trusted source.
 
 A host can log access to the page and example media. Hosted code can also change. Use the reviewed offline file or the local application for sensitive work. A downloaded marked guide may still contain identifiable people. Anyone given that guide can see the image. The web preview supports manual import and local **Try a clip** review with no paid inference, server-side writes or persistent photo library. Reader packets contain full pictures. An exported counts file can reveal an individual outcome when very few visits are included. Keep the source folder, local database and live API off the public host.

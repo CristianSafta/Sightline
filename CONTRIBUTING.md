@@ -13,7 +13,9 @@ pnpm build
 uv run --no-sync python -m sightline --open
 ```
 
-`uv sync --locked` checks the lock against the project configuration. On a machine that already has optional inference packages, use `uv sync --locked --inexact` to preserve them. The Windows launcher installs the runtime group. Run the development sync before running tests.
+`uv sync --locked` checks the lock against the project configuration. On a machine that already has optional inference packages, use `uv sync --locked --inexact` to preserve them. The Windows launcher installs the runtime dependencies. Run the development sync before running tests.
+
+On Windows, [Start Sightline.cmd](Start%20Sightline.cmd) builds the UI if `dist/index.html` is missing. After pulling frontend changes, run `pnpm build` again. With no explicit home set, the launcher reopens an existing `.local/studio/sightline.sqlite3` library on port 8766 unless you set a port. The Python command above defaults to `.local/data` on port 8765. Check the address printed at startup before importing a clip.
 
 ### Work on the UI
 
@@ -46,6 +48,8 @@ The equivalent in a POSIX shell is `SIGHTLINE_HOME=.local/trial uv run --no-sync
 | `PLAYWRIGHT_CHANNEL` | Installed Windows Chrome when detected, otherwise Playwright’s default | Set to `chrome` to select the installed Chrome channel. |
 
 ## Testing
+
+The [ShopBench video archives](docs/shopbench-running.md#install-the-data) are optional. Tests that need the original gallery look in `demo/shopbench/`. The sample report and the recorded study summaries work without these downloads.
 
 | Change | Focused check |
 | --- | --- |

@@ -4,9 +4,11 @@
 
 This guide uses a 12-second animated visit with real recorded model responses. You can follow the whole example without an API key, a camera or a running model. The first half is a tour. The second explains what the software actually measures, how to run your own video and what to show in an engineering review.
 
-[Start the app](#which-file-should-i-open) · [Walk through a report](#follow-the-red-can) · [Try your own video](#run-your-own-clip) · [Interpret the experiments](#what-did-we-learn) · [Engineering walkthrough](#how-the-system-works)
+[Download the demo](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/Sightline.html) · [Walk through a report](#follow-the-red-can) · [Try your own video](#run-your-own-clip) · [Interpret the experiments](#what-did-we-learn) · [Engineering walkthrough](#how-the-system-works)
 
 ## Which file should I open?
+
+Find the downloads on the [release page](https://github.com/CristianSafta/Sightline/releases/tag/v0.2.0). The source archives require a frontend build. Use `Sightline-local.zip` for a prebuilt interface.
 
 | What you want to do | Open | What happens |
 | --- | --- | --- |

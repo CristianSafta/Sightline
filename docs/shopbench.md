@@ -8,7 +8,7 @@ ShopBench tests a single camera watching a shopper at a drinks display. It conta
 
 ## Start with one decision
 
-Open **Experiments → ShopBench** in the local dashboard, or open `demo/shopbench/index.html` directly in a browser with H.264 support. Keep the folder together when extracting the data bundle. The smaller app distribution includes the recorded study and rebuild tools. Install the video folder separately under `demo/shopbench` to enable the gallery there.
+[Download and extract the original v1 bundle](shopbench-running.md#install-the-data) into `demo/`. Restart the app and open **Experiments → ShopBench**, or open `demo/shopbench/index.html` directly in a browser with H.264 support. The app and the source checkout both include the recorded study and rebuild tools.
 
 The viewer opens on `656289902c64`. The shopper turns a berry bottle, replaces it and reaches for an orange can. Pause at a numbered sample or jump to an action. Choose **Switch ending** to compare the same frame in `202e920871d9`. Both films start with 133 identical encoded frames. Only the first ends with the can in hand. For a harder test, compare `363ee29e2060` with `e4411acf2ea2`. Both shelves look the same at the end. Only one drink left its slot.
 

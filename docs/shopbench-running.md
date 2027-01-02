@@ -1,6 +1,28 @@
 # Run ShopBench on the Sightline pipeline
 
-The [held-out comparison](shopbench-heldout.md) includes the commands for replaying the 432 test visits and validating MP4 end-time rounding.
+ShopBench is an optional set of synthetic videos with scripted gaze targets, product movements and timing labels. The app includes the results. Download the videos to examine individual frames or score a new model.
+
+## Install the data
+
+Use [v1.2](shopbench-inspection.md) for new work. Each full archive contains 576 films and its own answer key. Keep the versions separate. The paths below start at the project root and include the top-level folder inside each ZIP.
+
+| Download | Folder after extraction | Use |
+| --- | --- | --- |
+| [ShopBench v1.2](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/ShopBench-v1.2.zip) · 582 MB | `output/ShopBench-v1.2/shopbench/` | Revised inspection labels and [432 held-out visits](shopbench-heldout.md) |
+| [ShopBench v1](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/ShopBench-v1.zip) · 584 MB | `demo/shopbench/` | Original [dashboard gallery](shopbench.md#start-with-one-decision) and default commands below |
+| [ShopBench v1.1](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/ShopBench-v1.1.zip) · 582 MB | `output/ShopBench-v1.1/shopbench/` | [Interrupted reaches](shopbench-reach.md) with the original inspection labels |
+| [42 revised visits](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/ShopBench-reach.zip) · 45 MB | `demo/shopbench-reach/` | Smaller supplement to v1 for the [paired replay](shopbench-reach.md) |
+| [Transfer controls](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/ShopBench-transfer-controls.zip) · 10 MB | `output/transfer-controls/Sightline/` | [Six extra pairs](shopbench-inspection.md#matched-transfer-controls) for testing the inspection rule |
+
+For example, extract the v1.2 ZIP into `output/ShopBench-v1.2/`. Open `shopbench/index.html` inside that directory in Chrome or Edge. To check the files after [source setup](../README.md#from-source), run the following from the project root. The check needs no weights or API key.
+
+```sh
+uv run --no-sync python -m tools.scene.shopbench.verify --root output/ShopBench-v1.2/shopbench --decode
+```
+
+The [release checksums](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/SHA256SUMS.txt) cover the archives. For a PowerShell check, run `Get-FileHash .\ShopBench-v1.2.zip -Algorithm SHA256` in the download folder before extraction. On Linux, run `sha256sum ShopBench-v1.2.zip`. Compare the digest with the line for that exact filename.
+
+## Choose the input version
 
 For the [current v1.2 benchmark](shopbench-inspection.md), add `--root output/ShopBench-v1.2/shopbench` to both the runner and scorer and use a fresh output directory. The examples below use the original v1 data.
 

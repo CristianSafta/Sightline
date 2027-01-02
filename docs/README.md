@@ -1,8 +1,14 @@
 # Sightline documentation
 
-See the [scoring audit across 21 benchmark families](benchmark-audit.md) and the [432-video ShopBench test](shopbench-heldout.md).
+Start with [Two drinks, one visit](encounters.md#follow-the-red-can). The example follows two cans through a 12-second video and shows how to check each reported action against the footage.
 
-[Run the application](../README.md#run-locally) · [Walk through a shopper video](encounters.md) · [Read the evidence](evidence.md) · [Contribute](../CONTRIBUTING.md)
+| I want to… | Start here |
+| --- | --- |
+| Try the example without installing anything | [Offline demo](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/Sightline.html) · [Illustrated walkthrough](encounters.md) · [Video transcript](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/Sightline-tour.txt) |
+| Analyze my own recording | [Installation](../README.md#run-locally) · [Model setup](../README.md#analyze-your-own-video) · [Data handling](../SECURITY.md) |
+| Share the example on a website | [Deploy the static preview](site.md) |
+| Develop or integrate Sightline | [Architecture](architecture.md) · [HTTP API](api.md) · [Contributing](../CONTRIBUTING.md) |
+| Check the research | [Scoring audit](benchmark-audit.md) · [ShopBench downloads](shopbench-running.md#install-the-data) · [Held-out results](shopbench-heldout.md) · [Study index](#explore-the-research) |
 
 ## Shopper video dashboard
 
@@ -10,7 +16,7 @@ Start with the [illustrated report guide](encounters.md). The main dashboard has
 
 | Question | Where to look |
 | --- | --- |
-| How do the two models read a video? | [Native video and selected stills](encounter-astra.md) · [Local gaze estimation](encounter-local.md) |
+| How do the models read a video? | [Astra video and stills](encounter-astra.md) · [PaGE and Gaze-LLE](encounter-local.md) |
 | How do variants compare across hundreds of visits? | [ShopBench videos and ground truth](shopbench.md) · [Local results and opening gaze](shopbench-phase1.md) · [Astra video and stills](shopbench-phase2.md) · [Run models](shopbench-running.md) · [Compare scores](shopbench-scoring.md) |
 | How did we build a known answer? | [Two films with different endings](encounter-scene.md) · [Repeated reaches](encounter-cycles.md) |
 | How did we compare the inputs? | [Video and stills results](encounter-results.md) · [Video protocol](encounter-video-protocol.md) · [Four-second visits](encounter-labels.md) · [Longer clips](encounter-selection.md) |

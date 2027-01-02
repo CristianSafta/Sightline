@@ -1,103 +1,106 @@
-# Sightline
+# <img src="public/mark.svg" width="36" alt=""> Sightline
 
-**What happened after a shopper looked at a product?** Drop in a short shelf video. Sightline maps apparent attention, follows products through a sequence of actions and links each observation to the video.
+[![Verify](https://github.com/CristianSafta/Sightline/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/CristianSafta/Sightline/actions/workflows/verify.yml) [**Download v0.2.0**](https://github.com/CristianSafta/Sightline/releases/tag/v0.2.0) · [Run locally](#run-locally) · [Deploy a preview](#deploy-a-preview) · [Documentation](docs/README.md)
 
-[Illustrated walkthrough](docs/encounters.md) · [Run locally](#run-locally) · [Video results](docs/encounter-results.md) · [Architecture](docs/architecture.md) · [Documentation](docs/README.md)
+Sightline helps retail researchers review short videos of shoppers at a shelf. It puts estimated gaze, reaches, pickups and returns on one timeline. Select an observation to see the frames behind it.
 
-![Sightline report with an attention heatmap over two drinks, replayable actions and the path of each product](docs/images/encounter-report.png)
+In the [12-second example](docs/encounters.md#follow-the-red-can), the brightest spot on the heatmap is near the red can. The shopper picks it up, puts it back and ends the visit holding the green can. The video shows the return that the heatmap alone would miss.
 
-## A one-minute tour
+[![Sightline’s sample report shows the attention heatmap beside the video timeline, with two pickups, one return and the green can still in hand.](docs/images/encounter-overview.png)](docs/encounters.md#follow-the-red-can)
 
-1. Open **Analyze → Explore the sample report**. It plays a generated 12-second visit with saved results. Trying the example costs nothing.
-2. Select **Picked up** on the timeline. Check the evidence before and after the movement, then select **Put back**. The red can returns to the shelf. The green one ends in the shopper’s hand.
-3. Switch between **Gaze-LLE** and **PaGE**. The video stays on the same timeline while the local heatmap changes. Dashes mark tasks this model cannot perform.
-4. In **Experiments**, compare clips C and D at 15.25 seconds and at the end. Only C has a temporary pickup. Use the **Video** and **Stills** links to inspect the saved readings.
-5. To analyze your own clip, select **Choose video**, pick the models and approve any metered request. **History** keeps saved reports and lets you reopen, export or delete them.
+## Try the sample
 
-For either local model, choose **12 samples** for a quick pass or **Every frame** to inspect the entire silent 12 fps copy. A 12-second clip gives 144 frame checks. Astra keeps its own 12 requested gaze times. The heatmap scales each point by the number of scheduled checks so a denser run alone cannot make it hotter. Unclear and offscreen readings stay off the map. A bright area cannot establish exact fixation, motivation or a purchase.
+[**Download the offline demo**](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/Sightline.html) (231 MB) and open `Sightline.html` in desktop Chrome or Edge. It uses saved results and needs no installation, API key or GPU. For a smaller download, [watch the 99-second tour](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/Sightline-tour.mp4) (12 MB) or [read the illustrated walkthrough](docs/encounters.md).
+
+1. In **Key moments**, select **Picked up** at 3.50 s, then **Put back** at 7.50 s. Step through the evidence frames to see when the shopper lets go.
+2. Under **Product paths**, follow the green can to **Held at end**. The clip ends before checkout, so we cannot tell whether the shopper bought it.
+3. Switch from **Astra** to **PaGE** or **Gaze-LLE**. The heatmap changes for the same video. Dashes in the action fields mean the local model only estimated gaze.
 
 ## Run locally
 
-On Windows with [uv](https://docs.astral.sh/uv/) installed, double-click [Start Sightline.cmd](Start%20Sightline.cmd) in the extracted local package. Leave the terminal open. Stop the server with **Ctrl+C**. The launcher reuses a video dashboard library in `.local/studio` on port 8766 when present. A fresh checkout defaults to [127.0.0.1:8765](http://127.0.0.1:8765/) and `.local/data`. Set `SIGHTLINE_HOME` and `SIGHTLINE_PORT` to choose another location.
+The installed app can analyze your own videos and save reports. Use a trusted computer and desktop Chrome or Edge with H.264 playback. Windows x64 is the tested desktop environment.
 
-For development, use Python 3.12, uv, [Node.js 24](https://nodejs.org/) and [pnpm 11.25.0](https://pnpm.io/installation). Run these commands in the project root. Use Chrome or Edge with H.264 playback.
+### Windows download
+
+Install [uv](https://docs.astral.sh/uv/), extract [**Sightline-local.zip**](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/Sightline-local.zip) into a new folder and double-click **Start Sightline.cmd** inside `Sightline`. The interface is already built. The first launch downloads Python dependencies. Keep the terminal open.
+
+### From source
+
+Use Git, [uv](https://docs.astral.sh/uv/), Python 3.12, [Node.js 24](https://nodejs.org/) and [pnpm 11.25.0](https://pnpm.io/installation). These commands install the locked dependencies, build the interface and open the app.
 
 ```sh
-uv sync --frozen --inexact
+git clone https://github.com/CristianSafta/Sightline.git
+cd Sightline
+uv sync --locked
 pnpm install --frozen-lockfile
 pnpm build
 uv run --no-sync python -m sightline --open
 ```
 
-The saved report works without model weights or an API key. To add local inference, install [Gaze-LLE and the head detector](docs/gaze.md#run-it). The model setup downloads weights separately.
+Open [127.0.0.1:8765](http://127.0.0.1:8765/) and choose **Analyze → Explore the sample report**. The [health endpoint](http://127.0.0.1:8765/api/health) should return `{"application":"sightline","schema":1}`. Press **Ctrl+C** in the terminal to stop the server. See [ports, development mode and troubleshooting](CONTRIBUTING.md) if the launcher opens a different library or the browser cannot connect.
 
-```sh
-uv sync --frozen --extra local --inexact
-uv run --no-sync python -m scripts.setup_gaze --self-test --detector
-```
+## Analyze your own video
 
-To add [PaGE Small+](https://huggingface.co/Octopus1/page-vitsplus), run the following from the checkout. The installer verifies pinned model files and sets up the shared head detector. It works without an OpenAI or Hugging Face key. See [local setup and validation](docs/encounter-local.md#choose-a-local-model) for Intel GPU acceleration.
+Set up one local model, Astra, or both. If you choose both, you can compare their readings at the same moments in the clip.
+
+| Model | What the report includes | Where the video goes |
+| --- | --- | --- |
+| [PaGE Small+ or Gaze-LLE](docs/encounter-local.md) | Gaze estimates at 12 moments or every frame, plus a camera movement check | Stays on your computer |
+| [Astra](docs/encounter-astra.md) | Estimated gaze, product actions and supporting frames | Sends the silent video or selected pictures to OpenAI after approval. API charges may apply. |
+
+**For local analysis**, stop the server and install [PaGE](docs/encounter-local.md#choose-a-local-model) and the head detector from the project folder. Restart the app after the download. [Gaze-LLE](docs/gaze.md#run-it) is also available.
 
 ```sh
 uv run --frozen --inexact --extra page -m sightline.gaze.page --install
+uv run --no-sync python -m sightline --open
 ```
 
-**Astra** uses a separate OpenAI API connection. In the installed dashboard, select **Connect OpenAI**, enter a project key in the masked field and select **Connect**. A key entered here lives in the local server’s memory. The browser or a password manager may separately offer to save it. Each run needs fresh approval for the selected input. API usage can draw on credits or paid funds.
+**For Astra**, select **Connect OpenAI** in the installed app and enter a project key. Review what will leave your computer before approving each run.
 
-| Model and input | What it sees | What you get |
-| --- | --- | --- |
-| Astra · Native video | One silent MP4, up to eight reads in one request. Adaptive by default, with an optional request for every frame at 12 fps. | 12 gaze estimates, product actions and observations with verified video timestamps |
-| Astra · Selected stills | Up to 60 pictures, including repeats, in up to three requests | The same report fields with a different approach to gathering evidence |
-| Gaze-LLE · Local | Full image and detected head box | Attention estimates and a camera-motion check |
-| PaGE Small+ · Local | Full image, head crop and detected head box | Attention estimates and the same camera check |
+Choose **Analyze → Choose video** and select an MP4, MOV or WebM lasting **1–45 seconds**, up to **80 MiB**. Use a steady shot of one shopper with the shelf, hands and face visible. Select your models and start the analysis. Use **History** to reopen reports, inspect observations, export JSON or delete results. [Step-by-step guide](docs/encounters.md#run-your-own-clip)
 
-Select one local model and optionally run Astra in parallel. To compare local models on the same saved movie, use **Report options → Analyze again**. The API and local readings stay separate. Videos are limited to 1–45 seconds and 80 MiB. Use a steady camera and a single shopper. The app saves a silent copy and results in an unencrypted local library. Only use permitted footage. Read [data handling](SECURITY.md), [Astra video processing](docs/encounter-astra.md) and [how the local model works](docs/encounter-local.md).
+> [!IMPORTANT]
+> Use footage you have permission to process and share. Sightline stores silent copies and reports **unencrypted** in `.local/data` by default. Set `SIGHTLINE_HOME` to select another library. Keep the single-user API on loopback and [back up the library](SECURITY.md#backup-and-restore) before upgrading.
 
-Astra checks eye direction first. When the eyes are hard to see, new runs also allow a [pose-based estimate](docs/attention-cues.md) if the shopper’s posture and scene layout point to one region. Amber sample buttons mark inferred estimates. Clear **Include inferred points on heatmap** to view eye-supported points alone.
+## Deploy a preview
 
-## Experiments and earlier research
+To share the example on a website, extract [**Sightline-site.zip**](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/Sightline-site.zip) and publish its contents to an HTTPS static host. Keep `index.html` beside `media/`. Enable HTTP byte ranges so visitors can seek through videos. The preview uses bundled data and has no analysis server.
 
-The main dashboard has three destinations. **Analyze** is the starting point. **History** keeps reports. **Experiments** puts the question, data, result and limitation together. Older tools remain accessible from the experiments page for reproducing earlier work.
+To build and test the preview from source with Chrome installed, run these commands after the source setup.
 
-- The [scoring audit](docs/benchmark-audit.md) covers 21 benchmark families, including contact timing, product identity and gaze coverage.
-- [ShopBench v1.2](docs/shopbench-inspection.md) covers 576 synthetic shopping videos with 24 shoppers, 24 scenarios and 96 pairs with different endings. See the [432-video local test](docs/shopbench-heldout.md). Open `output/ShopBench-v1.2/shopbench/index.html` to inspect the answers or [run a model comparison](docs/shopbench-running.md). The [original dataset](docs/shopbench.md) remains available.
-- [Video versus stills](docs/encounter-results.md) compares two workflows on [two different endings](docs/encounter-scene.md) and [repeated reaches](docs/encounter-cycles.md). Both got the main outcome on all four generated films. Exact action timing was less reliable. These are controlled checks on one animation rig.
-- [Adaptive video versus every frame](docs/encounter-density.md) compares two native video prompts on the same four films. Both timed 10 of 16 labeled actions correctly. The results include per-film coverage, cost and latency.
-- [Eight real shopping clips](docs/encounter-native-reach.md) test reach timing at one overhead camera. Video matched 14 of 20 reaches, with five unmatched reports. [Selected pictures](docs/encounter-selection.md) matched nine and evenly spaced pictures matched three. The [short trials](docs/encounter-labels.md) test whether a reach happened at all.
-- [Earlier findings and limitations](docs/evidence.md) cover gaze on retail photographs, action recognition, shelf changes and prior research tools.
+```sh
+uv run --no-sync python -m scripts.site
+uv run --no-sync python -m scripts.site --preview
+```
 
-## Other ways to run Sightline
+Open [127.0.0.1:8766](http://127.0.0.1:8766/) and try seeking in the example. Deploy only the contents of `release/Sightline-site.zip`. See [hosting and verification](docs/site.md) for subdirectories, media checks and common issues.
 
-Build from this checkout to get the video dashboard. After installing the dependencies and compiling the UI, run the commands below from the repository root. Outputs go to `release/`.
+## What the results mean
 
-| Output | Command | Use |
-| --- | --- | --- |
-| `Sightline-pairs.html` | `uv run --no-sync python -m scripts.pairs` | [Small offline comparison](docs/demo.md#build-the-small-comparison) with synchronized playback |
-| `Sightline.html` | `uv run --no-sync python -m scripts.showcase` | Full offline review with embedded examples and browser-local exercises |
-| `Sightline-review.zip` | [Build the walkthrough and package](docs/reproduction.md) | Offline app, 99-second tour, transcript, one-page brief and supporting examples |
-| `Sightline-site.zip` | `uv run --no-sync python -m scripts.site` | [Static preview](docs/site.md) with on-demand media |
-| `Sightline-local.zip` | `uv run --no-sync python -m scripts.package --only local` | [Installed app and source](docs/reproduction.md#try-a-clean-installation) with the compiled UI |
+The heatmap shows where gaze estimates overlap. A bright region cannot prove fixation or intent. In **Experiments**, compare model outputs with scripted actions and human annotations.
+
+- [ShopBench](docs/shopbench-inspection.md) contains 576 synthetic visits. In [432 held-out videos](docs/shopbench-heldout.md), PaGE matched 3,723 of 4,757 eligible gaze samples and Gaze-LLE matched 1,334. The same display and scripted motions recur across shoppers.
+- In [eight staged shopping clips](docs/encounter-native-reach.md) from one overhead camera, Astra matched 14 of 20 labeled reaches and reported five more without a match. Check the supporting frames before counting an action.
+
+[Download the optional datasets](docs/shopbench-running.md#install-the-data) · [Review the scoring rules](docs/benchmark-audit.md) · [Explore earlier studies](docs/evidence.md)
 
 ## Verify the build
 
-From the repository root, install the development dependencies and run the same non-browser checks as the [Windows CI job](https://github.com/CristianSafta/Sightline/actions/workflows/verify.yml). The separate Linux job tests the local API and library. For byte-exact image replay, use Windows x64.
+The [React and TypeScript interface](ui) calls a [FastAPI service](sightline) that prepares silent 12 fps video with PyAV and stores reports in SQLite. [Rust and WebAssembly](spatial) support shelf calibration. See the [architecture diagram](docs/architecture.md) and [local API examples](docs/api.md).
+
+After the source setup, choose one verification command. Neither requires a provider key.
 
 ```sh
-uv sync --frozen --inexact
-pnpm install --frozen-lockfile
-pnpm verify --no-browser
+pnpm verify --no-browser  # Windows CI checks
+pnpm verify               # Also exercise the installed, offline and static builds in Chrome
 ```
 
-Run `pnpm verify` for the full suite, including the installed app, offline files and static site in Chrome. The [verification script](scripts/verify.py) rebuilds the UI, runs tests, recalculates saved results and writes timings to `.local/verification/results.json`. It removes provider credentials and Sightline settings from its child processes. See [testing](CONTRIBUTING.md#testing) for browser setup and focused checks.
+The [verification runner](scripts/verify.py) rebuilds the UI, tests the app, replays saved evidence and records results in `.local/verification/results.json`. Use Windows x64 for byte-for-byte image checks. GitHub Actions also tests the API and storage on Linux.
 
-The suite also uploads all four bundled films inside a temporary app and compares their encoded files with the recorded inputs. With the local models installed, run `python -B -m scripts.verify_encounter_local` to [repeat the actual Gaze-LLE runs](docs/encounter-local.md#repeat-the-four-saved-runs) and check that the saved reports and videos reopen after a restart. No OpenAI requests are made.
+[Contributing and focused tests](CONTRIBUTING.md) · [Reproduce studies and build releases](docs/reproduction.md) · [Security and data handling](SECURITY.md)
 
-## Inside the project
+## Credits and reuse
 
-- [React and TypeScript](ui) handle calibration, frame review and reports. [FastAPI](sightline) serves the built interface, manages PyAV video conversion, SQLite and the analysis worker. [Rust and WebAssembly](spatial) support camera pose and marker detection.
-- [Architecture and data flow](docs/architecture.md) · [Local API](docs/api.md) · [Engineering decisions](docs/engineering.md) · [Contributing](CONTRIBUTING.md)
-- [Study index](docs/README.md) · [Reproduction guide](docs/reproduction.md) · [Research tools](tools) · [Media and software credits](docs/credits.md)
+Cristian Safta directed this independent research prototype. It uses two public Auki libraries. See the [project background](PROJECT_CONTEXT.md) and [how AI contributed](docs/engineering.md#how-ai-contributed).
 
-Cristian Safta chose the problem and directed the project. Codex and delegated agents contributed design, research, implementation and testing. Recorded runs label the source of each reading. Automated tests use simulated providers. [How AI contributed](docs/engineering.md#how-ai-contributed)
-
-Sightline is an independent prototype built with two public Auki libraries. It has no access to Auki’s private systems or data. [Project context](PROJECT_CONTEXT.md)
+Sightline has no project-wide open-source license. Contact the owner before reusing original code or artwork. Third-party software, models and datasets have [separate credits and terms](docs/credits.md).

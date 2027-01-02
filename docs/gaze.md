@@ -5,7 +5,7 @@ Sightline pairs a short-lived head track with a specialist model that predicts a
 ## Run it
 
 ```sh
-uv sync --frozen --extra local
+uv sync --frozen --extra local --inexact
 uv run --no-sync python -m scripts.setup_gaze --self-test --detector
 ```
 

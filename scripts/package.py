@@ -544,6 +544,7 @@ def allowed_files(*, include_dist: bool = True):
                 yield path.relative_to(ROOT).as_posix()
     yield from ("docs/" + name + ".md" for name in DOCS)
     yield from ("docs/" + name + ".json" for name in DATA)
+    yield "docs/images/encounter-overview.png"
     yield "docs/images/encounter-report.png"
     yield "docs/images/encounter-analyze.png"
     yield "docs/images/encounter-evidence.png"
@@ -710,14 +711,14 @@ The browser opens once the server is ready. Keep its window open while using the
 app. Ctrl+C stops it. Close an earlier server if the port is already in use.
 
 Start on Analyze. Open the recorded example to explore a completed report
-without using an API key or installing model weights. Switch between Astra
-and Gaze-LLE. Select a gaze sample or an event to inspect it in the video.
+without using an API key or installing model weights. Switch between Astra,
+Gaze-LLE and PaGE. Select a gaze sample or an event to inspect it in the video.
 Open Experiments to replay four animated clips. Each has a recorded
 native video report and a separate stills report from the same movie.
 
 To make a new report, choose a short video of one shopper with a steady
-camera. Preview it and select one or both models. Gaze-LLE needs the local
-model and head detector. See docs/encounters.md for setup.
+camera. Preview it and select Astra, a local gaze model or both. Local
+analysis requires separate model downloads. See README.md for setup.
 
 For Astra, choose Connect OpenAI and enter your project key in the masked
 field. Native video sends the silent MP4 to OpenAI for one paid response

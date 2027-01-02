@@ -46,7 +46,7 @@ Before a new comparison, record the control manifest digest, model version, inpu
 
 ## Reproduction
 
-Use `output/ShopBench-v1.2.zip` or the extracted `output/ShopBench-v1.2/shopbench` directory. Open `index.html` to review the revised event windows. Pass that directory with `--root` to the runner and scorer for future v1.2 comparisons. Keep results in a new output directory for each manifest.
+[Download and extract ShopBench v1.2](shopbench-running.md#install-the-data) so the gallery lives in `output/ShopBench-v1.2/shopbench`. Open `index.html` to review the revised event windows. Pass that directory with `--root` to the runner and scorer for future v1.2 comparisons. Keep results in a new output directory for each manifest.
 
 The [offline replay](../scripts/shopbench_inspection_results.py) uses 136 unchanged [Phase 2](shopbench-phase2.md) readings and the 51 replacements from the [motion study](shopbench-reach.md). It checks archive digests, movie hashes and the earlier scores before comparing definitions. It never requests a prediction.
 
