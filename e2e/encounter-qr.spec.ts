@@ -87,6 +87,7 @@ test('QR demos read real normalized posters and project the selected reading loc
   moving = true
   await page.reload()
   await expect(page.getByText(/Shelf projections are disabled/)).toBeVisible()
+  await expect(page.locator('canvas.sl-density')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Export shelf JSON' })).toHaveCount(0)
 })
 

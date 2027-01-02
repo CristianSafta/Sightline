@@ -4,11 +4,11 @@
 
 This guide uses a 12-second animated visit with real recorded model responses. You can follow the whole example without an API key, a camera or a running model. The first half is a tour. The second explains what the software actually measures, how to run your own video and what to show in an engineering review.
 
-[Download the demo](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/Sightline.html) · [Walk through a report](#follow-the-red-can) · [Try your own video](#run-your-own-clip) · [Interpret the experiments](#what-did-we-learn) · [Engineering walkthrough](#how-the-system-works)
+[Download the demo](https://github.com/CristianSafta/Sightline/releases/download/v0.2.1/Sightline.html) · [Walk through a report](#follow-the-red-can) · [Try your own video](#run-your-own-clip) · [Interpret the experiments](#what-did-we-learn) · [Engineering walkthrough](#how-the-system-works)
 
 ## Which file should I open?
 
-Find the downloads on the [release page](https://github.com/CristianSafta/Sightline/releases/tag/v0.2.0). The source archives require a frontend build. Use `Sightline-local.zip` for a prebuilt interface.
+Find the downloads on the [release page](https://github.com/CristianSafta/Sightline/releases/tag/v0.2.1). The source archives require a frontend build. Use `Sightline-local.zip` for a prebuilt interface.
 
 | What you want to do | Open | What happens |
 | --- | --- | --- |
@@ -41,6 +41,8 @@ The largest red spot sits around the upper opening. The map combines the estimat
 Click a number under the video to inspect that moment. The point is an estimate in the picture. In films A and B, a second marker shows the eye target programmed into the 3D scene when the exact frame and a valid target are available. In your own videos there is no such answer key. The model can also conclude **outside the frame** or **unclear**. Both stay off the heatmap.
 
 Notice the less intense spots between the shopper and the shelf. An object can move through the picture. A spot in empty space on the opening frame may line up with a can in someone’s hand later. Use **Moment** to see what was there at the time.
+
+**If the camera moves**, the heatmap still opens, including in saved reports. It combines positions on the screen. A small shake may spread a cluster slightly, while a pan can bring several different products under the same spot. Sightline warns when it can confirm a repeated shift across the picture. Choose **Moment** to check the original frame, then **Heatmap** to return to the overview. You can do this without running the models again.
 
 The dot and the scripted target only appear on a paused sample. Press play or drag the slider between samples and the markers disappear. Select a numbered sample to return to its frame.
 
@@ -92,6 +94,8 @@ Open **Video** under C. Select **Reached short** at 2.25 s, then the next one at
 7. Use **Delete report** when you no longer need it. Other reports that use the same movie retain their copy. Deleting the last reference releases the imported media. Your original recording stays intact.
 
 ### Optional Auki shelf map
+
+The shelf map uses fixed physical reference points. When either analysis flags camera movement, Sightline pauses shelf projections and their JSON export. The video heatmap and individual gaze points remain available.
 
 In **Analyze**, expand **Try a synthetic video with Auki QR cards** to preview the [berry return](../demo/encounters/qr/berry-return.mp4), [short reach and apple return](../demo/encounters/qr/apple-return.mp4) or [berry hold](../demo/encounters/qr/berry-hold.mp4). Each has four printed corner codes and a fixed camera. Check the grid before starting. Reopen a saved report in **History** and expand **Auki shelf map** below the findings. Select an action to jump to its frame.
 

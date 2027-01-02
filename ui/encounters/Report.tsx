@@ -49,6 +49,7 @@ import { RemoveReport } from './History'
 import { Player, type Control } from './Player'
 import { ShelfReport } from './ShelfReport'
 import { tagged } from './shelf'
+import { checkMovement } from './camera'
 
 const icons = { astra: ScanEye, local: Cpu }
 function Progress({ r, refresh }: { r: Visit; refresh: () => void }) {
@@ -123,12 +124,17 @@ function Viewer({ r, initialSample, page }: { r: Visit; initialSample: number; p
   const [choice, setChoice] = useState<Provider | 'page'>()
   const [focus, setFocus] = useState<Finding>()
   const [showLocalMap, setLocalMap] = useState(false)
+  const [shiftedMedia, setShiftedMedia] = useState<string>()
+  const flagged = Object.values(r.lanes).some((l) => l.result?.camera_moved === true)
+  const { media_id, duration_ms } = r
+  useEffect(() => {
+    if (flagged) return checkMovement(media_id, duration_ms, () => setShiftedMedia(media_id))
+  }, [flagged, media_id, duration_ms])
   const controls = useRef<Control>(null)
   const selected = choice ?? (r.lanes.astra?.result ? 'astra' : 'local')
   const p = selected === 'page' ? 'local' : selected
   const reading = selected === 'page' ? page : r.lanes[p]?.result
   if (!reading) return null
-  const moving = Object.values(r.lanes).some((l) => l.result?.camera_moved === true)
   const local = r.lanes.local
   const localName = selected === 'page' ? 'PaGE' : modelName(r, 'local')
   const offerLocalMap = p === 'astra' && !r.lanes.astra?.mapped && local?.result && local.mapped > 0
@@ -183,14 +189,9 @@ function Viewer({ r, initialSample, page }: { r: Visit; initialSample: number; p
           · {seconds(r.duration_ms)} · {r.width} × {r.height}
         </span>
       </div>
-      {moving && (
+      {flagged && shiftedMedia === media_id && (
         <Notice tone="warn">
-          <Camera /> The view moves. Use individual moments so the heat stays aligned with the picture.
-        </Notice>
-      )}
-      {!moving && local?.result?.camera_moved === null && (
-        <Notice tone="warn">
-          The camera alignment check was inconclusive. Inspect individual moments if the view changes.
+          <Camera /> The scene shifts under the heatmap. Use Moment to check a point against its frame.
         </Notice>
       )}
       {offerLocalMap && (
@@ -224,7 +225,7 @@ function Viewer({ r, initialSample, page }: { r: Visit; initialSample: number; p
         .filter(
           (text) =>
             // The camera notice above and the methodology below cover these notes.
-            !(moving && text.startsWith('The camera appears to move.')) &&
+            !text.startsWith('The camera appears to move.') &&
             !(
               p === 'local' &&
               (text.startsWith(localName + ' can use head pose') ||
@@ -245,7 +246,6 @@ function Viewer({ r, initialSample, page }: { r: Visit; initialSample: number; p
           ref={controls}
           selected={focus}
           jump={jump}
-          moving={moving}
           clear={() => setFocus(undefined)}
         />
         <Timeline
@@ -260,7 +260,7 @@ function Viewer({ r, initialSample, page }: { r: Visit; initialSample: number; p
       <Strip localName={localName} reading={reading} map={map} />
       <Insights events={reading.events} jump={jump} />
       {(r.shelf || tagged(r)) && (
-        <ShelfReport key={r.id} r={r} map={map} reading={reading} moving={moving} jump={jump} />
+        <ShelfReport key={r.id} r={r} map={map} reading={reading} moving={flagged} jump={jump} />
       )}
       <Legend
         localName={localName}

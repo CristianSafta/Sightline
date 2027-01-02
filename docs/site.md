@@ -4,7 +4,7 @@ Use the static preview to share recorded reports and experiments. Visitors can p
 
 ## Deploy the release
 
-1. [Download Sightline-site.zip](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/Sightline-site.zip) and extract it into an empty directory. You should see `index.html` and `media/` side by side.
+1. [Download Sightline-site.zip](https://github.com/CristianSafta/Sightline/releases/download/v0.2.1/Sightline-site.zip) and extract it into an empty directory. You should see `index.html` and `media/` side by side.
 2. Set that directory as the publish directory on an HTTPS static host. Skip the host's build step. Preserve the filenames and disable HTML rewriting or injected scripts. The page checks its embedded script against a content security policy.
 3. Open the published URL with a trailing slash, for example `https://example.org/sightline/`. Check that the example plays and select **Put back** to seek to the return. Switch to **PaGE**, then open **Experiments** and compare films C and D.
 
@@ -12,7 +12,7 @@ Only the extracted public files belong on the host. Keep the project checkout, `
 
 | Symptom | What to check |
 | --- | --- |
-| The page says to use a server | Open the HTTPS URL or [offline HTML](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/Sightline.html). Opening the extracted `index.html` with `file://` bypasses the host. |
+| The page says to use a server | Open the HTTPS URL or [offline HTML](https://github.com/CristianSafta/Sightline/releases/download/v0.2.1/Sightline.html). Opening the extracted `index.html` with `file://` bypasses the host. |
 | The page opens but playback fails | Check that a request for `media/…mp4` serves `video/mp4`. A fallback that returns `index.html` for every missing file can hide a bad path. |
 | Seeking restarts the movie | In the browser network panel, look for a byte-range request with a `206 Partial Content` response. Enable range support on the host or proxy. |
 | The console reports a blocked script | Serve the generated HTML unchanged. Check whether the host adds analytics or minifies the embedded script. |

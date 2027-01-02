@@ -472,7 +472,7 @@ test.describe('installed app', () => {
     await expect(coverage).toHaveCount(0)
   })
 
-  test('every frame keeps the inspected local frame across model switches', async ({ page }) => {
+  function everyFrameVisit() {
     const visit = videoVisit()
     visit.local_every_frame = true
     const task = visit.lanes.local!
@@ -485,7 +485,11 @@ test.describe('installed app', () => {
       reason: null,
       head: null,
     }))
-    await stored(page, visit)
+    return visit
+  }
+
+  test('every frame keeps the inspected local frame across model switches', async ({ page }) => {
+    await stored(page, everyFrameVisit())
     await model(page, 'Gaze-LLE').click()
     const controls = page.getByRole('group', { name: 'Inspect gaze frames' })
     await expect(controls).toContainText('Frame 1 of 144')
@@ -563,9 +567,7 @@ test.describe('installed app', () => {
     await expect(page.locator('.sl-conclusions')).toHaveCount(0)
   })
 
-  test('motion disables aggregation and a failed provider leaves the successful one available', async ({
-    page,
-  }) => {
+  test('a motion warning keeps the heatmap available when the other model failed', async ({ page }) => {
     const visit = structuredClone(saved) as Visit
     visit.lanes.local!.result!.camera_moved = true
     Object.assign(visit.lanes.astra!, {
@@ -576,11 +578,41 @@ test.describe('installed app', () => {
     await stored(page, visit)
     await expect(model(page, 'Astra')).toBeDisabled()
     await expect(model(page, 'Gaze-LLE')).toHaveAttribute('aria-pressed', 'true')
-    await expect(button(page, 'Heatmap')).toBeDisabled()
-    await expect(button(page, 'Moment')).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByText(/camera movement|scene shifts under the heatmap/i)).toHaveCount(0)
+    await expect(button(page, 'Heatmap')).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('.sl-density')).toBeVisible()
+    await button(page, 'Moment').click()
+    await expect(page.locator('.sl-density')).toBeHidden()
+    await button(page, 'Heatmap').click()
+    await expect(page.locator('.sl-density')).toBeVisible()
     await expect(page.getByText(/Astra was interrupted/)).toBeVisible()
     await expect(page.locator('.sl-aim')).toHaveCount(0)
     await expect(page.locator('.sl-event')).toHaveCount(0)
+  })
+
+  test('a local motion flag preserves both heatmaps and the return from action evidence', async ({
+    page,
+  }) => {
+    const visit = everyFrameVisit()
+    visit.local_model = 'page'
+    const reading = visit.lanes.local!.result!
+    reading.model = 'PaGE'
+    reading.camera_moved = true
+    visit.lanes.astra!.result!.camera_moved = false
+    await stored(page, visit)
+    const heat = page.locator('canvas.sl-density')
+    await expect(heat).toBeVisible()
+    await page.locator('.sl-event-main').filter({ hasText: 'Put back' }).click()
+    await expect(heat).toBeHidden()
+    await model(page, 'PaGE').click()
+    await expect(heat).toBeVisible()
+    await button(page, 'Next frame').click()
+    await expect(button(page, 'Moment')).toHaveAttribute('aria-pressed', 'true')
+    await button(page, 'Heatmap').click()
+    await expect(heat).toBeVisible()
+    await model(page, 'Astra').click()
+    await expect(heat).toBeVisible()
+    await expect(page.getByText(/camera movement|scene shifts under the heatmap/i)).toHaveCount(0)
   })
 
   test('PaGE report attributes the combined map and restores the local choice on rerun', async ({

@@ -1,6 +1,6 @@
 [project]
 name = "sightline"
-version = "0.2.0"
+version = "0.2.1"
 description = "A shelf attention lab for short retail clips"
 requires-python = ">=3.12,<3.13"
 dependencies = [

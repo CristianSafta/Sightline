@@ -4,7 +4,7 @@ Start with [Two drinks, one visit](encounters.md#follow-the-red-can). The exampl
 
 | I want to… | Start here |
 | --- | --- |
-| Try the example without installing anything | [Offline demo](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/Sightline.html) · [Illustrated walkthrough](encounters.md) · [Video transcript](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/Sightline-tour.txt) |
+| Try the example without installing anything | [Offline demo](https://github.com/CristianSafta/Sightline/releases/download/v0.2.1/Sightline.html) · [Illustrated walkthrough](encounters.md) · [Video transcript](https://github.com/CristianSafta/Sightline/releases/download/v0.2.1/Sightline-tour.txt) |
 | Analyze my own recording | [Installation](../README.md#run-locally) · [Model setup](../README.md#analyze-your-own-video) · [Data handling](../SECURITY.md) |
 | Share the example on a website | [Deploy the static preview](site.md) |
 | Develop or integrate Sightline | [Architecture](architecture.md) · [HTTP API](api.md) · [Contributing](../CONTRIBUTING.md) |

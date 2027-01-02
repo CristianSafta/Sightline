@@ -38,23 +38,12 @@ type Props = {
   ref: Ref<Control>
   initialSample: number
   combined?: boolean
-  moving: boolean
   clear: () => void
   jump: (event: Finding, at: number) => void
   selected?: Finding
 }
 
-export function Player({
-  visit,
-  reading,
-  ref,
-  moving,
-  clear,
-  selected,
-  initialSample,
-  jump,
-  combined,
-}: Props) {
+export function Player({ visit, reading, ref, clear, selected, initialSample, jump, combined }: Props) {
   const media = useRef<HTMLVideoElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const stage = useRef<HTMLDivElement>(null)
@@ -71,7 +60,7 @@ export function Player({
   const pendingSeek = useRef<number | undefined>(initialTime)
   const pinned = useRef(reading?.gaze[initialSample - 1]?.ms ?? -1)
   const everyFrame = visit.local_every_frame && reading === visit.lanes.local?.result && gaze.length > 0
-  const [view, mode] = useState<View>(moving || initialTime !== undefined ? 'moment' : 'heat')
+  const [activeView, mode] = useState<View>(initialTime !== undefined ? 'moment' : 'heat')
   const [ms, setTime] = useState(initialTime ?? 0)
   const [presented, setPresented] = useState<number>()
   const [settledAt, setSettledAt] = useState<number>()
@@ -86,9 +75,8 @@ export function Player({
   const settled =
     !playing && settledAt !== undefined && Math.abs(settledAt - playbackTime(ms, duration)) < 0.002
   const atSample = settled && sample?.ms === ms
-  const evidence = selected && view === 'film' && settled && ms === anchor ? selected : undefined
+  const evidence = selected && activeView === 'film' && settled && ms === anchor ? selected : undefined
   const pin = evidence?.ms === anchor ? evidence : undefined
-  const activeView = view === 'heat' && moving ? 'moment' : view
   const hidden = activeView === 'heat' && !includeInferred ? inferred : 0
   const onMap = activeView === 'heat' && mapped.target > hidden
   useEffect(() => {
@@ -131,11 +119,7 @@ export function Player({
   }, [gaze, reading])
   useImperativeHandle(ref, () => ({
     restoreMap() {
-      mode(moving ? 'moment' : 'heat')
-      if (moving && sample) {
-        pinned.current = scheduled ?? sample.ms
-        seek(sample.ms)
-      }
+      mode('heat')
     },
     show(_event, at) {
       mode('film')
@@ -247,12 +231,6 @@ export function Player({
             <button
               key={key}
               aria-pressed={activeView === key}
-              disabled={key === 'heat' && moving}
-              title={
-                key === 'heat' && moving
-                  ? 'Camera moved. Inspect individual samples instead.'
-                  : undefined
-              }
               onClick={() => {
                 if (key === 'moment' && sample) return focus(gaze.indexOf(sample))
                 clear()
@@ -557,9 +535,7 @@ export function Player({
               {gaze.length
                 ? reference
                   ? 'Select a sample to compare with the scripted target when the times match.'
-                  : moving
-                    ? 'Select a sample to see its location on the matching frame.'
-                    : 'Select a sample to inspect it. Heat shows overlap across the whole clip.'
+                  : 'Select a sample to inspect it. Heat shows overlap across the whole clip.'
                 : 'Actions can still be reviewed when gaze is unavailable.'}
             </p>
           )}

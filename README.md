@@ -1,6 +1,6 @@
 # <img src="public/mark.svg" width="36" alt=""> Sightline
 
-[![Verify](https://github.com/CristianSafta/Sightline/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/CristianSafta/Sightline/actions/workflows/verify.yml) [**Download v0.2.0**](https://github.com/CristianSafta/Sightline/releases/tag/v0.2.0) · [Run locally](#run-locally) · [Deploy a preview](#deploy-a-preview) · [Documentation](docs/README.md)
+[![Verify](https://github.com/CristianSafta/Sightline/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/CristianSafta/Sightline/actions/workflows/verify.yml) [**Download v0.2.1**](https://github.com/CristianSafta/Sightline/releases/tag/v0.2.1) · [Run locally](#run-locally) · [Deploy a preview](#deploy-a-preview) · [Documentation](docs/README.md)
 
 Sightline helps retail researchers review short videos of shoppers at a shelf. It puts estimated gaze, reaches, pickups and returns on one timeline. Select an observation to see the frames behind it.
 
@@ -10,7 +10,7 @@ In the [12-second example](docs/encounters.md#follow-the-red-can), the brightest
 
 ## Try the sample
 
-[**Download the offline demo**](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/Sightline.html) (231 MB) and open `Sightline.html` in desktop Chrome or Edge. It uses saved results and needs no installation, API key or GPU. For a smaller download, [watch the 99-second tour](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/Sightline-tour.mp4) (12 MB) or [read the illustrated walkthrough](docs/encounters.md).
+[**Download the offline demo**](https://github.com/CristianSafta/Sightline/releases/download/v0.2.1/Sightline.html) (231 MB) and open `Sightline.html` in desktop Chrome or Edge. It uses saved results and needs no installation, API key or GPU. For a smaller download, [watch the 99-second tour](https://github.com/CristianSafta/Sightline/releases/download/v0.2.1/Sightline-tour.mp4) (12 MB) or [read the illustrated walkthrough](docs/encounters.md).
 
 1. In **Key moments**, select **Picked up** at 3.50 s, then **Put back** at 7.50 s. Step through the evidence frames to see when the shopper lets go.
 2. Under **Product paths**, follow the green can to **Held at end**. The clip ends before checkout, so we cannot tell whether the shopper bought it.
@@ -22,7 +22,7 @@ The installed app can analyze your own videos and save reports. Use a trusted co
 
 ### Windows download
 
-Install [uv](https://docs.astral.sh/uv/), extract [**Sightline-local.zip**](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/Sightline-local.zip) into a new folder and double-click **Start Sightline.cmd** inside `Sightline`. The interface is already built. The first launch downloads Python dependencies. Keep the terminal open.
+Install [uv](https://docs.astral.sh/uv/), extract [**Sightline-local.zip**](https://github.com/CristianSafta/Sightline/releases/download/v0.2.1/Sightline-local.zip) into a new folder and double-click **Start Sightline.cmd** inside `Sightline`. The interface is already built. The first launch downloads Python dependencies. Keep the terminal open.
 
 ### From source
 
@@ -64,7 +64,7 @@ Choose **Analyze → Choose video** and select an MP4, MOV or WebM lasting **1�
 
 ## Deploy a preview
 
-To share the example on a website, extract [**Sightline-site.zip**](https://github.com/CristianSafta/Sightline/releases/download/v0.2.0/Sightline-site.zip) and publish its contents to an HTTPS static host. Keep `index.html` beside `media/`. Enable HTTP byte ranges so visitors can seek through videos. The preview uses bundled data and has no analysis server.
+To share the example on a website, extract [**Sightline-site.zip**](https://github.com/CristianSafta/Sightline/releases/download/v0.2.1/Sightline-site.zip) and publish its contents to an HTTPS static host. Keep `index.html` beside `media/`. Enable HTTP byte ranges so visitors can seek through videos. The preview uses bundled data and has no analysis server.
 
 To build and test the preview from source with Chrome installed, run these commands after the source setup.
 
@@ -78,6 +78,8 @@ Open [127.0.0.1:8766](http://127.0.0.1:8766/) and try seeking in the example. De
 ## What the results mean
 
 The heatmap shows where gaze estimates overlap. A bright region cannot prove fixation or intent. In **Experiments**, compare model outputs with scripted actions and human annotations.
+
+Camera movement no longer hides the heatmap. If the view shifts, a single spot can cover different products over time. Select **Moment** to check a point against the frame that produced it.
 
 - [ShopBench](docs/shopbench-inspection.md) contains 576 synthetic visits. In [432 held-out videos](docs/shopbench-heldout.md), PaGE matched 3,723 of 4,757 eligible gaze samples and Gaze-LLE matched 1,334. The same display and scripted motions recur across shoppers.
 - In [eight staged shopping clips](docs/encounter-native-reach.md) from one overhead camera, Astra matched 14 of 20 labeled reaches and reported five more without a match. Check the supporting frames before counting an action.
