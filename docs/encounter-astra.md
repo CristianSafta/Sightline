@@ -49,9 +49,9 @@ In **Native video**, Astra sees the sequence and can revisit it. The prompt asks
 
 New analyses allow **inferred attention** by default in both modes. Astra checks visible eye direction and head pose first. If eye detail is insufficient, head pose, torso orientation and scene layout must together support one visible region. A head turn alone, conflicting evidence or several plausible regions leave the sample unclear. Clear eye and head direction out of the picture counts as outside. A reach or later action cannot supply a missing gaze target.
 
-The heatmap includes both sources. Amber sample buttons mark inferred estimates. Clear **Include inferred points on heatmap** to see eye-supported points alone. You can still inspect every sample in Moment view. The filter keeps the saved observations, overall counts, shelf projections and exports intact. It makes no API request. The [head pose experiment](attention-cues.md) compared two prompts, so filtering one run cannot reproduce the other.
+The heatmap includes both sources. Inferred estimates appear in amber in **Moment** view and on numbered sample buttons. Clear **Include inferred points on heatmap** to see eye-supported points alone. The filter keeps the saved observations, overall counts, shelf projections and exports intact. It makes no API request. The [head pose experiment](attention-cues.md) compared two prompts, so filtering one run cannot reproduce the other.
 
-Native video v3 and selected stills v2 store a basis of `eyes` or `inferred` on each mapped Astra point. Earlier reports retain their original rules. Use **Report options → Analyze again** to run an older clip with the current instructions. Differences in coverage do not establish differences in accuracy.
+Each mapped Astra point carries a basis of `eyes` or `inferred` starting with native video v3 and selected stills v2. Native video v4 adds the duration-based schedules and split requests described above. Earlier reports retain their original rules. Use **Report options → Analyze again** to run an older clip with the current instructions. Differences in coverage do not establish differences in accuracy.
 
 The map summarizes approximate image positions. It cannot measure exact fixation, dwell time or what someone was thinking. A moving camera can put different products at the same image coordinates.
 

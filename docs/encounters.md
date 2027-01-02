@@ -44,7 +44,7 @@ Notice the less intense spots between the shopper and the shelf. An object can m
 
 **If the camera moves**, the heatmap still opens, including in saved reports. It combines positions on the screen. A small shake may spread a cluster slightly, while a pan can bring several different products under the same spot. Sightline warns when it can confirm a repeated shift across the picture. Choose **Moment** to check the original frame, then **Heatmap** to return to the overview. You can do this without running the models again.
 
-The dot and the scripted target only appear on a paused sample. Press play or drag the slider between samples and the markers disappear. Select a numbered sample to return to its frame.
+In this recorded example, the dot and scripted target appear only on a paused sample. Select a numbered sample to return to its frame. On new reports with more than 12 checks, use the arrows below the player. In **Every frame** reports, **Moment** can also show the gaze estimate as each frame plays.
 
 ### 2. Check the action against its evidence
 
@@ -67,6 +67,20 @@ The two inspections are the model's interpretation. In particular, the script la
 
 In films B and D, choose **After contact**. The model described an empty hand pulling away while the can stayed on the shelf. The exact sentence also appears below the product. Select it to see the supporting pictures. Sightline only shows this text when the model gave a separate observation for that product after the touch.
 
+#### Other observations
+
+Film A shows two successful pickups in **Product paths**. The first row under **Other observations** still says **None seen**. A successful pickup by itself does not count as an access issue.
+
+| Row | What counts |
+| --- | --- |
+| **Access issues & dropped items** | A shopper reaches, falls short and withdraws empty-handed. An object physically blocks access. An item falls. |
+| **Shelf changes** | A gap becomes visible, someone straightens or moves an item, adds a unit to the display or returns a product to a different slot. |
+| **Shopping context** | A visible action such as pointing, crouching or holding a shopping list, or another relevant observation that has no more specific category. |
+
+Select an observation to see its supporting frames. **None seen** means Astra reviewed the footage and reported no matching event in the frames it examined. A dash **—** means the category was unassessed.
+
+The v0.2.1 downloads call the first row **Access & handling**. The current source build uses **Access issues & dropped items** for the same events. Saved reports use the new wording when reopened.
+
 ### 4. Change the model, then change the input
 
 Select **Gaze-LLE**. It uses a head detector to locate the shopper, estimates a gaze target in the full picture, and can reject a weak or offscreen prediction. It has no product-action output. The dashes mean **unassessed**, so a missing pickup count tells you nothing about whether a pickup occurred.
@@ -79,11 +93,13 @@ Return to **Astra**. Select **See stills report** to switch the input, keeping t
 
 Open **Experiments**. In the first comparison, switch between **15.25 s** and **End · 17.92 s**. The red can is on the shelf at the end of both C and D. At 15.25 s it is in front of the shelf in C. A stock photo taken before and after this visit would completely miss the temporary pickup.
 
-Open **Video** under C. Select **Reached short** at 2.25 s, then the next one at 8.00 s. The hand extends, leaves a gap and withdraws. A later reach succeeds. **Other observations** summarizes both short reaches. Those two moments are worth reviewing if a team is checking shelf accessibility. The recording cannot explain why the shopper stopped, whether the shelf is too high or whether the person intended to buy anything.
+Open **Video** under C. Select **Reached short** at 2.25 s, then the next one at 8.00 s. The hand extends, leaves a gap and withdraws. A later reach succeeds. **Access issues & dropped items** counts the two short reaches. Those moments can help a team review shelf accessibility. The recording cannot explain why the shopper stopped, whether the shelf is too high or whether the person intended to buy anything.
 
 ![Film C. Two separate short reaches appear in the timeline, with the first reach selected and six frames for review.](images/encounter-reaches.png)
 
 ## Run your own clip
+
+The gaze settings below are available in the [current source build](../README.md#from-source). The v0.2.1 download requests 12 Astra gaze estimates even when the reader examines every frame. Opening an existing report preserves its original estimates. Use **Analyze again** to choose a new schedule.
 
 1. Record one short interaction with a fixed camera. Include the display, shopper’s face, hands and product, with a little time before and after the action. A side view can make changes in hand-to-shelf distance easier to see. A cut or pan moves the shelf under the heatmap.
 2. In the installed app, choose **Analyze → Choose video** or drop one MP4, MOV or WebM. The limit is **1–45 seconds, up to 80 MiB**. Try an H.264 MP4 if a phone export fails. Sightline creates a silent copy on your computer for the preview.

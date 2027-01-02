@@ -225,13 +225,13 @@ def submitting(p):
         2,
         511,
         "Check the silent preview and choose your models.",
-        "Give the report a short name. Choose Gaze-LLE to process on this computer. To add product actions, connect OpenAI and select Astra. Choose Native video for the full clip.",
+        "Name the report. Choose Gaze-LLE or PaGE for local gaze. For product actions, connect OpenAI and select Astra. Native video lets you choose how often to check gaze.",
     )
     p.takeaway(
         3,
         585,
         "Approve any external processing, then run.",
-        "Select “Run both models” to start two independent jobs. You can leave the page and return through History. Replays are free. “Analyze again” opens a fresh preview.",
+        "Check the number of paid requests before approval. Select “Run both models” to start both jobs. Reopen results for free in History. “Analyze again” opens a fresh preview.",
     )
     p.note(
         648,
@@ -313,7 +313,7 @@ def gaze(p, film, reference, metrics):
         L,
         721,
         WIDTH,
-        "In an ordinary recording there is no scripted target. A clear-looking point can still be wrong. When the camera moves, the app can withhold the heatmap and show individual samples.",
+        "The heatmap stays visible when the camera moves. A sustained shift can put different products under one spot. Use Moment to check each estimate against its original frame.",
         10.1,
         14.2,
     )
@@ -398,7 +398,7 @@ def controls(p, films):
         L,
         586,
         WIDTH,
-        "Open Video under C. Select Reached short at 2.25 s and 8.00 s. Each label needs an extended hand and a separate withdrawal. Counting successive frames would count the same effort more than once.",
+        "Open Video under C. Under Access issues & dropped items, select the short reaches at 2.25 s and 8.00 s. Each ends with an empty hand pulling back. The later pickup appears under Product paths.",
     )
     p.note(
         646,
@@ -415,8 +415,8 @@ def controls(p, films):
 def clock(p, film):
     p.start(
         "06   /   Native video",
-        "Twelve samples or twelve per second?",
-        "Sightline prepares 12 frames per second of video. It asks about apparent gaze at 12 moments across the whole visit, regardless of the clip’s length.",
+        "How often does Astra check gaze?",
+        "The saved example below shows film A. The silent video has 144 frames. Astra saw 59 distinct full frames and estimated gaze at 12 requested moments.",
     )
     times = film["video"]["result"]["video"]
     ticks = film["video"]["result"]["gaze"]
@@ -447,19 +447,19 @@ def clock(p, film):
         "Body",
         MUTED,
     )
-    p.heading(398, "What Astra receives")
+    p.heading(398, "Choose a gaze schedule")
     p.para(
         L,
         420,
         WIDTH,
-        "With Native video, the server uploads one silent MP4. Astra can inspect the visit at different sampling rates and revisit uncertain moments, up to eight reads. It has access to the whole movie. The middle row shows the full frames that the video reader returned.",
+        "Standard, Detailed and High density request about one, two and four checks per second, with a minimum of 12. Every frame checks the 12 fps copy. For this 12-second clip, the four settings request 12, 24, 48 and 144 checks respectively.",
     )
-    p.heading(504, "What Sightline checks")
+    p.heading(504, "Check the request count and evidence")
     p.para(
         L,
         526,
         WIDTH,
-        "For gaze, each requested time needs its own confirmed full frame within 125 milliseconds. For actions, Astra can cite any verified moment. A small timing tolerance allows the report to find the supporting image. A final hold still needs a last-frame citation.",
+        "Every frame uses two paid requests on one upload for clips over 18 seconds. The first reviews all actions. The second completes the gaze checks. Every frame requires the exact picture. Adaptive accepts a full frame within 125 ms. Missing views stay unclear.",
     )
     p.note(
         608,
@@ -512,8 +512,8 @@ def architecture(p):
         262,
         w,
         133,
-        "On this device  /  Gaze-LLE",
-        "Tinylens looks for a head in each sample. Gaze-LLE estimates a point or an offscreen target. Weak or ambiguous estimates stay off the map. OpenCV checks for camera movement.",
+        "On this device  /  Local gaze",
+        "Tinylens looks for a head. Gaze-LLE or PaGE estimates gaze at 12 moments or on every frame. Weak estimates stay off the map. OpenCV checks for camera movement.",
         TEAL,
         MINT,
     )
@@ -523,7 +523,7 @@ def architecture(p):
         w,
         133,
         "With approval  /  Astra",
-        "One video request or a sequence of still-image requests returns structured readings. The server checks timestamps, frame references and conflicting actions before saving.",
+        "Astra uses one or two requests for video or up to three for selected stills. The server checks timestamps, frame references and conflicting actions before saving.",
         BLUE,
         TINT,
     )
@@ -547,7 +547,7 @@ def architecture(p):
         L,
         661,
         WIDTH,
-        "A key entered in the dashboard lives in server memory. Your browser may separately save it. The local library is unencrypted. Use a trusted computer. For video requests the app requests one-hour file expiry and attempts deletion after the call. Check the upload status in the report. Deleting the last local report for a clip releases its saved media.",
+        "A key entered in the dashboard lives in server memory. Your browser may separately save it. The local library is unencrypted. Use a trusted computer. For video, the app requests one-hour file expiry and attempts deletion after analysis. Check the upload status in the report. Deleting the last local report for a clip releases its saved media.",
     )
     p.source(
         "Read the technical notes in docs/architecture.md, docs/api.md and SECURITY.md in the local package."
@@ -851,7 +851,7 @@ def make(path):
             "starting point",
             "Read the product path",
             "hide a pickup",
-            "Twelve samples",
+            "How often does Astra check gaze?",
             "one saved visit",
             "0.2 s",
             "88.9%",

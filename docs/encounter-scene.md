@@ -22,7 +22,7 @@ A heatmap alone cannot establish which product left its seat. A visible lift als
 | 8.17–9.42 s | The right hand reaches for the green can. |
 | 9.625–12.00 s | The films diverge. Only the first film moves the green can off its seat. |
 
-In the first film, the green can clears the shelf's front plane at 10.29 s. In the control, the fingers open again at 10.71 s. Compare 11.92 s in both films to check the hand and the opening together. That is the last of the app's 12 gaze samples. The letters A and B are signs on the two shelf openings in both films.
+In the first film, the green can clears the shelf's front plane at 10.29 s. In the control, the fingers open again at 10.71 s. Compare 11.92 s in both films to check the hand and the opening together. That is the last of the 12 gaze samples in these recorded reports. The letters A and B are signs on the two shelf openings in both films.
 
 ## What the references mean
 

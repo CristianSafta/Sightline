@@ -83,6 +83,8 @@ The heatmap shows where gaze estimates overlap. A bright region cannot prove fix
 
 Camera movement no longer hides the heatmap. If the view shifts, a single spot can cover different products over time. Select **Moment** to check a point against the frame that produced it.
 
+Look under **Product paths** for pickups, inspections and returns. The **Access issues & dropped items** row under [**Other observations**](docs/encounters.md#other-observations) counts reaches that fall short, visible obstructions and items that fall. A shopper can pick up a product successfully and still have **None seen** in this row.
+
 - [ShopBench](docs/shopbench-inspection.md) contains 576 synthetic visits. In [432 held-out videos](docs/shopbench-heldout.md), PaGE matched 3,723 of 4,757 eligible gaze samples and Gaze-LLE matched 1,334. The same display and scripted motions recur across shoppers.
 - In [eight staged shopping clips](docs/encounter-native-reach.md) from one overhead camera, Astra matched 14 of 20 labeled reaches and reported five more without a match. Check the supporting frames before counting an action.
 

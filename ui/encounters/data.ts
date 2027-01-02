@@ -181,7 +181,7 @@ export const productKinds = new Set<Kind>([
   'misplaced',
 ])
 export const categories = [
-  { name: 'Access & handling', kinds: ['attempt', 'obstruction', 'drop'] },
+  { name: 'Access issues & dropped items', kinds: ['attempt', 'obstruction', 'drop'] },
   { name: 'Shelf changes', kinds: ['gap', 'adjust', 'restock', 'misplaced'] },
   { name: 'Shopping context', kinds: ['context', 'other'] },
 ] as const

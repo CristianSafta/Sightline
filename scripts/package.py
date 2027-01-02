@@ -721,11 +721,16 @@ camera. Preview it and select Astra, a local gaze model or both. Local
 analysis requires separate model downloads. See README.md for setup.
 
 For Astra, choose Connect OpenAI and enter your project key in the masked
-field. Native video sends the silent MP4 to OpenAI for one paid response
-with up to eight video reads. Selected stills sends up to 60 images in up
-to three paid requests. Both can include faces. Check your permission
-and API balance before approving a run. The key
-stays in server memory for this session. Disconnect when finished.
+field. Native video uploads one silent MP4. Adaptive lets you choose
+Standard, Detailed or High density for about 1, 2 or 4 gaze checks per
+second, with at least 12 checks. Every frame requests all 12 frames per
+second and uses two paid requests for clips over 18 seconds. Other video
+runs use one paid request. Each allows up to eight video reads.
+
+Selected stills sends up to 60 images in up to three paid requests.
+Both modes can show faces. Check your permission, the request count and
+your API balance before approving a run. The key stays in server memory
+for this session. Disconnect when finished.
 
 History lists reports saved on this computer. Use Experiments for the
 controlled studies, real-clip checks and the 512-photo retail benchmark.

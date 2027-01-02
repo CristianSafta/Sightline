@@ -16,6 +16,8 @@ Start with the [illustrated report guide](encounters.md). The main dashboard has
 
 | Question | Where to look |
 | --- | --- |
+| What do the observation categories and “None seen” mean? | [Other observations](encounters.md#other-observations) |
+| How many gaze checks and paid requests will Astra make? | [Native video settings and examples](encounter-astra.md#native-video) |
 | How do the models read a video? | [Astra video and stills](encounter-astra.md) · [PaGE and Gaze-LLE](encounter-local.md) |
 | How do variants compare across hundreds of visits? | [ShopBench videos and ground truth](shopbench.md) · [Local results and opening gaze](shopbench-phase1.md) · [Astra video and stills](shopbench-phase2.md) · [Run models](shopbench-running.md) · [Compare scores](shopbench-scoring.md) |
 | How did we build a known answer? | [Two films with different endings](encounter-scene.md) · [Repeated reaches](encounter-cycles.md) |

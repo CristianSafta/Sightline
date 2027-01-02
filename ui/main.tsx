@@ -68,17 +68,22 @@ function Help({ close }: { close: () => void }) {
         <div>
           <h3>The attention heatmap</h3>
           <p>
-            Both local models use a head detector on this computer. Astra can revisit specific moments in
-            the video. Each model checks gaze at 12 times by default. Choose Every frame for a denser
-            local map. Unclear and offscreen readings stay off the map.
+            Local models check 12 moments by default. In Astra’s Native video mode, Standard, Detailed
+            and High density check gaze about once, twice or four times per second, with at least 12
+            checks. Choose Every frame on either model to request all 12 frames per second. Unclear and
+            offscreen readings stay off the map.
           </p>
         </div>
         <div>
           <h3>What the shopper did</h3>
           <p>
-            Astra also checks the visit for product movements, repeated attempts and shelf changes.
-            Select an observation to replay its evidence. A dash means the model didn’t assess that
-            field. A visible pickup cannot confirm a purchase.
+            Look under <strong>Product paths</strong> for pickups, inspections and returns. A pickup
+            alone cannot confirm a purchase. Under <strong>Access issues &amp; dropped items</strong>,
+            look for reaches that fall short, physical obstacles and items that fall.
+          </p>
+          <p>
+            Select an observation to replay its evidence. “None seen” applies to the frames Astra
+            reviewed. A dash means the field was unassessed.
           </p>
         </div>
         <div>
@@ -89,11 +94,11 @@ function Help({ close }: { close: () => void }) {
             them. Keep it private.
           </p>
           <p>
-            Video mode sends the silent copy to OpenAI for one paid request with up to eight video reads.
-            Sightline requests a one-hour file expiry and asks OpenAI to delete the upload after
-            analysis. Stills mode sends up to 60 pictures in up to three paid requests. Both may show
-            faces. The key you enter stays in server memory for this session. Disconnecting stops new
-            requests. In-flight requests can finish.
+            Native video uploads one silent copy to OpenAI. Every frame uses two paid requests for clips
+            over 18 seconds. Other video runs use one. Each allows up to eight video reads. Sightline
+            requests a one-hour expiry and deletion after analysis. Selected stills sends up to 60
+            pictures in up to three paid requests. Both modes may show faces. Your key stays in server
+            memory for this session. Disconnecting stops new requests. In-flight requests can finish.
           </p>
         </div>
         {portable && (

@@ -2,7 +2,7 @@
 
 **Asking for every frame cost 73% more and tied on the main accuracy measures.** Both settings got the product outcome right in all four films and timed 10 of 16 labeled actions correctly. The clearest benefit of 12 fps was knowing that the exact requested frame was available for every scored gaze target. Adaptive had 9 of those 23 frames.
 
-For routine product summaries, adaptive was the cheaper choice on these clips. The 12 fps request may be worth the extra **$0.143 per film** when a reviewer needs complete frame coverage. A prompt cannot guarantee that coverage on a new clip. Check the returned timestamps.
+In this study, both settings requested **12 gaze estimates per film**. Reading every frame cost an extra **$0.143 per film** on average. The [current Every frame setting](encounter-astra.md#native-video) also requests a gaze estimate for each frame and splits clips over 18 seconds across two requests. The figures below describe the earlier experiment. Use the report's confirmed timestamps and usage estimate to assess a new run.
 
 ## Cost and coverage
 
@@ -21,7 +21,7 @@ Adaptive used 14 reads, 76,502 input tokens and 4,193 output tokens. The 12 fps 
 
 ## Did the additional frames change the answer?
 
-Both prompts received the same silent MP4 for each film. Adaptive requested a 4 fps overview. The second prompt requested every frame at 12 fps. Both could take closer looks, including a check of the ending. Open **Experiments → Does asking for every frame improve timing?** to switch films and compare the verified timestamps. These are fresh readings, so counts can differ from the [earlier replays](encounter-results.md). The app’s analysis settings are unchanged.
+Both prompts received the same silent MP4 for each film. Adaptive requested a 4 fps overview. The second prompt requested every frame at 12 fps. Both could take closer looks, including a check of the ending. Open **Experiments → Does asking for every frame improve timing?** to switch films and compare the verified timestamps. This study used separate readings, so counts can differ from the [earlier replays](encounter-results.md).
 
 ### Action timing on A and B
 
@@ -46,7 +46,7 @@ Both settings separated the two short attempts on each film, with no early touch
 
 ### Gaze on A and B
 
-Both prompts mapped all 23 visible scripted targets. Adaptive used the exact target frame 9 times, accepting a nearby frame for the other 14. The 12 fps runs used the exact frame all 23 times. The gaze task still asks only 12 questions per film. The last pose in B has no scored target. The scripted projections are a geometric reference, with no human eye tracking.
+Both prompts mapped all 23 visible scripted targets. Adaptive used the exact target frame 9 times, accepting a nearby frame for the other 14. The 12 fps runs used the exact frame all 23 times. Each run asked 12 gaze questions per film. The last pose in B has no scored target. The scripted projections are a geometric reference, with no human eye tracking.
 
 On the nine targets where both estimates used the same exact frame, mean error was **29.01 pixels for adaptive and 29.32 pixels for 12 fps** on the 1,280 × 720 image. Five targets came from A and four from B. This small overlap gives little evidence of a difference in spatial accuracy.
 

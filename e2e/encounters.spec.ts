@@ -193,6 +193,10 @@ test('all four films replay in both modes without a new analysis or crossing evi
     await checkWithdrawal()
     await expect(labels.filter({ hasText: 'Picked up' })).toHaveCount(pickups)
     await expect(labels.filter({ hasText: 'Reached short' })).toHaveCount(durationSeconds === 18 ? 2 : 0)
+    const access = page.locator('.sl-category').filter({ hasText: 'Access issues & dropped items' })
+    await expect(access.locator('.sl-line span')).toHaveText(
+      film === 'C' || film === 'D' ? '2' : 'None seen',
+    )
     if (film === 'A' || film === 'B') {
       await model(page, 'PaGE').click()
       await expect(page.locator('.sl-toggle-bar')).toContainText('PaGE · 12 samples')
@@ -327,6 +331,10 @@ test.describe('installed app', () => {
       .click()
     await expect(page.locator('.sl-event[data-on=true]')).toBeInViewport()
     await expect(page.locator('.sl-frames canvas[data-ready]')).toHaveCount(1)
+    await button(page, 'Help and privacy').click()
+    const help = page.getByRole('dialog', { name: 'How Sightline works' })
+    await expect(help).toContainText('Access issues & dropped items')
+    await expect(help).toContainText('two paid requests for clips over 18 seconds')
     expect(external).toEqual([])
     expect(submissions).toEqual([])
   })
