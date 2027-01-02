@@ -1,0 +1,462 @@
+{
+  "version": 1,
+  "split": "dev",
+  "manifest_sha256": "f9fa6398563fed905c99cf152fe494d889cec987a6d732b51670ae11a69d47b5",
+  "frames": 17682,
+  "excluded": {
+    "ignore": 1484,
+    "away": 133
+  },
+  "any_before_motion": {
+    "gazelle": 0,
+    "page": 89
+  },
+  "overlap": {
+    "gazelle": {
+      "common": 1728,
+      "identical": 1728,
+      "opening": 144
+    },
+    "page": {
+      "common": 1728,
+      "identical": 1728,
+      "opening": 144
+    }
+  },
+  "overall": {
+    "clips": 144,
+    "eligible": 16198,
+    "gazelle": {
+      "hits": 5070,
+      "answered": 14686,
+      "false_away": 7476
+    },
+    "page": {
+      "hits": 11284,
+      "answered": 14693,
+      "false_away": 40
+    }
+  },
+  "tags": {
+    "bottle": {
+      "clips": 95,
+      "eligible": 10665,
+      "gazelle": {
+        "hits": 3012,
+        "answered": 9415,
+        "false_away": 5148
+      },
+      "page": {
+        "hits": 7404,
+        "answered": 9433,
+        "false_away": 32
+      }
+    },
+    "cool": {
+      "clips": 38,
+      "eligible": 4325,
+      "gazelle": {
+        "hits": 1218,
+        "answered": 3908,
+        "false_away": 2021
+      },
+      "page": {
+        "hits": 2951,
+        "answered": 3908,
+        "false_away": 4
+      }
+    },
+    "daylight": {
+      "clips": 36,
+      "eligible": 4232,
+      "gazelle": {
+        "hits": 1490,
+        "answered": 3964,
+        "false_away": 1970
+      },
+      "page": {
+        "hits": 3085,
+        "answered": 3963,
+        "false_away": 6
+      }
+    },
+    "dim": {
+      "clips": 34,
+      "eligible": 3704,
+      "gazelle": {
+        "hits": 1188,
+        "answered": 3314,
+        "false_away": 1599
+      },
+      "page": {
+        "hits": 2447,
+        "answered": 3305,
+        "false_away": 6
+      }
+    },
+    "high_view": {
+      "clips": 48,
+      "eligible": 5380,
+      "gazelle": {
+        "hits": 2227,
+        "answered": 5019,
+        "false_away": 1943
+      },
+      "page": {
+        "hits": 4011,
+        "answered": 5018,
+        "false_away": 2
+      }
+    },
+    "look_crosses": {
+      "clips": 60,
+      "eligible": 6908,
+      "gazelle": {
+        "hits": 2188,
+        "answered": 6153,
+        "false_away": 3100
+      },
+      "page": {
+        "hits": 4815,
+        "answered": 6169,
+        "false_away": 26
+      }
+    },
+    "look_matches": {
+      "clips": 72,
+      "eligible": 8559,
+      "gazelle": {
+        "hits": 2748,
+        "answered": 7885,
+        "false_away": 4011
+      },
+      "page": {
+        "hits": 6098,
+        "answered": 7885,
+        "false_away": 6
+      }
+    },
+    "lower": {
+      "clips": 66,
+      "eligible": 7706,
+      "gazelle": {
+        "hits": 2520,
+        "answered": 6832,
+        "false_away": 3235
+      },
+      "page": {
+        "hits": 5158,
+        "answered": 6847,
+        "false_away": 27
+      }
+    },
+    "mirrored": {
+      "clips": 72,
+      "eligible": 8172,
+      "gazelle": {
+        "hits": 2974,
+        "answered": 7414,
+        "false_away": 2916
+      },
+      "page": {
+        "hits": 5370,
+        "answered": 7432,
+        "false_away": 31
+      }
+    },
+    "multi_action": {
+      "clips": 72,
+      "eligible": 10424,
+      "gazelle": {
+        "hits": 3392,
+        "answered": 9477,
+        "false_away": 4741
+      },
+      "page": {
+        "hits": 7449,
+        "answered": 9478,
+        "false_away": 5
+      }
+    },
+    "no_lift": {
+      "clips": 42,
+      "eligible": 3578,
+      "gazelle": {
+        "hits": 907,
+        "answered": 3347,
+        "false_away": 1895
+      },
+      "page": {
+        "hits": 2385,
+        "answered": 3342,
+        "false_away": 8
+      }
+    },
+    "paired": {
+      "clips": 48,
+      "eligible": 6507,
+      "gazelle": {
+        "hits": 2231,
+        "answered": 6123,
+        "false_away": 3140
+      },
+      "page": {
+        "hits": 4907,
+        "answered": 6137,
+        "false_away": 21
+      }
+    },
+    "partial_occlusion": {
+      "clips": 20,
+      "eligible": 2324,
+      "gazelle": {
+        "hits": 612,
+        "answered": 1990,
+        "false_away": 1108
+      },
+      "page": {
+        "hits": 1611,
+        "answered": 1989,
+        "false_away": 1
+      }
+    },
+    "rear_duplicate": {
+      "clips": 27,
+      "eligible": 3040,
+      "gazelle": {
+        "hits": 997,
+        "answered": 2748,
+        "false_away": 1176
+      },
+      "page": {
+        "hits": 1892,
+        "answered": 2759,
+        "false_away": 21
+      }
+    },
+    "side_view": {
+      "clips": 96,
+      "eligible": 10818,
+      "gazelle": {
+        "hits": 2843,
+        "answered": 9667,
+        "false_away": 5533
+      },
+      "page": {
+        "hits": 7273,
+        "answered": 9675,
+        "false_away": 38
+      }
+    },
+    "small_head_turn": {
+      "clips": 27,
+      "eligible": 3056,
+      "gazelle": {
+        "hits": 680,
+        "answered": 2790,
+        "false_away": 1908
+      },
+      "page": {
+        "hits": 2301,
+        "answered": 2785,
+        "false_away": 5
+      }
+    },
+    "standard": {
+      "clips": 72,
+      "eligible": 8026,
+      "gazelle": {
+        "hits": 2096,
+        "answered": 7272,
+        "false_away": 4560
+      },
+      "page": {
+        "hits": 5914,
+        "answered": 7261,
+        "false_away": 9
+      }
+    },
+    "upper": {
+      "clips": 66,
+      "eligible": 7761,
+      "gazelle": {
+        "hits": 2416,
+        "answered": 7206,
+        "false_away": 3876
+      },
+      "page": {
+        "hits": 5755,
+        "answered": 7207,
+        "false_away": 5
+      }
+    },
+    "warm": {
+      "clips": 36,
+      "eligible": 3937,
+      "gazelle": {
+        "hits": 1174,
+        "answered": 3500,
+        "false_away": 1886
+      },
+      "page": {
+        "hits": 2801,
+        "answered": 3517,
+        "false_away": 24
+      }
+    }
+  },
+  "phases": {
+    "opening": {
+      "samples": 144,
+      "visits": 144,
+      "distinct_frames": 120,
+      "gazelle": {
+        "hits": 0,
+        "away": 96,
+        "unclear": 13,
+        "wrong_product": 0,
+        "mapped": 35
+      },
+      "page": {
+        "hits": 83,
+        "away": 0,
+        "unclear": 13,
+        "wrong_product": 5,
+        "mapped": 131
+      }
+    },
+    "approach": {
+      "samples": 2204,
+      "visits": 120,
+      "distinct_frames": 1797,
+      "gazelle": {
+        "hits": 820,
+        "away": 779,
+        "unclear": 209,
+        "wrong_product": 45,
+        "mapped": 1216
+      },
+      "page": {
+        "hits": 1520,
+        "away": 0,
+        "unclear": 208,
+        "wrong_product": 101,
+        "mapped": 1996
+      }
+    },
+    "attempt": {
+      "samples": 812,
+      "visits": 42,
+      "distinct_frames": 645,
+      "gazelle": {
+        "hits": 270,
+        "away": 351,
+        "unclear": 53,
+        "wrong_product": 11,
+        "mapped": 408
+      },
+      "page": {
+        "hits": 593,
+        "away": 0,
+        "unclear": 53,
+        "wrong_product": 31,
+        "mapped": 759
+      }
+    },
+    "grip": {
+      "samples": 5575,
+      "visits": 120,
+      "distinct_frames": 5094,
+      "gazelle": {
+        "hits": 2836,
+        "away": 2083,
+        "unclear": 617,
+        "wrong_product": 0,
+        "mapped": 2875
+      },
+      "page": {
+        "hits": 4560,
+        "away": 32,
+        "unclear": 608,
+        "wrong_product": 82,
+        "mapped": 4935
+      }
+    },
+    "other": {
+      "samples": 7330,
+      "visits": 144,
+      "distinct_frames": 6551,
+      "gazelle": {
+        "hits": 1011,
+        "away": 4167,
+        "unclear": 620,
+        "wrong_product": 55,
+        "mapped": 2543
+      },
+      "page": {
+        "hits": 4427,
+        "away": 8,
+        "unclear": 617,
+        "wrong_product": 367,
+        "mapped": 6705
+      }
+    },
+    "conflict": {
+      "samples": 50,
+      "visits": 24,
+      "distinct_frames": 44,
+      "gazelle": {
+        "hits": 0,
+        "away": 35,
+        "unclear": 0,
+        "wrong_product": 0,
+        "mapped": 15
+      },
+      "page": {
+        "hits": 25,
+        "away": 0,
+        "unclear": 0,
+        "wrong_product": 4,
+        "mapped": 50
+      }
+    },
+    "before_motion": {
+      "samples": 2079,
+      "visits": 132,
+      "distinct_frames": 1706,
+      "gazelle": {
+        "hits": 0,
+        "away": 1447,
+        "unclear": 144,
+        "wrong_product": 0,
+        "mapped": 488
+      },
+      "page": {
+        "hits": 1183,
+        "away": 0,
+        "unclear": 141,
+        "wrong_product": 81,
+        "mapped": 1938
+      }
+    },
+    "moving_conflict": {
+      "samples": 27,
+      "visits": 16,
+      "distinct_frames": 25,
+      "gazelle": {
+        "hits": 0,
+        "away": 18,
+        "unclear": 0,
+        "wrong_product": 0,
+        "mapped": 9
+      },
+      "page": {
+        "hits": 13,
+        "away": 0,
+        "unclear": 0,
+        "wrong_product": 3,
+        "mapped": 27
+      }
+    }
+  }
+}

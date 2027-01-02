@@ -19,7 +19,6 @@ import {
   transfer,
   type Method,
 } from './workcell'
-import './tableReplay.css'
 
 const [left, , width, height] = clip.crop
 const title = 'Overhead recording of two metal parts carried from tray to plate and back'

@@ -15,7 +15,6 @@ import { MarkedFrame, PhotoStrip, type PhotoData } from './PhotoStudy'
 import { ScoreBars } from './SurveyReport'
 import { downloadJson } from './portable'
 import { clock } from './utils'
-import './rows.css'
 
 const labels = { A1: 'Upper row', B1: 'Lower row', off: 'Outside bay', unknown: 'Unknown' }
 type Zone = keyof typeof labels

@@ -1,0 +1,149 @@
+{
+  "source": "codex",
+  "rows": [
+    {
+      "scene": "Bookshelf",
+      "duration_ms": 8083,
+      "local": {
+        "target": 4,
+        "unclear": 3,
+        "away": 5
+      },
+      "astra": {
+        "target": 4,
+        "unclear": 6,
+        "away": 2
+      },
+      "events": [
+        {
+          "kind": "touch",
+          "ms": 0
+        },
+        {
+          "kind": "touch",
+          "ms": 2750
+        },
+        {
+          "kind": "reach",
+          "ms": 4500
+        },
+        {
+          "kind": "touch",
+          "ms": 5000
+        },
+        {
+          "kind": "lift",
+          "ms": 5750
+        },
+        {
+          "kind": "inspect",
+          "ms": 6917
+        },
+        {
+          "kind": "held",
+          "ms": 8000
+        }
+      ]
+    },
+    {
+      "scene": "Snack display",
+      "duration_ms": 2833,
+      "local": {
+        "target": 9,
+        "unclear": 3,
+        "away": 0
+      },
+      "astra": {
+        "target": 0,
+        "unclear": 12,
+        "away": 0
+      },
+      "events": [
+        {
+          "kind": "context",
+          "ms": 333
+        },
+        {
+          "kind": "reach",
+          "ms": 833
+        },
+        {
+          "kind": "touch",
+          "ms": 1333
+        },
+        {
+          "kind": "lift",
+          "ms": 1750
+        },
+        {
+          "kind": "held",
+          "ms": 2750
+        },
+        {
+          "kind": "held",
+          "ms": 2750
+        }
+      ]
+    },
+    {
+      "scene": "Folded clothing",
+      "duration_ms": 4500,
+      "local": {
+        "target": 7,
+        "unclear": 1,
+        "away": 4
+      },
+      "astra": {
+        "target": 0,
+        "unclear": 12,
+        "away": 0
+      },
+      "events": [
+        {
+          "kind": "reach",
+          "ms": 1750
+        },
+        {
+          "kind": "touch",
+          "ms": 2000
+        },
+        {
+          "kind": "adjust",
+          "ms": 2333
+        },
+        {
+          "kind": "adjust",
+          "ms": 3250
+        },
+        {
+          "kind": "adjust",
+          "ms": 3667
+        }
+      ]
+    },
+    {
+      "scene": "Aisle pointing",
+      "duration_ms": 1500,
+      "local": {
+        "target": 8,
+        "unclear": 4,
+        "away": 0
+      },
+      "astra": {
+        "target": 0,
+        "unclear": 12,
+        "away": 0
+      },
+      "events": [
+        {
+          "kind": "reach",
+          "ms": 750
+        },
+        {
+          "kind": "context",
+          "ms": 1417
+        }
+      ]
+    }
+  ]
+}

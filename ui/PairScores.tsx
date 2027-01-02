@@ -1,6 +1,5 @@
 import { ArrowRight } from 'lucide-react'
 import { scorePairs, type JointCount, type Resolution } from './pairPolicy'
-import './pairScores.css'
 
 type Props = {
   rows: number

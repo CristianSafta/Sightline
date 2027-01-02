@@ -4,13 +4,16 @@ import base64
 import gzip
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from scripts.encounter_demo import EXAMPLE_ROUTE, public_visit
 from sightline import examples
 from sightline.app import ROOT
 from sightline.contracts import Layout
 from sightline.demo import install_demo
+from sightline.encounters.examples import MODES, SHOWCASE, load_study, replay
 from sightline.export import csv_run, export_run
 from sightline.geometry import guide_image
 from sightline.interactions import CUSTOMER_CLIPS, CUSTOMER_PICTURES
@@ -22,13 +25,13 @@ from sightline.sensitivity import sensitivity
 from sightline.shelf_reports import packet
 from sightline.storage import SAMPLES, Store
 
-DIST = ROOT / "dist"
 OUTPUT = ROOT / "release" / "Sightline.html"
 
-# Compare visits can switch either row, play any of four returns and show
-# the original pictures while the browser is still parsing the rest of the file.
+# The report, the paired animation experiment and the notices can open
+# while the browser is still parsing the rest of the offline library.
 LANDING_MEDIA = {
     "/notices.txt",
+    *(f"{EXAMPLE_ROUTE}/{name}" for name in ("video.mp4", "frame.webp")),
     *(f"/api/interactions/{name}" for name in CUSTOMER_PICTURES),
     *(f"/api/interactions/{name}" for name in CUSTOMER_CLIPS if "-reach" in name),
 }
@@ -197,6 +200,14 @@ def snapshot(demo: Path, *, require_full: bool = True) -> dict:
     def add(url: str, mime: str, body: bytes):
         assets[url] = {"type": mime, "data": encoded(body)}
 
+    routes[EXAMPLE_ROUTE] = public_visit(demo)
+    study = load_study(demo / "encounters", verify_media=True)
+    for case in study.films:
+        for mode in MODES:
+            routes[f"{EXAMPLE_ROUTE}/{case}/{mode}"] = replay(study, case, mode)
+    for asset, (filename, mime) in SHOWCASE.items():
+        add(f"{EXAMPLE_ROUTE}/{asset}", mime, (demo / "encounters" / filename).read_bytes())
+
     with TemporaryDirectory() as folder:
         store = Store(Path(folder), demo)
         install_demo(store)
@@ -270,7 +281,7 @@ def snapshot(demo: Path, *, require_full: bool = True) -> dict:
             if key == "full-comparison" and not require_full and not file.exists():
                 continue
             routes["/api/" + key] = json.loads(file.read_bytes())
-    add("/mark.svg", "image/svg+xml", (DIST / "mark.svg").read_bytes())
+    add("/mark.svg", "image/svg+xml", (ROOT / "public" / "mark.svg").read_bytes())
     add("/api/pose.wasm", "application/wasm", (ROOT / "spatial" / "sightline_pose.wasm").read_bytes())
     for file, (path, mime) in REGISTRATION.items():
         if file != "credits.txt":
@@ -301,12 +312,11 @@ def _standalone(data: dict) -> tuple[dict, str, str]:
     return {**data, "assets": assets}, "".join(landing), "".join(remaining)
 
 
-def inline_html(data: dict, *, landing: str = "", remaining: str = "", dist: Path | None = None) -> str:
-    dist = dist or DIST
+def inline_html(data: dict, *, dist: Path, landing: str = "", remaining: str = "") -> str:
     js = list((dist / "assets").glob("*.js"))
     css = list((dist / "assets").glob("*.css"))
     if len(js) != 1 or len(css) != 1:
-        raise ValueError("Expected one JS entry and one CSS entry. Run pnpm build first.")
+        raise ValueError("The reviewer build must contain one script and one stylesheet.")
     script = js[0].read_text(encoding="utf-8")
     style = css[0].read_text(encoding="utf-8")
     for font in (dist / "assets").glob("*.woff2"):
@@ -329,7 +339,7 @@ def inline_html(data: dict, *, landing: str = "", remaining: str = "", dist: Pat
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="referrer" content="no-referrer"/>
 <link rel="icon" href="{icon}"/>
-<title>Sightline · Shelf attention study</title>
+<title>Sightline · Shopper video report</title>
 <style>{style}</style>
 </head><body><div id="root"></div>
 <script type="application/json" id="sightline-demo">{payload}</script>{landing}
@@ -339,7 +349,14 @@ def inline_html(data: dict, *, landing: str = "", remaining: str = "", dist: Pat
 
 def build(demo: Path, output: Path, *, require_full=True):
     data, landing, remaining = _standalone(snapshot(demo, require_full=require_full))
-    page = inline_html(data, landing=landing, remaining=remaining)
+    with TemporaryDirectory(prefix="sightline-review-") as directory:
+        subprocess.run(
+            ["node", "scripts/web-site.mjs", directory, "--standalone"],
+            cwd=ROOT,
+            check=True,
+            timeout=120,
+        )
+        page = inline_html(data, dist=Path(directory), landing=landing, remaining=remaining)
     output.parent.mkdir(exist_ok=True, parents=True)
     output.write_text(page, encoding="utf-8", newline="\n")
     print(f"Standalone demo: {output} ({output.stat().st_size / 1e6:.2f} MB)")

@@ -43,6 +43,9 @@ test('local head suggestions are optional, editable and never carry over upload 
   page,
 }) => {
   const posts: string[] = []
+  await page.route('**/api/openai/connection', (route) =>
+    route.fulfill({ json: { source: 'session', revision: 9 } }),
+  )
   let release!: () => void
   const gate = new Promise<void>((resolve) => {
     release = resolve

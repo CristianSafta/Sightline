@@ -42,7 +42,6 @@ import {
   type View,
   type WindowMode,
 } from './products'
-import './products.css'
 
 type Move = (value: Partial<View>, focus?: boolean) => void
 type Browse = { view: View; move: Move }

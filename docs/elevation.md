@@ -115,7 +115,7 @@ Two short controls had unusable expanded face crops in both frames. Without a cu
 
 ## What the result changes
 
-Try **Counts → Pair 1 → Check first looks** to see whether one mistaken opening could erase the lead. When the angle is uncertain, **Ignore first looks** still preserves what the hand and product did. [Asking Astra for a second opinion](elevation-routing.md) is one use of an image budget. The replay shows both what this might recover and what errors would survive.
+Try **Counts → Visit details → Pair 1 → Check first looks** to see whether one mistaken opening could erase the lead. When the angle is uncertain, **Ignore first looks** still preserves what the hand and product did. [Asking Astra for a second opinion](elevation-routing.md) is one use of an image budget. The replay shows both what this might recover and what errors would survive.
 
 The next [retail trial](visit-pilot.md) needs counterbalanced order, changes in head direction while a target stays fixed, enough detail to test the eye cue, and a synchronized eye reference. An early photograph and a later reach are separate observations. The two-marker result gives no evidence of a purchase or of what a shopper meant to do.
 

@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import secrets
 import socket
 import struct
 import sys
@@ -58,10 +59,18 @@ def test_invalid_port_has_a_cli_error(monkeypatch, port, capsys):
     launcher.webbrowser.open.assert_not_called()
 
 
-def test_open_reaches_this_process_after_startup(monkeypatch, tmp_path):
+@pytest.mark.parametrize("astra", [False, True])
+def test_open_reaches_this_process_after_startup(monkeypatch, tmp_path, capsys, astra):
     opened = Future()
-    workspace = app.create_app(demo=None, ui=launcher.INDEX.parent)
-    monkeypatch.setattr(app, "create_app", lambda: workspace)
+    secret = "sk-" + secrets.token_hex(21)
+    prompt = Mock(return_value=secret)
+    monkeypatch.setattr(launcher, "visit_api_key", prompt)
+    factory = app.create_app
+
+    def workspace(**kwargs):
+        return factory(demo=None, ui=launcher.INDEX.parent, **kwargs)
+
+    monkeypatch.setattr(app, "create_app", workspace)
     # Keep the ephemeral port allocated, so no other process can win a race with the test.
     with socket.create_server(("127.0.0.1", 0)) as listener:
         port = listener.getsockname()[1]
@@ -76,7 +85,12 @@ def test_open_reaches_this_process_after_startup(monkeypatch, tmp_path):
                 assert client.getresponse().read() == b"Test workspace"
                 client.request("GET", "/api/health")
                 res = client.getresponse()
-                opened.set_result((url, res.status, json.loads(res.read())["application"]))
+                name = json.loads(res.read())["application"]
+                client.request("GET", "/api/catalog")
+                catalog = client.getresponse().read()
+                assert secret.encode() not in catalog
+                assert json.loads(catalog)["visit_astra"] is astra
+                opened.set_result((url, res.status, name))
             except Exception as exc:
                 opened.set_exception(exc)
             finally:
@@ -89,9 +103,13 @@ def test_open_reaches_this_process_after_startup(monkeypatch, tmp_path):
 
         monkeypatch.setattr(launcher.webbrowser, "open", browser)
         monkeypatch.setattr(uvicorn.Server, "main_loop", finish_after_request)
-        launcher.main(["--open"])
+        launcher.main(["--open", "--astra"] if astra else ["--open"])
+        assert prompt.call_count == int(astra)
+        captured = capsys.readouterr()
+        assert secret not in captured.out + captured.err
         bind.assert_called_once_with(("127.0.0.1", port))
-        assert opened.result() == (f"http://127.0.0.1:{port}/", 200, "sightline")
+        route = "#/analyze" if astra else ""
+        assert opened.result() == (f"http://127.0.0.1:{port}/{route}", 200, "sightline")
         assert (tmp_path / "library").is_dir()
         assert listener.fileno() == -1
 

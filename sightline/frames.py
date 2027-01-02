@@ -13,6 +13,7 @@ import cv2
 from .astra.protocol import INSTRUCTIONS, clip_check, task
 from .contracts import AnalysisError, Clip
 from .geometry import guide_image
+from .media import movie_bytes
 from .sampling import MAX_SKEW_MS, display_frames
 
 LONG_EDGE = 768
@@ -35,9 +36,11 @@ def _jpeg(frame: av.VideoFrame) -> bytes:
     return encoded.tobytes()
 
 
-def decoded(clip: Clip) -> Iterator[tuple[int, int, bytes]]:
+def decoded(clip: Clip, *, snapshot: bytes | None = None) -> Iterator[tuple[int, int, bytes]]:
     """Match the closest display timestamp in one forward pass. Prefer earlier frames on ties."""
-    with closing(display_frames(clip.path, requests(clip))) as steps:
+    if snapshot is None:
+        snapshot = movie_bytes(clip.path, clip.digest)
+    with closing(display_frames(snapshot, requests(clip))) as steps:
         for step in steps:
             for at in step.requests_ms:
                 yield at, step.time_ms, _jpeg(step.frame)
@@ -54,8 +57,9 @@ the video itself. Use the supplied sequence in time order for all instructions b
 
 def handoff(clip: Clip) -> bytes:
     """Build one reusable package. The clip contract never exposes labels or saved estimates."""
-    check = clip_check(clip)
-    guide = guide_image(clip)
+    snapshot = movie_bytes(clip.path, clip.digest)
+    check = clip_check(clip, snapshot=snapshot)
+    guide = guide_image(clip, snapshot=snapshot)
     prompt = frame_prompt(clip, check).encode()
     out = io.BytesIO()
     rows = []
@@ -63,7 +67,7 @@ def handoff(clip: Clip) -> bytes:
         # Fixed timestamps prevent archive metadata from revealing a capture or review date.
         archive.writestr(ZipInfo("guide.png"), guide)
         archive.writestr(ZipInfo("prompt.txt"), prompt)
-        for requested, actual, image in decoded(clip):
+        for requested, actual, image in decoded(clip, snapshot=snapshot):
             if abs(actual - requested) > MAX_SKEW_MS:
                 raise AnalysisError("This video has a gap in the requested frame sequence.")
             name = f"frames/{requested:05}.jpg"

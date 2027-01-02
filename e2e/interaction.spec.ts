@@ -73,6 +73,21 @@ async function noOverflow(page: Page) {
   ).toBeLessThanOrEqual(1)
 }
 
+test('seeking to the opening still enables the film even without loadeddata', async ({ page }) => {
+  await page.addInitScript(() => {
+    document.addEventListener('loadeddata', (event) => event.stopImmediatePropagation(), true)
+  })
+  await page.goto('/#/actions?study=transfer&route=BA&plan=B')
+  const movie = page.locator('video[aria-label="Simulated transfer from slot B to slot A"]')
+  await expect
+    .poll(() => movie.evaluate((v: HTMLVideoElement) => !v.seeking && Math.floor(v.currentTime * 24)))
+    .toBe(66)
+  await expect(button(page, 'Play from start')).toBeEnabled()
+  const frame = page.getByRole('slider', { name: 'Video frame' })
+  await frame.press('Home')
+  await expect(frame).toHaveValue('0')
+})
+
 test('installed film supports keyboard playback, guides and a history-safe plan change', async ({
   page,
   traffic,

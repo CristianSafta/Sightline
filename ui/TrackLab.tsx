@@ -42,7 +42,6 @@ import {
 } from './trackView'
 import { TrackWorkspace } from './TrackWorkspace'
 import type { ClipExample } from './clipReplay'
-import './track-lab.css'
 
 type Input = { file: File; info: TrackPreview; example: ClipExample | null }
 type Source = File | ClipExample

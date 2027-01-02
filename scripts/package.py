@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import posixpath
 import re
 import subprocess
@@ -20,6 +21,7 @@ from scripts.showcase import OUTPUT, third_party
 from scripts.site import OUTPUT as SITE
 from scripts.site import build as build_site
 from sightline.app import ROOT
+from sightline.encounters.examples import QR_MOVIES, SHOWCASE
 from sightline.examples import SOURCES, sample_times
 from sightline.interactions import MEDIA as INTERACTIONS
 from sightline.storage import SAMPLES
@@ -49,8 +51,10 @@ ROOT_FILES = (
     "SECURITY.md",
     "PROJECT_CONTEXT.md",
     "Start Sightline.cmd",
+    "Start Sightline Astra.cmd",
     "public/mark.svg",
     "scripts/pairs.html",
+    "scripts/attention-cues.html",
     "scripts/pairs.css",
     "scripts/pairs.js",
     "scripts/cues.html",
@@ -76,17 +80,24 @@ ROOT_FILES = (
     "demo/registration/Sightline-cards.pdf",
     "demo/revisit/manifest.json",
     "demo/customer/films.json",
+    *("demo/encounters/" + name for name, _ in SHOWCASE.values()),
+    *("demo/encounters/qr/" + name for name in QR_MOVIES),
+    "demo/encounters/report.json",
+    "demo/encounters/video-study.json",
+    "demo/encounters/density-study.json",
+    "demo/encounters/script.json",
+    "demo/encounters/script-secondary.json",
+    "demo/encounters/control-readings.json",
     "sightline/gaze/LICENSE.dinov2",
     "sightline/gaze/LICENSE.gazelle",
     "tools/scene/ROCKETBOX_LICENSE.txt",
-    "dist/index.html",
-    "dist/mark.svg",
 )
 CODE = {
     "sightline": ("**/*.py",),
     "scripts": ("*.py", "*.mjs"),
     "tests": ("*.py",),
     "ui": ("*.tsx", "*.ts", "*.css"),
+    "ui/encounters": ("*.tsx", "*.ts", "*.css"),
     "e2e": ("*.py", "*.spec.ts"),
     "tools/scene": ("*.py",),
     "tools/fixtures": ("README.md", "*.py", "manifest.json", "measurements.json"),
@@ -112,6 +123,16 @@ CODE = {
     "tools/scene/transfer": ("*.py", "blender.ps1", "assets.json", "README.md", "path-notes.md"),
     "tools/scene/revisit": ("*.py", "blender.ps1", "README.md"),
     "tools/scene/customer": ("*.py", "README.md", "audit.json"),
+    "tools/scene/encounter": ("*.py",),
+    "tools/scene/shopbench": (
+        "*.py",
+        "README.md",
+        "assets.txt",
+        "gallery.html",
+        "gallery.js",
+        "review.html",
+        "reach_review.html",
+    ),
     "tools/customer": ("*.py", "*.mjs", "README.md"),
     "tools/head_control": ("*.py",),
     "tools/workcell": ("*.py", "sources.json"),
@@ -129,10 +150,37 @@ CODE = {
     "tools/kit_lift": ("*.py", "README.md"),
     "tools/merl": ("*.py", "*.mjs", "MAPPING.md", "ANCHORS.md", "*.sha256", "README.md"),
     "tools/scene/scale": ("*.png", "*.json"),
-    "dist/assets": ("index-*.js", "index-*.css", "*.woff2"),
 }
 DOCS = (
+    "shopbench",
+    "shopbench-running",
+    "shopbench-scoring",
+    "shopbench-phase1",
+    "shopbench-phase2",
+    "shopbench-path-audit",
+    "shopbench-reach",
+    "shopbench-inspection",
+    "shopbench-heldout",
+    "benchmark-audit",
+    "shopbench-hand",
+    "shopbench-timing",
+    "shopbench-track",
     "README",
+    "encounters",
+    "encounter-astra",
+    "encounter-local",
+    "encounter-scene",
+    "encounter-video-protocol",
+    "encounter-density-protocol",
+    "encounter-density",
+    "encounter-native-reach-protocol",
+    "attention-cues-protocol",
+    "attention-cues",
+    "encounter-native-reach",
+    "encounter-results",
+    "encounter-cycles",
+    "encounter-selection",
+    "encounter-labels",
     "api",
     "architecture",
     "credits",
@@ -205,6 +253,7 @@ DOCS = (
     "can",
     "can-protocol",
     "astra",
+    "library-gaze-check",
     "batch",
     "batch-protocol",
     "visits",
@@ -288,6 +337,35 @@ DOCS = (
     "transfer-results",
 )
 DATA = (
+    "shopbench-dev",
+    "shopbench-dense",
+    "shopbench-openings",
+    "shopbench-opening-readings",
+    "shopbench-phase2",
+    "shopbench-phase2-readings",
+    "shopbench-reach",
+    "shopbench-reach-readings",
+    "shopbench-inspection",
+    "shopbench-contact",
+    "shopbench-heldout",
+    "benchmark-audit",
+    "shopbench-hand",
+    "shopbench-frames",
+    "shopbench-timing",
+    "shopbench-windows",
+    "shopbench-track",
+    "encounter-page",
+    "page-retail",
+    "page-transfer",
+    "attention-cues",
+    "encounter-checks",
+    "encounter-pair",
+    "encounter-video",
+    "encounter-density",
+    "encounter-retail",
+    "encounter-native-reach",
+    "encounter-selection",
+    "encounter-labels",
     "customer",
     "glance",
     "glance-local",
@@ -414,8 +492,50 @@ MEDIA = (
 )
 
 
-def allowed_files():
+def production_files(dist: Path) -> set[str]:
+    """Use the build graph, including deferred modules. Reject stray or missing output."""
+    graph = json.loads((dist / "assets.json").read_bytes())
+    if not graph.get("index.html", {}).get("isEntry"):
+        raise ValueError("Missing production entry in Vite manifest.")
+    if not graph.get("style.css", {}).get("file", "").endswith(".css"):
+        raise ValueError("Missing production stylesheet in Vite manifest.")
+    pending = ["index.html", "style.css"]
+    seen = set()
+    names = {"index.html", "mark.svg", "assets.json"}
+    while pending:
+        key = pending.pop()
+        if key in seen:
+            continue
+        seen.add(key)
+        if key not in graph:
+            raise ValueError("Missing module in Vite manifest.")
+        entry = graph[key]
+        pending.extend(entry.get("imports", []))
+        pending.extend(entry.get("dynamicImports", []))
+        names.update(entry.get("assets", []))
+        names.add(entry["file"])
+    # The single stylesheet and its fonts must be reachable too. Demo media stay under demo/.
+    declared = set()
+    for entry in graph.values():
+        name = entry["file"]
+        if not re.fullmatch(r"assets/[\w.-]+\.(js|css|woff2)", name):
+            raise ValueError("Unexpected production asset " + name)
+        if name not in names:
+            raise ValueError("Unreferenced production asset " + name)
+        declared.add(name)
+    if names - declared != {"index.html", "mark.svg", "assets.json"}:
+        raise ValueError("Missing asset declaration in Vite manifest.")
+    actual = {p.relative_to(dist).as_posix() for p in dist.rglob("*") if p.is_file()}
+    if actual != names:
+        raise ValueError("Production output differs from its manifest. Rebuild with pnpm build.")
+    return names
+
+
+def allowed_files(*, include_dist: bool = True):
     yield from ROOT_FILES
+    # Tests can inspect the source allowlist before the first frontend build.
+    if include_dist and (ROOT / "dist/assets.json").is_file():
+        yield from ("dist/" + name for name in sorted(production_files(ROOT / "dist")))
     for base, patterns in CODE.items():
         for pattern in patterns:
             for path in (ROOT / base).glob(pattern):
@@ -424,6 +544,12 @@ def allowed_files():
                 yield path.relative_to(ROOT).as_posix()
     yield from ("docs/" + name + ".md" for name in DOCS)
     yield from ("docs/" + name + ".json" for name in DATA)
+    yield "docs/images/encounter-report.png"
+    yield "docs/images/encounter-analyze.png"
+    yield "docs/images/encounter-evidence.png"
+    yield "docs/images/encounter-local.png"
+    yield "docs/images/encounter-reaches.png"
+    yield "docs/images/encounter-comparison.png"
     yield "docs/images/workspace.png"
     yield "docs/images/shopper.png"
     yield "docs/images/suggested.png"
@@ -447,8 +573,8 @@ def allowed_files():
         yield f"demo/stills/rotation-{at:05}.jpg"
 
 
-def checked(name: str) -> bytes:
-    source = ROOT / name
+def checked(name: str, *, root: Path = ROOT) -> bytes:
+    source = root / name
     if source.resolve() != source or not source.is_file():
         raise ValueError("Missing or redirected release file " + name)
     data = source.read_bytes()
@@ -552,12 +678,28 @@ def check_links(files: dict[str, bytes]):
                 raise ValueError(f"Missing Markdown heading in {name} to {href}")
 
 
+def installed_ui() -> dict[str, bytes]:
+    """Research JSON is compiled into the UI. Never pair stale chunks with new source."""
+    with tempfile.TemporaryDirectory(prefix="sightline-app-") as directory:
+        dist = Path(directory).resolve()
+        subprocess.run(
+            ["node", "scripts/web-site.mjs", str(dist), "--installed"],
+            cwd=ROOT,
+            check=True,
+            timeout=120,
+        )
+        return {"dist/" + name: checked(name, root=dist) for name in production_files(dist)}
+
+
 def local_archive():
     audit()
-    paths = list(allowed_files())
+    paths = list(allowed_files(include_dist=False))
     if len(paths) != len(set(paths)):
         raise ValueError("Overlapping release lists.")
-    files = {name: checked(name) for name in paths}
+    files = installed_ui()
+    if files.keys() & set(paths):
+        raise ValueError("Production files overlap source inputs.")
+    files.update((name, checked(name)) for name in paths)
     files["THIRD-PARTY.txt"] = third_party().encode()
     files["START HERE.txt"] = b"""Sightline | Local application and source
 
@@ -567,34 +709,25 @@ If uv is missing from PATH, start from a fresh window after installation.
 The browser opens once the server is ready. Keep its window open while using the
 app. Ctrl+C stops it. Close an earlier server if the port is already in use.
 
-Choose Shopper. Play the visit, then switch between Pair 1 and Pair 2.
-The row totals stay fixed. The number of reaches to the original row changes.
-In Counts choose Out and back, then Upper row under First look and Lower row
-under Reached for. Open the matching visit. Compare it with a seated grip.
-Choose Evidence > Shelf scale. Compare the blue bags at the start and end.
-Select Show the middle pictures, then Earlier interval. The camera and scale
-clocks differ. This is one selected example.
+Start on Analyze. Open the recorded example to explore a completed report
+without using an API key or installing model weights. Switch between Astra
+and Gaze-LLE. Select a gaze sample or an event to inspect it in the video.
+Open Experiments to replay four animated clips. Each has a recorded
+native video report and a separate stills report from the same movie.
 
-In Try a clip, select Practice visit 2 of 14 and Open example clip.
-Use Key views, then Review five pictures. Inspect all five. Choose Import
-replies, Load recorded replies and Check both replies. Select Out 3 and
-Back 5, then Count this visit.
-Save the counts and reopen them in Library. Exported reader packets contain
-full-size pictures. Counts omit the pictures and the marks.
+To make a new report, choose a short video of one shopper with a steady
+camera. Preview it and select one or both models. Gaze-LLE needs the local
+model and head detector. See docs/encounters.md for setup.
 
-For the original photo project, open Explore the eight-photo heatmap.
-Choose Replay Astra QR batch, Load saved replies, then Import
-8 answers. Choose Upper row to inspect the four pictures behind the total.
-Inspect SQLite run shows the original import order and restart test.
-Open Check 78 retail photos and choose Camera 0. Both methods counted four
-photos on the lower shelf. See which assignments matched the instructions.
-Choose Check shelf calls on 156 photos. Inspect B2, then try Whole bay.
-Choose Auki calibration to see why an aligned shelf can still have the wrong scale.
+For Astra, choose Connect OpenAI and enter your project key in the masked
+field. Native video sends the silent MP4 to OpenAI for one paid response
+with up to eight video reads. Selected stills sends up to 60 images in up
+to three paid requests. Both can include faces. Check your permission
+and API balance before approving a run. The key
+stays in server memory for this session. Disconnect when finished.
 
-To build a survey, open Photos, choose New photo survey, then Try a sample
-photo. Select Two rows and Mark shopper. Check the marks and choose Prepare
-guide, Fill example answer, Import answer, then Review counts. This exercise
-uses a synthetic photo and a saved answer. No model setup or payment is needed.
+History lists reports saved on this computer. Use Experiments for the
+controlled studies, real-clip checks and the 512-photo retail benchmark.
 
 See README.md for source setup, optional inference, storage and verification.
 The installed app keeps uploaded clips and results in an unencrypted local folder.
@@ -627,71 +760,31 @@ def review_archive():
     practice = render_cues("practice").encode()
     PRACTICE.write_bytes(practice)
     spatial = example_downloads(OUTPUT)
-    notes = """Extract the folder. For a quick introduction open Sightline-pairs.html.
-Choose Play both. Switch to Apple first and follow the crossed paths.
-The two views share one playback clock. Click Look, Grip or Lift to compare.
+    notes = """Extract the folder and open Sightline.html in Chrome or Edge.
+This is the main demo. It opens a recorded 12-second shopper video report
+and works offline. No account, API key or model installation is needed.
 
-Open Sightline.html for the full demonstration in desktop Chrome or Edge.
-The interactive file works offline. No accounts or API keys are required.
-If a preview window blocks scripts, open the local file directly in the browser.
+Switch between Astra and Gaze-LLE to compare the attention heatmaps.
+Select a numbered sample to inspect the frame. In the Astra view, select
+an action to see the evidence for the product movement. A dash indicates
+a field the model did not assess. No purchase or preference is inferred.
 
-Start in Shopper. Play the seven-second visit. Switch between Pair 1 and Pair 2.
-Each row still has one look and one reach. How many reaches went to the first
-row the person looked at? In Counts select Out and back, then Upper row under
-First look and Lower row under Reached for. Open the matching visit to inspect
-Astra's recorded answers. These are recombinations of two scripted openings
-and seven endings. Use Evidence for separate experimental checks.
+The two drinks are animated. Open Experiments to compare both input modes on
+four scripted films, then see how often each workflow matched a labeled reach
+in eight real MERL Shopping videos. The source recordings and individual
+reports for that study stay private. Other checks include a 512-photo benchmark.
 
-Choose Evidence > Shelf scale. A blue bag is visible in both pictures.
-Select Show the middle pictures. Check picture 4 and the 111 g drop.
-Try Earlier interval. The two clocks differ. This is one selected visit.
+- Sightline-tour.mp4 walks through the report. A text transcript is included.
+- Sightline-brief.pdf summarizes the results and the engineering in one page.
 
-In Counts, choose Pair 1, Check first looks, then Change one look.
-One different reading could erase the lead. Ignore first looks keeps
-the observations about the hand and the product. Neither edits the data.
-In Astra readings, try Gaze change and select Head tilt disagrees.
+Optional material from earlier studies
+- Sightline-pairs.html compares two first looks with different reaches.
+- Sightline-practice.html is the staged review exercise.
+- Sightline-visit-counts.json holds saved counts from the animations.
+- The 3D example folder contains a synthetic shelf and its camera pose.
 
-Try a clip can review short, authorized local video without an upload.
-Use Mark a reach to change the middle pictures. Review all five views.
-Mark the picture of a raised item, then a later picture if it came back.
-Recheck a doubtful look or hand movement separately in the draft.
-Reader ZIPs include full images. Share only with an authorized reviewer.
-Counts JSON holds counts and report metadata. Reopen it under Counts.
-For an example, open Sightline-visit-counts.json from Counts > Open counts.
-A single visit can still reveal the outcome. The installed app adds saving
-to the local library.
-
-Open Explore the eight-photo heatmap and choose photo 4.
-Zero lower-row calls hid a real target in the animation.
-Choose Replay Astra QR batch, Load saved replies, then Import 8 answers.
-Select Upper row to inspect its photos. Inspect SQLite run shows the restart test.
-Choose Check 78 retail photos, then Camera 0. Compare the lower shelf calls.
-Choose Check shelf calls on 156 photos. Inspect B2, then try Whole bay.
-Try Auki calibration. Choose Camera and switch between Size +5% and Original.
-The two views align closely even as the estimated camera position changes.
-In Photos choose A2 and switch between its estimates and targets.
-In Compare surveys, Reshuffle pairs keeps the true counts fixed.
-Choose Moved products. Blood orange got one look in the later layout.
-Compare photos 6 and 7 to see why that count is misleading.
-To make your own counts, try Photos > New photo survey > Try a sample photo.
-
-Sightline-tour.mp4 is a silent two-minute walkthrough. The save and restart
-sequence shows the installed app importing archived Astra answers.
-Sightline-tour.txt contains the transcript with timestamps.
-Sightline-brief.pdf summarizes the main findings on one page.
-Sightline-practice.html is a 20-second timed rehearsal with no recording.
-
-The 3D example folder holds exports made in the browser from this demo.
-Open the GLB in a glTF viewer. The measured shelf is 1.44 m wide and 0.76 m
-high. The row labels show counts from the eight photos. The separate camera
-JSON describes the Auki PnP Lab pose for the original QR marks. The origin
-is at the bottom left of the shelf. X points right, Y up and Z into the aisle.
-These files contain no shopper photographs.
-
-The customer animations are scripted. Real replay includes a licensed,
-cropped recording of a table. The MERL studies include aggregate results only.
-Astra results are Codex reviews. No paid API performance is claimed.
-The separate Sightline-local ZIP contains the full app and source.
+To run new video reports and keep local history, use the separate
+Sightline-local ZIP with the app, source and setup guide.
 """
     files = {
         OUTPUT.name: OUTPUT.read_bytes(),

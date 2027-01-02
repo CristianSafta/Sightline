@@ -1,0 +1,67 @@
+{
+  "schema": "sightline.retail-automatic.v1",
+  "pipeline": "dinov2_vitb14_inout@1.0 / tinylens-dfine / visit-v1",
+  "device": "Intel GPU \u00b7 OpenVINO FP16",
+  "sessions": 42,
+  "without_sampled_labels": 0,
+  "source_images": 4658,
+  "max_rgb_mean_absolute_error": 5.325,
+  "samples": 504,
+  "unlabeled": 83,
+  "results": {
+    "labeled": 421,
+    "participants": 11,
+    "states": {
+      "target": 224,
+      "unclear": 159,
+      "away": 38
+    },
+    "head_returned": 289,
+    "head_iou_above_half": 211,
+    "mapped_head_iou_above_half": 158,
+    "model": {
+      "n": 224,
+      "median_pixels": 87.99,
+      "within_pixels": {
+        "40": 45,
+        "80": 99,
+        "120": 165
+      }
+    },
+    "center_all": {
+      "n": 421,
+      "median_pixels": 141.9,
+      "within_pixels": {
+        "40": 20,
+        "80": 80,
+        "120": 170
+      }
+    },
+    "center_paired": {
+      "n": 224,
+      "median_pixels": 139.18,
+      "within_pixels": {
+        "40": 8,
+        "80": 34,
+        "120": 89
+      }
+    },
+    "closer_than_center": 165,
+    "tied_with_center": 0,
+    "within_80_all_ci95": [
+      0.1413,
+      0.33333
+    ]
+  },
+  "exploratory_timing": {
+    "sessions": 34,
+    "participants": 11,
+    "eligible": 221,
+    "within_80": 97,
+    "other_time_rate": 0.20873,
+    "rate_difference_ci95": [
+      0.13982,
+      0.30888
+    ]
+  }
+}

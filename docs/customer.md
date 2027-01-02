@@ -11,7 +11,7 @@ Two visits start with a look at Berry and Apple respectively. One person reaches
 1. Open **Shopper → Compare visits**. Play the Berry visit. Press **Lift**, then **Return**. The guide comes from the animation. Hide it to judge the unmarked image.
 2. Switch between **Pair 1** and **Pair 2**. The initial photo stays the same and the lower half of the link diagram changes. Choose Apple to inspect the counterpart. The app uses recorded answers.
 3. Open **Astra readings**. Select the same reach with a seated grip, then a stop short. The hand gets close in both. A label, hand or fingertip partly covering the can cannot establish a lift.
-4. Open **Try a clip → Practice visit 2 of 14 → Open example clip**. Switch between **Even spacing** and **Key views**. Look at picture 3. Which selection shows the Apple can clear of the shelf?
+4. In **Astra readings**, set **First look** to **Berry**, **Hand target** to **Apple** and choose **Out and back**. Select **Review this clip yourself**. Switch between **Even spacing** and **Key views**. Look at picture 3. Which selection shows the Apple can clear of the shelf?
 5. Leave **Key views** selected. Choose **Review five pictures** and open each one. Choose **Import replies → Load recorded replies → Check both replies**. The app offers recorded answers only for matching pictures and instructions. If your browser encodes the images differently, choose **Mark by hand** and check the three observations yourself.
 6. The recorded reading is **Upper row → Lower row · Out and back**. Under **Which pictures show it?**, enlarge picture 3 to see the can away from the shelf and picture 5 to see it back in place. Choose **Out 3**, **Back 5**, then **Count this visit**. The table shows one crossed reach and one return.
 
@@ -23,21 +23,19 @@ The [test](../ui/oneFrame.test.ts) checks all four combinations of opening and h
 
 ## Read the counts
 
-Choose **Counts → All 14 → Separate readings**. Start at **Out and back**. Four visits fit. Add **First look → Upper row**. Two remain. Choose **Reached for → Lower row** to see one matching visit and open its five pictures. On a phone the same choices appear as groups of buttons. Change to **All five together** to see how three extra picture views affect the evidence.
+Open **Counts**. Both columns cover the same 14 scripted visits. Six reaches followed the first look, six went to the other row and two visits had no reach. The last column keeps three visits unclear because the final picture was viewed twice. Both methods gave the right answers.
+
+Choose **Visit details**. Leave **All 14** and **Separate readings** selected. Start at **Out and back**. Four visits fit. Add **First look → Upper row**. Two remain. Choose **Reached for → Lower row** to see one matching visit and open its five pictures. On a phone the same choices appear as groups of buttons. Change to **All five together** to see how three extra picture views affect the evidence.
 
 The chart counts complete combinations. It never reconstructs a visit by joining unrelated totals. Reopening **Counts JSON** gives the same filters without pictures or links back to people. The shaded paths are sized by count. Unclear answers stay visible. A visit without a visible reach is different from one where the reach is unclear.
 
-**What did the heatmap leave out?** uses the full report, even when the list above it is filtered. It includes only visits with a known row for both fields. In the 14 separate readings, two show no reach. The remaining twelve have six looks at each row and six reaches to each row. Those totals fit 0, 2, 4, 6, 8, 10 or 12 matches. The recorded count is six. The two smaller pairs show the extremes for two visits.
+In the twelve scripted visits with a reach, each row received six first looks and six reaches. These totals alone fit 0, 2, 4, 6, 8, 10 or 12 matches. The recorded count is six. The two smaller pairs illustrate the extremes for two visits.
 
 For a report with `n` eligible visits, `a` upper looks and `b` upper reaches, call the upper-to-upper count `x`. Non-negative cell counts put it between `max(0, a + b − n)` and `min(a, b)`. Each step up adds one upper match and one lower match. Pairing reaches uniformly at random gives an average of `(a × b + (n − a) × (n − b)) / n` matches. This is a comparison for the same totals. It does not quantify uncertainty in the readings, estimate chance performance in other stores or establish a causal effect.
 
-### Compare two reports
-
-Choose **Compare reports → Same visits**. Both procedures have returns on every clearly observed lift. One has four clear returns. The other has only one clear return and three unclear visits. Allowing each unclear item to resolve as held out, no visible lift or returned gives a share from 25% to 100% in the second report. The same [comparison](compare-reports.md) works with two exported tables or reports saved on this computer.
-
 ### What if the first look is wrong?
 
-Choose **Pair 1 → Check first looks → Change one look**. Two matching visits become one match and one crossing at the low end. Switch to **Ignore first looks**. The reach and product table is identical for Pair 1 and Pair 2. You can still tell how often a visible reach ends with the product back in place. These controls never edit the report.
+Under **Visit details**, choose **Pair 1 → Check first looks → Change one look**. Two matching visits become one match and one crossing at the low end. Switch to **Ignore first looks**. The reach and product table is identical for Pair 1 and Pair 2. You can still tell how often a visible reach ends with the product back in place. These controls never edit the report.
 
 The sensitivity check starts with every known look and reach pair. Keep the reached row fixed. Allow up to the chosen number of first looks to switch rows. Leave out a known look elsewhere or a known absence of a reach. Each remaining unresolved visit can count for either side or stay outside the comparison. The widest lead for matches comes from resolving every gap in their favour and changing as many crossings as allowed. Reverse that reasoning for the other extreme. Switching one look changes the lead by two. When all eligible visits have a resolved pair and their number is odd, a tie is impossible.
 
@@ -71,6 +69,12 @@ A second [export test](visit-replies.md) used compressed videos and actual brows
 ## Review a new visit
 
 In **Shopper → Try a clip → Choose local clip**, open a short recording you have permission to review. Use a fixed camera, two known openings one above the other, one person and one gesture. Start before the hand moves. The first look visible in a clip may occur well into the visit.
+
+### Let Astra choose and label the pictures
+
+Launch the installed app with **Start Sightline.cmd**, then choose **Connect OpenAI**. See [API credits, private key entry and permissions](astra.md#automatic-shopper-visits). Choose the clip, approve two metered requests to OpenAI and select **Analyze with Astra**. Astra chooses five moments from small previews. It then reads the five larger pictures together, marks the shelf openings and proposes the first look, reach and item movement. Check the picture links before choosing **Count this visit**. Use **Review manually** if the marks or evidence look wrong.
+
+### Review on this device
 
 - Mark the middle of the upper opening with A and the lower one with B. The marks stay fixed across all five pictures.
 - Try **Mark a reach**. Scrub to the closest approach. If the hand stays there, select **Hand pauses**, mark the arrival and move **Starts back** to the beginning of the withdrawal. Check the preview before applying. The first and last pictures stay fixed. Only the middle three move. The [timing study](hand-timing.md) used action labels to simulate marks. A person may choose different moments.

@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
+  ChevronDown,
+  ChevronUp,
   Download,
   Eye,
   FileUp,
   Hand,
-  Info,
   Layers3,
   MoveRight,
   Package,
@@ -14,11 +15,17 @@ import {
 } from 'lucide-react'
 import { Dialog, Notice } from './kit'
 import { CountViews } from './CountViews'
-import { CompareVisits } from './CompareVisits'
 import study from '../docs/customer.json'
 import { describe, episodeLink, endingInfo, type Episode } from './customer'
 import { downloadJson } from './portable'
-import { readerLabel, sourceLabel, toDownload, type Count, type VisitTable } from './visitReport'
+import {
+  readerLabel,
+  sourceLabel,
+  toDownload,
+  visitSummary,
+  type Count,
+  type VisitTable,
+} from './visitReport'
 import {
   codeVisit,
   countExamples,
@@ -27,13 +34,11 @@ import {
   included,
   parseCounts,
   pathHeight,
-  possibleLinks,
   stages,
   type Band,
   type Filters,
   type PathNode,
 } from './visitPaths'
-import './visitExplorer.css'
 
 function Ribbon({ bands, unit }: { bands: Band[]; unit: number }) {
   return (
@@ -60,91 +65,59 @@ function Ribbon({ bands, unit }: { bands: Band[]; unit: number }) {
   )
 }
 
-function LinkRange({ counts }: { counts: Count[] }) {
-  const p = possibleLinks(counts)
-  const [trial, move] = useState<number | null>(null)
-  if (!p)
-    return (
-      <p className="vp-caption">
-        No visits have both a named first row and a named reach. The two-row comparison needs both.
-      </p>
-    )
-  const x = trial === null ? p.observed : Math.min(p.hi, Math.max(p.lo, trial))
-  const choice = p.make(x)
+const scripted = visitSummary(countExamples(study.episodes, 'reference'))
+const separate = visitSummary(countExamples(study.episodes, 'split'))
+const together = visitSummary(countExamples(study.episodes, 'joint'))
+
+function ExperimentTotals() {
+  const outcomes = [
+    ['Same row', 'same'],
+    ['Other row', 'crossed'],
+    ['No reach', 'noReach'],
+    ['Unclear', 'unknown'],
+  ] as const
   return (
-    <div className="vp-limits">
-      <div>
-        <div className="sh-kicker">
-          Same totals · {p.n} resolved {p.n === 1 ? 'pair' : 'pairs'}
-        </div>
-        <h3>{p.lo === p.hi ? 'Only one pairing count fits.' : 'What did the heatmap leave out?'}</h3>
-        <p>
-          In the full report, {p.upperLooks} first {p.upperLooks === 1 ? 'look' : 'looks'} and{' '}
-          {p.upperHands} {p.upperHands === 1 ? 'reach' : 'reaches'} went to the upper row among the {p.n}{' '}
-          resolved pairs.{' '}
-          <b>
-            {p.same} {p.same === 1 ? 'pair matched' : 'pairs matched'}.
-          </b>
-        </p>
-        {p.lo !== p.hi && (
-          <p>
-            Keep both row totals fixed. Under a random pairing, <b>{Number(p.shuffled.toFixed(2))}</b>{' '}
-            matches are expected on average. Move the slider to try every feasible count.
-          </p>
-        )}
-        <small>
-          This comparison uses all visits with two named rows. It leaves out the item state and ignores
-          the filters above.
-        </small>
+    <div className="vp-summary">
+      <div className="vp-finding">
+        <div className="sh-kicker">{scripted.total} scripted visits</div>
+        <h2>
+          <strong>
+            {scripted.crossed} of {scripted.paired}
+          </strong>{' '}
+          reaches went to a different row than the one the shopper looked at first.
+        </h2>
+        <p>In {scripted.noReach} visits, the shopper didn’t reach at all.</p>
       </div>
       <div>
-        <div className="vp-row">
-          <b>
-            {x === p.observed ? 'Recorded' : 'Hypothetical'} · {choice.same} / {p.n} same row
-          </b>
-          {p.lo !== p.hi && (
-            <button className="text-btn" disabled={x === p.observed} onClick={() => move(null)}>
-              <RotateCcw size={13} />
-              Reset
-            </button>
-          )}
-        </div>
-        <table aria-label="Row pairs with the same totals">
+        <table className="vp-totals" aria-label="Astra readings of the same scripted visits">
           <thead>
             <tr>
-              <th scope="col">First look</th>
-              <th scope="col">Reach up</th>
-              <th scope="col">Reach down</th>
+              <th scope="col">Reach</th>
+              <th scope="col">Look and hand separately</th>
+              <th scope="col">All five pictures together</th>
             </tr>
           </thead>
           <tbody>
-            {choice.table.map((row, i) => (
-              <tr key={i}>
-                <th scope="row">{i ? 'Lower' : 'Upper'}</th>
-                {row.map((v, j) => (
-                  <td key={j} data-on={i === j}>
-                    {v}
-                  </td>
-                ))}
+            {outcomes.map(([name, key]) => (
+              <tr key={key}>
+                <th scope="row">{name}</th>
+                <td>{separate[key]}</td>
+                <td>{together[key]}</td>
               </tr>
             ))}
           </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Total visits</th>
+              <td>{separate.total}</td>
+              <td>{together.total}</td>
+            </tr>
+          </tfoot>
         </table>
-        {p.lo !== p.hi && (
-          <label className="vp-slider">
-            {p.make(p.lo).same}
-            <input
-              aria-label="Same-row matches with unchanged totals"
-              type="range"
-              min={p.make(p.lo).same}
-              max={p.make(p.hi).same}
-              step="2"
-              value={choice.same}
-              onChange={(e) => move(p.lo + (Number(e.target.value) - p.make(p.lo).same) / 2)}
-            />
-            {p.make(p.hi).same}
-          </label>
-        )}
+        <p className="vp-note">
+          Astra’s answers matched all {scripted.total} scripts both ways. We marked {together.unknown}{' '}
+          visits as unclear because Astra viewed the last picture twice.
+        </p>
       </div>
     </div>
   )
@@ -263,7 +236,6 @@ function VisitPaths({ counts, examples }: { counts: Count[]; examples?: Examples
         An unclear answer stays separate.
       </p>
       {examples && <ObservationList subset={examples} selection={selection} />}
-      <LinkRange counts={counts} />
     </CountViews>
   )
 }
@@ -292,6 +264,7 @@ export function SavedPaths({ report }: { report: VisitTable }) {
 
 const groups = ['All 14', 'Pair 1', 'Pair 2']
 export function VisitExplorer() {
+  const [details, expand] = useState(false)
   const [i, group] = useState(0)
   const [method, pick] = useState<Examples['method']>('split')
   const [opened, set] = useState<VisitTable | null>(null)
@@ -327,7 +300,6 @@ export function VisitExplorer() {
   const rows = study.episodes.filter(
     (e) => i === 0 || (e.reference[2] === 'R' && (e.reference[0] === e.reference[1]) === (i === 1)),
   )
-  const examples = { rows, method }
   const data: VisitTable = opened ?? {
     source: 'sample',
     reader: 'import',
@@ -336,26 +308,9 @@ export function VisitExplorer() {
   return (
     <div className="vp-page">
       <section className="sh-sheet vp-panel">
-        <div className="vp-row">
-          {!opened ? (
-            <>
-              <div className="sh-choices" aria-label="Group of examples">
-                {groups.map((g, k) => (
-                  <button key={g} onClick={() => group(k)} aria-pressed={k === i}>
-                    {g}
-                  </button>
-                ))}
-              </div>
-              <select
-                aria-label="Recorded reading procedure"
-                value={method}
-                onChange={(e) => pick(e.target.value as Examples['method'])}
-              >
-                <option value="split">Separate readings</option>
-                <option value="joint">All five together</option>
-              </select>
-            </>
-          ) : (
+        {!opened && <ExperimentTotals />}
+        <div className="vp-row vp-tools">
+          {opened ? (
             <div className="vp-row">
               <b>
                 Opened counts · {sourceLabel[opened.source]} · {readerLabel[opened.reader]}
@@ -365,54 +320,73 @@ export function VisitExplorer() {
                 Close file
               </button>
             </div>
+          ) : (
+            <button className="text-btn" aria-expanded={details} onClick={() => expand(!details)}>
+              {details ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+              Visit details
+            </button>
           )}
-          <div className="vp-row">
-            <input
-              ref={field}
-              type="file"
-              aria-label="Visit counts file"
-              accept=".json,application/json"
-              hidden
-              onChange={(e) => {
-                const file = e.target.files?.[0]
-                e.target.value = ''
-                if (file) void open(file)
-              }}
-            />
-            <CompareVisits initial={opened} />
-            <button className="btn small-btn" onClick={() => field.current?.click()}>
-              <FileUp />
-              Open counts
-            </button>
-            <button
-              className="btn small-btn"
-              onClick={() => downloadJson(toDownload(data), 'Sightline-visit-counts.json')}
-            >
-              <Download />
-              Counts JSON
-            </button>
-          </div>
+          <input
+            ref={field}
+            type="file"
+            aria-label="Visit counts file"
+            accept=".json,application/json"
+            hidden
+            onChange={(e) => {
+              const file = e.target.files?.[0]
+              e.target.value = ''
+              if (file) void open(file)
+            }}
+          />
+          <button className="text-btn" onClick={() => field.current?.click()}>
+            <FileUp size={15} />
+            Open counts
+          </button>
         </div>
         {error && <Notice tone="warn">{error}</Notice>}
-        <div className="vp-explain">
-          <Info size={16} />
-          <p>
-            {opened
-              ? 'This file stays in the tab. The aggregate counts contain no pictures. The app can check the format and totals, but cannot verify who made the observations.'
-              : method === 'split'
-                ? 'Recorded Astra answers from two opening pictures and seven endings. These are combinations of shared animation segments. Each visit contributes one path.'
-                : 'In three sessions the last picture was opened twice. We kept their replies for inspection and counted those visits as unclear.'}
-          </p>
-        </div>
-        <VisitPaths
-          counts={data.counts}
-          examples={opened ? undefined : examples}
-          key={opened ? 'file' + key : method + i}
-        />
+        {(opened || details) && (
+          <>
+            <div className="vp-row">
+              {opened ? (
+                <small>
+                  This file stays in this tab. It contains counts only. Sightline cannot verify the
+                  observations.
+                </small>
+              ) : (
+                <>
+                  <div className="sh-choices" aria-label="Group of examples">
+                    {groups.map((g, k) => (
+                      <button key={g} onClick={() => group(k)} aria-pressed={k === i}>
+                        {g}
+                      </button>
+                    ))}
+                  </div>
+                  <select
+                    aria-label="Recorded reading procedure"
+                    value={method}
+                    onChange={(e) => pick(e.target.value as Examples['method'])}
+                  >
+                    <option value="split">Separate readings</option>
+                    <option value="joint">All five together</option>
+                  </select>
+                </>
+              )}
+              <button
+                className="btn small-btn"
+                onClick={() => downloadJson(toDownload(data), 'Sightline-visit-counts.json')}
+              >
+                <Download />
+                Counts JSON
+              </button>
+            </div>
+            <VisitPaths
+              counts={data.counts}
+              examples={opened ? undefined : { rows, method }}
+              key={opened ? 'file' + key : method + i}
+            />
+          </>
+        )}
       </section>
-      <a className="text-btn" href="#/shopper?view=try">
-        Count a new visit <ArrowRight size={15} />
-      </a>
     </div>
   )
 }

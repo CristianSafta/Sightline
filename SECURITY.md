@@ -8,7 +8,12 @@ Use footage you have permission to review. Check permission separately before ex
 
 | Workflow | Where the material goes | What remains |
 | --- | --- | --- |
-| Shopper → Try a clip | The browser decodes an MP4 or WebM of 0.6–20 seconds, up to 100 MiB. | The draft lives in the tab. An installed save sends counts and report metadata to the library. A reader ZIP includes full pictures. |
+| Analyze → Choose video | Choosing an MP4, MOV or WebM of 1–45 seconds and up to 80 MiB sends it to the loopback server. The server resamples it at 12 fps and strips audio and metadata. | The silent MP4 and poster stay on this computer. Starting analysis links them to a persistent report in History. |
+| Gaze-LLE or PaGE | Local inference uses the silent copy. Model files are installed separately. | The report can include head rectangles, gaze coordinates, camera movement and reasons for blanks. |
+| Astra → Native video | After approval Sightline uploads the **entire silent copy** to OpenAI. A single Responses request can use up to eight video reads. | Sightline asks for an hour of file life and requests deletion after processing. Check the cleanup status. A deletion receipt concerns the uploaded file. Other [provider data controls](https://developers.openai.com/api/docs/guides/your-data) apply. |
+| Astra → Selected stills | After approval Sightline sends up to 60 pictures, including repeats, in up to three requests. | Both Astra modes retain accepted observations, gaze estimates, evidence times, warnings and available usage estimates locally. [How requests work](docs/encounter-astra.md) |
+| Recorded examples | Opening, replaying or switching a saved report uses the bundled 3D films and readings. | No new inference, upload or History entry. **Run this video** starts with a fresh local preview. |
+| Earlier shopper experiment | The browser decodes an MP4 or WebM of 0.6–20 seconds, up to 100 MiB. With separate approval its older Astra flow sends up to 18 small previews and five larger frames. | An installed save sends counts and report metadata to the library. A reader ZIP includes full pictures. [Earlier workflow](docs/astra.md#automatic-shopper-visits) |
 | Installed photo analysis | The browser can send a resized image and markings to the local service for a guide, suggestion or estimate. | A saved report holds counts, labels, method and optional survey details. Images and temporary receipts are excluded from the saved report. |
 | Video workspace | The local service accepts MP4, MOV or WebM of 1–45 seconds, up to 80 MiB. | A silent normalized movie, first-frame preview, layout, annotations and runs stay in the library. |
 | Manual handoff | Prompts, marked guides and packets are prepared locally. The operator chooses where to send them. | Downloads, copies and external conversations have independent retention. |
@@ -16,11 +21,18 @@ Use footage you have permission to review. Check permission separately before ex
 
 Small counts can disclose one visit. Review report titles, zone labels, period information and the number of observations before sharing. Use [shelf totals](docs/shelf-reports.md) when detailed run exports are unnecessary.
 
+## Project keys
+
+Use **Connect OpenAI** only on your own trusted local server. The masked field briefly holds the key. A browser extension, password manager, clipboard tool or compromised device could see it. Decline password saving. For entry outside the browser, use **Start Sightline Astra.cmd** and its hidden prompt. Keep keys out of chats, reports, source, command arguments and logs. [Revoke an exposed key](https://platform.openai.com/api-keys) immediately and review [usage](https://platform.openai.com/usage).
+
+The dashboard uses Web Crypto to encrypt the key for the local server with a one-use RSA-OAEP public key. The server accepts the encrypted request for 30 seconds. This protects the value from appearing in routine network traces. It cannot authenticate an untrusted local server. Connection status contains no credential. The app never saves a session key to its database or browser storage. All local tabs share the connection. Each paid approval is tied to the connection revision. Changing the connection or restarting the server invalidates existing approvals. An upload in flight can finish, and the service still attempts removal with the original credential. Review the cleanup result and usage before retrying. Local processes can submit requests to the running server. Use **OpenAI → Disconnect** or stop the server with **Ctrl+C** after use. A server key provided through `OPENAI_API_KEY` stays in its original environment and is available again on restart. Requests already sent can finish.
+
 ## Operating the library
 
-- The default directory is `.local/data`. Its SQLite database and files are unencrypted. Choose an access-controlled directory with `SIGHTLINE_HOME`. Avoid automatic sync and shared folders.
-- Media retained by a study has no automatic expiry. Removing the last linked study releases the imported clip and preview. Delete saved reports separately. An unlinked upload older than one hour is eligible for cleanup on startup and roughly every ten minutes. Close external players if cleanup is blocked.
-- Keep `OPENAI_API_KEY` out of source files, browser variables, reports and shell history. Only configure it in the server environment when an approved live run is necessary. The demo, test suite and local model do not require it.
+- The default directory is `.local/data`. The Windows launcher reopens `.local/studio` when that library is already present. SQLite and media are unencrypted. Choose an access-controlled directory with `SIGHTLINE_HOME`. Avoid automatic sync and shared folders.
+- Reports and linked media have no automatic expiry. Delete a report from **History** or its options menu. The movie and preview stay while any report or study references them. Unlinked uploads older than one hour are eligible for cleanup on startup and roughly every ten minutes. Close external players if cleanup is blocked.
+- Reports are sensitive too. A JSON export can include a title, positions, object descriptions and timestamps. A printout may include the visible picture. Neither action publishes the report. Manage copies yourself.
+- Keep `OPENAI_API_KEY` out of source files, browser variables, reports and shell history. If you use this variable, supply it to the server through a secret manager. The demo, test suite and local model do not require it.
 - For a hosted review, serve only the contents of the [static site ZIP](docs/site.md). A host can log requests for examples. For sensitive work use a trusted local build.
 - Keep private work under an ignored directory or outside the checkout. Git ignore rules cannot protect arbitrary downloads or an already tracked file. Check the actual staged paths before pushing.
 

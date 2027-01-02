@@ -5,7 +5,6 @@ import { LocalImage } from './clipMedia'
 import { handPictures, handOffsetSeconds } from './handPictures'
 import { VisitStill } from './VisitStill'
 import type { Proposal } from './visitReview'
-import './handPicker.css'
 
 type Marks = { arrive: number; leave: number; pause: boolean }
 type Change = { indices: number[]; marks: Marks }

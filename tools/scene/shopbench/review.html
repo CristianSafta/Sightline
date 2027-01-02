@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>ShopBench · Human review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#17263c;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:24px 30px 45px}
+header,.line,.controls,nav,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line,nav{justify-content:space-between}
+header{padding-bottom:20px;border-bottom:1px solid #d9e0ea}
+.brand{font-size:20px;letter-spacing:-.6px;font-weight:730;display:flex;align-items:center;gap:10px}
+.brand span{border-radius:8px;color:white;background:#3947c9;padding:5px 9px;font-size:17px}
+h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1.1px;margin:0}h2{font-size:20px;margin:0 0 10px;letter-spacing:-.4px}
+p{margin:6px 0 12px}small,.muted{color:#55667d;font-size:13px}
+button,select,textarea,a{font:inherit;color:inherit}
+a{color:#2f41bf;text-underline-offset:3px}
+button,select{border-radius:9px;background:white;border:1px solid #d5deea;font-weight:560;font-size:14px;cursor:pointer;padding:8px 13px}
+button:hover,select:hover{background:#edf2ff;border-color:#97a2eb}button:disabled{opacity:.48;cursor:default}
+button[aria-pressed=true]{background:#eef0ff;color:#2839af;border-color:#606ad5}
+button.primary{color:white;background:#3947c9;border-color:#3947c9;padding:10px 15px}
+button.primary:hover{background:#2532ac}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8399fe;outline-offset:1px}
+nav{padding:22px 0 14px}section,.panel{min-width:0;border-radius:17px;background:white;border:1px solid #dde4ef;padding:20px}
+.grid{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(308px,1fr);gap:18px;align-items:start}
+video{background:#14243e;display:block;width:100%;aspect-ratio:16/9;border-radius:10px}
+.controls{margin:14px 0;gap:7px}.controls button,.controls select{padding:7px 10px}
+output{font-variant-numeric:tabular-nums;color:#43516d;margin-left:auto;font-size:14px}
+fieldset{border:0;margin:18px 0;padding:0;min-width:0}
+legend,label{display:block;font-weight:600;margin-bottom:7px;padding:0}
+fieldset div{display:flex;gap:6px;flex-wrap:wrap}fieldset button{font-size:13px;padding:7px 10px}
+textarea{width:100%;min-height:75px;border-radius:8px;padding:10px;resize:vertical;border:1px solid #cdd7e6}
+.panel{margin-top:18px}.report{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.report article{background:#f5f7fb;border-radius:12px;padding:15px}
+h3{font-size:15px;margin:0 0 8px}
+.event{padding:6px 0;border-top:1px solid #dfe4ed;display:flex;gap:10px;align-items:center}
+.event button{font-variant-numeric:tabular-nums;min-width:78px;font-size:13px;padding:4px 8px}
+.evidence{padding:12px 0;margin-top:12px;border-top:1px solid #d9e0ea}
+.evidence p{max-width:84ch}.evidence .muted{margin:10px 0}
+#decision{font-weight:600;color:#2c409e}
+#reveal{width:100%;margin-top:14px}
+#saveStatus{display:block;margin-top:7px}
+@media(max-width:880px){main{padding:14px}.grid,.report{grid-template-columns:1fr}section,.panel{padding:14px}.controls output{margin-left:0}nav{gap:10px}header{gap:12px}}
+@media(max-width:440px){.controls button,.controls select,.buttons button,.buttons select{font-size:13px;padding:7px 8px}.buttons{gap:6px}header{padding-bottom:14px}h2{font-size:18px}}
+</style>
+<main>
+<header>
+ <div class="brand"><span>SB</span>ShopBench <small>Human review</small></div>
+ <div class="buttons"><small id="count"></small><button id="export">Export judgments</button></div>
+</header>
+<nav>
+ <h1 id="title"></h1>
+ <div class="buttons">
+ <select aria-label="Review set" id="set"><option value="miss">40 disputed clips</option><option value="all">88 mixed clips</option></select>
+ <button id="prev">← Previous</button><button id="next">Next →</button>
+ </div>
+</nav>
+<div class="grid">
+ <section>
+  <video id="movie" controls playsinline muted preload="auto" aria-label="Unlabelled shopper video"></video>
+  <div class="controls">
+   <button id="back" title="Previous frame">−1 frame</button>
+   <button id="step" title="Next frame">+1 frame</button>
+   <select aria-label="Playback speed" id="rate"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option selected value="1">1×</option></select>
+   <button id="restart">Replay</button><output id="time"></output>
+  </div>
+  <div class="line"><span class="muted">Silent video · 12 fps · Original view</span><a id="raw" target="_blank" rel="noopener">Open MP4 ↗</a></div>
+  <p id="error" hidden>Could not open the local video. Keep this page in the Phase 2 folder with the ShopBench video bundle installed.</p>
+ </section>
+ <section>
+  <h2>What did you see?</h2>
+  <small>Watch the full visit first. Use mixed clips to include examples where the original answers agreed.</small>
+  <fieldset><legend>Did the hand make contact?</legend><div id="contact"></div></fieldset>
+  <fieldset><legend>Did the shopper inspect a drink?</legend><div id="inspect"></div></fieldset>
+  <label for="note">What happened, in order?</label>
+  <textarea id="note" placeholder="Optional notes, product names or times"></textarea>
+  <small id="saveStatus"></small>
+  <button class="primary" id="reveal" aria-expanded="false" aria-controls="compare">Reveal comparison</button>
+ </section>
+</div>
+<div class="panel" id="compare" hidden>
+ <div class="line"><h2 id="case"></h2><small id="code"></small></div>
+ <p id="decision"></p>
+ <div class="report"><article><h3>Script · window starts</h3><div id="truth"></div></article><article><h3>Adaptive Astra · reported times</h3><div id="claims"></div></article></div>
+ <div id="measurements"></div>
+ <small>Choose a timestamp to pause on the cited frame. This comparison checks the order of product actions. Timing, packaging and the shopper’s intentions are separate questions.</small>
+</div>
+</main>
+<script>
+const all=/*VISITS*/[]
+const $=id=>document.getElementById(id), video=$('movie')
+const key='shopbench-human-review-v1'
+let records={}, active, list, index, cached=true, shown=false
+try {records=JSON.parse(localStorage.getItem(key)||'{}')} catch {cached=false}
+const entry=()=>records[active.id] ||= {}
+const judged=r=>!!(r?.contact||r?.inspect||r?.note?.trim())
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(records))}catch{cached=false}
+ $('count').textContent=list.filter(c=>judged(records[c.id])).length+' of '+list.length+' reviewed'
+ $('saveStatus').textContent=(cached?'Saved in this browser only.':'Session only. Export before closing.')+(entry().revealed?' Comparison previously opened.':'')
+ $('export').disabled=!Object.values(records).some(judged)
+}
+function button(label,callback,container){
+ const el=document.createElement('button');el.textContent=label;el.onclick=callback;container.append(el);return el
+}
+function record(field,value){
+ const r=entry()
+ if(!judged(r))r.beforeReveal=!r.revealed
+ if(r.revealed)r.editedAfterReveal=true
+ r[field]=value
+ save()
+}
+function choices(){
+ for(const [field,items] of Object.entries({contact:['Yes','No','Unclear'],inspect:['Yes','No','Unclear']})){
+  const group=$(field);group.replaceChildren()
+  for(const item of items){
+   const b=button(item,()=>{record(field,item===entry()[field]?null:item);choices()},group)
+   b.setAttribute('aria-pressed',String(item===entry()[field]))
+  }
+ }
+}
+const seconds=ms=>(ms/1000).toFixed(3)+' s'
+function seek(frame){
+ video.pause()
+ if(Number.isFinite(video.duration))video.currentTime=Math.min(video.duration-.001,(Math.max(0,frame)+.5)/12)
+}
+function show(clip){
+ index=clip
+ active=list[index]
+ $('title').textContent='Visit '+(clip+1)+' of '+list.length
+ $('prev').disabled=clip===0
+ $('next').disabled=clip===list.length-1
+ $('error').hidden=true
+ video.pause()
+ video.src=$('raw').href='../../../demo/shopbench/videos/'+active.id+'.mp4'
+ video.playbackRate=Number($('rate').value)
+ $('note').value=entry().note||''
+ choices();reveal(false);save()
+ try {history.replaceState(null,'','#'+active.id)}catch{}
+}
+function chooseSet(id){
+ list=all.filter(c=>$('set').value==='all'||!c.exact).sort((a,b)=>a.id.localeCompare(b.id))
+ if($('set').value==='miss'){
+  const first=['d6c901f84def','63c1285da8ca']
+  list.sort((a,b)=>(first.indexOf(a.id)+1||3)-(first.indexOf(b.id)+1||3))
+ }
+ if(!list.length)return
+ show(Math.max(0,list.findIndex(c=>c.id===id)))
+}
+function line(parent,tag,text,style){
+ const el=document.createElement(tag);el.textContent=text;el.className=style||'';parent.append(el);return el
+}
+function reveal(state){
+ shown=state
+ $('compare').hidden=!shown
+ $('reveal').textContent=shown?'Hide comparison':'Reveal comparison'
+ $('reveal').setAttribute('aria-expanded',String(shown))
+ if(!shown)return
+ entry().revealed=true;save()
+ $('case').textContent=active.scenario.replaceAll('_',' ')+' · '+active.shopper
+ $('code').textContent=active.id
+ $('decision').textContent=({match:'The action and product sequences match.',definition:'Different inspection definitions. The other steps agree.',false_touch:'Astra reported contact. The 3D hand stopped short.',unresolved:'Needs review.'})[active.verdict]
+ for(const [name,events] of [['truth',active.expected],['claims',active.predicted]]){
+  const box=$(name);box.replaceChildren()
+  if(!events.length)line(box,'p','No scored actions.')
+  for(const e of events){
+   const row=line(box,'div','','event')
+   button(seconds(e.ms),()=>seek(Math.round(e.ms*12/1000)),row)
+   line(row,'span',e.kind+' · '+e.product)
+  }
+ }
+ const target=$('measurements');target.replaceChildren()
+ for(const e of active.disputed){
+  const box=line(target,'div','','evidence')
+  line(box,'h3',seconds(e.ms)+' · '+e.label)
+  line(box,'p','Astra reported “'+e.detail+'”')
+  const text=e.motion==='short'?'The hand stayed at least '+e.min_gap_mm.toFixed(1)+' mm clear of the bottle envelope. At the cited time the gap was at least '+e.cited_gap_mm.toFixed(1)+' mm.':
+   'The item moved '+e.toward_aisle_cm.toFixed(1)+' cm into the aisle. Its center went from '+e.eye_before_cm.toFixed(1)+' to '+e.eye_at_cm.toFixed(1)+' cm from the right eye. Rotation across the grip was '+e.yaw_deg.toFixed(1)+'°. Astra could count bringing an item close. The script requires a distinct turn.'
+  line(box,'p',text,'muted')
+  const buttons=line(box,'div','','buttons')
+  for(const [name,ms] of [['Before',e.before_ms],['Claim',e.ms],['After',e.after_ms]]){
+   button(name+' · '+seconds(ms),()=>{seek(Math.round(ms*12/1000));video.scrollIntoView({block:'center'})},buttons)
+  }
+ }
+ if(active.packages)line(target,'p','One or more claims also used the wrong container type.')
+}
+$('set').onchange=()=>chooseSet(active.id)
+$('prev').onclick=()=>show(index-1)
+$('next').onclick=()=>show(index+1)
+$('note').oninput=e=>record('note',e.target.value)
+$('reveal').onclick=()=>reveal(!shown)
+$('rate').onchange=()=>video.playbackRate=Number($('rate').value)
+$('back').onclick=()=>seek(Math.min(Math.floor(video.currentTime*12),Math.round(video.duration*12)-1)-1)
+$('step').onclick=()=>seek(Math.floor(video.currentTime*12)+1)
+$('restart').onclick=()=>{video.currentTime=0;video.play()}
+video.ontimeupdate=()=>{$('time').textContent=seconds(video.currentTime*1000)}
+video.onerror=()=>{$('error').hidden=false}
+$('export').onclick=()=>{
+ const entries=all.filter(c=>judged(records[c.id])).map(c=>({id:c.id,...records[c.id]}))
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(entries,null,2)],{type:'application/json'}))
+ link.download='shopbench-judgments.json';link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+}
+const wanted=location.hash.slice(1)||'d6c901f84def'
+if(all.find(r=>r.id===wanted)?.exact)$('set').value='all'
+chooseSet(wanted)
+</script>
+</html>

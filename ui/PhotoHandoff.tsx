@@ -7,7 +7,6 @@ import { photoCount } from './PhotoReports'
 import { Dialog, Notice, Spinner, reveal } from './kit'
 import { matchReplies, readReplyFiles, PER_ZIP, type Reply } from './handoff'
 import { applyReplies, approvedPhotos, archiveGuides } from './photoBatch'
-import './handoff.css'
 
 type Props = {
   grid: Layout

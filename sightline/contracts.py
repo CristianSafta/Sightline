@@ -1,5 +1,6 @@
 """The shared estimator protocol. All coordinates are image fractions, with y growing down."""
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated, Self
@@ -21,6 +22,18 @@ class Record(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False, str_strip_whitespace=True)
 
 
+def validate_shelf(q: Sequence[Sequence[float]]) -> None:
+    area2 = 0.0
+    for i, (x, y) in enumerate(q):
+        bx, by = q[(i + 1) % 4]
+        cx, cy = q[(i + 2) % 4]
+        if (bx - x) * (cy - by) - (by - y) * (cx - bx) < 0.001:
+            raise ValueError("Shelf corners must form a convex, clockwise quadrilateral.")
+        area2 += x * by - y * bx
+    if area2 < 0.02:
+        raise ValueError("Mark a shelf covering at least 1% of the frame.")
+
+
 class Layout(Record):
     corners: Corners
     head: Box
@@ -34,16 +47,7 @@ class Layout(Record):
 
     @model_validator(mode="after")
     def check_geometry(self) -> Self:
-        q = self.corners
-        area2 = 0.0
-        for i, (x, y) in enumerate(q):
-            bx, by = q[(i + 1) % 4]
-            cx, cy = q[(i + 2) % 4]
-            if (bx - x) * (cy - by) - (by - y) * (cx - bx) < 0.001:
-                raise ValueError("Shelf corners must form a convex, clockwise quadrilateral.")
-            area2 += x * by - y * bx
-        if area2 < 0.02:
-            raise ValueError("Mark a shelf covering at least 1% of the frame.")
+        validate_shelf(self.corners)
         x1, y1, x2, y2 = self.head
         if x2 - x1 < 0.0199999 or y2 - y1 < 0.0199999:
             raise ValueError("The head box must cover at least 2% along each dimension.")
@@ -58,6 +62,7 @@ class Clip:
     duration_ms: int
     layout: Layout
     step_ms: int = 500
+    digest: str | None = None
 
     def windows(self) -> list[tuple[int, int]]:
         return [

@@ -34,6 +34,13 @@ export async function prepareMarks(
 ): Promise<InputImage> {
   if (!['image/jpeg', 'image/png'].includes(file.type) || !file.size || file.size > 16 * 1024 * 1024)
     throw Error('Choose one JPEG or PNG up to 16 MiB.')
+  return prepareFrame(file, media)
+}
+
+export async function prepareFrame(
+  file: Blob,
+  media: { width: number; height: number },
+): Promise<InputImage> {
   const input = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => {
     throw Error('This setup image could not be opened.')
   })

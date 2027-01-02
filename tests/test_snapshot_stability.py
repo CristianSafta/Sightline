@@ -41,7 +41,7 @@ def test_standalone_media_is_lossless_and_keeps_site_snapshot_unchanged():
         assert (item["type"], body) == raw[path]
 
 
-def test_offline_comparison_can_start_before_other_media_without_changing_the_site(tmp_path):
+def test_offline_report_and_pair_can_start_before_other_media_without_changing_the_site(tmp_path):
     assets = tmp_path / "assets"
     assets.mkdir()
     script = 'document.title = "Sightline · review"'
@@ -50,6 +50,8 @@ def test_offline_comparison_can_start_before_other_media_without_changing_the_si
     paths = {
         "/mark.svg": "image/svg+xml",
         "/api/photo-study/demo/250.jpg": "image/jpeg",
+        "/api/encounters/example/frame.webp": "image/webp",
+        "/api/encounters/example/video.mp4": "video/mp4",
         "/api/interactions/moment-02.webp": "image/webp",
         "/api/interactions/visit-B-gripA.mp4": "video/mp4",
         "/api/interactions/visit-A-reachB.mp4": "video/mp4",
@@ -69,7 +71,13 @@ def test_offline_comparison_can_start_before_other_media_without_changing_the_si
     assert "connect-src 'none'" in before
     digest = showcase.encoded(hashlib.sha256(script.encode()).digest())
     assert f"script-src 'sha256-{digest}'" in before
-    early = {"/notices.txt", "/api/interactions/moment-02.webp", "/api/interactions/visit-A-reachB.mp4"}
+    early = {
+        "/notices.txt",
+        "/api/encounters/example/frame.webp",
+        "/api/encounters/example/video.mp4",
+        "/api/interactions/moment-02.webp",
+        "/api/interactions/visit-A-reachB.mp4",
+    }
     for path, item in packed["assets"].items():
         if path != "/mark.svg":
             tag = f'id="{item["base85"]}"'
@@ -83,7 +91,6 @@ def test_offline_comparison_can_start_before_other_media_without_changing_the_si
 def test_static_snapshot_survives_tied_and_backwards_clocks(monkeypatch):
     # The Python tests can run before pnpm install or a frontend build. Compare
     # media by digest so two full sets of base64 movies need not stay in memory.
-    monkeypatch.setattr(showcase, "DIST", showcase.ROOT / "public")
     monkeypatch.setattr(showcase, "third_party", lambda: "test")
     monkeypatch.setattr(showcase, "encoded", lambda payload: hashlib.sha256(payload).hexdigest())
 
@@ -97,6 +104,29 @@ def test_static_snapshot_survives_tied_and_backwards_clocks(monkeypatch):
     second = build(200_000, -10)
     assert json.dumps(first) == json.dumps(second)
     routes = first["json"]
+    assert {path for path in routes if path.startswith("/api/encounters")} == {
+        "/api/encounters/example",
+        *(f"/api/encounters/example/{case}/{mode}" for case in "ABCD" for mode in ("stills", "video")),
+    }
+    assert routes["/api/encounters/example"] == json.loads(
+        (showcase.ROOT / "demo/encounters/report.json").read_bytes()
+    )
+    assert {path for path in first["assets"] if path.startswith("/api/encounters")} == {
+        "/api/encounters/example/video.mp4",
+        "/api/encounters/example/frame.webp",
+        "/api/encounters/example/b.mp4",
+        "/api/encounters/example/c.mp4",
+        "/api/encounters/example/d.mp4",
+        "/api/encounters/example/repeat.webp",
+        *(f"/api/encounters/example/scene-{stage}.webp" for stage in ("grip", "carry", "release")),
+        *(
+            f"/api/encounters/example/repeat-{film}-{stage}.webp"
+            for film in "cd"
+            for stage in ("end", "grasp")
+        ),
+        *(f"/api/encounters/example/shopbench-{pose}.webp" for pose in ("rest", "same", "other")),
+        *(f"/api/encounters/example/shopbench-stop-{kind}.mp4" for kind in ("original", "revised")),
+    }
     studies = routes["/api/catalog"]["studies"]
     assert [s["id"] for s in studies] == list(storage.SAMPLES.values())
     for entry in studies:

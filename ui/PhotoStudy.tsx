@@ -14,7 +14,6 @@ import { api, explain, type Box, type Layout, type Point } from './api'
 import { asset, downloadJson, thumbnail } from './portable'
 import { Notice, Spinner } from './kit'
 import { clock, grid, percent, project, zoneName, zones } from './utils'
-import './examples.css'
 
 type Answer = { zone: string; reason: string; point?: Point | null }
 export type Picture = {

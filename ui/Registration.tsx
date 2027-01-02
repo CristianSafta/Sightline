@@ -13,7 +13,6 @@ import {
 } from './markerScan'
 import { marks } from './markerGeometry'
 import { InkScale } from './InkScale'
-import './registration.css'
 
 type Props = {
   demo?: boolean

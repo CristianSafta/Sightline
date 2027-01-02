@@ -21,7 +21,7 @@ export const items = {
 export type Visit = { look: keyof typeof looks; reach: keyof typeof reaches; item: keyof typeof items }
 export type Count = Visit & { n: number }
 export type Origin = 'sample' | 'local'
-export type Rater = 'operator' | 'import'
+export type Rater = 'operator' | 'import' | 'astra'
 export type VisitTable = { source: Origin; reader: Rater; counts: Count[] }
 export type SavedTable = VisitTable & { created: number; id: string; total: number }
 // Per-clip answers and replay instructions exist only until the first save
@@ -29,7 +29,7 @@ export type SavedTable = VisitTable & { created: number; id: string; total: numb
 export type CountedVisit = Readonly<{ answer: Readonly<Visit>; receipt?: VisitReceipt }>
 export type VisitDraft = VisitTable & { id: string; seen: ReadonlyMap<string, CountedVisit> | null }
 export const sourceLabel = { sample: 'Example', local: 'Local clip' }
-export const readerLabel = { operator: 'Manual review', import: 'Imported answers' }
+export const readerLabel = { operator: 'Manual review', import: 'Imported answers', astra: 'Astra API' }
 export const reportPath = '/api/customer-reports'
 
 function valid(c: Visit) {

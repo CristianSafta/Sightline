@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { ArrowRight, Download, ExternalLink } from 'lucide-react'
 import data from '../docs/virtual-shelf.json'
 import { downloadJson } from './portable'
-import './virtualShelf.css'
 
 type Point = (typeof data.settings)[number]
 type Rule = keyof Point['methods']

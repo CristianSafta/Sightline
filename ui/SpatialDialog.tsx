@@ -23,7 +23,6 @@ import { ShelfOrbit } from './ShelfOrbit'
 import { cameraJson, poseEngine, shelfMap, textureMatrix } from './spatial'
 import { percent, project, seconds } from './utils'
 import diagnostics from '../docs/pose-results.json'
-import './spatial.css'
 
 type Size = { width: number; height: number }
 type Lens = Omit<PoseInput, 'pixels'>

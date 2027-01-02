@@ -4,7 +4,6 @@ import { explain, type Layout } from './api'
 import { Notice } from './kit'
 import type { Shot } from './photo'
 import { downloadGrid, readGrid, type ShelfGrid } from './shelfGrid'
-import './gridFile.css'
 
 export function GridFile({
   layout,

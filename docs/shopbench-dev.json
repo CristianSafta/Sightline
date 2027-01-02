@@ -1,0 +1,428 @@
+{
+  "manifest_sha256": "f9fa6398563fed905c99cf152fe494d889cec987a6d732b51670ae11a69d47b5",
+  "videos": 576,
+  "shoppers": 24,
+  "scenarios": 24,
+  "pairs": 96,
+  "dev_shoppers": 6,
+  "test": 432,
+  "radius_px": 55.07268,
+  "events": {
+    "reach": 648,
+    "touch": 648,
+    "lift": 504,
+    "inspect": 120,
+    "return": 288,
+    "adjust": 24,
+    "held": 144,
+    "attempt": 240,
+    "basket": 48,
+    "misplaced": 24
+  },
+  "sampled": {
+    "reach": 638,
+    "touch": 335,
+    "inspect": 120,
+    "return": 288,
+    "lift": 400,
+    "adjust": 24,
+    "held": 144,
+    "attempt": 233,
+    "basket": 48,
+    "misplaced": 24
+  },
+  "overall": {
+    "clips": 144,
+    "eligible": 1564,
+    "gazelle": {
+      "hits": 465,
+      "answered": 1433,
+      "false_away": 749
+    },
+    "page": {
+      "hits": 1076,
+      "answered": 1433,
+      "false_away": 4
+    },
+    "center": {
+      "hits": 94,
+      "answered": 1564,
+      "false_away": 0
+    }
+  },
+  "tags": {
+    "bottle": {
+      "clips": 95,
+      "eligible": 1039,
+      "gazelle": {
+        "hits": 277,
+        "answered": 932,
+        "false_away": 530
+      },
+      "page": {
+        "hits": 707,
+        "answered": 933,
+        "false_away": 3
+      },
+      "center": {
+        "hits": 67,
+        "answered": 1039,
+        "false_away": 0
+      }
+    },
+    "cool": {
+      "clips": 38,
+      "eligible": 411,
+      "gazelle": {
+        "hits": 107,
+        "answered": 374,
+        "false_away": 197
+      },
+      "page": {
+        "hits": 275,
+        "answered": 374,
+        "false_away": 2
+      },
+      "center": {
+        "hits": 25,
+        "answered": 411,
+        "false_away": 0
+      }
+    },
+    "daylight": {
+      "clips": 36,
+      "eligible": 403,
+      "gazelle": {
+        "hits": 139,
+        "answered": 379,
+        "false_away": 184
+      },
+      "page": {
+        "hits": 288,
+        "answered": 379,
+        "false_away": 1
+      },
+      "center": {
+        "hits": 14,
+        "answered": 403,
+        "false_away": 0
+      }
+    },
+    "dim": {
+      "clips": 34,
+      "eligible": 363,
+      "gazelle": {
+        "hits": 110,
+        "answered": 328,
+        "false_away": 173
+      },
+      "page": {
+        "hits": 237,
+        "answered": 327,
+        "false_away": 1
+      },
+      "center": {
+        "hits": 22,
+        "answered": 363,
+        "false_away": 0
+      }
+    },
+    "high_view": {
+      "clips": 48,
+      "eligible": 532,
+      "gazelle": {
+        "hits": 212,
+        "answered": 510,
+        "false_away": 202
+      },
+      "page": {
+        "hits": 392,
+        "answered": 509,
+        "false_away": 1
+      },
+      "center": {
+        "hits": 39,
+        "answered": 532,
+        "false_away": 0
+      }
+    },
+    "look_crosses": {
+      "clips": 60,
+      "eligible": 648,
+      "gazelle": {
+        "hits": 199,
+        "answered": 588,
+        "false_away": 309
+      },
+      "page": {
+        "hits": 449,
+        "answered": 589,
+        "false_away": 1
+      },
+      "center": {
+        "hits": 52,
+        "answered": 648,
+        "false_away": 0
+      }
+    },
+    "look_matches": {
+      "clips": 72,
+      "eligible": 794,
+      "gazelle": {
+        "hits": 246,
+        "answered": 737,
+        "false_away": 375
+      },
+      "page": {
+        "hits": 562,
+        "answered": 737,
+        "false_away": 1
+      },
+      "center": {
+        "hits": 42,
+        "answered": 794,
+        "false_away": 0
+      }
+    },
+    "lower": {
+      "clips": 66,
+      "eligible": 721,
+      "gazelle": {
+        "hits": 229,
+        "answered": 651,
+        "false_away": 315
+      },
+      "page": {
+        "hits": 488,
+        "answered": 652,
+        "false_away": 1
+      },
+      "center": {
+        "hits": 44,
+        "answered": 721,
+        "false_away": 0
+      }
+    },
+    "mirrored": {
+      "clips": 72,
+      "eligible": 774,
+      "gazelle": {
+        "hits": 274,
+        "answered": 705,
+        "false_away": 285
+      },
+      "page": {
+        "hits": 513,
+        "answered": 706,
+        "false_away": 2
+      },
+      "center": {
+        "hits": 48,
+        "answered": 774,
+        "false_away": 0
+      }
+    },
+    "multi_action": {
+      "clips": 72,
+      "eligible": 780,
+      "gazelle": {
+        "hits": 255,
+        "answered": 716,
+        "false_away": 364
+      },
+      "page": {
+        "hits": 560,
+        "answered": 716,
+        "false_away": 1
+      },
+      "center": {
+        "hits": 31,
+        "answered": 780,
+        "false_away": 0
+      }
+    },
+    "no_lift": {
+      "clips": 42,
+      "eligible": 446,
+      "gazelle": {
+        "hits": 103,
+        "answered": 418,
+        "false_away": 245
+      },
+      "page": {
+        "hits": 296,
+        "answered": 417,
+        "false_away": 2
+      },
+      "center": {
+        "hits": 0,
+        "answered": 446,
+        "false_away": 0
+      }
+    },
+    "paired": {
+      "clips": 48,
+      "eligible": 513,
+      "gazelle": {
+        "hits": 176,
+        "answered": 496,
+        "false_away": 257
+      },
+      "page": {
+        "hits": 402,
+        "answered": 497,
+        "false_away": 0
+      },
+      "center": {
+        "hits": 67,
+        "answered": 513,
+        "false_away": 0
+      }
+    },
+    "partial_occlusion": {
+      "clips": 20,
+      "eligible": 219,
+      "gazelle": {
+        "hits": 53,
+        "answered": 183,
+        "false_away": 106
+      },
+      "page": {
+        "hits": 145,
+        "answered": 183,
+        "false_away": 0
+      },
+      "center": {
+        "hits": 15,
+        "answered": 219,
+        "false_away": 0
+      }
+    },
+    "rear_duplicate": {
+      "clips": 27,
+      "eligible": 293,
+      "gazelle": {
+        "hits": 95,
+        "answered": 263,
+        "false_away": 111
+      },
+      "page": {
+        "hits": 186,
+        "answered": 263,
+        "false_away": 0
+      },
+      "center": {
+        "hits": 12,
+        "answered": 293,
+        "false_away": 0
+      }
+    },
+    "side_view": {
+      "clips": 96,
+      "eligible": 1032,
+      "gazelle": {
+        "hits": 253,
+        "answered": 923,
+        "false_away": 547
+      },
+      "page": {
+        "hits": 684,
+        "answered": 924,
+        "false_away": 3
+      },
+      "center": {
+        "hits": 55,
+        "answered": 1032,
+        "false_away": 0
+      }
+    },
+    "small_head_turn": {
+      "clips": 27,
+      "eligible": 290,
+      "gazelle": {
+        "hits": 62,
+        "answered": 267,
+        "false_away": 189
+      },
+      "page": {
+        "hits": 221,
+        "answered": 266,
+        "false_away": 1
+      },
+      "center": {
+        "hits": 16,
+        "answered": 290,
+        "false_away": 0
+      }
+    },
+    "standard": {
+      "clips": 72,
+      "eligible": 790,
+      "gazelle": {
+        "hits": 191,
+        "answered": 728,
+        "false_away": 464
+      },
+      "page": {
+        "hits": 563,
+        "answered": 727,
+        "false_away": 2
+      },
+      "center": {
+        "hits": 46,
+        "answered": 790,
+        "false_away": 0
+      }
+    },
+    "upper": {
+      "clips": 66,
+      "eligible": 721,
+      "gazelle": {
+        "hits": 216,
+        "answered": 674,
+        "false_away": 369
+      },
+      "page": {
+        "hits": 523,
+        "answered": 674,
+        "false_away": 1
+      },
+      "center": {
+        "hits": 50,
+        "answered": 721,
+        "false_away": 0
+      }
+    },
+    "warm": {
+      "clips": 36,
+      "eligible": 387,
+      "gazelle": {
+        "hits": 109,
+        "answered": 352,
+        "false_away": 195
+      },
+      "page": {
+        "hits": 276,
+        "answered": 353,
+        "false_away": 0
+      },
+      "center": {
+        "hits": 33,
+        "answered": 387,
+        "false_away": 0
+      }
+    }
+  },
+  "page_vs_gazelle": {
+    "cases": 144,
+    "shoppers": 6,
+    "eligible": 1564,
+    "baseline_hits": 465,
+    "candidate_hits": 1076,
+    "delta": 0.39066,
+    "ci95": [
+      0.35692,
+      0.42503
+    ]
+  }
+}

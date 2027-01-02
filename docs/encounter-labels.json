@@ -1,0 +1,24 @@
+{
+  "reach": {
+    "n": 6,
+    "usable": 6,
+    "selected": 6,
+    "reported": 6,
+    "correct": 6,
+    "including_attempt": 6,
+    "inside": 5,
+    "tolerant": 5,
+    "picked_coverage": 6,
+    "even_coverage": 6
+  },
+  "control": {
+    "n": 6,
+    "usable": 6,
+    "selected": 6,
+    "reported": 0,
+    "correct": 6,
+    "including_attempt": 6
+  },
+  "correct": 12,
+  "including_attempt": 12
+}

@@ -5,7 +5,6 @@ import { asset } from './portable'
 import { Dialog, Notice, Spinner } from './kit'
 import { HeadDetail, type PhotoData } from './PhotoStudy'
 import { clock, focusWindow, zoneName } from './utils'
-import './eye-study.css'
 
 const value = (zone: string) => (zone === 'off' ? 'Off shelf' : zone === 'unknown' ? 'Unknown' : zone)
 

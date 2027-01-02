@@ -34,7 +34,6 @@ import {
   type Approach,
 } from './canPath'
 import control from '../docs/path-control.json'
-import './path-study.css'
 
 type Evidence = ReturnType<typeof evidence>
 type Sample = ReturnType<typeof observe>

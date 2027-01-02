@@ -1,21 +1,14 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowLeft,
   ArrowRight,
   Check,
-  ChevronLeft,
-  ChevronRight,
   CircleHelp,
   Download,
-  Film,
-  FolderOpen,
-  LockKeyhole,
   Plus,
   RotateCcw,
   Save,
   ScanEye,
   Hand,
-  X,
 } from 'lucide-react'
 import { api, explain } from './api'
 import { Confirm, Notice, Spinner } from './kit'
@@ -23,27 +16,23 @@ import { movieFor, type Episode } from './customer'
 import study from '../docs/customer.json'
 import { downloadVisitCounts, VisitTotals, SavedVisits } from './CustomerReports'
 import { portable } from './portable'
+import { OpenAIButton } from './OpenAISettings'
 import { VisitPackets } from './VisitPackets'
-import { Decisions, Pictures, ReviewPictures } from './ReviewPictures'
+import { Decisions, ReviewPictures } from './ReviewPictures'
 import { VisitRecheck } from './VisitRecheck'
 import { ItemEvidence } from './ItemEvidence'
 import { itemReady, needsSupport, type Support } from './itemSupport'
-import { HandPicker } from './HandPicker'
-import { ShelfPicker } from './ShelfPicker'
-import { VisitStill } from './VisitStill'
-import { VisitWindow } from './VisitWindow'
+import { ApproveVisit, AstraResult } from './AstraVisitPanel'
+import { automaticVisit, type AutomaticVisit } from './astraVisit'
 import { practiceReplies } from './visitArchive'
 import { useDraftGuard } from './useDraftGuard'
-import { spaced, TRACK_VIDEO_HINT } from './trackVideo'
+import { spaced } from './trackVideo'
 import {
   exactFrames,
-  limitsFor,
   prepareGuides,
   prepareVisit,
   readVisitReplies,
   rememberVisit,
-  validPins,
-  type Mark,
   type Pins,
   type Proposal,
   type VisitGuide,
@@ -57,453 +46,20 @@ import {
   reportPath,
   toReport,
   toSave,
-  type Origin,
   type Rater,
   type SavedTable,
   type Visit,
   type VisitDraft,
 } from './visitReport'
-import './visitWorkspace.css'
+import { ChooseClip, SelectTimes, NextExample, type Input, type Scan, type Marked } from './VisitSetup'
 
-type Input = { source: 'local'; file: File } | { source: 'sample'; clip: Episode }
-type Scan = { strip: Proposal; source: Origin; clip?: Episode }
-type Marked = Partial<Pins>
 type Prepared = { pack: VisitGuide; strip: Proposal }
 type CheckPart = 'look' | 'hand'
-type Step = 'begin' | 'tune' | 'review' | 'result' | CheckPart
-const momentNames = ['Opening', 'Approach', 'First view', 'Later view', 'End']
-const seconds = (t: number) => t.toFixed(2) + ' s'
+type Step = 'begin' | 'approve' | 'automatic' | 'tune' | 'review' | 'result' | CheckPart
 function revealVisit() {
   const main = document.querySelector('.vw-main')
   if (main && (main.getBoundingClientRect().top < 0 || innerWidth < 841))
     main.scrollIntoView({ block: 'start' })
-}
-
-function stripWarning(proposal: Proposal['proposal']) {
-  switch (proposal.warning) {
-    case 'too-short':
-      return 'Few samples are available. Check the five evenly spaced pictures.'
-    case 'unstable':
-      return 'The whole scene moved. Check these evenly spaced pictures or choose a steadier recording.'
-    case 'low-motion':
-      return 'Little movement stood out. We spread the pictures across the clip.'
-    default:
-      return ''
-  }
-}
-
-function ChooseClip({
-  start,
-  choose,
-  source,
-}: {
-  start: Episode
-  choose: (input: Input) => void
-  source?: Origin
-}) {
-  const [example, pick] = useState(start)
-  const input = useRef<HTMLInputElement>(null)
-  return (
-    <>
-      <div className="vw-open">
-        {source !== 'sample' && (
-          <article className="sh-sheet vw-start">
-            <div className="sh-kicker">
-              <FolderOpen /> On this device
-            </div>
-            <h2>Open your own clip</h2>
-            <p>
-              Use a fixed camera, one shopper and two shelf openings, one above the other. Start before
-              the hand moves. Keep the eyes, hand and product in view.
-            </p>
-            <div className="vw-start-end">
-              <small>{TRACK_VIDEO_HINT}</small>
-              <input
-                ref={input}
-                type="file"
-                hidden
-                aria-label="Local visit file"
-                accept="video/mp4,video/webm,.mp4,.webm"
-                onChange={(e) => {
-                  const file = e.target.files?.[0]
-                  e.target.value = ''
-                  if (file) choose({ source: 'local', file })
-                }}
-              />
-              <button className="btn primary" onClick={() => input.current?.click()}>
-                <FolderOpen /> Choose local clip
-              </button>
-            </div>
-          </article>
-        )}
-        {source !== 'local' && (
-          <article className="sh-sheet vw-start">
-            <div className="sh-kicker">
-              <Film /> Built-in example
-            </div>
-            <h2>Try a seven-second visit</h2>
-            <p>
-              Pick one of 14 animations and review the pictures yourself. The app selects new times from
-              the video. For a matching set of five, you can load recorded Astra answers in Import
-              replies.
-            </p>
-            <div className="vw-start-end">
-              <select
-                aria-label="Example visit"
-                value={example.id}
-                onChange={(e) => pick(study.episodes.find((v) => v.id === e.target.value)!)}
-              >
-                {study.episodes.map((v, i) => (
-                  <option key={v.id} value={v.id}>
-                    Practice visit {i + 1} of 14
-                  </option>
-                ))}
-              </select>
-              <button className="btn" onClick={() => choose({ source: 'sample', clip: example })}>
-                <Film /> Open example clip
-              </button>
-            </div>
-          </article>
-        )}
-      </div>
-      <div className="sh-disclosure">
-        <LockKeyhole />
-        <p>
-          Use footage you have permission to review. The clip stays in this tab. You can label it here or
-          download selected pictures for a separate reader. Only you decide whether to share those files.
-        </p>
-      </div>
-    </>
-  )
-}
-
-function MarkPreview({
-  entry,
-  image,
-  active,
-  pins,
-  setPin,
-  selectPin,
-}: {
-  entry: Scan
-  image: Blob
-  active: keyof Pins
-  pins: Marked
-  setPin: (k: keyof Pins, p: Mark) => void
-  selectPin: (k: keyof Pins) => void
-}) {
-  const manual = entry.source === 'local'
-
-  function click(e: MouseEvent<HTMLDivElement>) {
-    if (!manual) return
-    const rect = e.currentTarget.querySelector('img')?.getBoundingClientRect()
-    if (
-      !rect?.width ||
-      !rect.height ||
-      e.clientX < rect.left ||
-      e.clientX > rect.right ||
-      e.clientY < rect.top ||
-      e.clientY > rect.bottom
-    )
-      return
-    setPin(active, { x: (e.clientX - rect.left) / rect.width, y: (e.clientY - rect.top) / rect.height })
-    if (active === 'A' && !pins.B) selectPin('B')
-  }
-  function keys(e: KeyboardEvent<HTMLDivElement>) {
-    if (!manual) return
-    const p = pins[active] ?? { x: 0.5, y: active === 'A' ? 0.35 : 0.65 }
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault()
-      setPin(active, p)
-      if (active === 'A') selectPin('B')
-      return
-    }
-    const delta = e.shiftKey ? 0.04 : 0.005
-    const d = (
-      {
-        ArrowRight: [delta, 0],
-        ArrowLeft: [-delta, 0],
-        ArrowUp: [0, -delta],
-        ArrowDown: [0, delta],
-      } as Record<string, number[]>
-    )[e.key]
-    if (!d) return
-    e.preventDefault()
-    const clamp = (v: number) => Math.min(1, Math.max(0, v))
-    setPin(active, { x: clamp(p.x + d[0]), y: clamp(p.y + d[1]) })
-  }
-  return (
-    <div
-      className={'vw-preview' + (manual ? ' vw-marking' : '')}
-      role={manual ? 'button' : undefined}
-      tabIndex={manual ? 0 : undefined}
-      aria-label={
-        manual
-          ? 'Place mark ' + active + ' on the shelf. Use arrows to move, Enter to place.'
-          : undefined
-      }
-      onClick={click}
-      onKeyDown={keys}
-    >
-      <div
-        className="vw-inner"
-        style={{
-          aspectRatio: entry.strip.width + '/' + entry.strip.height,
-          width: 'min(100%, ' + (entry.strip.width / entry.strip.height) * 52 + 'vh)',
-        }}
-      >
-        <VisitStill strip={entry.strip} image={image} alt="Selected video sample" />
-        {manual &&
-          (['A', 'B'] as const).map(
-            (k) =>
-              pins[k] && (
-                <span
-                  key={k}
-                  className="vw-pin"
-                  data-chosen={active === k}
-                  style={{ left: 100 * pins[k]!.x + '%', top: 100 * pins[k]!.y + '%' }}
-                >
-                  {k}
-                </span>
-              ),
-          )}
-      </div>
-    </div>
-  )
-}
-
-function stripFrames(indices: number[], strip: Proposal) {
-  return indices.map((i) => ({ png: strip.samples[i].png, seconds: strip.samples[i].actualSeconds }))
-}
-function SelectTimes({
-  entry,
-  firstPins,
-  confirmed,
-  confirm,
-  indices,
-  set,
-  pins,
-  mark,
-  done,
-  discard,
-}: {
-  entry: Scan
-  firstPins?: Pins
-  confirmed: boolean
-  confirm: (yes: boolean) => void
-  indices: number[]
-  set: (indices: number[]) => void
-  pins: Marked
-  mark: (p: Marked) => void
-  done: () => void
-  discard: () => void
-}) {
-  const { strip, source } = entry
-  const [i, select] = useState(0)
-  const [pin, pick] = useState<keyof Pins>('A')
-  const [min, max] = limitsFor(indices, i, strip.samples.length)
-  const index = indices[i]
-  const frame = strip.samples[index]
-  const placed = !!(pins.A && pins.B && validPins(pins as Pins))
-  const ready = source === 'sample' || (placed && (!firstPins || confirmed))
-  const changed =
-    firstPins &&
-    (['A', 'B'] as const).some((k) => pins[k]?.x !== firstPins[k].x || pins[k]?.y !== firstPins[k].y)
-  const warning = stripWarning(strip.proposal)
-  const same = (a: number[]) => a.join() === indices.join()
-  function nudge(at: number) {
-    set(indices.map((v, j) => (i === j ? at : v)))
-  }
-  return (
-    <div className="sh-grid vw-picker">
-      <article className="sh-sheet vw-card">
-        <MarkPreview
-          entry={entry}
-          active={pin}
-          selectPin={pick}
-          image={frame.png}
-          pins={pins}
-          setPin={(key, p) => mark({ ...pins, [key]: p })}
-        />
-        <div className="vw-scrub">
-          <button
-            className="icon"
-            aria-label="Earlier sample"
-            disabled={min === index}
-            onClick={() => nudge(index - 1)}
-          >
-            <ChevronLeft />
-          </button>
-          <input
-            type="range"
-            min={min}
-            max={max}
-            disabled={max === min}
-            step="1"
-            value={index}
-            aria-label="Adjust selected time"
-            aria-valuetext={seconds(frame.actualSeconds)}
-            onChange={(e) => nudge(Number(e.target.value))}
-          />
-          <button
-            className="icon"
-            aria-label="Later sample"
-            disabled={max === index}
-            onClick={() => nudge(index + 1)}
-          >
-            <ChevronRight />
-          </button>
-          <span className="mono">{seconds(frame.actualSeconds)}</span>
-        </div>
-        <Pictures active={i} select={select} frames={stripFrames(indices, strip)} />
-        <VisitWindow
-          samples={strip.samples}
-          indices={indices}
-          change={(picks, edge) => {
-            select(edge)
-            set(picks)
-          }}
-        />
-      </article>
-      <aside className="sh-sheet vw-instructions">
-        <div className="sh-line">
-          <div className="sh-kicker">Step 1 · Choose five pictures</div>
-          <button className="icon" aria-label="Close clip" onClick={discard}>
-            <X />
-          </button>
-        </div>
-        <h2>
-          {i + 1} · {momentNames[i]}
-        </h2>
-        <p>
-          {
-            [
-              'Choose an early look before the hand moves.',
-              'Look for the hand moving toward a shelf opening.',
-              'Look for a grip or the product away from its opening. The order depends on the clip.',
-              'Check the next change. Can you see the product held out or returned?',
-              'Finish with a view of the hand and shelf. A hidden ending may be inconclusive.',
-            ][i]
-          }{' '}
-          Select any picture and adjust its time with the slider.
-        </p>
-        <div className="sh-choices vw-times">
-          <button
-            aria-pressed={same(strip.proposal.indices)}
-            onClick={() => set([...strip.proposal.indices])}
-          >
-            Key views
-          </button>
-          <button
-            aria-pressed={same(strip.motion.indices)}
-            onClick={() => set([...strip.motion.indices])}
-          >
-            Motion picks
-          </button>
-          <button
-            aria-pressed={same(spaced(strip.samples.length))}
-            onClick={() => set(spaced(strip.samples.length))}
-          >
-            Even spacing
-          </button>
-        </div>
-        <HandPicker
-          strip={strip}
-          indices={indices}
-          change={(next) => {
-            set(next)
-            select(2)
-          }}
-        />
-        <ShelfPicker
-          strip={strip}
-          indices={indices}
-          example={source === 'sample'}
-          change={(next) => {
-            set(next)
-            select(1)
-          }}
-        />
-        <p className="tiny">
-          {strip.samples.length} previews · {seconds(strip.durationSeconds)} ·{' '}
-          {warning ||
-            (same(strip.proposal.indices)
-              ? 'Key views keep both ends and look for distinct poses. Check for missing steps.'
-              : same(strip.motion.indices)
-                ? 'Motion follows the busiest changes. Check that the opening look is early enough.'
-                : same(spaced(strip.samples.length))
-                  ? 'Even spacing can miss a brief lift. Check the gaps.'
-                  : 'Custom times. Check all five pictures before counting.')}
-        </p>
-        {source === 'local' ? (
-          <div className="vw-mark-control">
-            <h3>{firstPins ? 'Check the same two openings' : 'Mark two fixed openings'}</h3>
-            <p>
-              {firstPins
-                ? 'The starting marks come from visit 1. If the camera moved, place them again. Use a new report for a different shelf.'
-                : 'Tap the middle of each shelf space. Marks stay fixed across pictures. Arrow keys move a mark.'}
-            </p>
-            <div className="sh-choices">
-              {(['A', 'B'] as const).map((k) => (
-                <button key={k} aria-pressed={pin === k} onClick={() => pick(k)}>
-                  {k === 'A' ? 'A · Upper' : 'B · Lower'}
-                  {pins[k] && <Check />}
-                </button>
-              ))}
-            </div>
-            {firstPins && (
-              <>
-                <div className="vw-remark">
-                  <button
-                    className="text-btn"
-                    disabled={!pins.A && !pins.B}
-                    onClick={() => {
-                      pick('A')
-                      mark({})
-                    }}
-                  >
-                    Clear marks
-                  </button>
-                  <button
-                    className="text-btn"
-                    disabled={!changed}
-                    onClick={() => {
-                      pick('A')
-                      mark(firstPins)
-                    }}
-                  >
-                    Restore visit 1 marks
-                  </button>
-                </div>
-                <label className="vw-consent">
-                  <input
-                    type="checkbox"
-                    disabled={!placed}
-                    checked={confirmed}
-                    onChange={(e) => confirm(e.target.checked)}
-                  />
-                  A and B mark the same two openings as in visit 1.
-                </label>
-              </>
-            )}
-            {pins.A && pins.B && !placed && (
-              <Notice tone="warn">Move A above B with a little space between the marks.</Notice>
-            )}
-          </div>
-        ) : (
-          <p className="se-note">
-            In the example, A is the upper opening and B the lower. Both are marked on the shelf.
-          </p>
-        )}
-        <button className="btn primary" disabled={!ready} onClick={done}>
-          Review five pictures <ArrowRight />
-        </button>
-        <button className="text-btn" onClick={discard}>
-          <ArrowLeft /> Choose another clip
-        </button>
-      </aside>
-    </div>
-  )
 }
 
 function HandOff({
@@ -755,7 +311,12 @@ function Finish({
       <aside className="sh-sheet vw-instructions">
         <div className="sh-kicker">Step 3 · Counts only</div>
         <h2>{saved ? 'Saved on this computer' : 'One short visit per clip'}</h2>
-        {data.seen ? (
+        {data.reader === 'astra' ? (
+          <p>
+            This report covers one automatically located shelf pair. Only the labels and report details
+            are retained when you save.
+          </p>
+        ) : data.seen ? (
           <p>
             The clip and pictures have been released. This tab keeps file checks, frame times, marks and
             answers for rechecks until you {portable ? 'clear the draft' : 'save or clear the draft'}.
@@ -770,12 +331,12 @@ function Finish({
             to replace any earlier export.
           </Notice>
         )}
-        {data.seen && data.seen.size < 1000 && (
+        {data.reader !== 'astra' && data.seen && data.seen.size < 1000 && (
           <button className="btn primary" onClick={more}>
             <Plus /> Add another visit
           </button>
         )}
-        {data.seen && (
+        {data.reader !== 'astra' && data.seen && (
           <div className="vw-check-actions">
             <button className="btn" onClick={() => recheck('look')}>
               <ScanEye /> Recheck first look
@@ -824,12 +385,24 @@ function Finish({
   )
 }
 
-export function CustomerWorkspace({ start, sample }: { start: Episode; sample: boolean }) {
+export function CustomerWorkspace({
+  start,
+  sample,
+  astra,
+  detector,
+}: {
+  start: Episode
+  sample: boolean
+  astra: boolean
+  detector: boolean
+}) {
   const [step, go] = useState<Step>('begin')
   const [scan, put] = useState<Scan | null>(null)
   const [indices, set] = useState<number[]>([])
   const [pins, mark] = useState<Marked>({})
   const [prepared, keep] = useState<Prepared | null>(null)
+  const [automatic, setAutomatic] = useState<AutomaticVisit | null>(null)
+  const [phase, setPhase] = useState('')
   const [batch, update] = useState<VisitDraft | null>(null)
   const [checkedShelf, acceptShelf] = useState(false)
   const first = batch?.seen?.values().next().value?.receipt
@@ -856,6 +429,8 @@ export function CustomerWorkspace({ start, sample }: { start: Episode; sample: b
     mark({})
     set([])
     keep(null)
+    setAutomatic(null)
+    setPhase('')
     fail('')
     show(null)
   }
@@ -878,7 +453,8 @@ export function CustomerWorkspace({ start, sample }: { start: Episode; sample: b
   function cancel() {
     run.current?.abort()
     run.current = null
-    fail('')
+    fail(phase ? 'Stopped waiting. A request already sent may finish and use API credits.' : '')
+    setPhase('')
     show(null)
   }
   async function choose(input: Input) {
@@ -899,7 +475,7 @@ export function CustomerWorkspace({ start, sample }: { start: Episode; sample: b
       acceptShelf(false)
       mark(input.source === 'local' && firstPins ? firstPins : {})
       put({ strip, source: input.source, clip: input.source === 'sample' ? input.clip : undefined })
-      go('tune')
+      go(input.source === 'local' && astra && !batch ? 'approve' : 'tune')
     } catch (e) {
       if (!c.signal.aborted) fail(explain(e))
     } finally {
@@ -908,6 +484,52 @@ export function CustomerWorkspace({ start, sample }: { start: Episode; sample: b
         run.current = null
       }
     }
+  }
+  async function analyze(detail: boolean, revision: number) {
+    if (
+      !astra ||
+      portable ||
+      !scan ||
+      batch ||
+      scan.source !== 'local' ||
+      run.current ||
+      step !== 'approve'
+    )
+      return
+    const c = new AbortController()
+    run.current = c
+    fail('')
+    show(-2)
+    try {
+      const result = await automaticVisit(scan.strip, c.signal, setPhase, revision, detector && detail)
+      c.signal.throwIfAborted()
+      set(result.indices)
+      mark(result.pins ?? {})
+      setAutomatic(result)
+      go('automatic')
+    } catch (e) {
+      if (!c.signal.aborted)
+        fail(explain(e) + ' Check API usage before trying again. You can still review locally.')
+    } finally {
+      if (!c.signal.aborted) {
+        run.current = null
+        setPhase('')
+        show(null)
+      }
+    }
+  }
+  function manual() {
+    setAutomatic(null)
+    fail('')
+    go('tune')
+  }
+  function countAutomatic(look: Visit['look']) {
+    if (!scan || !automatic || batch) return
+    const { reach, item } = automatic.answer
+    update(addVisit(null, 'local', 'astra', scan.strip.key, { look, reach, item }))
+    leave(true)
+    dispose()
+    go('result')
   }
   async function review() {
     if (run.current || !scan || !sameShelf) return
@@ -961,6 +583,9 @@ export function CustomerWorkspace({ start, sample }: { start: Episode; sample: b
     }
   }, [sample, start])
   useEffect(() => {
+    if (!astra && !pending && step === 'approve') go('tune')
+  }, [astra, pending, step])
+  useEffect(() => {
     if (!pending) revealVisit()
   }, [step, pending])
   return (
@@ -970,14 +595,39 @@ export function CustomerWorkspace({ start, sample }: { start: Episode; sample: b
           <Notice tone="error">{error}</Notice>
         </div>
       )}
+      {!pending && !portable && step === 'tune' && scan?.source === 'local' && !batch && (
+        <div className="oa-clip">
+          {astra ? (
+            <button
+              className="text-btn"
+              onClick={() => {
+                fail('')
+                go('approve')
+              }}
+            >
+              <ScanEye /> Use Astra on this clip
+            </button>
+          ) : (
+            <OpenAIButton />
+          )}
+          <span>Automatically select five moments and label this visit.</span>
+        </div>
+      )}
       {pending ? (
         <div className="sh-sheet vw-busy" role="status">
           <Spinner />
-          <h2>{progress === -1 ? 'Checking the five selected pictures…' : 'Finding five moments…'}</h2>
+          <h2>
+            {phase ||
+              (progress === -1 ? 'Checking the five selected pictures…' : 'Finding possible moments…')}
+          </h2>
           {progress !== null && progress >= 0 && (
             <progress aria-label="Sampling clip" value={progress} max={1} />
           )}
-          <p>The silent decoder runs in this tab.</p>
+          <p>
+            {phase
+              ? 'An API request already sent can still incur charges if you cancel.'
+              : 'Keep this tab visible while Sightline samples the video locally.'}
+          </p>
           <button className="btn small-btn" onClick={cancel}>
             Cancel
           </button>
@@ -998,14 +648,29 @@ export function CustomerWorkspace({ start, sample }: { start: Episode; sample: b
               </button>
             </div>
           )}
-          <ChooseClip
-            start={nextSample}
-            key={batch?.id ?? 'start'}
-            choose={(v) => void choose(v)}
-            source={batch?.source}
-          />
+          {batch?.source === 'sample' ? (
+            <NextExample start={nextSample} choose={choose} />
+          ) : (
+            <ChooseClip astra={astra && !batch} adding={!!batch} choose={choose} />
+          )}
           {!batch && !portable && <SavedVisits />}
         </>
+      ) : step === 'approve' && scan ? (
+        <ApproveVisit
+          strip={scan.strip}
+          manual={manual}
+          close={discard}
+          detector={detector}
+          run={analyze}
+        />
+      ) : step === 'automatic' && automatic ? (
+        <AstraResult
+          result={automatic}
+          canCheck={astra && detector}
+          manual={manual}
+          close={discard}
+          count={countAutomatic}
+        />
       ) : step === 'tune' && scan ? (
         <SelectTimes
           entry={scan}

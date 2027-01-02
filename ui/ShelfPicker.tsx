@@ -7,7 +7,6 @@ import { type Edge, type ShelfSide } from './edgeMotion'
 import { limitsForEdge, readShelfPreviews, type Sequence, type ShelfMotion } from './shelfScan'
 import { inspectMotion, lineCue, relativePaths, type MotionScan } from './motionDetail'
 import type { Proposal } from './visitReview'
-import './shelfPicker.css'
 
 const sides = { top: 'Above', right: 'Right', bottom: 'Below', left: 'Left' }
 const roles = ['Opening', 'Toward', 'Between', 'Away', 'End']

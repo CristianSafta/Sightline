@@ -22,7 +22,6 @@ import {
 } from './storePlan'
 import plans from '../docs/fixture-plans.json'
 import visits from '../docs/visits.json'
-import './storeMap.css'
 
 function ShowMap({ data: p, sample }: { data: PlacedSurvey; sample: boolean }) {
   const { report: r, faces, target, plan } = p

@@ -6,7 +6,6 @@ import { Notice, Spinner, reveal } from './kit'
 import { MarkedFrame } from './PhotoStudy'
 import { downloadJson } from './portable'
 import { clock } from './utils'
-import './visitStudy.css'
 
 type ImageRecord = { ms: number; head: Box }
 type Survey = { report: Comparable; choices: string[]; counts_sha256: string }

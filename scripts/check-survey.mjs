@@ -100,6 +100,7 @@ try {
   await goto('Inspect 12 synthetic examples')
   await btn('Open photo 12').waitFor()
   assert.equal(await page.locator('.example-strip button').count(), 12)
+  await btn('Research tools').click()
   await goto('Workspace')
   await goto('Try one photo')
   await btn('Reveal without guessing').click()

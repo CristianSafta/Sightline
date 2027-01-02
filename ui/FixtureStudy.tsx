@@ -24,7 +24,6 @@ import {
   type IdentityCase,
   type Pair,
 } from './fixturePair'
-import './fixtures.css'
 
 const pairName = (p: Pair) => p.views.join(' → ')
 const expression = {

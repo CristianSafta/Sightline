@@ -4,7 +4,7 @@ For the short customer demonstration, start with [What happens after a look?](cu
 
 ## Start with a doubtful look
 
-1. In **Shopper → Counts → Pair 1**, try **Check first looks → Change one look**. One changed reading could remove the lead. **Ignore first looks** keeps every visit in the hand and item table. Trying an alternative leaves the report untouched.
+1. In **Shopper → Counts → Visit details → Pair 1**, try **Check first looks → Change one look**. One changed reading could remove the lead. **Ignore first looks** keeps every visit in the hand and item table. Trying an alternative leaves the report untouched.
 2. In **Astra readings → Gaze change**, choose **When head tilt disagrees**, then **Always disagrees**. The second filter keeps cases where taking a slightly earlier or later picture still puts the head in conflict with the instructed target. [Compare the readers](elevation.md). For the [local model](elevation-turn.md), try marking a change only at two degrees and then vary the head instruction.
 3. In **Try a clip**, leave room for an opening, a hand movement and an ending. Try **Mark a reach**. If the hand stays there, use both [hand marks](hand-timing.md). Check the actual item before counting a lift.
 4. Before saving, [reopen the original clip](customer.md#recheck-a-doubtful-look-before-saving). **Recheck first look** shows picture 1. **Recheck hand** shows pictures 2–5 and lets you correct the reach and item state together. Each replacement keeps the number of visits fixed. A library report cannot reopen individual visits.
@@ -20,13 +20,9 @@ Choose **Shopper → Evidence → Shelf scale**. A blue bag is visible in the fi
 3. A seated grip fits **No lift visible**. If the view is blocked, use **Unclear**. If an imported lift lacks support, get a revised hand reply or skip the clip. [Check the evidence](customer.md#which-pictures-support-a-lift) before choosing **Count this visit**.
 4. **Add another visit** starts each local clip with the marks from visit 1. Adjust them if needed and confirm the same two openings. Use a new report for a different shelf. Download **Counts JSON** or choose **Finish and save counts** in the installed app. Rechecks end at the first save attempt.
 
-## Compare two sets of visits
-
-Open **Shopper → Counts → Compare reports**. Choose a **Counts JSON** for each side. The installed app also reads saved counts from the local library. Check the times and camera coverage separately. Without those checks a difference may simply reflect which visits were easy to record. **Return after a visible lift** uses a different denominator from **Item out and back**. Try changing one visit and inspect the two endpoint counts. See [the worked example](compare-reports.md).
-
 ## Find the movement before asking Astra
 
-Choose **Shopper → Try a clip**. Start with the seven-second example. For your own footage, use a permitted clip from a still camera with a shelf edge roughly parallel to one side of the picture.
+Choose **Shopper → Try a clip → Choose local clip**. Use a permitted clip from a still camera with a shelf edge roughly parallel to one side of the picture. If Astra is connected, choose **Review on this device instead** to inspect the motion locally.
 
 1. Open **Find shelf motion**. Choose the side where the products sit and move the line to the edge of the shelf. **Check this line** looks for opposite movements in the same area.
 2. Drag along the graph to inspect the hand. A person walking by, the camera moving, or a bright reflection can all create peaks. Check the picture on each side of the motion. A green or gold peak does not mean a product moved.
@@ -115,7 +111,7 @@ Select **Auki calibration** beside the eight photos. The 3D view uses the curren
 | --- | --- |
 | **Gaze-LLE on CPU** | Run `uv sync --frozen --extra local`, then `uv run --no-sync python -m scripts.setup_gaze --detector --self-test`. This verifies about 404 MB of weights. Omit `--detector` for optical flow only. Restart the server. Inference stays on this computer. |
 | **Intel GPU** | Run `uv sync --frozen --extra intel` and `uv run --no-sync python -m scripts.setup_gaze --intel-gpu --detector --self-test`. Set `SIGHTLINE_DEVICE=intel-gpu` for the process. On Windows the launcher selects a prepared graph automatically unless the variable is set. Use `cpu` to override it. See [backend checks](gaze.md). |
-| **Astra API** | Configure `OPENAI_API_KEY` in the server environment and restart. An authorized operator must approve each upload and billing action. Paid requests are never retried automatically. See [request limits, cleanup and costs](astra.md). |
+| **Astra API** | Choose **Connect OpenAI** in the installed dashboard and enter a project key for this session. An authorized operator must approve each upload and billing action. Paid requests are never retried automatically. See [request limits, cleanup and costs](astra.md). |
 | **Import JSON** | Use marked pictures and prompts for stills. For video, take the silent clip, guide and prompt or a 4 fps frame archive. Bring back the answers for validation. The app cannot authenticate imported replies. No credentials are needed. |
 
 Use `uv run --no-sync` after your chosen sync command to keep the installed extras. Run `pnpm build` again after UI edits. For live editing, run `pnpm dev` while the API is running on its default port. Open the local Vite address on port 5173.

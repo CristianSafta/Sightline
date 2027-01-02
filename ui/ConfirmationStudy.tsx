@@ -5,7 +5,6 @@ import { atLevel, scorePairs, type JointCount, type Resolution } from './pairPol
 import { downloadJson } from './portable'
 import { zones } from './utils'
 import archive from '../docs/confirmation.json'
-import './agreement.css'
 
 const grid = { rows: 2, cols: 3 }
 const names = ['All 156', 'Camera 0', 'Camera 1']

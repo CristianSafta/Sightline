@@ -10,7 +10,6 @@ import { VisitPackets } from './VisitPackets'
 import { items, looks, reaches, replaceFirstLook, type Visit, type VisitDraft } from './visitReport'
 import { verifiedVisitPart, readLookReply, type VerifiedPart } from './visitReview'
 import { ReadHand } from './ReadHand'
-import './visitRecheck.css'
 
 type Props = {
   data: VisitDraft

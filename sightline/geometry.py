@@ -4,6 +4,7 @@ import cv2
 import numpy as np
 
 from sightline.contracts import Clip, Layout, Point
+from sightline.media import first_frame, movie_bytes
 
 SQUARE = np.float32([(0, 0), (1, 0), (1, 1), (0, 1)])
 
@@ -42,13 +43,11 @@ def zone_polygons(layout: Layout) -> dict[str, list[Point]]:
     return result
 
 
-def guide_image(clip: Clip) -> bytes:
+def guide_image(clip: Clip, *, snapshot: bytes | None = None) -> bytes:
     """Return the same anonymized zone IDs used in the UI. No product names or labels."""
-    import av
-
-    with av.open(str(clip.path)) as video:
-        image = next(video.decode(video=0)).to_ndarray(format="bgr24")
-    return marked_guide(image, clip.layout)
+    if snapshot is None:
+        snapshot = movie_bytes(clip.path, clip.digest)
+    return marked_guide(first_frame(snapshot).to_ndarray(format="bgr24"), clip.layout)
 
 
 def marked_guide(image: np.ndarray, layout: Layout) -> bytes:

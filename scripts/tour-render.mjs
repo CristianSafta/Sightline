@@ -6,11 +6,14 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { spawn } from 'node:child_process'
 import assert from 'node:assert/strict'
-import { scenes } from './tour-story.mjs'
+import { scenes as originalScenes } from './tour-story.mjs'
+import { scenes as encounterScenes } from './encounter-story.mjs'
 
+const encounters = process.argv.includes('--encounters')
+const scenes = encounters ? encounterScenes : originalScenes
 const preview = process.argv.includes('--preview')
 const short = process.argv.includes('--smoke')
-const out = resolve('.local/tour')
+const out = resolve(encounters ? '.local/encounter-tour' : '.local/tour')
 const target = resolve(out, 'proof')
 mkdirSync(target, { recursive: true })
 const outline = JSON.parse(
@@ -25,7 +28,7 @@ const hash = createHash('sha256')
     ),
   )
   .digest('hex')
-assert.equal(outline.source, hash, 'Capture the current offline file with node scripts/tour.mjs first.')
+assert.equal(outline.source, hash, 'Record the current release again before rendering the tour.')
 if (!preview) assert.equal(outline.stills, false)
 if (process.argv.includes('--candidate'))
   assert.ok(preview || short, 'Render the finished film from the release file.')
@@ -174,6 +177,10 @@ try {
               'examples',
               'measured',
               'reopened',
+              'paths',
+              'receipt',
+              'attempt',
+              'cost',
               'end',
             ].includes(shot.shot)
             ? blue
@@ -213,6 +220,7 @@ try {
       c.clip()
       const factor = screen.scale ?? scale
       c.drawImage(img, sx * factor, sy * factor, sw * factor, sh * factor, x, top, w, h)
+      if (shot.shot === 'matched') fill(x + w / 2 - 3, top, 6, h, 0, bg)
       if (shot.shot === 'four') {
         fill(x + w / 2 - 4, top, 8, h, 0, bg)
         fill(x, top + h / 2 - 4, w, 8, 0, bg)
@@ -275,6 +283,15 @@ try {
         c.restore()
       }
       c.restore()
+      if (shot.shot === 'matched') {
+        style(29, 660, -0.6)
+        for (const [i, name] of ['C   /   Lift and return', 'D   /   Grip in place'].entries()) {
+          text(name, x + w * (0.25 + i / 2) - c.measureText(name).width / 2, top - 26, ink)
+        }
+        style(24, 580, -0.35)
+        const time = (12 + Math.floor(frame / 2) / 12).toFixed(2) + ' s'
+        text(time, x + (w - c.measureText(time).width) / 2, top + h + 50, body)
+      }
       if (shot.shot === 'four') {
         style(28, 670, -0.6)
         for (let i = 0; i < 2; i++) {
@@ -370,18 +387,29 @@ try {
       )
       writeFileSync(
         resolve('release/Sightline-tour.txt'),
-        [
-          'Sightline | Tour transcript',
-          'This silent video uses the offline demo and its original animation.' +
-            (outline.installed
-              ? ' The installed app sequence uses 14 example visits, archived replies and a verified restart.'
-              : '') +
-            ' The opening shopper is synthetic. One selected real shelf visit includes a separate scale reading. Astra answers came from Codex. The paid API was not evaluated.',
-          ...lines,
-          'AiFi Nano Store shelf image from Falcão, Ruiz, Hoskeri, Bannis, Pan, Noh & Zhang (2020). Data Visualization of Weight Sensor and Event Detection of Aifi Store. Zenodo. Cropped, resized and annotated. Source https://doi.org/10.5281/zenodo.4300738 under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/',
-          'Workbench image © 2026 Argus Science LLC, ET3Space workcell. Cropped, transcoded and annotated. Source https://huggingface.co/datasets/argus-science/et3space-workcell under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/',
-          'Head pose and target comparisons by Sightline on Gaze4HRI by Sezer et al. https://gazeforhri.github.io/',
-        ].join('\n\n') + '\n',
+        (encounters
+          ? [
+              'Sightline | From a shopper video to a report',
+              'Silent walkthrough. The examples use the original 3D films, recorded GPT-6.3 Astra API results and local Gaze-LLE estimates. The final dashboard comes from an isolated local installation.',
+              ...lines,
+              'The four synthetic films reuse the same shopper and camera. The four real recordings were checked separately with still images in Codex. No real recording appears here.',
+              'Source and scoring details are in docs/encounters.md and docs/encounter-results.md in the local package.',
+              'Adult character derived from Microsoft Rocketbox. https://github.com/microsoft/Microsoft-Rocketbox',
+              readFileSync('tools/scene/ROCKETBOX_LICENSE.txt', 'utf8').replaceAll('\r\n', '\n').trim(),
+            ]
+          : [
+              'Sightline | Tour transcript',
+              'This silent video uses the offline demo and its original animation.' +
+                (outline.installed
+                  ? ' The installed app sequence uses 14 example visits, archived replies and a verified restart.'
+                  : '') +
+                ' The opening shopper is synthetic. One selected real shelf visit includes a separate scale reading. Astra answers came from Codex. The paid API was not evaluated.',
+              ...lines,
+              'AiFi Nano Store shelf image from Falcão, Ruiz, Hoskeri, Bannis, Pan, Noh & Zhang (2020). Data Visualization of Weight Sensor and Event Detection of Aifi Store. Zenodo. Cropped, resized and annotated. Source https://doi.org/10.5281/zenodo.4300738 under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/',
+              'Workbench image © 2026 Argus Science LLC, ET3Space workcell. Cropped, transcoded and annotated. Source https://huggingface.co/datasets/argus-science/et3space-workcell under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/',
+              'Head pose and target comparisons by Sightline on Gaze4HRI by Sezer et al. https://gazeforhri.github.io/',
+            ]
+        ).join('\n\n') + '\n',
       )
     }
   }

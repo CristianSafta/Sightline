@@ -4,7 +4,7 @@
 
 ## Try it in Sightline
 
-1. Open **Shopper → Try a clip**. Pick a permitted local clip or an example. Keep one gesture. Leave time for a look before the hand moves and an ending where you can inspect the shelf.
+1. Open **Shopper → Try a clip** and choose a permitted local clip. If Astra is connected, choose **Review on this device instead**. Keep one gesture. Leave time for a look before the hand moves and an ending where you can inspect the shelf.
 2. Choose **Mark a reach**. Scrub to the moment the hand is closest to the shelf. For a pause, choose **Hand pauses**, adjust **Arrives**, then **Starts back**. The preview updates as you move. Use arrow keys to move one sample.
 3. Check the five proposed views. The picker keeps the opening and ending. It selects a frame about 0.4 seconds before arrival, one near the middle of the pause, and one about 0.4 seconds after withdrawal starts. Near a cut it uses the available frames. It needs at least six samples for the control to offer an alternative.
 4. **Use these pictures** applies the proposal. **Undo timing** brings back the previous five until you change the timing again. **Cancel** and Escape leave the chosen set alone. Adjust the five views individually if needed. Checking a removal requires a clear view of the item itself.

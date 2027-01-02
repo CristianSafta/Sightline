@@ -8,10 +8,14 @@ flowchart LR
     U -->|"Review mode"| P["Read-only snapshot and demo assets"]
     U -->|"Explicit download"| X["Reports or reader packets"]
     A --> S["SQLite and local media"]
-    A --> W["One analysis worker"]
-    W --> G["Gaze-LLE on CPU or Intel GPU"]
-    W -->|"Approved live request"| O["OpenAI"]
-    W --> S
+    A --> W["Video report coordinator"]
+    W --> L["Local queue"]
+    W --> V["Astra queue"]
+    L --> G["Head detection + Gaze-LLE or PaGE + OpenCV"]
+    V -->|"Approved movie or stills"| O["OpenAI"]
+    G --> R["Validate each result independently"]
+    O --> R
+    R --> S
     D["Bundled media and saved readings"] --> P
     D --> A
 ```
@@ -22,7 +26,8 @@ The diagram describes application data. Installing packages, optional weights an
 
 | Responsibility | Entry points | What to check |
 | --- | --- | --- |
-| Navigation and UI state | [main.tsx](../ui/main.tsx), [Shopper](../ui/Shopper.tsx), [Photos](../ui/Photos.tsx), [Workspace](../ui/Workspace.tsx) | Reopening a view, unsaved drafts and portable mode |
+| Navigation and UI state | [main.tsx](../ui/main.tsx), [Analyze](../ui/encounters/Analyze.tsx), [report](../ui/encounters/Report.tsx), [history](../ui/encounters/History.tsx) | Approval resets, progress, playback, model switching and portable mode |
+| Shopper video jobs | [service](../sightline/encounters/service.py), [repository](../sightline/encounters/repository.py), [contracts](../sightline/encounters/models.py) | Separate workers, idempotent creation, cancellation, evidence checks, partial reports |
 | Browser transport | [api.ts](../ui/api.ts), [portable.ts](../ui/portable.ts) | Header handling, error messages, read-only data and asset URLs |
 | Startup and routing | [launcher](../sightline/__main__.py), [app factory](../sightline/app.py), [file lock](../sightline/files.py) | Port reservation, ownership of the data directory and shutdown |
 | Video pipeline | [media](../sightline/media.py), [sampling](../sightline/sampling.py), [geometry](../sightline/geometry.py), [contracts](../sightline/contracts.py) | Timestamps, camera coordinates and complete coverage of the clip |
@@ -31,7 +36,19 @@ The diagram describes application data. Installing packages, optional weights an
 | Calibration | [marker worker](../ui/markerWorker.ts), [pose solver](../ui/pose.ts), [Rust adapters](../spatial) | Image coordinates, physical units, module versions and notices |
 | Research and distribution | [tools](../tools), [release audit](../scripts/audit_release.py), [packager](../scripts/package.py) | Protocols, reproducible inputs, asset integrity and packaged links |
 
-## Three paths through the application
+## From one import to two readings
+
+The [Analyze page](encounters.md) prepares a single silent movie. After the operator chooses the models, a transaction creates one row in `encounters` and one `encounter_results` row for each selected model. The report name, media ID, selected providers and input mode must match on a repeated request key. Recovering a lost response therefore does not schedule another metered job.
+
+Up to four visits may be in progress. The local and Astra queues can each run one task at a time. The local queue shares the existing compute worker with the older tools. The coordinator reserves a local slot before starting a combined report. A full worker rejects the request before either task starts. A queued task releases its slot as soon as cancellation succeeds. A running task keeps its slot through cleanup. The Astra queue checks the current connection before sending data. A slow response cannot monopolize the GPU. [Native video](../sightline/encounters/native.py) uses an expiring file and streamed response.
+
+The local worker and each video provider check a bounded in-memory copy against the stored import digest. [Selected stills](../sightline/encounters/cloud.py) derives gaze, selection and action frames from the same verified bytes. The older Astra Workspace run generates its guide and upload from one verified copy too. [Playback](../sightline/playback.py) serves video ranges and decodes previews from verified bytes. Two concurrent transfers bound memory use. Frame exports use one snapshot for the guide, prompt and every JPEG. If someone replaces a movie outside Sightline, the report stays available and the service refuses to show different evidence under its ID.
+
+The local worker chooses Gaze-LLE or PaGE from the saved request. Both local models share frame selection, head detection and scoring. The workers independently estimate gaze on the same 12 requested frames by default. With `local_every_frame`, the [local worker](../sightline/encounters/local.py) streams every frame of the 12 fps copy through its head checks and estimates gaze where possible. The server validates the complete timestamp sequence before saving it. The flag is part of the stored request and its retry check. Astra's inputs stay the same.
+
+The report keeps model outputs distinct. Confirmed video frames support both the player and the timeline. The database can retain a completed local result if Astra fails. Startup marks interrupted work without replaying a paid request. The media survives as long as any analysis or study uses it. The [recorded replays](../sightline/encounters/examples.py) use audited files from the repository and never read the operator’s database.
+
+## Earlier research workflows
 
 ### Shopper
 
@@ -73,4 +90,6 @@ The other persistent tables hold photo, shelf and shopper reports and the [inspe
 | Static site | [site.py](../scripts/site.py) separates the snapshot and on-demand media | Same review interface with static file requests |
 | Compact comparison | [pairs.py](../scripts/pairs.py) embeds one synchronized movie | Four scripted visits and playback controls |
 
-The offline builder requires one JavaScript entry and one CSS entry so it can inline them and bind the script to the page’s content policy. Vite may warn about the resulting bundle size. A change to chunking needs matching changes to the offline and static builders and their browser tests.
+The installed build loads the dashboard first. It requests model capabilities separately from the full study catalog. React loads the experiments, workspace and specialist tools when the operator opens them. Vite records scripts, styles and fonts in `dist/assets.json`. The [packager](../scripts/package.py) follows this graph and rejects unexpected or missing files. FastAPI serves demonstration videos and study images from `demo/encounters`. Development proxies those URLs to the same server. The [public example list](../sightline/encounters/examples.py) also controls which replay assets the release includes.
+
+The [review builder](../scripts/web-site.mjs) emits one script and stylesheet so the offline file can embed the complete application and bind its script to the page’s content policy. The static site keeps the barcode reader and large media in separate files. [Release verification](../scripts/verify_package.py) checks the served files and compares a fresh source build against every packaged byte in `dist/`.

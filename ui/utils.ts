@@ -98,7 +98,7 @@ export function project(q: Point[], u: number, v: number): Point {
   const scale = 1 + g * u + h * v
   return [(x + xx * u + xy * v) / scale, (y + yx * u + yy * v) / scale]
 }
-export function grid(l: Layout): Record<string, Point[]> {
+export function grid(l: Pick<Layout, 'corners' | 'rows' | 'cols'>): Record<string, Point[]> {
   return Object.fromEntries(
     zones(l.rows, l.cols).map((id, i) => {
       const c = i % l.cols,

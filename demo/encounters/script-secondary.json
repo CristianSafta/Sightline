@@ -1,0 +1,194 @@
+{
+  "schema": "sightline.encounter.scene.v1",
+  "synthetic": true,
+  "filename": "two-drinks-control.mp4",
+  "sha256": "4ad4fc714bb7f92ced82c1fafdb5d4361765bbe1a4efbef17fa608e2d0322de6",
+  "fps": 24,
+  "width": 1280,
+  "height": 720,
+  "duration_ms": 12000,
+  "common_prefix_frames": 231,
+  "units": "Rounded milliseconds. End times are exclusive. Gaze XY is relative to the top left.",
+  "products": [
+    {
+      "id": "A",
+      "label": "Red Berry can",
+      "row": "upper"
+    },
+    {
+      "id": "B",
+      "label": "Green Apple can",
+      "row": "lower"
+    }
+  ],
+  "events": [
+    {
+      "kind": "reach",
+      "product": "A",
+      "start_ms": 1542,
+      "end_ms": 2792,
+      "description": "The shopper reaches for the red can in the upper opening."
+    },
+    {
+      "kind": "touch",
+      "product": "A",
+      "start_ms": 2792,
+      "end_ms": 3000,
+      "description": "The hand closes around the red can while it is still seated."
+    },
+    {
+      "kind": "lift",
+      "product": "A",
+      "start_ms": 3000,
+      "end_ms": 3792,
+      "description": "The red can comes forward and clears the shelf."
+    },
+    {
+      "kind": "inspect",
+      "product": "A",
+      "start_ms": 3792,
+      "end_ms": 5833,
+      "description": "The shopper looks toward the red can while turning it in hand."
+    },
+    {
+      "kind": "return",
+      "product": "A",
+      "start_ms": 5833,
+      "end_ms": 6875,
+      "description": "The red can goes back into the upper opening and is released."
+    },
+    {
+      "kind": "reach",
+      "product": "B",
+      "start_ms": 8167,
+      "end_ms": 9417,
+      "description": "The shopper reaches for the green can in the lower opening."
+    },
+    {
+      "kind": "touch",
+      "product": "B",
+      "start_ms": 9417,
+      "end_ms": 10708,
+      "description": "The hand closes around the green can. It stays on the shelf."
+    },
+    {
+      "kind": "other",
+      "product": "B",
+      "start_ms": 10708,
+      "end_ms": 12000,
+      "description": "The hand pulls away empty. Both cans remain in their openings."
+    }
+  ],
+  "gaze": [
+    {
+      "ms": 0,
+      "x": 0.593112,
+      "y": 0.347154,
+      "state": "target",
+      "product": "A"
+    },
+    {
+      "ms": 1083,
+      "x": 0.593112,
+      "y": 0.347154,
+      "state": "target",
+      "product": "A"
+    },
+    {
+      "ms": 2167,
+      "x": 0.593112,
+      "y": 0.347154,
+      "state": "target",
+      "product": "A"
+    },
+    {
+      "ms": 3250,
+      "x": 0.592058,
+      "y": 0.339482,
+      "state": "target",
+      "product": "A"
+    },
+    {
+      "ms": 4333,
+      "x": 0.497098,
+      "y": 0.480796,
+      "state": "target",
+      "product": "A"
+    },
+    {
+      "ms": 5417,
+      "x": 0.512052,
+      "y": 0.478497,
+      "state": "target",
+      "product": "A"
+    },
+    {
+      "ms": 6500,
+      "x": 0.593148,
+      "y": 0.339747,
+      "state": "target",
+      "product": "A"
+    },
+    {
+      "ms": 7583,
+      "x": 0.593112,
+      "y": 0.347154,
+      "state": "target",
+      "product": "A"
+    },
+    {
+      "ms": 8667,
+      "x": 0.59197,
+      "y": 0.574118,
+      "state": "target",
+      "product": "B"
+    },
+    {
+      "ms": 9750,
+      "x": 0.59197,
+      "y": 0.574118,
+      "state": "target",
+      "product": "B"
+    },
+    {
+      "ms": 10833,
+      "x": 0.59197,
+      "y": 0.574118,
+      "state": "target",
+      "product": "B"
+    },
+    {
+      "ms": 11917,
+      "x": null,
+      "y": null,
+      "state": "unclear",
+      "product": null
+    }
+  ],
+  "measured": [
+    {
+      "product": "A",
+      "condition": "grip",
+      "start_ms": 2792,
+      "end_ms": 6875
+    },
+    {
+      "product": "A",
+      "condition": "off_seat",
+      "start_ms": 3000,
+      "end_ms": 6667
+    },
+    {
+      "product": "A",
+      "condition": "clear_of_shelf",
+      "start_ms": 3667,
+      "end_ms": 6000
+    },
+    {
+      "product": "B",
+      "condition": "grip",
+      "start_ms": 9417,
+      "end_ms": 10708
+    }
+  ]
+}

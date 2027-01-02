@@ -103,8 +103,14 @@ def seed(root, split, count=2, *, late=True, sealed=True):
 
 
 @pytest.fixture
-def pilot(tmp_path):
-    root = tmp_path / "test household"
+def packet_dir(tmp_path_factory):
+    # Leave room for the nested role packets under a long Windows temp path.
+    return tmp_path_factory.mktemp("vp")
+
+
+@pytest.fixture
+def pilot(packet_dir):
+    root = packet_dir / "test household"
     plan(root, 1, 1, late=True, synthetic=True)
     return root, seed(root, PRACTICE)
 
@@ -186,8 +192,8 @@ def test_blind_capture_contents_and_read_only_verification(pilot, capsys):
     assert all(r["capture"] not in output.out for r in rows)
 
 
-def test_short_deck_without_optional_roles(tmp_path):
-    root = tmp_path / "pilot"
+def test_short_deck_without_optional_roles(packet_dir):
+    root = packet_dir / "pilot"
     plan(root, 1, 1, synthetic=True)
     rows = seed(root, PRACTICE, 1, late=False)
     assert prepare(root, PRACTICE) == (1, ["opening", "hand"])
@@ -223,8 +229,8 @@ def test_bad_second_clip_never_publishes_partial_output(pilot, opts, reason):
     assert not list((root / "private").glob(".packet-stage-*"))
 
 
-def test_fractional_clock_and_stale_source(tmp_path):
-    path = tmp_path / "test.mp4"
+def test_fractional_clock_and_stale_source(packet_dir):
+    path = packet_dir / "test.mp4"
     path.write_bytes(clip(64, rate=Fraction(30000, 1001)))
     details, images = decode(path)
     assert details["end_us"] == 6006000
@@ -344,8 +350,8 @@ def test_verify_rejects_tampering_without_repair(pilot, fault):
 
 
 @pytest.mark.parametrize("late", [False, True])
-def test_preflight_supplies_exact_reference_stills_and_isolated_eye_times(tmp_path, late):
-    root = tmp_path / "trial"
+def test_preflight_supplies_exact_reference_stills_and_isolated_eye_times(packet_dir, late):
+    root = packet_dir / "trial"
     plan(root, 1, 1, late=late, synthetic=True)
     rows = seed(root, PRACTICE, late=late, sealed=False)
     eye = root / PRACTICE / "eye.csv"
@@ -393,8 +399,8 @@ def test_preflight_supplies_exact_reference_stills_and_isolated_eye_times(tmp_pa
 
 
 @pytest.mark.parametrize("fault", ["retimed", "rewrapped", "eye-times", "view", "receipt"])
-def test_changed_reference_evidence_blocks_sealed_release(tmp_path, fault):
-    root = tmp_path / "trial"
+def test_changed_reference_evidence_blocks_sealed_release(packet_dir, fault):
+    root = packet_dir / "trial"
     plan(root, 1, 1, late=True, synthetic=True)
     rows = seed(root, PRACTICE, sealed=False)
     preflight(root, PRACTICE)
@@ -418,8 +424,8 @@ def test_changed_reference_evidence_blocks_sealed_release(tmp_path, fault):
     assert before == snapshot(root) and not (private / "practice-packets").exists()
 
 
-def test_preflight_blocks_duplicate_footage_before_either_split_is_sealed(tmp_path):
-    root = tmp_path / "trial"
+def test_preflight_blocks_duplicate_footage_before_either_split_is_sealed(packet_dir):
+    root = packet_dir / "trial"
     plan(root, 1, 1, late=True, synthetic=True)
     seed(root, PRACTICE, sealed=False)
     seed(root, "held-out", sealed=False)
@@ -429,8 +435,8 @@ def test_preflight_blocks_duplicate_footage_before_either_split_is_sealed(tmp_pa
     assert not (root / "private" / "held-out-preflight").exists()
 
 
-def test_preflight_requires_complete_status_and_releases_no_predictor(tmp_path, capsys):
-    root = tmp_path / "trial"
+def test_preflight_requires_complete_status_and_releases_no_predictor(packet_dir, capsys):
+    root = packet_dir / "trial"
     plan(root, 1, 1, late=True, synthetic=True)
     with pytest.raises(ValueError, match="blank"):
         preflight(root, PRACTICE)

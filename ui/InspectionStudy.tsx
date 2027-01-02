@@ -37,7 +37,6 @@ import {
   type Outcome,
   type Scenario,
 } from './inspections'
-import './inspection.css'
 
 const original = '#/actions?study=transfer&route=AB&plan=A'
 const compact = () => matchMedia('(max-width: 860px), (max-height: 680px)').matches

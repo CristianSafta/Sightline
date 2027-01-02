@@ -5,7 +5,6 @@ import { itemReady, supportsBack, supportsOut, type Support } from './itemSuppor
 import type { Rater } from './visitReport'
 import type { ReviewGuide } from './visitReview'
 import { VisitDetail } from './VisitDetail'
-import './itemEvidence.css'
 
 type Props = {
   hand: ReviewGuide

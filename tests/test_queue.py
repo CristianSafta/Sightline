@@ -18,7 +18,7 @@ from sightline.storage import Conflict, uid
 def queue(tmp_path, monkeypatch):
     started, release = Event(), Event()
 
-    def estimate(clip, progress):
+    def estimate(clip, progress, *, get_key=None):
         started.set()
         assert release.wait(10)
         progress(90)
@@ -31,7 +31,7 @@ def queue(tmp_path, monkeypatch):
         )
 
     hosted = Mock(wraps=estimate)
-    monkeypatch.setattr(astra, "available", lambda: True)
+    monkeypatch.setenv("OPENAI_API_KEY", "offline-test-only")
     monkeypatch.setattr(astra, "analyze", hosted)
     monkeypatch.setattr(gaze, "status", lambda: {"available": True})
     monkeypatch.setattr(gaze, "analyze", estimate)
@@ -52,8 +52,10 @@ def queue(tmp_path, monkeypatch):
 
 
 def start(client, sid, method="gaze"):
+    revision = client.get("/api/openai/connection").json()["revision"]
     response = client.post(
-        f"/api/studies/{sid}/runs", json={"method": method, "consent": method == "astra"}
+        f"/api/studies/{sid}/runs",
+        json={"method": method, "consent": method == "astra", "revision": revision},
     )
     assert response.status_code == 202, response.text
     return response.json()["id"]
@@ -81,6 +83,29 @@ def test_stopping_queued_jobs_immediately_frees_each_slot_once(queue):
     hosted.assert_not_called()
     for sid in ids[1:5]:
         assert {r["status"] for r in client.app.state.store.detail(sid)["runs"]} == {"done", "cancelled"}
+
+
+def test_disconnect_stops_queued_charges(queue):
+    client, ids, started, release, hosted = queue
+    start(client, ids[0])
+    assert started.wait(5)
+    start(client, ids[1], "astra")
+    client.delete("/api/openai/connection").raise_for_status()
+    drain(client, release)
+    hosted.assert_not_called()
+    assert "connection changed" in client.app.state.store.detail(ids[1])["runs"][0]["error"]
+
+
+def test_missing_or_stale_workspace_approval_never_queues(queue):
+    client, ids, _, _, hosted = queue
+    url = f"/api/studies/{ids[0]}/runs"
+    body = {"method": "astra", "consent": True}
+    revision = client.get("/api/openai/connection").json()["revision"]
+    assert client.post(url, json=body).status_code == 409
+    assert client.post(url, json=body | {"revision": revision - 1}).status_code == 409
+    assert client.post(url, json=body | {"revision": str(revision)}).status_code == 422
+    assert client.app.state.store.detail(ids[0])["runs"] == []
+    hosted.assert_not_called()
 
 
 def test_running_cancellation_keeps_its_slot_during_concurrent_submissions(queue):

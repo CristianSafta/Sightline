@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { ArrowRight, EyeOff, Route, SlidersHorizontal } from 'lucide-react'
 import { type Count, items, reaches } from './visitReport'
 import { itemsByReach, reviewLooks, type LookReview } from './lookReview'
-import './lookReview.css'
 
 function lead(r: LookReview) {
   if (!r.paired) return r.unclear ? 'No clear look and reach pairs' : 'No visits to compare'

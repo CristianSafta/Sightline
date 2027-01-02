@@ -10,7 +10,6 @@ import { practiceVisit, receipt, readVisit, summary, type PackVisit } from './pa
 import { PackSetup } from './PackSetup'
 import scans from '../docs/barcode-results.json'
 import { messages, PackScanner } from './PackScanner'
-import './packCheck.css'
 
 const methods = { sample: 'Sample label', entry: 'Entered', photo: 'Photo', unreadable: 'Unreadable' }
 function Aside() {

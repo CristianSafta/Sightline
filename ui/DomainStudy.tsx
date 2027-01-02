@@ -37,7 +37,6 @@ import {
 } from './domainExamples'
 import proof from '../docs/domain-proof.json'
 import batch from '../docs/batch-replay.json'
-import './domain.css'
 
 const source =
   'https://github.com/aukilabs/auki_robotics_cactus_search/blob/ada5deaa13f93bcfbe7e6c0d3dc1ed1ff1e793b3/python/cactus_search/api_client.py#L82-L156'

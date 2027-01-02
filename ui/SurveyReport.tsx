@@ -8,7 +8,6 @@ import { percent } from './utils'
 import { downloadJson } from './portable'
 import { combine, rollup, trace, photoView, viewQuery, type Matrix, type StudyCounts } from './survey'
 import { shelfHeat } from './shelfHeat'
-import './retail.css'
 
 const models = { astra: 'Astra · Codex', gaze: 'Gaze-LLE' }
 const ids = ['A1', 'A2', 'A3', 'B1', 'B2', 'B3', 'Outside bay', 'Unknown']

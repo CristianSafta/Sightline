@@ -71,8 +71,19 @@ def verified_answer(response: dict, *, medium: Literal["photo", "video"]) -> tup
 
     allowed = ("message", "reasoning")
     if medium == "video":
-        # Missing or incomplete reads affect individual windows in _frame_times.
-        allowed += ("video_read_call", "video_read_call_output")
+        # A metadata call can describe the video but contains no frame evidence.
+        # The same applies to timing and context-management items. Only full,
+        # paired read receipts below can establish coverage.
+        allowed += (
+            "video_metadata_call",
+            "video_metadata_call_output",
+            "video_read_call",
+            "video_read_call_output",
+            "current_time_reminder",
+            "reasoning_deadline",
+            "configuration_update",
+            "compaction",
+        )
     output = response.get("output")
     if not isinstance(output, list) or any(
         not isinstance(item, dict) or item.get("type") not in allowed for item in output
@@ -116,15 +127,22 @@ def _frame_times(output: list[dict], file_id: str, duration_ms: int) -> tuple[li
     for call in reads:
         key = call.get("call_id")
         options = call.get("frames")
-        start = call.get("start_seconds", 0)
-        end = call.get("end_seconds", duration)
+        start = call.get("start_seconds")
+        end = call.get("end_seconds")
+        if start is None:
+            start = 0
+        if end is None:
+            end = duration
         if (
             isinstance(key, str)
             and key
             and counts[key] == 2
             and call.get("status") == "completed"
-            and call.get("execution", "server") == "server"
-            and call.get("file_id", file_id) == file_id
+            and call.get("execution") in (None, "server")
+            and (
+                call.get("file_id") == file_id
+                or (call.get("file_id") is None and call.get("video_id") is None)
+            )
             and (options is None or (isinstance(options, dict) and options.get("crop") is None))
             and type(start) in (float, int)
             and type(end) in (float, int)

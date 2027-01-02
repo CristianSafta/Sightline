@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "manifest_sha256": "f9fa6398563fed905c99cf152fe494d889cec987a6d732b51670ae11a69d47b5",
+  "split": "dev",
+  "clips": 144,
+  "shoppers": 6,
+  "verified_frames": 17682,
+  "fallbacks": 0,
+  "warnings": {},
+  "totals": {
+    "touch": 162,
+    "lift": 126,
+    "attempt": 60,
+    "clearance": 72,
+    "opening": 144,
+    "unchanged": 48,
+    "original": 24,
+    "all_repeated": 18,
+    "repeated": 12
+  },
+  "methods": [
+    {
+      "id": "even5",
+      "label": "Five even",
+      "budget": 5,
+      "hits": {
+        "touch": 26,
+        "lift": 54,
+        "attempt": 31,
+        "clearance": 48,
+        "opening": 144,
+        "unchanged": 30,
+        "original": 18,
+        "all_repeated": 4,
+        "repeated": 0
+      }
+    },
+    {
+      "id": "motion",
+      "label": "Motion picks",
+      "budget": 5,
+      "hits": {
+        "touch": 84,
+        "lift": 35,
+        "attempt": 36,
+        "clearance": 26,
+        "opening": 0,
+        "unchanged": 14,
+        "original": 0,
+        "all_repeated": 2,
+        "repeated": 0
+      }
+    },
+    {
+      "id": "key",
+      "label": "Key views",
+      "budget": 5,
+      "hits": {
+        "touch": 116,
+        "lift": 14,
+        "attempt": 48,
+        "clearance": 25,
+        "opening": 144,
+        "unchanged": 17,
+        "original": 23,
+        "all_repeated": 6,
+        "repeated": 0
+      }
+    },
+    {
+      "id": "even12",
+      "label": "Twelve even",
+      "budget": 12,
+      "hits": {
+        "touch": 73,
+        "lift": 102,
+        "attempt": 58,
+        "clearance": 58,
+        "opening": 144,
+        "unchanged": 37,
+        "original": 24,
+        "all_repeated": 16,
+        "repeated": 10
+      }
+    }
+  ]
+}

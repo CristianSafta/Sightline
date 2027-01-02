@@ -7,8 +7,8 @@ import { percent } from './utils'
 import { Bias, type Diagnostics } from './Bias'
 import { Paired, type Pilot, type Full } from './Paired'
 import { Transfer, type TransferReport } from './Transfer'
-import './bench.css'
-import { asset } from './portable'
+import { downloadJson } from './portable'
+import retail from '../docs/page-retail.json'
 
 type Grid = {
   rows: number
@@ -17,7 +17,7 @@ type Grid = {
   coverage: number
   correct: number
   answered: number
-  accuracy_ci: [number, number]
+  accuracy_ci: number[]
   positive_accuracy: number
   positive_answered: number
   positive_count: number
@@ -42,7 +42,9 @@ type Data = {
   sweep: { threshold: number; accuracy: number | null; coverage: number }[]
 }
 const title = (g: Grid) => g.rows + ' × ' + g.cols
-function Breakdown({ data }: { data: Data }) {
+function Breakdown({ data: archived }: { data: Data }) {
+  const [local, setLocal] = useState<'gaze' | 'page'>('gaze')
+  const data: Data = local === 'gaze' ? archived : retail.local
   const [selected, select] = useState(
     Math.max(
       0,
@@ -61,13 +63,20 @@ function Breakdown({ data }: { data: Data }) {
     <>
       <div className="benchmark-lead">
         <div className="panel">
-          <div className="section-top">
+          <div className="section-top wrap">
             <h2>How much detail holds up?</h2>
-            <span className="badge">{data.model}</span>
+            <div className="switcher" role="group" aria-label="Diagnostics model">
+              <button aria-pressed={local === 'gaze'} onClick={() => setLocal('gaze')}>
+                Gaze-LLE
+              </button>
+              <button aria-pressed={local === 'page'} onClick={() => setLocal('page')}>
+                PaGE
+              </button>
+            </div>
           </div>
           <p>
-            Choose a shelf grid to compare exact target accuracy. “Off shelf” is a valid answer for all
-            grids.
+            Choose a shelf grid to check {data.model} exact target accuracy. “Off shelf” is a valid
+            answer for all grids.
           </p>
           <div className="legend">
             <span>
@@ -263,13 +272,23 @@ function Breakdown({ data }: { data: Data }) {
           <h2>Experiment notes</h2>
           <p>{data.setup}</p>
           <p>
+            Across all {data.images} photos, the mean distance from the raw predicted point to the target
+            was {retail.mean_distance.gaze.toFixed(3)} for Gaze-LLE and{' '}
+            {retail.mean_distance.page.toFixed(3)} for PaGE. We scale both axes to 0–1 and include weak
+            estimates here. Smaller distances mean closer predictions. Astra selected a zone, so it has
+            no point distance in this test.
+          </p>
+          <p>
             The baseline votes among the 15 nearest annotated head boxes from other participants in the
             same camera view. Both methods are scored on the same answered images.
           </p>
           <p>
             Median inference {Math.round(data.median_ms)} ms per image. The 95th percentile was{' '}
-            {Math.round(data.p95_ms)} ms. Three CPU threads ran alongside a rendering job. This test does
-            not include video tracking or dwell time.
+            {Math.round(data.p95_ms)} ms.{' '}
+            {local === 'gaze'
+              ? 'Three CPU threads ran alongside a rendering job.'
+              : `Measured on ${retail.device}.`}{' '}
+            The two runs had different workloads. These timings do not measure relative speed.
           </p>
           <a
             className="text-btn"
@@ -279,9 +298,9 @@ function Breakdown({ data }: { data: Data }) {
           >
             Dataset and paper <ArrowUpRight />
           </a>
-          <a className="text-btn" href={asset('/api/benchmark')} download="gaze-results.json">
+          <button className="text-btn" onClick={() => downloadJson(data, local + '-results.json')}>
             Download results <ArrowUpRight />
-          </a>
+          </button>
         </section>
       </div>
     </>
@@ -362,7 +381,7 @@ export function Benchmark() {
             Moving shoppers
           </button>
           <button aria-pressed={tab === 'local'} onClick={() => choose('local')}>
-            Gaze-LLE diagnostics
+            Local diagnostics
           </button>
         </div>
       </header>

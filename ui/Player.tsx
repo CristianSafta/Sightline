@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type RefObject, type CSSProperties } from 'react'
+import { MountedVideo } from './MountedVideo'
 import {
   Aperture,
   ChevronDown,
@@ -335,7 +336,7 @@ export function Player({
     <div className={'player' + (fullscreen ? ' is-full' : '')} ref={root}>
       <div className="player-frame">
         <div className="footage" style={{ '--aspect': width / height } as CSSProperties}>
-          <video
+          <MountedVideo
             ref={video}
             preload="auto"
             muted
@@ -353,7 +354,7 @@ export function Player({
           {!error && <Overlay study={study} run={run} view={view} index={index} select={select} />}
           {error && (
             <div className="video-error">
-              The clip could not play. Check that this browser supports H.264.
+              The clip could not play. Check the saved recording and this browser’s H.264 support.
             </div>
           )}
         </div>

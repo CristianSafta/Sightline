@@ -8,7 +8,6 @@ import { turnDegrees } from './robotPose'
 import { poseEngine } from './spatial'
 import { checked } from './verifiedMedia'
 import study from '../docs/robot-results.json'
-import './robot.css'
 
 const { example } = study
 const methods = { single: 'One tag', fixed: 'Four tags', rectangle: 'Largest rectangle' }

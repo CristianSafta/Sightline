@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { ArrowUpRight, Download, Info } from 'lucide-react'
-import { asset } from './portable'
+import { downloadJson } from './portable'
+import { CompareModels, SharedScores, type Group } from './Paired'
+import transfer from '../docs/page-transfer.json'
 import { percent } from './utils'
-import './transfer.css'
 
 type Track = {
   scored: number
@@ -148,6 +149,9 @@ function JointScores({ data: { diagnostics }, scope }: { data: TransferReport; s
     ['Given boxes', 'control'],
   ] as const
   const [mode, choose] = useState(0)
+  const [group, compare] = useState<Group>('shared')
+  const key: Group | `${Group}_on` | `${Group}_off` = scope === 'all' ? group : `${group}_${scope}`
+  const matches = transfer.matched[key]
   const s = diagnostics.strata[choices[mode][1]][scope]
   const n = s.answered
   return (
@@ -165,7 +169,8 @@ function JointScores({ data: { diagnostics }, scope }: { data: TransferReport; s
           : scope === 'on'
             ? 'Targets on the bay only. '
             : ''}
-        Compare only the frames both methods answered. Choose how the local model found the head.
+        Only shared answers count here. The head detector comparison uses the same boxes for both local
+        models. Optical flow and given boxes are earlier Gaze-LLE controls.
       </p>
       <div className="switcher" role="group" aria-label="Local head input">
         {choices.map(([label], i) => (
@@ -174,39 +179,55 @@ function JointScores({ data: { diagnostics }, scope }: { data: TransferReport; s
           </button>
         ))}
       </div>
-      <div className="shared-score">
-        {(
-          [
-            ['Astra · Codex', s.astra_correct],
-            ['Gaze-LLE', s.gaze_correct],
-          ] as const
-        ).map(([name, correct]) => (
-          <div key={name}>
-            <span>{name}</span>
-            <b>{ratio(correct, n)}</b>
-            <span>
-              {correct} / {n}
-            </span>
+      {mode === 0 ? (
+        <>
+          <div className="section-top wrap detector-comparison">
+            <strong>{matches.answered} shared answers</strong>
+            <CompareModels group={group} compare={compare} />
           </div>
-        ))}
-      </div>
-      <p>
-        The difference for Astra was {signed((100 * (s.astra_correct - s.gaze_correct)) / n)} percentage
-        points. The 95% interval across participant resamples runs from{' '}
-        {signed(100 * s.difference_ci[0])} to {signed(100 * s.difference_ci[1])} points.{' '}
-        {scope !== 'all' && (
-          <>
-            This exploratory split has shared answers from {s.contributing_participants} people.
-            {s.valid_draws < diagnostics.draws ? ' Resamples with no shared answers were omitted.' : ''}
-          </>
-        )}
-      </p>
+          <SharedScores hits={matches} group={group} />
+        </>
+      ) : (
+        <>
+          <div className="shared-score">
+            {(
+              [
+                ['Astra · Codex', s.astra_correct],
+                ['Gaze-LLE', s.gaze_correct],
+              ] as const
+            ).map(([name, correct]) => (
+              <div key={name}>
+                <span>{name}</span>
+                <b>{ratio(correct, n)}</b>
+                <span>
+                  {correct} / {n}
+                </span>
+              </div>
+            ))}
+          </div>
+          <p>
+            The difference for Astra was {signed((100 * (s.astra_correct - s.gaze_correct)) / n)}{' '}
+            percentage points. The 95% interval across participant resamples runs from{' '}
+            {signed(100 * s.difference_ci[0])} to {signed(100 * s.difference_ci[1])} points.{' '}
+            {scope !== 'all' && (
+              <>
+                This exploratory split has shared answers from {s.contributing_participants} people.
+                {s.valid_draws < diagnostics.draws
+                  ? ' Resamples with no shared answers were omitted.'
+                  : ''}
+              </>
+            )}
+          </p>
+        </>
+      )}
       <div className="pairing-info">
         <Info />
         <p>
-          {mode === 2
-            ? 'Here the local model received a labelled head box at every scored sample. This isolates the gaze step. Astra still received only the starting box.'
-            : 'Both methods started from the same head. Astra saw ordered stills and a grid guide. The local model followed the head through intervening frames.'}
+          {mode === 0
+            ? 'The detector followed the shopper from the starting head box. Gaze-LLE and PaGE each read a single image per estimate. Astra had ordered stills and a grid guide.'
+            : mode === 2
+              ? 'Here the local model received a labelled head box at every scored sample. This isolates the gaze step. Astra still received only the starting box.'
+              : 'Both methods started from the same head. Astra saw ordered stills and a grid guide. The local model followed the head through intervening frames.'}
         </p>
       </div>
     </section>
@@ -221,6 +242,7 @@ export function Transfer({ data }: { data: TransferReport }) {
   const methods = [
     ['Astra · Codex', b.astra, b.share_error.astra],
     ['Gaze-LLE · detector', f.gaze, f.share_error.tracked],
+    ['PaGE · detector', transfer.matched.models.page, transfer.share_error],
     ['Gaze-LLE · flow', b.gaze, b.share_error.tracked],
     ['Gaze-LLE · given boxes', b.annotated_head, b.share_error.annotated_head],
   ] as const
@@ -334,18 +356,17 @@ export function Transfer({ data }: { data: TransferReport }) {
       </section>
       <div className="benchmark-lead">
         <section className="panel method-note">
-          <h2>Where the advantage reverses</h2>
+          <h2>Where Astra and Gaze-LLE differ</h2>
           <p>
             Among {results.on.answered} shared answers on the shelf, Astra identified{' '}
             {results.on.astra_correct - results.on.gaze_correct} more cells correctly than Gaze-LLE with
             the detector. On {results.off.answered} shared answers outside the bay, Astra made{' '}
-            {results.off.answered - results.off.astra_correct} false shelf calls and the local model made{' '}
+            {results.off.answered - results.off.astra_correct} false shelf calls and Gaze-LLE made{' '}
             {results.off.answered - results.off.gaze_correct}.
           </p>
           <p>
             Only {results.off.contributing_participants} people contributed to that outside comparison.
-            The local model withheld{' '}
-            {b.images - b.astra.on_total - (f.gaze.answered - f.gaze.on_answered)} of{' '}
+            Gaze-LLE withheld {b.images - b.astra.on_total - (f.gaze.answered - f.gaze.on_answered)} of{' '}
             {b.images - b.astra.on_total} outside targets overall. The two methods can look different
             when coverage changes.
           </p>
@@ -397,9 +418,12 @@ export function Transfer({ data }: { data: TransferReport }) {
           >
             Retail Gaze paper <ArrowUpRight />
           </a>
-          <a className="text-btn" href={asset('/api/transfer')} download="retail-gaze-results.json">
+          <button
+            className="text-btn"
+            onClick={() => downloadJson({ ...data, page: transfer }, 'retail-gaze-results.json')}
+          >
             Download results <Download />
-          </a>
+          </button>
         </section>
       </div>
     </div>

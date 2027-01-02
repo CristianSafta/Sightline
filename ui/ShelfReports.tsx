@@ -6,7 +6,6 @@ import { Confirm, Dialog, Notice, Spinner } from './kit'
 import { downloadJson, portable } from './portable'
 import { percent, seconds, when } from './utils'
 import { Ranking } from './Ranking'
-import './shelf-reports.css'
 
 type Summary = {
   schema_version: 1

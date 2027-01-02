@@ -7,7 +7,6 @@ import { ScoreBars } from './SurveyReport'
 import { cameraPanel, cameras, type CameraArchive, type CameraPanel } from './fieldCounts'
 import { fallbackPanel } from './fieldFallback'
 import pairedCounts from '../docs/camera-joint.json'
-import './cameraStudy.css'
 
 const names = ['Astra · Codex', 'Gaze-LLE · local', 'Local then Astra']
 const rows = ['Upper', 'Lower', 'Outside']

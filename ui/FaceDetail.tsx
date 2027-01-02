@@ -3,7 +3,6 @@ import { ArrowRight, Check, Download, ExternalLink, HelpCircle, X } from 'lucide
 import data from '../docs/referent-stress.json'
 import { type Episode, episodeLink } from './customer'
 import { downloadJson } from './portable'
-import './faceDetail.css'
 
 const settings = data.sample.settings
 type Setting = keyof typeof settings

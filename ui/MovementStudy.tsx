@@ -5,7 +5,6 @@ import held from '../docs/action-test.json'
 import { percent } from './utils'
 import { downloadJson } from './portable'
 import type { ActionRoute } from './Actions'
-import './movement.css'
 
 const { arms, contrasts, workload, n } = held.results
 const methods = ['still', 'ends', 'forward', 'replay'] as const

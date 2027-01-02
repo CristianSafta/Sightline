@@ -1,0 +1,55 @@
+{
+  "carry": {
+    "source": "api",
+    "reference_targets": 12,
+    "common": 7,
+    "astra": {
+      "mapped": 12,
+      "mean_px": 23.76,
+      "common_mean_px": 23.44
+    },
+    "local": {
+      "mapped": 7,
+      "mean_px": 35.23,
+      "common_mean_px": 35.23
+    },
+    "actions": {
+      "lift": [
+        3667,
+        10333
+      ],
+      "return": [
+        7750
+      ],
+      "held": [
+        11917
+      ]
+    },
+    "ending": "The shopper still holds the green apple can upright near waist height."
+  },
+  "release": {
+    "source": "codex",
+    "reference_targets": 11,
+    "common": 7,
+    "astra": {
+      "mapped": 11,
+      "mean_px": 20.85,
+      "common_mean_px": 20.44
+    },
+    "local": {
+      "mapped": 7,
+      "mean_px": 36.78,
+      "common_mean_px": 36.78
+    },
+    "actions": {
+      "lift": [
+        4000
+      ],
+      "return": [
+        8250
+      ],
+      "held": []
+    },
+    "ending": "The shopper withdraws an empty hand while the green can remains upright in the same spot."
+  }
+}

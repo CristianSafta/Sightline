@@ -17,7 +17,6 @@ import {
 import { checked } from './verifiedMedia'
 import { Spinner } from './kit'
 import { downloadJson } from './portable'
-import './angles.css'
 
 function Photograph({ src, heading }: { src: ReturnType<typeof pairFor>[number]; heading: string }) {
   const [url, setUrl] = useState('')

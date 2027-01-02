@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { ArrowRight, Check, Minus, Plus } from 'lucide-react'
 import type { View } from './products'
 import { scanBudget } from './scanBudgetData'
-import './scanBudget.css'
 
 const titles = { shift: 'Shifted shelf', centre: 'Centred shelf', phone: 'Phone photos' }
 

@@ -11,7 +11,6 @@ import type { LocalPair } from './useLocalPair'
 import type { Resolution } from './pairPolicy'
 import { downloadJson } from './portable'
 import { downloadGrid } from './shelfGrid'
-import './cameraCoverage.css'
 
 type Props = {
   items: PhotoItem[]

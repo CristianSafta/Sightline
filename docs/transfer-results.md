@@ -4,6 +4,20 @@ A still photograph with a marked head makes the task easier. In a moving sequenc
 
 **Start in Benchmark → Moving shoppers.** Choose **Second half** to see where tracking broke. Then select **Outside bay** in the sample table. The original method made zero false shelf calls on the 105 samples outside the bay. It answered just nine of them.
 
+## PaGE on the same moving shoppers
+
+We replayed the original detector and tracker from their saved head detections. Both local gaze models received identical head boxes on the same selected frames. Astra's archived review used ordered stills with a starting head box and shelf guide. Of 672 sampled frames from 42 sequences, 579 had an instructed target. We excluded 93 unlabelled frames from accuracy calculations.
+
+| Method | Answered among 579 labelled | Correct among 579 labelled | Exact hits on 402 shared answers | False shelf assignments among 105 outside targets |
+| --- | ---: | ---: | ---: | ---: |
+| Astra · Codex | 560 | 320 | 223 (55.5%) | 42 |
+| Gaze-LLE · detector | 411 | 173 | 170 (42.3%) | 13 |
+| PaGE · detector | 541 | 209 | 165 (41.0%) | 27 |
+
+**PaGE answered 130 more frames and produced 36 more correct labels overall than Gaze-LLE.** On the 410 frames both local methods answered, Gaze-LLE got 173 right and PaGE got 167. The 95% participant interval for PaGE minus Gaze-LLE runs from −6.0 to +3.6 percentage points, so this sample does not establish an advantage on shared frames. Coverage and false shelf calls both rose. The three-way chart includes the 402 frames where Astra also answered.
+
+To reproduce this [matched run](page-transfer.json), first prepare the [Retail Gaze detector study](reproduction.md#retail-gaze-sequences) and install the PaGE Intel graph. With `SIGHTLINE_DEVICE=intel-gpu`, run `python -m scripts.page_transfer predict` followed by `python -m scripts.page_transfer score`. The [script](../scripts/page_transfer.py) checks the sampled indices and the detector inputs against the archived run. It keeps per-frame results under `.local/transfer/page` and checks the model version, frame digest and head box when resuming. The classifier uses the original evidence thresholds. PaGE ran on Intel GPU in OpenVINO FP16. No new Astra requests were made.
+
 ## What changed
 
 We used [Retail Gaze](https://www.kaggle.com/datasets/dulanim/retailgaze/versions/1), introduced by [Senarath et al.](https://doi.org/10.1109/DASA54658.2022.9765224). Participants followed instructions in a supermarket. The sequences include motion, oblique views and partially obscured faces. The [data audit](retail-sequences.md) matched 3,922 annotations to original JPEGs from 42 sessions and 11 people. It also caught an alignment issue in the converted videos.

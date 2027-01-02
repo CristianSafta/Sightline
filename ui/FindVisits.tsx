@@ -4,7 +4,6 @@ import { api, explain, methodName } from './api'
 import { type Comparable, mismatch, validateCounts } from './comparison'
 import { Dialog, Notice, Spinner } from './kit'
 import type { SavedPhotoReport } from './photo'
-import './findVisits.css'
 
 type Estimator = Pick<Comparable, 'method' | 'model' | 'version'>
 type Filters = { view: string; estimator?: Estimator; start: string; end: string }

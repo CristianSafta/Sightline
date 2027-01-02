@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play, RotateCcw, ScanLine } from 'lucide-react'
+import { MountedVideo } from './MountedVideo'
 import { asset } from './portable'
 import { videoFacts as film, movieFrame, phase, slots, type Route } from './shelfChange'
 
@@ -91,7 +92,7 @@ export function ShelfFilm({ route }: { route: Route }) {
         </button>
       </header>
       <div className="act-photo change-video">
-        <video
+        <MountedVideo
           muted
           playsInline
           preload="auto"
@@ -101,12 +102,14 @@ export function ShelfFilm({ route }: { route: Route }) {
           onLoadedMetadata={(e) => {
             e.currentTarget.currentTime = 66 / fps
           }}
-          onLoadedData={() => loaded(true)}
           onTimeUpdate={(e) => {
             if (typeof e.currentTarget.requestVideoFrameCallback !== 'function')
               setFrame(movieFrame(e.currentTarget.currentTime))
           }}
-          onSeeked={(e) => setFrame(movieFrame(e.currentTarget.currentTime))}
+          onSeeked={(e) => {
+            setFrame(movieFrame(e.currentTarget.currentTime))
+            loaded(true)
+          }}
           onPlay={() => play(true)}
           onPause={() => play(false)}
           onEnded={() => {

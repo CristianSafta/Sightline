@@ -11,6 +11,7 @@ import cv2
 import numpy as np
 
 from sightline.contracts import Analysis, AnalysisError, Box, Clip, Observation
+from sightline.media import movie_bytes
 from sightline.sampling import MAX_SKEW_MS, display_frames
 
 from . import detector, status
@@ -25,7 +26,8 @@ VERSION = "dinov2_vitb14_inout@v1.0.0 / optical-flow-v1"
 def _samples(clip: Clip, *, detect: bool = False) -> Iterator[tuple[np.ndarray | None, Box | None]]:
     """Track every frame, running the expensive gaze model only at each midpoint."""
     locator = detector.get_detector() if detect else None
-    with closing(display_frames(clip.path, clip.times_ms())) as steps:
+    snapshot = movie_bytes(clip.path, clip.digest)
+    with closing(display_frames(snapshot, clip.times_ms())) as steps:
         for i, step in enumerate(steps):
             image = step.frame.to_ndarray(format="rgb24")
             if locator:

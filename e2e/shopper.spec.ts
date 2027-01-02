@@ -919,6 +919,7 @@ test('filtering preserves complete visits and the archived procedure behind each
   page,
 }) => {
   await page.goto(root + '?view=counts')
+  await button(page, 'Visit details').click()
   const n = page.locator('.vp-matches')
   const list = page.locator('.vp-list a')
   const item = page.getByRole('group', { name: 'Filter by item state' })
@@ -943,42 +944,35 @@ test('filtering preserves complete visits and the archived procedure behind each
   await expect(page.locator('.sh-reader .se-warn')).toBeVisible()
 })
 
-test('fixed row margins vary in feasible pairs and a count file reopens without footage', async ({
-  page,
-}) => {
+test('a filtered pair exports all its visits and reopens without footage', async ({ page }) => {
   await page.goto(root + '?view=counts')
-  await button(page, 'Pair 1').click()
-  const range = page.getByRole('slider', { name: 'Same-row matches with unchanged totals' })
-  await expect(range).toHaveValue('2')
-  await range.press('Home')
-  await expect(range).toHaveValue('0')
-  const cells = page.locator('.vp-limits td')
-  await expect(cells).toHaveText(['0', '1', '1', '0'])
-  await expect(page.locator('.vp-matches')).toContainText('2 / 2')
-  await button(page, 'Reset').click()
-  await expect(cells).toHaveText(['1', '0', '0', '1'])
+  await button(page, 'Visit details').click()
   await button(page, 'Pair 2').click()
-  await expect(range).toHaveValue('0')
-  await expect(cells).toHaveText(['0', '1', '1', '0'])
+  await page.getByRole('group', { name: 'Filter by first look' }).getByText('Upper row').click()
+  await expect(page.locator('.vp-matches')).toContainText('1 / 2')
   const ready = page.waitForEvent('download')
   await button(page, 'Counts JSON').click()
   const bytes = readFileSync(await (await ready).path())
   const parsed = JSON.parse(bytes.toString('utf8'))
   expect(parsed.total).toBe(2)
+  expect(parsed.counts).toEqual([
+    { look: 'A', reach: 'B', item: 'R', n: 1 },
+    { look: 'B', reach: 'A', item: 'R', n: 1 },
+  ])
   await button(page, 'All 14').click()
   const input = page.getByLabel('Visit counts file')
   const name = 'not-for-storage.json'
   await input.setInputFiles({ name, mimeType: 'application/json', buffer: bytes })
   await expect(page.locator('.vp-details')).toHaveCount(0)
   await expect(page.locator('.vp-matches')).toContainText('2 / 2')
-  await expect(cells).toHaveText(['0', '1', '1', '0'])
+  await expect(page.locator('.vp-totals')).toHaveCount(0)
   await input.setInputFiles({
     name,
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify({ ...parsed, total: 200 })),
   })
   await expect(page.locator('.vp-page')).toContainText('did not pass the count checks')
-  await expect(cells).toHaveText(['0', '1', '1', '0'])
+  await expect(page.locator('.vp-matches')).toContainText('2 / 2')
   await expect(page.locator('body')).not.toContainText(name)
   await narrow(page)
   await button(page, 'Close file').click()
@@ -989,6 +983,7 @@ test('first-look uncertainty keeps both full-report extremes separate from filte
   page,
 }) => {
   await page.goto(root + '?view=counts')
+  await button(page, 'Visit details').click()
   const key = (name: string) => button(page, name)
   const view = key('Check first looks')
   const ignore = key('Ignore first looks')

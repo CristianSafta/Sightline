@@ -3,7 +3,6 @@ import { FileCheck2, FolderOpen } from 'lucide-react'
 import { api, explain, type Study, type CueSummary, studyUrl } from './api'
 import { reveal } from './kit'
 import { clock } from './utils'
-import './cue-import.css'
 
 type Packet = { primary: string; secondary?: string }
 type Preview = Omit<CueSummary, 'revision' | 'scorable'> & {

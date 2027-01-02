@@ -2,6 +2,7 @@ import json
 import re
 import threading
 import time
+from contextlib import contextmanager
 from io import BytesIO
 from zipfile import ZipFile
 
@@ -14,6 +15,7 @@ from fastapi.testclient import TestClient
 from sightline import gaze
 from sightline.app import create_app
 from sightline.contracts import Analysis, AnalysisError, Observation
+from sightline.gaze import detector, page
 from sightline.storage import Store
 
 QUAD = [[0.4, 0.15], [0.96, 0.1], [0.89, 0.88], [0.35, 0.94]]
@@ -49,6 +51,8 @@ def video_bytes(duration: float = 2.25, fps: int = 24, audio: bool = False):
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
+    monkeypatch.setattr(page, "available", lambda: False)
+    monkeypatch.setattr(detector, "ready", lambda: False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.setattr(
         gaze, "status", lambda: {"available": False, "device": "cpu", "error": "Offline"}
@@ -69,6 +73,55 @@ def create(c, mid, layout=LAYOUT):
     result = c.post("/api/studies", json={"media_id": mid, "title": "test", "layout": layout})
     assert result.status_code == 201, result.text
     return "/api/studies/" + result.json()["id"]
+
+
+def test_capabilities_and_progress_do_not_fetch_the_library(client, monkeypatch):
+    store = client.app.state.store
+    sid = create(client, upload(client)).split("/")[-1]
+    rid = store.enqueue(sid, "gaze")
+    expected = client.get("/api/catalog").json()
+    del expected["studies"]
+    monkeypatch.setattr(store, "catalog", lambda: pytest.fail("Unexpected library fetch"))
+    assert client.get("/api/capabilities").json() == expected
+    for status, value in [("queued", 0), ("running", 47), ("cancelling", 47)]:
+        assert client.get("/api/runs/active").json() == [
+            {"id": rid, "status": status, "progress": value}
+        ]
+        if status == "queued":
+            store.progress(rid, 47)
+        elif status == "running":
+            store.cancel(rid)
+    store.finish(rid, 0)
+    assert client.get("/api/runs/active").json() == []
+
+
+def test_catalog_uses_two_selects_at_library_scale(client, monkeypatch):
+    store = client.app.state.store
+    mid = upload(client)
+    with store.connection(write=True) as con:
+        con.executemany(
+            "INSERT INTO studies(id, media_id, created, title, layout, reference, reference_kind) "
+            "VALUES (?, ?, ?, 'Test', ?, '[]', 'review')",
+            [(str(i), mid, i, json.dumps(LAYOUT)) for i in range(1000)],
+        )
+        con.executemany(
+            "INSERT INTO runs(id, study_id, created, method, status) VALUES (?, ?, ?, 'gaze', 'failed')",
+            [(f"run-{i}", str(i), i) for i in range(999)],
+        )
+    statements = []
+    connection = store.connection
+
+    @contextmanager
+    def trace():
+        with connection() as con:
+            con.set_trace_callback(statements.append)
+            yield con
+
+    monkeypatch.setattr(store, "connection", trace)
+    library = store.catalog()
+    assert len(library) == 1000 and library[0]["id"] == "999" and library[0]["runs"] == []
+    assert all(item["runs"][0]["id"] == "run-" + item["id"] for item in library[1:])
+    assert sum(sql.lstrip().upper().startswith("SELECT") for sql in statements) == 2
 
 
 def test_blind_handoff_matches_keys_and_hides_reviews(client):
@@ -103,6 +156,12 @@ def test_full_lifecycle(client, tmp_path):
         "studies": [],
         "photo_study": False,
         "astra": False,
+        "visit_astra": False,
+        "encounter_video": True,
+        "encounter_shelf": True,
+        "astra_every_frame": True,
+        "local_every_frame": True,
+        "page": False,
         "gaze": False,
         "detector": False,
         "device": "cpu",

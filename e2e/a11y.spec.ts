@@ -71,7 +71,7 @@ test('paired timeline has one tab stop and supports the navigation keys', async 
 test('the diagnostics table can be explored horizontally with the keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
   await page.goto('/#/benchmark')
-  await page.getByRole('button', { name: 'Gaze-LLE diagnostics' }).click()
+  await page.getByRole('button', { name: 'Local diagnostics' }).click()
   const grid = page.getByRole('combobox', { name: 'Grid size' })
   await grid.selectOption({ label: '4 × 4 grid' })
   const matrix = page.getByRole('region', { name: 'Where the model gets confused' })

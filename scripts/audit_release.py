@@ -26,6 +26,10 @@ from scripts.confirm_score import verify as verify_confirmation
 from scripts.customer_check import verify as verify_shopper
 from scripts.delayed_check import verify as verify_delayed
 from scripts.elevation_check import recount as recount_elevation
+from scripts.encounter_demo import public_visit
+from scripts.encounter_density import score as score_density
+from scripts.encounter_native_reach import audit as audit_native_reach
+from scripts.encounter_video import score as score_video
 from scripts.events_check import verify as verify_shelf_events
 from scripts.field_policy import verify as verify_fallback
 from scripts.field_score import verify as verify_field
@@ -65,6 +69,7 @@ from sightline import astra
 from sightline.app import ROOT
 from sightline.contracts import Analysis, Clip
 from sightline.demo import install_demo, read_demo
+from sightline.encounters.examples import load_study
 from sightline.examples import SOURCES, photo_study
 from sightline.frames import handoff
 from sightline.geometry import guide_image
@@ -393,6 +398,28 @@ def audit_acceptance(root: Path):
 
 def audit(root: Path = ROOT):
     report = audit_spatial(root)
+    study = load_study(root / "demo/encounters", verify_media=True)
+    scored = score_video(study.model_dump(by_alias=True))
+    require(
+        scored == json.loads((root / "docs/encounter-video.json").read_bytes()),
+        "The video results do not match the eight recorded reports.",
+    )
+    report["video_comparison"] = scored["totals"]
+    density = score_density(
+        json.loads((root / "demo/encounters/density-study.json").read_bytes()), study=study
+    )
+    require(
+        density == json.loads((root / "docs/encounter-density.json").read_bytes()),
+        "The frame comparison does not match its paired reports.",
+    )
+    report["frame_comparison"] = density["totals"]
+    report["native_reach"] = audit_native_reach(root)
+    visit = public_visit(root / "demo")
+    report["encounter"] = {
+        "source": visit["source"],
+        "mapped": {k: row["mapped"] for k, row in visit["lanes"].items()},
+        "observations": visit["lanes"]["astra"]["event_count"],
+    }
     report["shopper"] = verify_shopper(root)
     report["glance"] = verify_glance(root)
     report["referent"] = verify_referent(root)

@@ -18,7 +18,9 @@ from zipfile import ZipFile
 
 import httpx
 
-from scripts.package import APP, ROOT, verify
+from scripts.encounter_demo import EXAMPLE_ROUTE, public_visit
+from scripts.package import APP, ROOT, production_files, verify
+from sightline.encounters.examples import MODES, QR_MOVIES, REACH_MOVIES, SHOWCASE, load_study, replay
 
 HOST = "127.0.0.1"
 
@@ -50,6 +52,10 @@ def check_assets(html: str, root: Path, read):
         raise ValueError("Unresolved app fonts")
     for route in sorted(fonts):
         check_file(route)
+    if (root / "assets.json").is_file():
+        for name in sorted(production_files(root)):
+            if name.startswith("assets/") and "/" + name not in assets | fonts:
+                check_file("/" + name)
 
 
 def request_checks(port):
@@ -60,6 +66,8 @@ def request_checks(port):
 
         assert get("/api/health").json()["application"] == "sightline"
         catalog = get("/api/catalog").json()
+        assert get("/api/capabilities").json() == {k: v for k, v in catalog.items() if k != "studies"}
+        assert get("/api/runs/active").json() == []
         assert catalog["photo_study"] and not catalog["astra"] and not catalog["gaze"]
         assert {row["id"] for row in catalog["studies"]} == {"demo", "rotation", "subtle"}
         assert len(get("/api/photo-study").json()["photos"]) == 12
@@ -72,7 +80,22 @@ def request_checks(port):
         assert get("/api/pose.wasm").content.startswith(b"\x00asm")
         assert get("/api/studies/demo").json()["windows"][0] == [0, 500]
         assert get("/api/customer-reports").json() == []
+        assert get("/api/encounters").json() == {"items": [], "total": 0}
+        assert get(EXAMPLE_ROUTE).json() == public_visit(ROOT / "demo")
+        saved = load_study(verify_media=True)
+        for case in saved.films:
+            for mode in MODES:
+                assert get(f"{EXAMPLE_ROUTE}/{case}/{mode}").json() == replay(saved, case, mode)
+        for asset, (filename, mime) in SHOWCASE.items():
+            sample = get(f"{EXAMPLE_ROUTE}/{asset}")
+            assert sample.headers["content-type"] == mime
+            assert sample.content == (ROOT / "demo/encounters" / filename).read_bytes()
+        assert get("/assets.json").content == (ROOT / "dist/assets.json").read_bytes()
         check_assets(get("/").text, ROOT / "dist", lambda ref: get(ref).content)
+        for movie in (*("qr/" + name for name in QR_MOVIES), *REACH_MOVIES):
+            response = get("/" + movie)
+            assert response.headers["content-type"] == "video/mp4"
+            assert response.content == (ROOT / "demo/encounters" / movie).read_bytes()
         for filename, mime in (("moment-02.webp", "image/webp"), ("visit-A-reachB.mp4", "video/mp4")):
             response = get("/api/interactions/" + filename)
             assert response.headers["content-type"] == mime
@@ -87,7 +110,7 @@ def request_checks(port):
         assert video.status_code == 206 and len(video.content) == 1024
         assert b"ftyp" in video.content
         print(
-            "Fresh runtime verified the inline icon, scripts, styles, fonts, shopper video and still, range video, studies, reports and WebAssembly."
+            "Fresh runtime verified the example report and movie, empty history, inline icon, scripts, styles, fonts, shopper video and still, range video, studies, reports and WebAssembly."
         )
 
 
@@ -106,11 +129,23 @@ def verify_source(root, exe, offline, kwargs):
         }
 
     shipped = assets()
+    print("Installing the locked development environment from the archive.", flush=True)
     subprocess.run(
         ["uv", "sync", "--frozen", "--link-mode", "copy", *frozen], check=True, timeout=360, **kwargs
     )
     subprocess.run([pnpm, "install", "--frozen-lockfile", *frozen], check=True, timeout=360, **kwargs)
-    subprocess.run([str(exe), "-m", "scripts.verify", "--no-browser"], check=True, timeout=600, **kwargs)
+    # A hidden Windows child can lose its console. Capture diagnostics before
+    # the temporary installation and its test logs are cleaned up.
+    print("Running the full non-browser verification plan on the extracted source.", flush=True)
+    result = subprocess.run(
+        [str(exe), "-m", "scripts.verify", "--no-browser"],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        timeout=1800,
+        **kwargs,
+    )
+    print(result.stdout.decode("utf-8", errors="replace").strip(), flush=True)
+    result.check_returncode()
     rebuilt = assets()
     if not shipped or shipped != rebuilt:
         mismatched = sorted(
@@ -152,7 +187,11 @@ def run(path: Path, offline: bool = True, *, source: bool = False):
         exe = root / (".venv/Scripts/python.exe" if os.name == "nt" else ".venv/bin/python")
         for module in ["scripts.audit_release", "scripts.recheck", "scripts.pilot"]:
             params = [str(exe), "-m", module] + (["--practice"] if module == "scripts.pilot" else [])
-            check = subprocess.run(params, stdout=subprocess.PIPE, check=True, timeout=120, **kwargs)
+            # The evidence audit decodes the complete film archive. It can exceed
+            # two minutes on a busy CPU even when all the underlying checks pass.
+            timeout = 600 if module == "scripts.audit_release" else 120
+            print(f"Running {module} on the extracted files.", flush=True)
+            check = subprocess.run(params, stdout=subprocess.PIPE, check=True, timeout=timeout, **kwargs)
             if module == "scripts.pilot":
                 assert json.loads(check.stdout)["practice"]
             print("Passed", module, flush=True)

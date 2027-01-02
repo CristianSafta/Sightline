@@ -8,11 +8,13 @@ Start the [installed app](../README.md#run-locally). These requests only read da
 
 ```sh
 curl http://127.0.0.1:8765/api/health
+curl http://127.0.0.1:8765/api/capabilities
 curl http://127.0.0.1:8765/api/catalog
+curl http://127.0.0.1:8765/api/encounters/example/A/video
 curl http://127.0.0.1:8765/api/studies/demo
 ```
 
-The health response is `{"application":"sightline","schema":1}`. The catalog lists studies and the local availability of photo examples, gaze estimation, the detector and Astra. The demo response contains the grid, media metadata, reference revision, time windows and runs. For the 20-second example, expect 40 windows beginning with `[0,500]`. Check [the generated OpenAPI schema](http://127.0.0.1:8765/openapi.json) for the request models in your running version. Interactive Swagger and ReDoc pages are disabled.
+The health response is `{"application":"sightline","schema":1}`. Use `GET /api/capabilities` for model and example availability. The catalog also includes study and run summaries. While an older Workspace run is active, poll `GET /api/runs/active` for just the active run IDs, statuses and progress values. Refresh the catalog and open study once when the set of IDs changes. The demo response contains the grid, media metadata, reference revision, time windows and runs. For the 20-second example, expect 40 windows beginning with `[0,500]`. Check [the generated OpenAPI schema](http://127.0.0.1:8765/openapi.json) for the request models in your running version. Interactive Swagger and ReDoc pages are disabled.
 
 ## Request rules
 
@@ -20,7 +22,45 @@ The health response is `{"application":"sightline","schema":1}`. The catalog lis
 - Use JSON unless the endpoint takes a file. `POST` and `PUT` require a content length. The default request limit is 128 KiB. Photo operations allow 4 MiB, cue requests 24 KiB and multipart uploads 81 MiB including the envelope. The video itself must fit 80 MiB.
 - Use IDs returned by the service. Treat dates stored as `created` as Unix milliseconds. Media positions are milliseconds from the beginning of the normalized clip. Image coordinates are fractions with the origin at the top left.
 
+## Shopper video reports
+
+With [ShopBench](shopbench.md) installed, the catalog includes `shopbench` set to true. The read-only route `GET /api/shopbench/{asset}` serves the viewer at `index.html`, its `gallery.js` script, `manifest.json`, `videos/<id>.mp4` and `truth/<id>.json`. These synthetic examples use no report IDs and viewing them runs no models.
+
+The [installed dashboard](encounters.md) uses the following endpoints. The examples work with a fresh database. Replace the default port with the one printed by your launcher.
+
+| Endpoint | Behavior |
+| --- | --- |
+| `GET /api/encounters/example/{case}/{mode}` | Read a recorded film A, B, C or D using `video` or `stills`. The older `GET /api/encounters/example` returns the original A stills report. These reads leave History unchanged. |
+| `GET /api/encounters/example/{asset}` | Bundled movies and posters from a fixed [file list](../sightline/encounters/examples.py). Supports byte ranges. |
+| `POST /api/uploads` | Send multipart field `file`. A successful `201` returns an ID and the normalized dimensions and duration. Discard unlinked media with `DELETE /api/uploads/{mid}`. |
+| `POST /api/encounters` | Start one or both models. A `202` response contains the report ID. Each enabled worker can finish independently. |
+| `GET /api/encounters/{rid}` | Poll the report. The `lanes` object contains only the requested models. Each has a status, progress, stage, elapsed time and either a result or a safe error when finished. |
+| `GET /api/encounters` | List newest reports. The default limit is 24 and the maximum is 100. |
+| `POST /api/encounters/search` | Search report titles with `search`, `offset` and `limit`. The search text stays out of the URL. |
+| `POST /api/encounters/{rid}/cancel` | Stop queued or active work. Completed results remain. In-flight provider usage can still be billed. |
+| `DELETE /api/encounters/{rid}` | Remove an inactive report and release its media if no references remain. |
+
+**Starting a local analysis.** In [Start](../sightline/encounters/service.py) use the upload ID as `media_id`, a fresh lowercase 32-character hex `request_key`, a printable `title` of at most 80 characters, `local: true` and `astra: false`. Use the same request key and same parameters when recovering a lost acknowledgement. Changing the input, model selection or sampling mode with the same key conflicts. A deliberate new analysis uses a new request key.
+
+**Local model.** The catalog reports `gaze` for Gaze-LLE, `page` for PaGE Small+ and `detector` for the shared head detector. With `local: true`, choose `local_model: "page"` or `local_model: "gazelle"` (default). The same local lane returns the chosen model, version and device. Reports saved before this field existed retain Gaze-LLE. A different choice needs a fresh request key.
+
+**Astra sampling.** When the catalog advertises `astra_every_frame`, set `astra_every_frame: true` with `astra_mode: "video"` and the usual video approval to request all 12 fps. Omit it or send false for adaptive sampling. True is invalid for stills or local-only requests. The flag is part of request identity and appears in summary and detail, defaulting to false for older records. It describes the request. Check `video.full_ms` for actual coverage. Both choices keep the 12 gaze questions.
+
+**Local sampling.** When the catalog advertises `local_every_frame`, set `local_every_frame: true` alongside `local: true` to request a reading for every frame of the normalized 12 fps video. The default is false for 12 samples, including older saved reports. Both the summary and detail expose the flag. Astra's schedule and consent are independent.
+
+**Provider approval.** Connect through the installed UI. `GET /api/openai/connection` exposes a source and a revision number. The number binds approval to that server connection. With explicit approval, `astra: true` requires `consent: true` and the current `revision`. Set `astra_mode` explicitly. The UI defaults to `video` and requires `video_consent: true`. The API keeps `stills` as the default for earlier clients and forbids video consent in that mode. See the [request and evidence contracts](encounter-astra.md).
+
+**Reading results.** All positions are normalized. For native video, `video.full_ms` lists verified full-frame times, `video.gaze_ms` maps the requested gaze schedule to confirmed playback times, and `video.remote_deleted` records upload deletion. A missing gaze frame is marked unclear. An action list of `null` means unavailable. An empty array means the analysis did not find an assessable event. Clients should preserve this distinction. `cost_usd` is a pre-credit estimate where available.
+
+### Optional shelf calibration
+
+When the catalog includes `encounter_shelf`, a visit may include a `shelf` object. Omit it to leave mapping off. Its fields are `source` (either `frame` or `photo`), `corners` (four normalized image pairs in TL, TR, BR, BL order), integer `rows` and `cols` from 1 to 4, and an optional `camera` containing `width_m` and `height_m` (0.1–20) and `focal_px` (10–50,000). Measurements refer to the rectangle between the QR centres. The setup belongs to the request key and the report detail. It is excluded from inference and History summaries. The server checks the geometry, while the browser performs decoding and pose estimation.
+
+The separate local export uses `sightline-shelf-observations/1`. It includes the source models, clip-relative times, normalized corners, an optional camera-to-shelf pose and separate gaze and action arrays. Unplaced points retain a null projection. Shelf UV runs right and down from the top left. Metric coordinates run right and up from the bottom left with Z fixed at zero. The camera looks down its local negative Z axis. A reported camera move disables projection. The demo shelf reference is local to the sample scene. No Auki credentials, registered domain or remote service are required.
+
 ## Example write and retry
+
+The following example is for the earlier counts experiment. Its payload is independent of the video reports above.
 
 Use a disposable library for this example. The following `POST /api/customer-reports` payload records one scripted visit. Send it as JSON with the application header. Generate a fresh 32-character lowercase hexadecimal ID for each new report.
 
@@ -49,7 +89,7 @@ Each combination appears once, with a positive integer `n`. A [customer report](
 | Request | Contract |
 | --- | --- |
 | `POST /api/uploads` | Send multipart field `file`. Returns `201` with media ID and normalized metadata. `DELETE /api/uploads/{mid}` discards an unattached upload. |
-| `GET /api/media/{mid}/{asset}` | Fetch `video.mp4` or `frame.webp`. Selected examples also offer `empty.webp`. |
+| `GET /api/media/{mid}/{asset}` | Fetch `video.mp4` or its first frame as `frame.webp`. Single byte ranges support seeking. A missing or changed recording returns `422` until you restore the original or import a new copy under a new ID. Selected examples also offer `empty.webp`. |
 | `POST /api/studies` | Send `media_id`, `title` and `layout`. Returns `201` and an `id`. |
 | `GET /api/studies/{sid}` | Read the study, reference, windows, run status and results. `DELETE` on this path removes an eligible study and its runs. |
 | `PUT /api/studies/{sid}/reference` | Send the current `revision` and one `values` entry per window. A stale revision conflicts. Scripted labels are fixed. |
@@ -65,7 +105,9 @@ A [layout](../sightline/contracts.py) specifies four clockwise `corners` startin
 
 - `manual` takes a JSON **string** in `answer` conforming to the study prompt. The server validates it immediately.
 - `gaze` requires local weights. Optionally set `tracker` to `flow` or `detector`. The latter needs the head detector.
-- `astra` requires a configured server and explicit `consent: true`. It can send media externally and incur charges. See [Astra](astra.md).
+- `astra` requires a configured server, explicit `consent: true` and the approved connection `revision`. It can send media externally and incur charges. See [Astra](astra.md).
+
+**Paid client migration.** Read `GET /api/openai/connection` at the point of approval. Pass that integer `revision` with Workspace runs, Astra photo predictions, and `POST /api/visit-astra/{stage}` for both `select` and `label`. Use the same revision for both stages of one approved visit. This value is separate from the study label revision. These endpoints return 409 for missing or expired approval revisions. On a connection change or a restart, discard the approval and let the operator review the input again. Never substitute the latest revision or retry automatically.
 
 A run can be `queued`, `running` or `cancelling`. Terminal states are `done`, `cancelled` and `failed`. Never automatically repeat a paid submission after a timeout. Inspect the study and provider usage first.
 

@@ -26,6 +26,7 @@ test('still photo inspection, independent choice, filters and a link to the exac
   })
   await page.route('**/api/photo-study', (route) => route.fulfill({ json: { layout, photos: shots } }))
   await page.goto('/#/study/demo')
+  await button(page, 'Research tools').click()
   await page.getByRole('link', { name: 'Photos', exact: true }).click()
   await expect(button(page, 'A2, 95 photos, 18.6%')).toBeVisible()
   await page.getByRole('link', { name: 'Inspect 12 synthetic examples' }).click()

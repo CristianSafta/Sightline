@@ -111,13 +111,22 @@ export type Study = StudyBase & {
 }
 export type Catalog = {
   photo_study: boolean
+  shopbench?: boolean
   gaze: boolean
+  page?: boolean
   detector: boolean
   device: 'intel-gpu' | 'cpu' | 'invalid'
   gaze_error: string | null
   astra: boolean
+  visit_astra?: boolean
+  encounter_video?: boolean
+  encounter_shelf?: boolean
+  astra_every_frame?: boolean
+  local_every_frame?: boolean
   studies: Item[]
 }
+export type Capabilities = Omit<Catalog, 'studies'>
+export type RunProgress = Pick<Summary, 'id' | 'progress' | 'status'>
 export const studyUrl = (id: string) => '/api/studies/' + encodeURIComponent(id)
 export const mediaUrl = (id: string, name = 'video.mp4') =>
   asset('/api/media/' + encodeURIComponent(id) + '/' + name)
@@ -165,7 +174,12 @@ export async function apiResponse<T>(
     return { data: packagedData<T>(path), headers: new Headers() }
   }
   const options: RequestInit = { method, signal, headers: { 'X-Sightline': '1' } }
-  if (body instanceof FormData) options.body = body
+  if (body instanceof ArrayBuffer) {
+    options.body = body
+    options.redirect = 'error'
+    options.mode = 'same-origin'
+    options.headers = { ...options.headers, 'Content-Type': 'application/octet-stream' }
+  } else if (body instanceof FormData) options.body = body
   else if (body !== undefined) {
     options.body = JSON.stringify(body)
     options.headers = { ...options.headers, 'Content-Type': 'application/json' }

@@ -1,0 +1,140 @@
+{
+  "design_sha256": "6e3c68fe94aa9b9b41bdbf89497c5f6e1bfd2c61c0a17888f3e81ed16cf4a14e",
+  "reader": "gpt-6.3-astra / Codex",
+  "distance_fraction": 0.1,
+  "photos": {
+    "strict": {
+      "samples": 60,
+      "mapped": 4,
+      "near": 4,
+      "far": 0,
+      "declined": 56,
+      "near_05": 1,
+      "near_15": 4,
+      "median_diagonal_pct": 5.882,
+      "zone_correct": 3,
+      "bay_correct": 4,
+      "zone_answered": 4,
+      "eyes": 4,
+      "inferred": 0
+    },
+    "extended": {
+      "samples": 60,
+      "mapped": 35,
+      "near": 29,
+      "far": 6,
+      "declined": 25,
+      "near_05": 15,
+      "near_15": 33,
+      "median_diagonal_pct": 5.293,
+      "zone_correct": 28,
+      "bay_correct": 32,
+      "zone_answered": 35,
+      "eyes": 6,
+      "inferred": 29
+    },
+    "local": {
+      "samples": 60,
+      "mapped": 45,
+      "near": 23,
+      "far": 22,
+      "declined": 15,
+      "near_05": 14,
+      "near_15": 32,
+      "median_diagonal_pct": 8.994,
+      "zone_correct": 30,
+      "bay_correct": 39,
+      "zone_answered": 45
+    },
+    "paired": {
+      "gained": 25,
+      "lost": 0,
+      "delta_pp": 41.67,
+      "interval_pp": [
+        28.33,
+        55.0
+      ],
+      "people_gained": 18,
+      "people_lost": 0,
+      "common": {
+        "strict": {
+          "samples": 4,
+          "mapped": 4,
+          "near": 4,
+          "far": 0,
+          "declined": 0,
+          "near_05": 1,
+          "near_15": 4,
+          "median_diagonal_pct": 5.882
+        },
+        "extended": {
+          "samples": 4,
+          "mapped": 4,
+          "near": 4,
+          "far": 0,
+          "declined": 0,
+          "near_05": 1,
+          "near_15": 4,
+          "median_diagonal_pct": 5.658
+        }
+      },
+      "inferred": {
+        "samples": 29,
+        "mapped": 29,
+        "near": 24,
+        "far": 5,
+        "declined": 0,
+        "near_05": 14,
+        "near_15": 27,
+        "median_diagonal_pct": 5.152
+      },
+      "inferred_when_strict_declined": {
+        "samples": 29,
+        "mapped": 29,
+        "near": 24,
+        "far": 5,
+        "declined": 0,
+        "near_05": 14,
+        "near_15": 27,
+        "median_diagonal_pct": 5.152
+      },
+      "new_points": {
+        "samples": 31,
+        "mapped": 31,
+        "near": 25,
+        "far": 6,
+        "declined": 0,
+        "near_05": 14,
+        "near_15": 29,
+        "median_diagonal_pct": 5.293
+      }
+    }
+  },
+  "video": {
+    "strict": {
+      "samples": 96,
+      "eyes": 0,
+      "inferred": 0,
+      "mapped": 0,
+      "declined": 96,
+      "clips_mapped": 0,
+      "min_per_clip": 0,
+      "max_per_clip": 0
+    },
+    "extended": {
+      "samples": 96,
+      "eyes": 0,
+      "inferred": 39,
+      "mapped": 39,
+      "declined": 57,
+      "clips_mapped": 8,
+      "min_per_clip": 2,
+      "max_per_clip": 7
+    },
+    "paired": {
+      "both": 0,
+      "new_inferred": 39,
+      "lost": 0
+    }
+  }
+}

@@ -44,7 +44,7 @@ class Count(_ReportFields):
 class Save(_ReportFields):
     id: Identifier
     source: Literal["local", "sample"]
-    reader: Literal["operator", "import"]
+    reader: Literal["operator", "import", "astra"]
     counts: list[Count] = Field(min_length=1, max_length=64, fail_fast=True)
 
     @field_validator("counts")

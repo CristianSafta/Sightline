@@ -2,16 +2,20 @@
 
 import logging
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from concurrent.futures import CancelledError, Future, ThreadPoolExecutor
+from contextlib import contextmanager
+from functools import partial
 from threading import RLock
 
 from sightline import astra, gaze
+from sightline.astra.connection import Connection
 from sightline.contracts import Analysis, AnalysisError, Clip
 from sightline.gaze import detector
 from sightline.storage import Conflict, Method, Store
 
 Estimator = Callable[[Clip, Callable[[int], None]], Analysis]
+Schedule = Callable[[str, Callable[[], None]], Future[None]]
 logger = logging.getLogger(__name__)
 
 
@@ -20,7 +24,8 @@ class Cancelled(Exception):
 
 
 class Workers:
-    def __init__(self, store: Store):
+    def __init__(self, store: Store, openai: Connection | None = None):
+        self.openai = openai or Connection()
         self.store = store
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="estimate")
         self._futures: dict[str, Future[None]] = {}
@@ -49,12 +54,29 @@ class Workers:
             with self._lock:
                 self._photo_active = False
 
+    @contextmanager
+    def reserve(self) -> Iterator[Schedule]:
+        """Hold one place across the database insert and dispatch on the shared serial worker."""
+        with self._lock:
+            if self._closing:
+                raise Conflict("The server is shutting down.")
+            if len(self._futures) + self._photo_active >= 5:
+                raise Conflict("The queue is full. Wait for an analysis to finish.")
+            yield self._schedule
+
+    def _schedule(self, rid: str, work: Callable[[], None]) -> Future[None]:
+        future = self.pool.submit(work)
+        self._futures[rid] = future
+        future.add_done_callback(lambda _: self._forget(rid))
+        return future
+
     def submit(
         self,
         sid: str,
         method: Method,
         *,
         consent: bool = False,
+        revision: int | None = None,
         answer: str = "",
         tracker: str | None = None,
     ) -> str:
@@ -69,9 +91,15 @@ class Workers:
         if method == "astra":
             if not consent:
                 raise AnalysisError("Confirm permission to send the silent clip and guide to OpenAI.")
-            if not astra.available():
-                raise Conflict("The server needs OPENAI_API_KEY for a live run.")
-            estimate = astra.analyze
+            approved = self.openai.require_revision(revision)
+
+            def estimate(clip, progress):
+                def get_key():
+                    progress(1)  # Recheck cancellation at dispatch without lowering progress.
+                    return self.openai.key(approved)
+
+                self.openai.key(approved)  # Reject disconnected jobs before doing expensive work.
+                return astra.analyze(clip, progress, get_key=get_key)
         else:
             status = gaze.status()
             if not status["available"]:
@@ -79,20 +107,14 @@ class Workers:
             if tracker == "detector" and not detector.ready():
                 raise Conflict("Install the local head detector before choosing this tracker.")
             estimate = gaze.analyze_detection if tracker == "detector" else gaze.analyze
-        with self._lock:
-            if self._closing:
-                raise Conflict("The server is shutting down.")
-            if len(self._futures) + self._photo_active >= 5:
-                raise Conflict("The queue is full. Wait for an analysis to finish.")
+        with self.reserve() as schedule:
             rid = self.store.enqueue(sid, method)
             try:
-                future = self.pool.submit(self._work, rid, clip, estimate)
+                schedule(rid, partial(self._work, rid, clip, estimate))
             except Exception as exc:
                 message = "Could not schedule this analysis. Check the server before retrying."
                 self.store.finish(rid, None, error=message)
                 raise Conflict(message) from exc
-            self._futures[rid] = future
-            future.add_done_callback(lambda _: self._forget(rid))
             return rid
 
     def _forget(self, rid: str):

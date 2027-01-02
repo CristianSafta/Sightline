@@ -1,6 +1,8 @@
 # What the evidence supports
 
-Each row describes a separate study. Use the linked report to find its inputs, scoring rules and limitations. Start with the [two-minute walkthrough](demo.md) to see the difference between a row total and a linked visit.
+The [cross-study audit](benchmark-audit.md) compares definitions, timing windows and denominators. The [local held-out results](shopbench-heldout.md) cover the 18 remaining ShopBench shoppers.
+
+For the main application, start with the [illustrated video tour](encounters.md) and the [paired video and stills results](encounter-results.md). Each row below describes a separate study. The [earlier walkthrough](demo.md) explains the difference between a row total and a linked visit.
 
 | Question | Observation | Boundary |
 | --- | --- | --- |

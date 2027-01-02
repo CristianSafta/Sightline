@@ -1,8 +1,28 @@
 # How fine a shelf grid can the local model support?
 
-This test isolates one question. Given a retail image and the shopper's annotated head box, can the [local gaze estimator](gaze.md) assign the indicated product to the right part of a marked shelf? It tests **Gaze-LLE on still photographs**. It provides no measurements of Astra, Auki's internal system, video tracking, duration, purchase intent or actual eye fixation.
+Given a retail image and the shopper's annotated head box, can a model assign the indicated product to the right part of a marked shelf? The original study measured [Gaze-LLE](gaze.md). We added a matched PaGE run and the archived Astra responses on those same 512 photographs. This measures agreement with instructed targets. It cannot establish video tracking performance, attention duration, purchase intent or actual eye fixation.
 
-## Findings
+## Comparing all three models
+
+In **Experiments → Explore the benchmark**, the three-way comparison starts with the 375 photographs that all three methods answered. Choose **Astra vs Gaze-LLE** to recover the original 395-photo comparison. The filters change the denominator because the models withheld different answers.
+
+| Method | Answers across 512 | Exact hits on 375 shared answers | Exact hits across 512 | False shelf assignments among 195 outside targets |
+| --- | ---: | ---: | ---: | ---: |
+| Astra · Codex | 511 | 263 (70.1%) | 352 | 26 |
+| Gaze-LLE | 396 | 223 (59.5%) | 239 | 34 |
+| PaGE ViT-S+ Distill | 484 | 230 (61.3%) | 274 | 45 |
+
+**PaGE answered more often than Gaze-LLE.** It delivered 35 additional correct answers overall, along with 11 additional false shelf assignments. On the 376 images both local models answered, PaGE had seven more exact hits. The 95% interval for PaGE minus Gaze-LLE spans −1.9 to +5.8 percentage points. This study cannot establish an exact-cell winner between the two local models.
+
+We also measured the distance from each local model's raw heatmap peak to the instructed target, including every withheld prediction. On axes normalized to 0–1, mean Euclidean distance fell from 0.168 for Gaze-LLE to 0.152 for PaGE. A closer point can still cross a shelf boundary. Astra returned categories in this study, so it has no matching point-distance score.
+
+### Reproducing the PaGE comparison
+
+After [reproducing the original GOO-Real run](reproduction.md) and installing PaGE, run `python -m scripts.page_retail` with `SIGHTLINE_DEVICE=cpu`. The [scorer](../scripts/page_retail.py) verifies the source shards, ordered annotations and archived decisions. PaGE receives only the original RGB image and head box, the same inputs as Gaze-LLE. Astra's recorded inputs had the head and shelf grid marked on the image.
+
+Both local models use the existing 0.5 in-frame and 0.14 combined evidence thresholds. A peak on the head also withholds the prediction. The score scales can differ between models. We kept the rule fixed throughout. The [aggregate results](page-retail.json) include the 60-photo pilot, 452-photo follow-up, grid confusion counts, model-specific answer counts and paired differences from 10,000 participant resamples. Per-image data stay under `.local/bench`. The PaGE run used PyTorch FP32 on four CPU threads. Timing was collected under a different system load from the original run.
+
+## Original Gaze-LLE findings
 
 **The local estimator is more useful for distinguishing bays than identifying a precise shelf cell.** On 512 held-out images it returned 396 answers (77.3% coverage). Of those answers, 317 correctly identified whether the target was on the marked bay. With six zones, just 104 of 227 answered on-bay photographs landed in the exact zone. That leaves considerable room for improvement before using the estimates for merchandising decisions.
 

@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { ZoomIn, ZoomOut } from 'lucide-react'
 import { LocalImage } from './clipMedia'
 import { Dialog } from './kit'
-import './visitRecheck.css'
 
 // On a narrow screen, fitting the image to the dialog alone enlarges it
 // very little. Keep the selected point in view as the picture expands.

@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { stressRanking, type Allocation } from './allocation'
 import { percent } from './utils'
-import './ranking.css'
 
 function name(z: Allocation) {
   return z.id + (z.name && z.name !== z.id ? ' · ' + z.name : '')

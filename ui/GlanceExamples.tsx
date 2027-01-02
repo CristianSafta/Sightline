@@ -9,7 +9,6 @@ import { type Episode, type Product, episodeLink, products, slots, toProduct } f
 import { GlanceImage } from './GlanceImage'
 import { PhotoPairs } from './PhotoPairs'
 import { downloadJson } from './portable'
-import './glanceExamples.css'
 
 type Picture = keyof typeof full.frames
 type Now = keyof typeof close.answers.examples

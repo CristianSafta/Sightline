@@ -101,6 +101,7 @@ try {
   }
   await transfer.click()
   await expect(page).toHaveURL(/#\/actions\?study=transfer$/)
+  await button('Research tools').click()
   await page.getByRole('link', { name: 'Workspace', exact: true }).click()
   await expect(page.locator('.overlay.heatmap')).toBeVisible()
   assert.deepEqual(issues, [])

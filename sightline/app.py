@@ -11,26 +11,31 @@ from threading import Lock
 from typing import Literal
 from urllib.parse import urlparse
 
-from fastapi import FastAPI, Request, UploadFile
+from fastapi import Depends, FastAPI, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import Field, StrictBool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from sightline import astra, cue_review, examples, gaze
+from sightline import astra, cue_review, examples, gaze, playback
+from sightline.astra import connection, visits
 from sightline.contracts import AnalysisError, Layout, Record, Zone
 from sightline.customer_counts import make_router as customer_router
 from sightline.demo import install_demo
+from sightline.encounters import routes as encounter_routes
+from sightline.encounters import shopbench
+from sightline.encounters.examples import QR_MOVIES, REACH_MOVIES
+from sightline.encounters.service import Pipeline
 from sightline.export import csv_run, export_run
 from sightline.files import exclusive_home
 from sightline.frames import handoff
-from sightline.gaze import detector
+from sightline.gaze import detector, page
 from sightline.geometry import guide_image
 from sightline.inspection.journal import make_router as inspection_router
 from sightline.interactions import MEDIA as INTERACTIONS
 from sightline.jobs import Workers
-from sightline.media import MAX_BYTES, normalize
+from sightline.media import MAX_BYTES, movie_bytes, normalize
 from sightline.photos import make_router as photo_router
 from sightline.registration import REGISTRATION
 from sightline.research import transfer
@@ -52,6 +57,7 @@ class RunRequest(Record):
     method: Method
     tracker: Literal["flow", "detector"] | None = None
     consent: StrictBool = False
+    revision: int | None = Field(default=None, ge=0, strict=True)
     answer: str = Field(default="", max_length=32000)
 
 
@@ -76,8 +82,14 @@ async def expire(store: Store, stop: asyncio.Event):
 
 
 def create_app(
-    home: Path | None = None, demo: Path | None = ROOT / "demo", ui: Path | None = ROOT / "dist"
+    home: Path | None = None,
+    demo: Path | None = ROOT / "demo",
+    ui: Path | None = ROOT / "dist",
+    *,
+    visit_key: str | None = None,
 ):
+    openai = connection.Connection(visit_key)
+
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         directory = home or Path(os.environ.get("SIGHTLINE_HOME") or ROOT / ".local" / "data")
@@ -85,7 +97,9 @@ def create_app(
             store = Store(directory, demo)
             install_demo(store)
             app.state.store = store
-            app.state.workers = Workers(store)
+            app.state.playback_slots = asyncio.Semaphore(2)
+            app.state.workers = Workers(store, openai)
+            app.state.encounters = Pipeline(store, openai, app.state.workers)
             stop = asyncio.Event()
             cleanup = asyncio.create_task(expire(store, stop))
             try:
@@ -96,7 +110,11 @@ def create_app(
                 try:
                     await cleanup
                 finally:
-                    await asyncio.to_thread(app.state.workers.close)
+                    openai.disconnect()
+                    try:
+                        await asyncio.to_thread(app.state.encounters.close)
+                    finally:
+                        await asyncio.to_thread(app.state.workers.close)
 
     app = FastAPI(title="Sightline", lifespan=lifespan, docs_url=None, redoc_url=None)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=LOCAL_HOSTS)
@@ -105,8 +123,16 @@ def create_app(
 
     @app.middleware("http")
     async def local_only(request: Request, call_next):
-        # No CORS. Reject cross-site usage, including requests that could spend API credit.
-        if request.headers.get("sec-fetch-site") == "cross-site":
+        # Allow a link to open the public shell in its own top-level tab, including
+        # links followed from a browser extension. No cross-site API reads, embeds
+        # or writes. The shell never starts a model from a URL parameter.
+        landing = (
+            request.method == "GET"
+            and request.url.path in {"/", "/index.html"}
+            and request.headers.get("sec-fetch-mode") == "navigate"
+            and request.headers.get("sec-fetch-dest") == "document"
+        )
+        if request.headers.get("sec-fetch-site") == "cross-site" and not landing:
             return problem("Local access only.", 403)
         if request.method not in ("GET", "HEAD"):
             origin = request.headers.get("origin")
@@ -116,6 +142,12 @@ def create_app(
                 return problem("Missing application header.", 403)
             length = request.headers.get("content-length")
             max_length = MAX_BYTES + 1024 * 1024 if request.url.path == "/api/uploads" else 128 * 1024
+            if request.url.path.startswith(connection.PATH + "/"):
+                max_length = 384
+            if request.url.path.startswith(visits.PATH + "/"):
+                max_length = visits.LIMIT.get(request.url.path.split("/")[-1], 128 * 1024)
+                if request.headers.get("content-type", "").split(";")[0] != "application/json":
+                    return problem("Expected visit pictures as JSON.", 415)
             if request.url.path in {
                 "/api/photos/guide",
                 "/api/photos/predict",
@@ -147,7 +179,9 @@ def create_app(
         return problem(str(exc), 422)
 
     @app.exception_handler(RequestValidationError)
-    async def failed_validation(_, exc: RequestValidationError):
+    async def failed_validation(request: Request, exc: RequestValidationError):
+        if request.url.path.startswith(visits.PATH + "/"):
+            return problem("Invalid visit analysis request.", 422)
         first = exc.errors()[0]
         return problem(f"{first['loc'][-1]} — {first['msg']}", 422)
 
@@ -192,18 +226,33 @@ def create_app(
         path, mime = REGISTRATION[file]
         return FileResponse(ROOT / path, media_type=mime)
 
-    @app.get("/api/catalog")
-    def catalog():
+    @app.get("/api/capabilities")
+    def capabilities():
         status = gaze.status()
+        connected = bool(openai.key())
         return {
-            "studies": db().catalog(),
             "photo_study": examples.available(demo),
+            **({"shopbench": True} if shopbench.available(demo) else {}),
             "gaze": status["available"],
-            "detector": status["available"] and detector.ready(),
+            "page": page.available(),
+            "detector": detector.ready(),
             "device": status["device"],
             "gaze_error": status["error"],
-            "astra": astra.available(),
+            "astra": connected,
+            "visit_astra": connected,
+            "encounter_video": True,
+            "encounter_shelf": True,
+            "astra_every_frame": True,
+            "local_every_frame": True,
         }
+
+    @app.get("/api/catalog")
+    def catalog():
+        return {"studies": db().catalog(), **capabilities()}
+
+    @app.get("/api/runs/active")
+    def active_runs():
+        return db().active_runs()
 
     @app.get("/api/photo-study")
     def photo_examples():
@@ -298,6 +347,25 @@ def create_app(
             raise Missing("No extended comparison in this build.")
         return json.loads(file.read_bytes())
 
+    @app.get("/shopbench-stop-{version}.mp4")
+    def reach_preview(version: str):
+        name = f"shopbench-stop-{version}.mp4"
+        if name not in REACH_MOVIES:
+            raise Missing("Unknown reach preview.")
+        path = ROOT / "demo" / "encounters" / name
+        if not path.is_file():
+            raise Missing("Reach preview unavailable.")
+        return FileResponse(path, media_type="video/mp4")
+
+    @app.get("/qr/{asset}")
+    def qr_movie(asset: str):
+        if asset not in QR_MOVIES:
+            raise Missing("Unknown QR clip.")
+        path = ROOT / "demo" / "encounters" / "qr" / asset
+        if not path.is_file():
+            raise Missing("The QR clip is unavailable in this build.")
+        return FileResponse(path, media_type="video/mp4")
+
     @app.post("/api/uploads", status_code=201)
     def upload(file: UploadFile):
         if not normalizing.acquire(blocking=False):
@@ -313,14 +381,20 @@ def create_app(
     def discard(mid: str):
         db().discard(mid)
 
-    @app.get("/api/media/{mid}/{asset}")
-    def media(mid: str, asset: str):
-        db().media(mid)
+    async def playback_slot():
+        # Hold through the final response chunk, including cancellation. A long
+        # library page must never load all its movies into memory at once.
+        async with app.state.playback_slots:
+            yield
+
+    @app.get("/api/media/{mid}/{asset}", dependencies=[Depends(playback_slot)])
+    def media(mid: str, asset: str, request: Request):
+        digest = db().media(mid)["digest"]
         path = db().path(mid)
         if asset == "video.mp4":
-            return FileResponse(path, media_type="video/mp4")
+            return playback.replay(request, movie_bytes(path, digest), digest)
         if asset == "frame.webp":
-            return FileResponse(path.with_suffix(".webp"), media_type="image/webp")
+            return playback.poster(movie_bytes(path, digest))
         if asset == "empty.webp" and mid in {"scene", "rotation"} and path.with_name(asset).exists():
             return FileResponse(path.with_name(asset), media_type="image/webp")
         raise Missing("Unknown media asset.")
@@ -400,6 +474,10 @@ def create_app(
 
     app.include_router(make_router(db))
     app.include_router(customer_router(db))
+    app.include_router(connection.make_router(openai))
+    app.include_router(visits.make_router(openai))
+    app.include_router(encounter_routes.make_router(lambda: app.state.encounters))
+    app.include_router(shopbench.make_router(demo))
     app.include_router(inspection_router(db))
     app.include_router(photo_router(db, lambda: app.state.workers))
 

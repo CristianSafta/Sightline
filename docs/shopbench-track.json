@@ -1,0 +1,2796 @@
+{
+  "split": "dev",
+  "manifest_sha256": "f9fa6398563fed905c99cf152fe494d889cec987a6d732b51670ae11a69d47b5",
+  "tracker_sha256": "d8750bad70baf7519baf7f2e7e3ba00ec73fb071a3dc5dfa9476ef3c951fbffb",
+  "bridge_sha256": "94e6b22ae5660bbca7af458355e3e45b6425478518a3172627e653f78fcf71eb",
+  "pyav": "19.1.0",
+  "settings": {
+    "analysis": [
+      320,
+      180
+    ],
+    "patch": [
+      10,
+      12
+    ],
+    "motion_px": 16,
+    "home_px": 4
+  },
+  "summary": {
+    "visits": 144,
+    "frames": 17682,
+    "units": 282,
+    "restored": 48,
+    "changed": 54,
+    "controls": 42,
+    "return_events": 72,
+    "selected5": {
+      "restored_hits": 42,
+      "event_hits": 52,
+      "all_restored_events": 33
+    },
+    "even5": {
+      "restored_hits": 37,
+      "event_hits": 48,
+      "all_restored_events": 30
+    },
+    "selected_only": 5,
+    "even_only": 0,
+    "gap_hits": 27,
+    "gap_hits_selected_only": 5,
+    "rule": {
+      "restored_calls": 0,
+      "restored_supported": 0,
+      "restored_stays": 0,
+      "false_alarms": 0,
+      "control_stays": 22,
+      "assessed": 22
+    },
+    "points": {
+      "visible": 34495,
+      "observed": 26757,
+      "within_12px": 26694,
+      "clear_visible": 3583,
+      "clear_observed": 60,
+      "clear_within_12px": 0
+    }
+  },
+  "cases": {
+    "006b5fb34a5f": {
+      "group": "restored",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        27,
+        55,
+        82,
+        110
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "0707e0cecb7d": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 59,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        25,
+        59,
+        94,
+        111
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "08e32b35e54b": {
+      "group": "restored",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 48,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        21,
+        48,
+        80,
+        113
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "0abcecdc9af4": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 144,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        36,
+        72,
+        144,
+        189
+      ],
+      "returns": 2,
+      "selected_hits": 2,
+      "even_hits": 2
+    },
+    "0c0bc1269d33": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 156,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        39,
+        78,
+        156,
+        182
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "0c83643175da": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 62,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        62,
+        95,
+        128,
+        195
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "0d8ab2c9d421": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        27,
+        55,
+        82,
+        110
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "0ea1c3c28c96": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 146,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        36,
+        73,
+        146,
+        179
+      ],
+      "returns": 1,
+      "selected_hits": 0,
+      "even_hits": 1
+    },
+    "112aedc915b3": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "11b1d18a769e": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 65,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        11,
+        23,
+        65,
+        107
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "12a6ff997a0a": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 67,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        10,
+        21,
+        67,
+        113
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "16eaba1ce2ee": {
+      "group": "controls",
+      "unit": "apple",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        21,
+        42,
+        63,
+        85
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "17c1b77b9a6e": {
+      "group": "changed",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 93,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        23,
+        46,
+        93,
+        118
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "184a14247d21": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 28,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        19,
+        28,
+        70,
+        113
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "1910c28922c1": {
+      "group": "controls",
+      "unit": "berry",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        26,
+        53,
+        79,
+        106
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "1ae27e44e721": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        26,
+        52,
+        78,
+        105
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "1d630f43038b": {
+      "group": "restored",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 80,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        20,
+        40,
+        80,
+        116
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "1f24cf16258d": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 37,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        18,
+        37,
+        55,
+        73
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "202e920871d9": {
+      "group": "restored",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 59,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        59,
+        128,
+        163,
+        198
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "22cfaba8f389": {
+      "group": "controls",
+      "unit": "apple",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        20,
+        40,
+        60,
+        81
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "282fde97bd22": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 56,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        28,
+        56,
+        82,
+        107
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "2893a1d7c055": {
+      "group": "controls",
+      "unit": "orange",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        15,
+        30,
+        45,
+        60
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "28fe424a68fd": {
+      "group": "restored",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 121,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        30,
+        60,
+        121,
+        181
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "292810cb83ff": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        18,
+        36,
+        54,
+        73
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "29d47ce71aad": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 128,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        32,
+        64,
+        128,
+        183
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 0
+    },
+    "2d92ca3065d5": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 54,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        27,
+        54,
+        78,
+        101
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "313c18c033e0": {
+      "group": "restored",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 55,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        27,
+        55,
+        108,
+        177
+      ],
+      "returns": 2,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "31be401175ea": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 70,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        35,
+        70,
+        88,
+        106
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "363123ae84b3": {
+      "group": "restored",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        24,
+        48,
+        72,
+        96
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "363ee29e2060": {
+      "group": "restored",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        47,
+        95,
+        143,
+        191
+      ],
+      "returns": 1,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "37de83b9c245": {
+      "group": "controls",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 34,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        17,
+        34,
+        61,
+        89
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "3cfe6bba03db": {
+      "group": "controls",
+      "unit": "berry",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        18,
+        36,
+        54,
+        72
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "3eed75010c18": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 53,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        10,
+        20,
+        53,
+        87
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "4290cbabfd8e": {
+      "group": "restored",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 99,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        21,
+        59,
+        99,
+        135
+      ],
+      "returns": 2,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "465e24cec9ee": {
+      "group": "restored",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 51,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        51,
+        114,
+        146,
+        178
+      ],
+      "returns": 2,
+      "selected_hits": 1,
+      "even_hits": 2
+    },
+    "47ae6d73d8e6": {
+      "group": "restored",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 53,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        23,
+        53,
+        83,
+        107
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "499f5f668418": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        22,
+        45,
+        67,
+        90
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "509949e294a7": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 48,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        48,
+        75,
+        102,
+        156
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 0
+    },
+    "516048bc24b4": {
+      "group": "changed",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 126,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        31,
+        63,
+        126,
+        163
+      ],
+      "returns": 1,
+      "selected_hits": 0,
+      "even_hits": 1
+    },
+    "51bce1838d88": {
+      "group": "restored",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 125,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        31,
+        62,
+        125,
+        179
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "535232f33e80": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        18,
+        37,
+        55,
+        74
+      ],
+      "returns": 1,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "5784d28b523a": {
+      "group": "changed",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        29,
+        59,
+        88,
+        118
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "5a510601faaa": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 56,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        11,
+        23,
+        56,
+        89
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "5f0d29b33880": {
+      "group": "changed",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 54,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        27,
+        54,
+        80,
+        104
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "5f837388150c": {
+      "group": "changed",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 33,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        33,
+        55,
+        78,
+        123
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "6006eb309c70": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 149,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        37,
+        74,
+        149,
+        193
+      ],
+      "returns": 2,
+      "selected_hits": 2,
+      "even_hits": 0
+    },
+    "61087574d881": {
+      "group": "controls",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        21,
+        43,
+        65,
+        87
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "63c1285da8ca": {
+      "group": "restored",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        19,
+        39,
+        59,
+        79
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "6561910e8666": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 50,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        50,
+        77,
+        105,
+        160
+      ],
+      "returns": 2,
+      "selected_hits": 1,
+      "even_hits": 2
+    },
+    "656289902c64": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 59,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        59,
+        128,
+        163,
+        198
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "6605f2677b67": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 85,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        42,
+        85,
+        127,
+        169
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "66eac7fffdef": {
+      "group": "changed",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 81,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        40,
+        81,
+        125,
+        170
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "67d66430e0ed": {
+      "group": "controls",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        26,
+        52,
+        78,
+        105
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "6b0ffe15518c": {
+      "group": "controls",
+      "unit": "orange",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        17,
+        34,
+        51,
+        68
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "6b981a851434": {
+      "group": "changed",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        30,
+        61,
+        92,
+        123
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "6c83ba53f4dc": {
+      "group": "controls",
+      "unit": "orange",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        14,
+        28,
+        42,
+        57
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "6dd11c790f06": {
+      "group": "controls",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 37,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        18,
+        37,
+        67,
+        98
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "6e2bb37267b2": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        24,
+        48,
+        72,
+        96
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "7129ccc95d49": {
+      "group": "restored",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 32,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        16,
+        32,
+        48,
+        65
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "733ab1a20bcc": {
+      "group": "controls",
+      "unit": "orange",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        15,
+        30,
+        45,
+        61
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "747f170e9bbb": {
+      "group": "controls",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 35,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        17,
+        35,
+        68,
+        101
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "76334e692aec": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 46,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        23,
+        46,
+        69,
+        87
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "79dd37efb75d": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 54,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        11,
+        22,
+        54,
+        86
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "7aa07a56cb89": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        39,
+        79,
+        118,
+        158
+      ],
+      "returns": 2,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "7ca101c5c874": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 132,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        33,
+        66,
+        132,
+        193
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "806e994d067f": {
+      "group": "restored",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        44,
+        89,
+        133,
+        178
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "84e7b3f20662": {
+      "group": "changed",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 156,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        39,
+        78,
+        156,
+        193
+      ],
+      "returns": 1,
+      "selected_hits": 0,
+      "even_hits": 1
+    },
+    "85dfaaf59d52": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 50,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        10,
+        20,
+        50,
+        81
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "878db8c158d3": {
+      "group": "controls",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        17,
+        35,
+        53,
+        71
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "8923890a7eb4": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 42,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        21,
+        42,
+        97,
+        152
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 0
+    },
+    "8957e49e2fb0": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 36,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        36,
+        77,
+        98,
+        119
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "8a34840b6feb": {
+      "group": "controls",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 47,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        11,
+        23,
+        47,
+        68
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "8cbc5b32cc04": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 145,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        36,
+        72,
+        145,
+        181
+      ],
+      "returns": 1,
+      "selected_hits": 0,
+      "even_hits": 1
+    },
+    "8cee6e938930": {
+      "group": "restored",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 144,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        36,
+        72,
+        144,
+        189
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "8eac9ff2213d": {
+      "group": "controls",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        14,
+        29,
+        44,
+        59
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "8ee1d48335a5": {
+      "group": "restored",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        36,
+        72,
+        108,
+        144
+      ],
+      "returns": 2,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "8f4ceb710c2b": {
+      "group": "controls",
+      "unit": "apple",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        27,
+        54,
+        81,
+        108
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "91a95f50b8c9": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 141,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        35,
+        70,
+        141,
+        163
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "91d5582f5675": {
+      "group": "controls",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 119,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        59,
+        119,
+        151,
+        183
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "934fcdd701e6": {
+      "group": "controls",
+      "unit": "orange",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        16,
+        32,
+        48,
+        64
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "96009aae4d44": {
+      "group": "controls",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        47,
+        94,
+        141,
+        189
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "980a5f7ca371": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 104,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        26,
+        52,
+        104,
+        128
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "99e0d239ef4d": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 52,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        52,
+        81,
+        111,
+        170
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 0
+    },
+    "9a6e3a5776bb": {
+      "group": "restored",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 60,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        60,
+        94,
+        127,
+        194
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "9a7e3f4d960f": {
+      "group": "controls",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 46,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        11,
+        23,
+        46,
+        69
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "9d62474b8817": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        24,
+        49,
+        74,
+        99
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "9e01c6c067fa": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 61,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        11,
+        23,
+        61,
+        99
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "a1fde84629cb": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 94,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        23,
+        47,
+        94,
+        141
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 0
+    },
+    "a3a2046c890c": {
+      "group": "restored",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        47,
+        94,
+        141,
+        189
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "a5578a73429b": {
+      "group": "controls",
+      "unit": "berry",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        17,
+        34,
+        51,
+        68
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "a916410d166b": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 63,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        12,
+        25,
+        63,
+        101
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "aef013f3f48e": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 47,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        47,
+        73,
+        100,
+        153
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 0
+    },
+    "af19f8285fb4": {
+      "group": "controls",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        44,
+        89,
+        133,
+        178
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "b21994302cf7": {
+      "group": "controls",
+      "unit": "berry",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        15,
+        31,
+        46,
+        62
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "b347c448b32c": {
+      "group": "restored",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 62,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        62,
+        95,
+        128,
+        195
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "b3544cb44488": {
+      "group": "controls",
+      "unit": "berry",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        14,
+        28,
+        42,
+        56
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "b419bc82e70c": {
+      "group": "controls",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        24,
+        48,
+        72,
+        97
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "b4d34e069c2e": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 52,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        26,
+        52,
+        78,
+        98
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "bb2a3113d770": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 78,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        39,
+        78,
+        99,
+        121
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 0
+    },
+    "bdcb1031ac42": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        28,
+        57,
+        85,
+        114
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "bde5ad494bf5": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        29,
+        59,
+        89,
+        119
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "c0b13c12a283": {
+      "group": "controls",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 82,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        20,
+        41,
+        82,
+        118
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "c4acd1ee6450": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 88,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        22,
+        44,
+        88,
+        108
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "cdc2310d449a": {
+      "group": "controls",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 35,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        17,
+        35,
+        52,
+        69
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "cdd03679037b": {
+      "group": "controls",
+      "unit": "orange",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        18,
+        36,
+        54,
+        73
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "cf60d88ea397": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 60,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        60,
+        94,
+        127,
+        194
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "d20857f00411": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 33,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        33,
+        45,
+        83,
+        122
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "d4b40454b82a": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 67,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        15,
+        31,
+        67,
+        104
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "d620556a99b9": {
+      "group": "restored",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 143,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        71,
+        107,
+        143,
+        184
+      ],
+      "returns": 2,
+      "selected_hits": 2,
+      "even_hits": 1
+    },
+    "d665cbd748b1": {
+      "group": "controls",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 134,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        33,
+        67,
+        134,
+        189
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "d6c901f84def": {
+      "group": "controls",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 33,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        16,
+        33,
+        46,
+        60
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "da207bf417a7": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 129,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        64,
+        96,
+        129,
+        171
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "dbfc98f877b5": {
+      "group": "controls",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 113,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        28,
+        56,
+        113,
+        166
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "dc0f9b04b892": {
+      "group": "controls",
+      "unit": "berry",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        28,
+        57,
+        86,
+        115
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "dd0f55e951a1": {
+      "group": "restored",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        31,
+        63,
+        95,
+        127
+      ],
+      "returns": 1,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "de98bfe177df": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 122,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        30,
+        61,
+        122,
+        166
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "dec7624a156d": {
+      "group": "controls",
+      "unit": "berry",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        17,
+        35,
+        53,
+        71
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "e2cae0d4c02c": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        21,
+        43,
+        65,
+        87
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "e2db28246e4f": {
+      "group": "controls",
+      "unit": "berry",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        25,
+        50,
+        75,
+        100
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "e4411acf2ea2": {
+      "group": "controls",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        47,
+        95,
+        143,
+        191
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "e51a1018d33c": {
+      "group": "changed",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 68,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        12,
+        25,
+        68,
+        111
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "e81cf82b8d88": {
+      "group": "controls",
+      "unit": "orange",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        19,
+        39,
+        58,
+        78
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "e945bd4546d0": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        19,
+        39,
+        59,
+        79
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "e9bebe59da06": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 62,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        13,
+        26,
+        62,
+        98
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "ea576693fc5c": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        34,
+        68,
+        102,
+        137
+      ],
+      "returns": 1,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "ea67fa9880e2": {
+      "group": "controls",
+      "unit": "apple",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        18,
+        37,
+        55,
+        74
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "eb1d9ae0c3eb": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 45,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        22,
+        45,
+        62,
+        79
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 0
+    },
+    "eb3223170a37": {
+      "group": "restored",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 55,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        27,
+        55,
+        103,
+        169
+      ],
+      "returns": 2,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "ee573f24e652": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        30,
+        61,
+        92,
+        123
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "ee6d78ad6aba": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 121,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        30,
+        60,
+        121,
+        149
+      ],
+      "returns": 1,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "eed569a35a6c": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        18,
+        36,
+        54,
+        73
+      ],
+      "returns": 1,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "ef0a065ccc84": {
+      "group": "controls",
+      "unit": "berry",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        18,
+        37,
+        56,
+        75
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "ef8330ced900": {
+      "group": "controls",
+      "unit": "apple",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        14,
+        29,
+        44,
+        59
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "f10eb034998b": {
+      "group": "controls",
+      "unit": "berry",
+      "rule": "stayed",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        26,
+        52,
+        78,
+        104
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "f202b75671c8": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 27,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        27,
+        82,
+        110,
+        138
+      ],
+      "returns": 1,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "f530475fe921": {
+      "group": "restored",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 50,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        50,
+        78,
+        106,
+        163
+      ],
+      "returns": 2,
+      "selected_hits": 1,
+      "even_hits": 2
+    },
+    "f57b7edce1f6": {
+      "group": "controls",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 35,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        17,
+        35,
+        49,
+        63
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "f98f4c7867bf": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 104,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        26,
+        52,
+        104,
+        128
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "fa0d105691cf": {
+      "group": "changed",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        29,
+        59,
+        89,
+        119
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "fa1ec19914d3": {
+      "group": "changed",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 61,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        12,
+        25,
+        61,
+        97
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "fa88230b006a": {
+      "group": "changed",
+      "unit": "apple",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 74,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        37,
+        74,
+        109,
+        144
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "fac93f68af10": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": 52,
+      "gap_hit": true,
+      "selected5": [
+        0,
+        26,
+        52,
+        78,
+        104
+      ],
+      "returns": 1,
+      "selected_hits": 1,
+      "even_hits": 1
+    },
+    "ff12af80e73e": {
+      "group": "changed",
+      "unit": "berry",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        24,
+        48,
+        72,
+        97
+      ],
+      "returns": 0,
+      "selected_hits": 0,
+      "even_hits": 0
+    },
+    "ff19fec5c999": {
+      "group": "restored",
+      "unit": "orange",
+      "rule": "unknown",
+      "peak": null,
+      "supported": false,
+      "gap": null,
+      "gap_hit": false,
+      "selected5": [
+        0,
+        38,
+        76,
+        114,
+        152
+      ],
+      "returns": 2,
+      "selected_hits": 1,
+      "even_hits": 1
+    }
+  }
+}

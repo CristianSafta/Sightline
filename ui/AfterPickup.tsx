@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Download, ExternalLink } from 'lucide-react'
 import data from '../docs/delayed-check.json'
 import { downloadJson } from './portable'
-import './afterPickup.css'
 
 const main = data.total.primary
 const pct = (n: number, d: number) => ((100 * n) / d).toFixed(1) + '%'

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, useState } from 'react'
 import {
   ArrowRight,
   Check,
@@ -19,14 +19,8 @@ import {
 } from 'lucide-react'
 import study from '../docs/customer.json'
 import { CustomerPlayer } from './CustomerPlayer'
-import { ElevationLab } from './ElevationLab'
 import { OneFrame } from './PictureDifference'
-import { FaceDetail } from './FaceDetail'
-import { GlanceExamples } from './GlanceExamples'
 import { GlanceLab, BeforeGrip, ReadingTabs } from './GlanceLab'
-import { CustomerEvidence } from './CustomerEvidence'
-import { CustomerWorkspace } from './CustomerWorkspace'
-import { VisitExplorer } from './VisitExplorer'
 import { downloadJson } from './portable'
 import {
   describe,
@@ -42,8 +36,19 @@ import {
   type Episode,
   type Product,
 } from './customer'
-import './shopper.css'
-import './customerEvidence.css'
+
+const VisitExplorer = lazy(() => import('./VisitExplorer').then((m) => ({ default: m.VisitExplorer })))
+const ElevationLab = lazy(() => import('./ElevationLab').then((m) => ({ default: m.ElevationLab })))
+const CustomerEvidence = lazy(() =>
+  import('./CustomerEvidence').then((m) => ({ default: m.CustomerEvidence })),
+)
+const CustomerWorkspace = lazy(() =>
+  import('./CustomerWorkspace').then((m) => ({ default: m.CustomerWorkspace })),
+)
+const FaceDetail = lazy(() => import('./FaceDetail').then((m) => ({ default: m.FaceDetail })))
+const GlanceExamples = lazy(() =>
+  import('./GlanceExamples').then((m) => ({ default: m.GlanceExamples })),
+)
 
 const panels = [
   ['pair', 'Compare visits', Layers3],
@@ -52,7 +57,15 @@ const panels = [
   ['evidence', 'Evidence', FlaskConical],
   ['try', 'Try a clip', Upload],
 ] as const
-export function Shopper({ query }: { query: URLSearchParams }) {
+export function Shopper({
+  query,
+  astra,
+  detector,
+}: {
+  query: URLSearchParams
+  astra: boolean
+  detector: boolean
+}) {
   const tab = panels.find(([p]) => p === query.get('view'))?.[0] ?? 'pair'
   const selected = episode(query.get('clip'))
   const part = query.get('part')
@@ -65,7 +78,7 @@ export function Shopper({ query }: { query: URLSearchParams }) {
             {
               {
                 pair: 'What happens after a look?',
-                counts: 'From first look to last action',
+                counts: 'First looks and reaches',
                 readings: part === 'elevation' ? 'Can we spot a change of gaze?' : 'What did Astra see?',
                 evidence: 'Testing with real people',
                 try: 'Review a shelf visit',
@@ -76,7 +89,7 @@ export function Shopper({ query }: { query: URLSearchParams }) {
             {
               {
                 pair: 'Both pairs of visits give the same heatmap. Follow the hand to see what changes.',
-                counts: 'Follow a set of visits or open a counts file from your own review.',
+                counts: 'A heatmap alone can’t tell you what someone reached for.',
                 readings:
                   part === 'elevation'
                     ? 'Each person was asked to look at a near or a far marker on a table.'
@@ -86,7 +99,10 @@ export function Shopper({ query }: { query: URLSearchParams }) {
                         ? 'Compare a rendered shopper and a real person at a table.'
                         : 'Check the original pictures, the first answers and the animation side by side.',
                 evidence: 'What can we learn from cameras, eye trackers and hand movements?',
-                try: 'Choose five moments in one short clip. Keep only counts.',
+                try:
+                  astra && !query.get('clip')
+                    ? 'Astra picks five moments to assess the first look, reach and item movement.'
+                    : 'Check the first look, reach and item movement in one short clip.',
               }[tab]
             }
           </p>
@@ -144,7 +160,13 @@ export function Shopper({ query }: { query: URLSearchParams }) {
       ) : tab === 'evidence' ? (
         <CustomerEvidence study={query.get('study')} test={query.get('test')} />
       ) : (
-        <CustomerWorkspace key={selected.id} start={selected} sample={Boolean(query.get('clip'))} />
+        <CustomerWorkspace
+          key={selected.id}
+          start={selected}
+          sample={Boolean(query.get('clip'))}
+          astra={astra}
+          detector={detector}
+        />
       )}
     </main>
   )

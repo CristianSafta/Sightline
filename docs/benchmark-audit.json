@@ -1,0 +1,378 @@
+{
+  "families": 21,
+  "artifacts": 138,
+  "checks": {
+    "goo_real": {
+      "astra": {
+        "all": [
+          352,
+          512
+        ],
+        "shared": [
+          263,
+          375
+        ],
+        "false_shelf": [
+          26,
+          195
+        ]
+      },
+      "gaze": {
+        "all": [
+          239,
+          512
+        ],
+        "shared": [
+          223,
+          375
+        ],
+        "false_shelf": [
+          34,
+          195
+        ]
+      },
+      "page": {
+        "all": [
+          274,
+          512
+        ],
+        "shared": [
+          230,
+          375
+        ],
+        "false_shelf": [
+          45,
+          195
+        ]
+      }
+    },
+    "retail_gaze": {
+      "astra": {
+        "all": [
+          320,
+          579
+        ],
+        "shared": [
+          223,
+          402
+        ],
+        "false_shelf": [
+          42,
+          105
+        ]
+      },
+      "gaze": {
+        "all": [
+          173,
+          579
+        ],
+        "shared": [
+          170,
+          402
+        ],
+        "false_shelf": [
+          13,
+          105
+        ]
+      },
+      "page": {
+        "all": [
+          209,
+          579
+        ],
+        "shared": [
+          165,
+          402
+        ],
+        "false_shelf": [
+          27,
+          105
+        ]
+      }
+    },
+    "tracker": {
+      "hits": 818,
+      "returned": 1117,
+      "all": 3880
+    },
+    "overhead": {
+      "strict": 0,
+      "extended": 39,
+      "samples": 96
+    },
+    "merl_exact_tolerant_labeled_reported": {
+      "native": [
+        14,
+        16,
+        20,
+        19
+      ],
+      "chosen": [
+        9,
+        11,
+        20,
+        18
+      ],
+      "even": [
+        3,
+        5,
+        20,
+        15
+      ]
+    },
+    "triage": {
+      "kept": 50,
+      "available": 51,
+      "eligible": 268
+    },
+    "stream": {
+      "timely": 59,
+      "alerts": 74,
+      "reaches": 91
+    },
+    "visit_replies": {
+      "poses": {
+        "exact": 14,
+        "exact_pull": 4,
+        "supported_pull": 4,
+        "false_lift": 0,
+        "unknown_control": 0,
+        "unknown_fields": 0
+      },
+      "even": {
+        "exact": 14,
+        "exact_pull": 4,
+        "supported_pull": 0,
+        "false_lift": 0,
+        "unknown_control": 0,
+        "unknown_fields": 0
+      }
+    },
+    "contact": {
+      "astra-video": {
+        "visits": 88,
+        "package_conflict": 4,
+        "original_alias_paths": 60,
+        "published_paths": 87,
+        "published_timed": 18,
+        "surface_timed": 55,
+        "touch_only_misses": 65,
+        "before_surface": 39,
+        "touches": 94,
+        "no_crossing": 0,
+        "between_surface_and_grip": 52,
+        "in_window": 3
+      },
+      "astra-video-dense": {
+        "visits": 24,
+        "package_conflict": 2,
+        "original_alias_paths": 14,
+        "published_paths": 23,
+        "published_timed": 0,
+        "surface_timed": 11,
+        "touch_only_misses": 23,
+        "before_surface": 18,
+        "touches": 36,
+        "no_crossing": 0,
+        "between_surface_and_grip": 18
+      },
+      "astra-stills": {
+        "visits": 75,
+        "package_conflict": 3,
+        "original_alias_paths": 42,
+        "published_paths": 60,
+        "published_timed": 32,
+        "surface_timed": 45,
+        "touch_only_misses": 20,
+        "in_window": 36,
+        "touches": 78,
+        "no_crossing": 0,
+        "between_surface_and_grip": 20,
+        "no_matching_stamp": 8,
+        "before_surface": 14
+      }
+    }
+  },
+  "sources_sha256": {
+    "GOO-Real": {
+      "blind-choices": "569b4643af2b97c258163ce73529b2661c927a7561ff6a34174f7e60777f4880",
+      "comparison-control": "45f3871c9c50eaac13a98770604b8df27bb29103eeeb1597433ffb8b8c1b738f",
+      "diagnostics": "7ada8a5b0bf884c3b0c5849d99aa35e6f18fe2ffd15f6f750a596cd6f9ac3e2d",
+      "extension-choices": "79dd65441e5456a9ab469ce6f07a3dc63b1fe4778e65da515daa63e411343db9",
+      "full-comparison": "444f2fa46a5c108cc6f3f85ec023a0795965a346f3cec83ebb05585b0362bf1b",
+      "gaze-results": "50d61326f556bd43a7f3a51d44c8b2718871653cbfb5b48aac67cce6c96fcc20",
+      "head-control": "b475f0a6e322af9de9c7f45ab6232cd73f858a57b0c6f9cff94fcf0255445fa8",
+      "page-retail": "b1891c254ca1421c4fa2072f05fb671f14cd476cabfdfbf7928a78582d6e0357",
+      "paired-counts": "859a2c43d185a9b919388f5edb620236eb71f51e33abf69cb24d0734a463ae3b",
+      "paired-results": "d70e78b3daba539248311b1978867ee2db94701ec60a3e1f853e158d8405bea3",
+      "robustness": "b94a471eb379335403a237e41e5040d61a95aab3f0147c406c9a1fa7a3344e30",
+      "rows-choices": "e968c4d5f7e173dfad8445e56785961d64d8231b0f2dcd1cc27c2d3d076d13c4",
+      "rows-results": "846a9f98b801b4dbdd79fb7c1d6ccaf4fd256baa3218d75e78f58fdaa4e64776",
+      "survey-choices": "e54a6d393d2ce8ce6b3197671fc195b9235c69a463f82d0bbc49c6e60dd04ffc",
+      "survey-results": "ac750ebaaa48ce380d2093964cffca78ea5a31f5af40d8fed23ca613e85b0307"
+    },
+    "Camera and detector": {
+      "camera-joint": "b802b94be9c34c43f46d595a424b2594349d683ed192fb6a29dc8fc2198d2675",
+      "camera-results": "f58555958e9aae6def369a5898f79081df4fa9fa9d36bb1d2876dbe5187f3065",
+      "confirmation": "57cb05e930005c0703374e4007cbf09e104ae6c586cda90e3518a1e09cf6cfcc",
+      "detector-intel": "e9111542c786ac0d190ef8c1fb3d76ba7788e3c69495bd7ea43cd082f74232ef",
+      "detector-results": "d57592b9b31dd285703c542925807caa5e6eef654ba3e2d1c20c5e3a272c9bfe",
+      "local-acceptance-cpu": "2d9dd6638e58a71967a43b245973b8085fb2a72da163728aac7ce4f171175a43",
+      "local-acceptance-intel": "0f9282141c491b5727212ac40e69531ccd4f826a1bd9a8e99a432e6fc69fbb92",
+      "placement-results": "87328c02498edec885d7dba8b7f287b0cbb7f651ce74f0cfbf1ea15488447bec"
+    },
+    "Retail Gaze": {
+      "cross-store": "38a51ecf080860ea38604e4c9605b1600154cc5400ad301011267c3fa24c487c",
+      "detected-gaze": "71d1dc645d939c7c0051226e042051ba27c4ea706597c3dddd2340b6588bbe7f",
+      "encounter-retail": "7e6006c26f1ab59e9a7c192839f7aa3272e1eddaaf30d4cfbf35188c1821c0c5",
+      "page-transfer": "f119822949ad2873a45f1f1e74ec256a683a2c2e759ef3e3040a0fabd82797fe",
+      "retail-sequences": "519c30bf09203541c76374a5469b795f424237043798e5c21e91699453850cff",
+      "sequence-cameras": "6df9208543c01c18def491ca72e0d86cf95f319fcafd20bd1ba811c37dff76b4",
+      "sequence-choices": "0c690e1cf23728747cb5bdcaa980fa0ae33c974e40a752018d490dfd43561752",
+      "sequence-diagnostics": "8f1402925ff2cde9ab4e9177993ffab1b09cd2234fb0728bf6588d3dc7ef3ffc"
+    },
+    "Attention cues": {
+      "attention-cues": "202ae84156d96cd463506738ff28d13303a4f8077396c0fd798bd791256bce5b"
+    },
+    "Controlled looks": {
+      "glance": "5df1dd89393d8ece140158d746ef1ed19bb3e68f23e176a1afeaf7622d270acf",
+      "glance-alignment": "ecbd3b21a067657c15a284539e2f23c48338e11578e8ed864fed390b383c494d",
+      "glance-close": "e11479be366241f469fd8c8efc4f036e7aea04bdbb2f63b1c4df715523a3b8f4",
+      "glance-local": "d8db4f65ea888424a37eed28c03345bf3075da5f1cde9be72a32deddc137aea6",
+      "glance-pixels": "c0707eddb2a93b45449c25e953ec5acf6e07883c0389800e893623594374ac00",
+      "glance-repeat": "ffc6a96bf1495ede4034bd214507116bb05b97c57161df8b8bf778c31d41b54f",
+      "reach": "c7680c43dc1b48a999d6c2012605ffd136bee56906cfc3b5f0772c2565022e6d",
+      "render-baseline": "c521012dd4920499fbbe91057ef9f11742e7be214f5a740c7ad303c4090a4b08",
+      "render-checks": "c84ce52c412a700aee45cc6096f423535027627ce71dda3b9d1d30cca94cf89f",
+      "referent": "cf2768dcbd2d87e23918355ba6cb414bf4f6426b32be0e025f9c7691dcbaf63d",
+      "referent-sensitivity": "f24c2b884497eb8508038887fe42933aee46495968e580af32614e7c93ae3b6e",
+      "referent-stress": "f99fdd6553f589344f59ddaca503efaa38ddb702acd2fd4642b41aef45795419"
+    },
+    "Head orientation": {
+      "elevation": "9bf3c82828ae419675b59a082b1b177df883ea2df3f36a048b3af99c98ec2ae7",
+      "elevation-intervals": "7889348ec98253efd596011f63f9a5a00e6b9edd2be06fe355bef20363065c6c",
+      "elevation-routing": "ba5b942b63b8fd182d0240c58575b4c4f16398228289b61a74b95c1b9146f2db",
+      "elevation-turn": "440e1fdf9bc710ecdef9a48233724037b60623b38c788c916fe5732a5cefa0db",
+      "turn-calibration": "fa758d254ce44f9ab4880315af3fc6408d8230928bf10c66658d7189a1e4dca1",
+      "turn-pairs": "1cb791bfbea38c13464f3fe9efa23421b96b4b30168055b2f2d52957f17745ce",
+      "turn-pairs-intervals": "6c52b851a9d22cb7644374def9d36d113c59da5f23316334eadf09e0e2f49743"
+    },
+    "Gaze and motion": {
+      "attention-order": "107a558500665de7a3bda064eed3fb5dd112ac93d4820b1abd0fa051890c347f",
+      "gaze-refresh": "01906c080978010dffe9333a04b90f9eec63ed7b0a2cabffe0fc95f84e6bccf1",
+      "kit-lift": "7bbe0d13918ae474d31cf9f907ce6a7173257faff14575bfd7ae506b521c4e8f",
+      "mogaze": "053e2d2ad592896287df7a271223e9cc9256a5b296ace03b25b578272174efa6",
+      "virtual-shelf": "e35928c8f347204c426e71ba2e6db1301e29d7f37111d5bc8ef2117a17d62e5f",
+      "workcell": "40d56ea84d75689a2da90200e4e44bbe1d303f3776c831a08a5d6ed0c3348530"
+    },
+    "MERL encounters": {
+      "encounter-labels": "4b2c8696ed43b359f12434554ac71b3cd2c4bb6b6e928a4bcdde089627279b95",
+      "encounter-selection": "65423005cfc71de45e9f1063b8be2ac68a4d17afa53fedc358d90dafa3f7e2aa",
+      "encounter-native-reach": "b9364ea1ed4e178ac32da7b5897cd3f7dc8b4b082cae7ea7c9c32232b05c76a6"
+    },
+    "MERL gesture recognition": {
+      "action-chains": "ed043bddf65502e2a4daa7eb4efcbf8918e06465f5a1fb1043f4fe923ed06f34",
+      "action-pilot": "567b561d5376120fd9f68dd8fcafbf6765e5fc7ffaa8fe028d13d8dc3144a31a",
+      "action-test": "89a96e8c95ed3eac23caba9528497df66466aec2c7d59d0dc4fb027780f71d26",
+      "after": "995db84070eb6e7e8232e9e0d312f1f0602b4c42a589d6d9381f1365bc8b8559",
+      "stream": "ef105306e33011a387ff654d221f3a590cb83795a5a760a6e2e02101981d4c69"
+    },
+    "Gesture selection": {
+      "edge-browser": "ac9946df7bd63fcade8e938f692b34f7b0c4ddae58df21aa0c66262a1485caf8",
+      "hand-clock": "9a248863f0bcabc2bba2861d2c0034b8b89b7bdc237620cd5bb2136fe596407a",
+      "hand-timing": "eec6bacff0d8f425a3a5b05789aa8bd28e1adec0270cd60ced4073a35cb1129f",
+      "shelf-events": "0afedbf537f1dfaa87bed1dd52fe23ced29859ebc0c5bf16fa708f2924463301",
+      "triage": "09ab24402c237d3ccda0cc614aaa6ea555210686faf5a7cb4ea77e23f1f4b6ff",
+      "visit-windows": "fe05a0a6d26f81e71dd10dee62c222d5bdfb67abd9a3fc44e91702a4322708fc"
+    },
+    "Staged visits": {
+      "customer": "d16c5f7253658536afdd1a05ac7bed771397c1f4cf5c7b1a3d58044c7ef40408",
+      "visit-poses": "d397e90cb1524b866a8e1ac3b7040cb124975e54ca43fc6ce70409497e9359ad",
+      "visit-replies": "ca8bac41b9f47e23698a7d6e3cea05ec1f68cbc11039de49b0a599276ac3a6ba",
+      "visit-timing": "959cad95cc6c9842ba8fc9310dd7caf1d3fe617ee73a170e8f722f30acdd9a2a"
+    },
+    "Encounter comparisons": {
+      "encounter-checks": "872ffea9238c189d3aa7a76b3c8ad13e68b8cedaec0f8aed62cc01142bc25fea",
+      "encounter-density": "e6213c1478bc7d2b04b7e9215f1cffed80bf6203d09f8a2775f0a4fef422375b",
+      "encounter-page": "5ddecce1423275c6bb34b77962100c4c936d2983e93e0d70e0fc163bda4233e5",
+      "encounter-pair": "e5258bfda69d6f8e080f7c2e7f34af28bf0f1794fc05f72acee5dbbdfd1093d5",
+      "encounter-video": "28eed4e9b023942c3e46f806dc8a3111daefa8722115f09ad211fec7a7057ab3"
+    },
+    "ShopBench gaze": {
+      "shopbench-dev": "588780022ec734d9677bfce9e11a724bd866df2f56e9c3f37dca685e5b458f3d",
+      "shopbench-dense": "06b2ec374df4cd58fe25c67c2ff97839aadc21542083033293c297ceba328f66",
+      "shopbench-openings": "ed48818ffc53403ded4f0be7284709f5748e1ea5303c4c2a24aaaad5cd6a6cf0",
+      "shopbench-opening-readings": "ded3c6bfcac024160813b5846a7deb5ba1fa062e7127a51333ff4dc45e9b20b7",
+      "shopbench-hand": "67e661d3a72fda77253b235207344504557d44d70adf38012f32e475c464b7b1",
+      "shopbench-heldout": "f6889a3e73aaac3eb0baab38bc89ce8fd34e89e0e66656cd60c0e19da7c4fa94"
+    },
+    "ShopBench actions": {
+      "shopbench-phase2": "e21b9c2f88fd4a88b5ef2c5ba20c3611bb14db163d9ec9caaf1090f45c1b1d9f",
+      "shopbench-phase2-readings": "780499c1acbbf7c6915f616ceb6f67fce8b85c849591e7442b986e7687b75a99",
+      "shopbench-inspection": "a8753c5249c4cb30cbe5e02091cd19a9a732d629fbae4753169b26b29cfe1b51",
+      "shopbench-reach": "e21697553b7f47f91b3fe9902125da455d02cb6caedf5fbbcbfe522bdcde3b55",
+      "shopbench-reach-readings": "d86b6d799a17a38815f4cf92709397a54885f9be437121a44483b49a74bf058f",
+      "shopbench-contact": "cf7716bba56e6d28d377d758f4d0ec9306944d293431d23150846cc0306b18ae"
+    },
+    "ShopBench selection and tracking": {
+      "shopbench-frames": "6940a92fe1d07d8f6a5f162928af11e49d25f573b580a7bcc005788ac9c8d91b",
+      "shopbench-timing": "03294fd6dd53667298fa36018fbaa5017195b911e1048e03ad466f96d3ab8742",
+      "shopbench-windows": "1238c1defeaced2029c8e7b2f99b898b29903ff32e11d6acd6b206b080aa692c",
+      "shopbench-track": "d8832c0fea968a598b511f97757978af757d6522bfac898ed7d2278f4a30cdd7"
+    },
+    "Object paths": {
+      "can-films": "b09f0462a04f4773dec0ea551d85c785b8436765d8b01e724683d6cc223cc199",
+      "can-path": "70675c1e082b2b988bc1deefc397daa84b9f6660ce9f1a4027f7c0dcb80cb451",
+      "can-results": "bd97f392dd1c5c376f6fdbaa44d7be7276ebc2243349903c7d50afb5cfb13d6c",
+      "clip-results": "9f89539e1c376e04d07bac1d073f166623512216f48f9b7f84549719c6ca9417",
+      "delayed-check": "7cf0e934f507d1a4134ff3e4295634f3c928ab1adc80e27aff52968b3584d7d8",
+      "path-control": "d46179ff51406492c8a27714d83d0e07a787bf9b592a2a885f3f60a70fcf79d1",
+      "path-results": "2684842b5df8608ecf6eb5c0fc6f15ce95dec49c312a2e90598cff8ab1e7cfdb",
+      "shelf-scale": "c2b2d60e6093b76076a7d77da1d56e26672f9f4ead5f625117d842aa784b108e",
+      "track-results": "a03dc909ef057180e96aa3d171b70cfe17889a89a036f5256a0b730268ab4c48"
+    },
+    "Reacquisition": {
+      "recovery-media": "9b46292e3ff8e5ed34c3e076b2fca6bdf987db44bd26416ed3c701c28516500a",
+      "recovery-motion": "e655e0b5fbd32280b3b456bd0f992875f3e8dbac47ea03a1527ae0583ea98d79",
+      "recovery-results": "f8174688aa12fb293527bfa08a5e396cb44633f20d9dd93fa3adee9670c6bde6"
+    },
+    "Package identity": {
+      "aisle-encoder-results": "36ec469fb24ced20a82c4130e583e688e95edf64f28308761afdf8a0a5e2c080",
+      "aisle-media": "4dde00a8661f5f1a468a5ae4faa1a8c6157051bfa5fc0a836bab16cac63da7f5",
+      "aisle-results": "a67dda7ae313998b01bc7d36589ba069339b90b7c540ae4195428ba4ad5c4c8d",
+      "barcode-readings": "05cbc9c05b26d30bd4d9a8d72d4b7bbface97805cb44f8f5ec7f6852ae9ad437",
+      "barcode-results": "62c813bdc658dd6cbff19d5651cd5f20f5882f93cc289592f05e542799ddaf8b",
+      "carton-ocr-results": "a84b9b110d852f61622c8534c839f0395a156264449972d0ef1823ea76bd690d",
+      "cartons-results": "d926f3bc043bff69444ffeedc7796df0508e2177eb6cd3fa11899d3541a93d52",
+      "owl-results": "e314926b12e1f61621d1242e292beb624ed5c3f5dc23f4b1339eeb1ddb668e69"
+    },
+    "Shelf comparison": {
+      "angles-choices": "78b2e228b94316d5352f15187d82f5bf3561c325d9f22a94e0d7ded1cbbef90e",
+      "angles-media": "ee392d82db8a14c43392620e020683197a10e87ea5cf7459a2c8a7440b8ee5f6",
+      "angles-readings": "3a45e4fffdf571392b4352a3f760c56dd87aaf0899214ebed9354aa229171049",
+      "angles-results": "5c6a199c75ba532939947bbf9f630ec08cd4e4a26707c2f5b3d96e8da022cfdc",
+      "fixture-plans": "c02406affbd66a4599b49201cc0dc7f4a3af2f1e4532a3898122706e9bbf8af4",
+      "fixtures": "fccb9df554091a297f2624fc3a8a827d7f172d0b1850678c1a6ca0bd739c9460",
+      "inspection-cases": "45893e1954f57cb8e640f867f9b9cad9243165fe2e8eed85075b5079a6af7c7d",
+      "inspection-readings": "880eb3070195bfda8e4512e6e11106cfa7ef567f9a6690a177d4d0acaeff43d0"
+    },
+    "Geometry": {
+      "anchor-results": "92c7f7a329bd48cce2a45dd73de31a81e87c207182a87124dc07472054e6f2e3",
+      "card-scale": "523f78e71b139802380253baf726d7f7321ceb1afd5d158dd0f7a529e28ab68b",
+      "domain-example": "add68ac615940896f2bc96ed167cf34e683162065bdb5b10ed3ef7fc00488958",
+      "domain-proof": "ae6ab8107727f46ac5d7f59a0c2c9b2687e454800ce0e5c15a2f0fb5e96dac90",
+      "domain-scan": "b3672f90c09756c5c0bf1615b98324115781e0da8baa8f4067c498798696ace7",
+      "marker-results": "5f1e48c7ed1b08e74b5daeca1c704180e00451eeef73f2e74b3532ddfe2dd55b",
+      "marker-retry": "75d9be18d44cd1f0da4ec59729256746cea2198545640c0acab2014609ecf29d",
+      "metric-results": "697df7f27fb44e69abe17ea26620e64345ffb3a1c847d90961e96ecee8e3406f",
+      "pose-results": "0c674b13ac9fbdfd7d9b4a07dece806d2df505e25dada0500b5cf7dd2c27dcc4",
+      "robot-results": "3e55a13fd89ed4123fb51a603c90b26320f7fdf44548ad00277ec8a9ca97a5ae"
+    },
+    "Application replay": {
+      "batch-replay": "30d215957a1104f16c8b991d378a2fe093424ef2e5eab98e5e4c1ee32ebcfad6",
+      "batch-results": "bc381e064ab96b708675413b6b838f9d0d0a907727ebba587ebfc35b976c7dcc",
+      "visit-counts": "eadfa51cb6e25dedd366d8c88d7b7ead369ded61a634071d118c826fc308fa13",
+      "visits": "930b43ed5f87fef373f1dc5e336bbab85b40bdb40b3d6dac1357b0645d9fc32e"
+    }
+  }
+}

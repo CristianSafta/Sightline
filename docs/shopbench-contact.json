@@ -1,0 +1,48 @@
+{
+  "split": "dev",
+  "visits": 88,
+  "modes": {
+    "astra-video": {
+      "visits": 88,
+      "package_conflict": 4,
+      "original_alias_paths": 60,
+      "published_paths": 87,
+      "published_timed": 18,
+      "surface_timed": 55,
+      "touch_only_misses": 65,
+      "before_surface": 39,
+      "touches": 94,
+      "no_crossing": 0,
+      "between_surface_and_grip": 52,
+      "in_window": 3
+    },
+    "astra-video-dense": {
+      "visits": 24,
+      "package_conflict": 2,
+      "original_alias_paths": 14,
+      "published_paths": 23,
+      "published_timed": 0,
+      "surface_timed": 11,
+      "touch_only_misses": 23,
+      "before_surface": 18,
+      "touches": 36,
+      "no_crossing": 0,
+      "between_surface_and_grip": 18
+    },
+    "astra-stills": {
+      "visits": 75,
+      "package_conflict": 3,
+      "original_alias_paths": 42,
+      "published_paths": 60,
+      "published_timed": 32,
+      "surface_timed": 45,
+      "touch_only_misses": 20,
+      "in_window": 36,
+      "touches": 78,
+      "no_crossing": 0,
+      "between_surface_and_grip": 20,
+      "no_matching_stamp": 8,
+      "before_surface": 14
+    }
+  }
+}

@@ -11,7 +11,6 @@ import { ProductSteps } from './ProductSteps'
 import { selectionSummary } from './photo'
 import { percent, zones } from './utils'
 import { downloadJson, portable } from './portable'
-import './comparison.css'
 
 type ControlArm = {
   a: number[]

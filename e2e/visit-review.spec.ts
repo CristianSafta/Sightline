@@ -213,7 +213,7 @@ test('example times remain editable and duplicate clips do not increase the coun
   await button(page, 'Explore these counts').click()
   const report = page.getByRole('dialog', { name: 'Visit paths' })
   await expect(report.locator('.vp-matches')).toContainText('1 / 1')
-  await expect(report).toContainText('Only one pairing count fits')
+  await expect(report.getByRole('group', { name: 'Filter by reached for' })).toBeVisible()
   await expect.poll(() => report.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0)
   await page.keyboard.press('Escape')
   await expect(report).toHaveCount(0)
@@ -237,6 +237,14 @@ test('example times remain editable and duplicate clips do not increase the coun
   expect(json.source).toBe('sample')
   await button(page, 'Start new report').click()
   await expect(button(page, 'Choose local clip')).toBeVisible()
+})
+test('Try a clip opens directly on a single local upload', async ({ page }) => {
+  await page.goto(base)
+  await expect(button(page, 'Choose local clip')).toBeVisible()
+  await expect(page.getByLabel('Example visit')).toHaveCount(0)
+  await expect(button(page, 'Open example clip')).toHaveCount(0)
+  await narrow(page)
+  await expect(button(page, 'Choose local clip')).toBeInViewport()
 })
 test('private local review exports only selected frames and rejects swapped or stale replies', async ({
   page,

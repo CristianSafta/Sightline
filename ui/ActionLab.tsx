@@ -37,7 +37,6 @@ import {
   type ReadingMode,
   type ShelfSide,
 } from './actionHandoff'
-import './action-lab.css'
 
 type Clip = { file: File; example: boolean; at: number }
 const time = (seconds: number) => seconds.toFixed(3) + ' s'

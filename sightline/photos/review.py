@@ -1,6 +1,7 @@
 """One marked still, one closed-vocabulary choice. No titles or operator names leave here."""
 
 import json
+from collections.abc import Callable
 
 import httpx
 
@@ -8,7 +9,6 @@ from sightline.astra import client
 from sightline.astra.evidence import usage_estimate, verified_answer
 from sightline.astra.protocol import MODEL
 from sightline.contracts import AnalysisError, Layout, Point, Record, Unit, Zone
-from sightline.storage import Conflict
 
 VERSION = "photo-grid-v1"
 MAX_ANSWER = 2048
@@ -128,21 +128,12 @@ def _verified(response: dict, layout: Layout, check: str) -> Prediction:
     )
 
 
-def hosted(layout: Layout, check: str, guide: str, *, consent: bool) -> Prediction:
-    if consent is not True:
-        raise AnalysisError("Confirm permission to send this marked photo to OpenAI and incur charges.")
-    key = client._key()
-    if not key:
-        raise Conflict("The server needs OPENAI_API_KEY for a live analysis.")
+def hosted(layout: Layout, check: str, guide: str, *, get_key: Callable[[], str]) -> Prediction:
+    body = _body(layout, check, guide)
+    approval = client.ApprovedRequests(get_key)
     try:
-        with httpx.Client(
-            base_url=client._BASE_URL,
-            headers={"Authorization": f"Bearer {key}"},
-            follow_redirects=False,
-            trust_env=False,
-            timeout=httpx.Timeout(240, connect=10, write=60, pool=10),
-        ) as connection:
-            response = client._post(connection, "responses", json=_body(layout, check, guide))
+        with approval.client(httpx.Timeout(240, connect=10, write=60, pool=10)) as connection:
+            response = client._post(connection, "responses", json=body)
     except (httpx.HTTPError, RuntimeError, OSError, ValueError):
         raise AnalysisError("Astra response unconfirmed. Check API usage before retrying.") from None
     return _verified(response, layout, check)

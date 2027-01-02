@@ -16,7 +16,6 @@ import {
   type GroupMethod,
   type HeadCard,
 } from './headBatch'
-import './headReview.css'
 
 type Props = {
   items: PhotoItem[]

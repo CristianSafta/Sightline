@@ -5,8 +5,6 @@ import { Notice } from './kit'
 import { portable } from './portable'
 import type { Period, SavedPhotoReport } from './photo'
 import { type Comparable, type ReuseIssue, periodIssue, readCounts, validateCounts } from './comparison'
-import './period.css'
-import './reuse.css'
 
 export function useSavedCounts(enabled = true, scope: 'all' | 'recent' = 'all', include?: string) {
   const [reports, set] = useState<SavedPhotoReport[]>([])

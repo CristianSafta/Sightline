@@ -1,0 +1,419 @@
+{
+  "profile": {
+    "version": "ViT-S+ Distill 6f4a84a / DINOv3 / tinylens-dfine / visit-v1",
+    "detector": {
+      "model": "a986481f9bb949bd5976a2d728d8fdca783f9eae626f00388e6e7f8e7def7d2e",
+      "min_score": 0.4,
+      "heads": "83aa2b13abb9d6a12da60ef3ff1c7f33693142e18ddce24c7705a01e64cc2683",
+      "tracker": "tinylens-dfine-base / spatial-v1"
+    },
+    "inputs": "cf4d4cf3617197148b4b0ce83763b67e721e4f79c77e6cb050f5de3876c20cc4",
+    "selection": "beae11c26d783a5234b02781d9217d8ba10f0a4605eafd368ebf676ceb3912a8",
+    "runtime": "Intel GPU \u00b7 OpenVINO FP16"
+  },
+  "sampled": 672,
+  "matched": {
+    "images": 579,
+    "participants": 11,
+    "models": {
+      "astra": {
+        "total": 579,
+        "answered": 560,
+        "correct": 320,
+        "on_answered": 459,
+        "on_correct": 261,
+        "on_total": 474,
+        "false_shelf": 42,
+        "row": 454,
+        "column": 352,
+        "bay": 508
+      },
+      "gaze": {
+        "total": 579,
+        "answered": 411,
+        "correct": 173,
+        "on_answered": 360,
+        "on_correct": 135,
+        "on_total": 474,
+        "false_shelf": 13,
+        "row": 293,
+        "column": 198,
+        "bay": 345
+      },
+      "page": {
+        "total": 579,
+        "answered": 541,
+        "correct": 209,
+        "on_answered": 449,
+        "on_correct": 144,
+        "on_total": 474,
+        "false_shelf": 27,
+        "row": 388,
+        "column": 232,
+        "bay": 443
+      }
+    },
+    "shared": {
+      "answered": 402,
+      "astra": [
+        369,
+        330,
+        246,
+        223
+      ],
+      "gaze": [
+        339,
+        289,
+        194,
+        170
+      ],
+      "page": [
+        335,
+        296,
+        182,
+        165
+      ],
+      "difference_ci": {
+        "astra_minus_gaze": [
+          0.04773256129312215,
+          0.23357664233576642
+        ],
+        "astra_minus_page": [
+          0.028131611363674026,
+          0.2536464905791741
+        ],
+        "gaze_minus_page": [
+          -0.043478260869565216,
+          0.061577230172997446
+        ]
+      }
+    },
+    "shared_on": {
+      "answered": 351,
+      "astra": [
+        342,
+        303,
+        219,
+        196
+      ],
+      "gaze": [
+        301,
+        251,
+        156,
+        132
+      ],
+      "page": [
+        300,
+        261,
+        147,
+        130
+      ],
+      "difference_ci": {
+        "astra_minus_gaze": [
+          0.07526679602231386,
+          0.3050220275220275
+        ],
+        "astra_minus_page": [
+          0.04968627202433769,
+          0.3236183065209639
+        ],
+        "gaze_minus_page": [
+          -0.05555555555555555,
+          0.07067227040725273
+        ]
+      }
+    },
+    "shared_off": {
+      "answered": 51,
+      "astra": [
+        27,
+        27,
+        27,
+        27
+      ],
+      "gaze": [
+        38,
+        38,
+        38,
+        38
+      ],
+      "page": [
+        35,
+        35,
+        35,
+        35
+      ],
+      "difference_ci": {
+        "astra_minus_gaze": [
+          -0.37142857142857144,
+          -0.02857142857142857
+        ],
+        "astra_minus_page": [
+          -0.29411764705882354,
+          -0.05555555555555555
+        ],
+        "gaze_minus_page": [
+          -0.1,
+          0.23333333333333334
+        ]
+      }
+    },
+    "astra_gaze": {
+      "answered": 402,
+      "astra": [
+        369,
+        330,
+        246,
+        223
+      ],
+      "gaze": [
+        339,
+        289,
+        194,
+        170
+      ],
+      "difference_ci": {
+        "astra_minus_gaze": [
+          0.04773256129312215,
+          0.23357664233576642
+        ]
+      }
+    },
+    "astra_gaze_on": {
+      "answered": 351,
+      "astra": [
+        342,
+        303,
+        219,
+        196
+      ],
+      "gaze": [
+        301,
+        251,
+        156,
+        132
+      ],
+      "difference_ci": {
+        "astra_minus_gaze": [
+          0.07526679602231386,
+          0.3050220275220275
+        ]
+      }
+    },
+    "astra_gaze_off": {
+      "answered": 51,
+      "astra": [
+        27,
+        27,
+        27,
+        27
+      ],
+      "gaze": [
+        38,
+        38,
+        38,
+        38
+      ],
+      "difference_ci": {
+        "astra_minus_gaze": [
+          -0.37142857142857144,
+          -0.02857142857142857
+        ]
+      }
+    },
+    "astra_page": {
+      "answered": 526,
+      "astra": [
+        478,
+        426,
+        329,
+        298
+      ],
+      "page": [
+        434,
+        381,
+        226,
+        204
+      ],
+      "difference_ci": {
+        "astra_minus_page": [
+          0.08771679197994987,
+          0.26778333047163755
+        ]
+      }
+    },
+    "astra_page_on": {
+      "answered": 437,
+      "astra": [
+        427,
+        375,
+        278,
+        247
+      ],
+      "page": [
+        372,
+        319,
+        164,
+        142
+      ],
+      "difference_ci": {
+        "astra_minus_page": [
+          0.11814905393229504,
+          0.36069767211686926
+        ]
+      }
+    },
+    "astra_page_off": {
+      "answered": 89,
+      "astra": [
+        51,
+        51,
+        51,
+        51
+      ],
+      "page": [
+        62,
+        62,
+        62,
+        62
+      ],
+      "difference_ci": {
+        "astra_minus_page": [
+          -0.25263447079236556,
+          0.04445945945945924
+        ]
+      }
+    },
+    "gaze_page": {
+      "answered": 410,
+      "gaze": [
+        345,
+        293,
+        198,
+        173
+      ],
+      "page": [
+        339,
+        298,
+        185,
+        167
+      ],
+      "difference_ci": {
+        "gaze_minus_page": [
+          -0.03561888454011741,
+          0.06021570151574038
+        ]
+      }
+    },
+    "gaze_page_on": {
+      "answered": 359,
+      "gaze": [
+        307,
+        255,
+        160,
+        135
+      ],
+      "page": [
+        304,
+        263,
+        150,
+        132
+      ],
+      "difference_ci": {
+        "gaze_minus_page": [
+          -0.04878319783197832,
+          0.07094649084568438
+        ]
+      }
+    },
+    "gaze_page_off": {
+      "answered": 51,
+      "gaze": [
+        38,
+        38,
+        38,
+        38
+      ],
+      "page": [
+        35,
+        35,
+        35,
+        35
+      ],
+      "difference_ci": {
+        "gaze_minus_page": [
+          -0.1,
+          0.23333333333333334
+        ]
+      }
+    }
+  },
+  "share_error": 0.11009344652637336,
+  "predictions": {
+    "all": {
+      "total": 672,
+      "cell": 426,
+      "off": 174,
+      "unknown": 72
+    },
+    "labelled": {
+      "total": 579,
+      "cell": 405,
+      "off": 136,
+      "unknown": 38
+    },
+    "unlabelled": {
+      "total": 93,
+      "cell": 21,
+      "off": 38,
+      "unknown": 34
+    }
+  },
+  "strata": {
+    "all": {
+      "answered": 526,
+      "astra_correct": 298,
+      "gaze_correct": 204,
+      "both_correct": 135,
+      "astra_only": 163,
+      "gaze_only": 69,
+      "both_wrong": 159,
+      "contributing_participants": 11,
+      "valid_draws": 10000,
+      "difference_ci": [
+        0.08771679197994987,
+        0.26778333047163755
+      ]
+    },
+    "on": {
+      "answered": 437,
+      "astra_correct": 247,
+      "gaze_correct": 142,
+      "both_correct": 90,
+      "astra_only": 157,
+      "gaze_only": 52,
+      "both_wrong": 138,
+      "contributing_participants": 11,
+      "valid_draws": 10000,
+      "difference_ci": [
+        0.11814905393229504,
+        0.36069767211686926
+      ]
+    },
+    "off": {
+      "answered": 89,
+      "astra_correct": 51,
+      "gaze_correct": 62,
+      "both_correct": 45,
+      "astra_only": 6,
+      "gaze_only": 17,
+      "both_wrong": 21,
+      "contributing_participants": 10,
+      "valid_draws": 10000,
+      "difference_ci": [
+        -0.25263447079236556,
+        0.04445945945945924
+      ]
+    }
+  }
+}

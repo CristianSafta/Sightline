@@ -18,7 +18,6 @@ import {
   type PairResult,
 } from './readingBudget'
 import { SuggestionStudy } from './SuggestionStudy'
-import './motionReadings.css'
 
 const route = '#/shopper?view=evidence&study=motion'
 const links = [

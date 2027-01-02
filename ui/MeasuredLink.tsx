@@ -3,7 +3,6 @@ import { Download, ExternalLink, Shuffle } from 'lucide-react'
 import study from '../docs/mogaze.json'
 import refresh from '../docs/gaze-refresh.json'
 import { downloadJson } from './portable'
-import './measuredLink.css'
 
 const number = (value: number) => value.toLocaleString('en-US')
 const participants = Object.entries(study.participants)

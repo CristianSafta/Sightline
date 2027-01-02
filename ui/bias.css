@@ -137,7 +137,7 @@
   margin: 14px 0;
 }
 .bias .method-note .count-row {
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .bench-tabs {
   flex-wrap: wrap;
@@ -167,7 +167,7 @@
   .bench-tabs.switcher {
     display: grid;
     width: 100%;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
   .bench-tabs.switcher button {
     font-size: 11px;

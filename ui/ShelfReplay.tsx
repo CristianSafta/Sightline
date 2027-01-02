@@ -3,7 +3,6 @@ import { ArrowRight, Download, ExternalLink, Layers, RotateCcw } from 'lucide-re
 import source from '../docs/shelf-scale.json'
 import { checked } from './verifiedMedia'
 import { downloadJson } from './portable'
-import './shelfReplay.css'
 
 type Interval = keyof typeof source.cases
 const matrix = { NY: 'No handling visible', OY: 'One bag leaves the shelf' }

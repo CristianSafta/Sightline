@@ -1,0 +1,2927 @@
+{
+  "schema": "sightline.video-comparison.v1",
+  "films": {
+    "A": {
+      "sha256": "79f13f9e51fc9ad3e05bda4fd3110baf341aff1da1c16de5f24c2cca9be2d046",
+      "normalized_sha256": "cc602164e3a5cdd6fd2944232df7ba4097c41ccf67c43f96cd78581bc94e28ce",
+      "stills_local_ms": 2266,
+      "local": {
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@1.0 / tinylens-dfine / visit-v1",
+        "gaze": [
+          {
+            "ms": 0,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.24249267578125,
+              0.1044921875,
+              0.39569091796875,
+              0.400390625
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 1083,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.24249267578125,
+              0.1041259765625,
+              0.39617919921875,
+              0.4007568359375
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 2167,
+            "x": 0.6015625,
+            "y": 0.3671875,
+            "state": "target",
+            "head": [
+              0.2401123046875,
+              0.10498046875,
+              0.3966064453125,
+              0.40087890625
+            ],
+            "reason": null
+          },
+          {
+            "ms": 3250,
+            "x": 0.6015625,
+            "y": 0.3671875,
+            "state": "target",
+            "head": [
+              0.2410888671875,
+              0.104248046875,
+              0.3956298828125,
+              0.398681640625
+            ],
+            "reason": null
+          },
+          {
+            "ms": 4333,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.264404296875,
+              0.118896484375,
+              0.409912109375,
+              0.434326171875
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 5417,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.2645263671875,
+              0.116455078125,
+              0.4102783203125,
+              0.430908203125
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 6500,
+            "x": 0.6015625,
+            "y": 0.3671875,
+            "state": "target",
+            "head": [
+              0.24072265625,
+              0.104248046875,
+              0.3955078125,
+              0.397705078125
+            ],
+            "reason": null
+          },
+          {
+            "ms": 7583,
+            "x": 0.6015625,
+            "y": 0.3671875,
+            "state": "target",
+            "head": [
+              0.239501953125,
+              0.1043701171875,
+              0.396240234375,
+              0.3995361328125
+            ],
+            "reason": null
+          },
+          {
+            "ms": 8667,
+            "x": 0.5546875,
+            "y": 0.6328125,
+            "state": "target",
+            "head": [
+              0.2645263671875,
+              0.1182861328125,
+              0.4210205078125,
+              0.4364013671875
+            ],
+            "reason": null
+          },
+          {
+            "ms": 9750,
+            "x": 0.6328125,
+            "y": 0.6015625,
+            "state": "target",
+            "head": [
+              0.2633056640625,
+              0.11669921875,
+              0.4202880859375,
+              0.43505859375
+            ],
+            "reason": null
+          },
+          {
+            "ms": 10833,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.2745361328125,
+              0.135009765625,
+              0.4256591796875,
+              0.452392578125
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 11917,
+            "x": 0.4921875,
+            "y": 0.7421875,
+            "state": "target",
+            "head": [
+              0.2755126953125,
+              0.163330078125,
+              0.4188232421875,
+              0.468505859375
+            ],
+            "reason": null
+          }
+        ],
+        "events": null,
+        "warnings": [
+          "Gaze-LLE can use head pose and scene context even when eyes are hidden."
+        ],
+        "device": "Intel GPU · OpenVINO FP16",
+        "camera_moved": false,
+        "requests": 0,
+        "frames": 12,
+        "cost_usd": null,
+        "video": null,
+        "action_frames_ms": null
+      },
+      "stills": {
+        "elapsed_ms": 25578,
+        "result": {
+          "model": "gpt-6.3-astra",
+          "version": "encounter-stills-v1",
+          "gaze": [
+            {
+              "ms": 0,
+              "x": 0.61,
+              "y": 0.366,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 1083,
+              "x": 0.61,
+              "y": 0.366,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 2167,
+              "x": 0.61,
+              "y": 0.366,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 3250,
+              "x": 0.61,
+              "y": 0.356,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 4333,
+              "x": 0.516,
+              "y": 0.475,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 5417,
+              "x": 0.53,
+              "y": 0.474,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 6500,
+              "x": 0.61,
+              "y": 0.356,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 7583,
+              "x": 0.61,
+              "y": 0.366,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 8667,
+              "x": 0.605,
+              "y": 0.594,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 9750,
+              "x": 0.605,
+              "y": 0.589,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 10833,
+              "x": 0.53,
+              "y": 0.598,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 11917,
+              "x": 0.478,
+              "y": 0.712,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            }
+          ],
+          "events": [
+            {
+              "ms": 2083,
+              "x": 0.553,
+              "y": 0.425,
+              "kind": "reach",
+              "evidence_ms": [
+                0,
+                2083
+              ],
+              "product": "red grape can",
+              "detail": "The shopper extends an open hand toward the red grape can on shelf A."
+            },
+            {
+              "ms": 2583,
+              "x": 0.614,
+              "y": 0.413,
+              "kind": "touch",
+              "evidence_ms": [
+                2083,
+                2583
+              ],
+              "product": "red grape can",
+              "detail": "The shopper grips the red grape can while it stands on shelf A."
+            },
+            {
+              "ms": 3667,
+              "x": 0.553,
+              "y": 0.391,
+              "kind": "lift",
+              "evidence_ms": [
+                2583,
+                3667
+              ],
+              "product": "red grape can",
+              "detail": "The shopper draws the red grape can away from its original spot on shelf A."
+            },
+            {
+              "ms": 5167,
+              "x": 0.614,
+              "y": 0.44,
+              "kind": "gap",
+              "evidence_ms": [
+                0,
+                5167
+              ],
+              "product": "red grape can",
+              "detail": "The spot previously occupied by the red grape can on shelf A is visibly empty."
+            },
+            {
+              "ms": 5167,
+              "x": 0.528,
+              "y": 0.547,
+              "kind": "inspect",
+              "evidence_ms": [
+                2583,
+                3667,
+                5167
+              ],
+              "product": "red grape can",
+              "detail": "The shopper brings the upright red grape can closer to the body at chest height."
+            },
+            {
+              "ms": 7750,
+              "x": 0.613,
+              "y": 0.389,
+              "kind": "return",
+              "evidence_ms": [
+                2583,
+                5167,
+                6250,
+                7750
+              ],
+              "product": "red grape can",
+              "detail": "The red grape can stands upright in its original spot on shelf A with the shopper's hand withdrawn."
+            },
+            {
+              "ms": 9333,
+              "x": 0.604,
+              "y": 0.636,
+              "kind": "reach",
+              "evidence_ms": [
+                8250,
+                9333
+              ],
+              "product": "green apple can",
+              "detail": "The shopper extends an arm toward the green apple can on shelf B."
+            },
+            {
+              "ms": 9333,
+              "x": 0.613,
+              "y": 0.641,
+              "kind": "touch",
+              "evidence_ms": [
+                8250,
+                9333
+              ],
+              "product": "green apple can",
+              "detail": "The shopper grips the green apple can while it stands on shelf B."
+            },
+            {
+              "ms": 10333,
+              "x": 0.548,
+              "y": 0.624,
+              "kind": "lift",
+              "evidence_ms": [
+                8250,
+                9333,
+                10333
+              ],
+              "product": "green apple can",
+              "detail": "The shopper draws the green apple can forward and away from its original spot on shelf B."
+            },
+            {
+              "ms": 10333,
+              "x": 0.616,
+              "y": 0.658,
+              "kind": "gap",
+              "evidence_ms": [
+                8250,
+                10333
+              ],
+              "product": "green apple can",
+              "detail": "The spot previously occupied by the green apple can on shelf B is visibly empty."
+            },
+            {
+              "ms": 11667,
+              "x": 0.492,
+              "y": 0.707,
+              "kind": "inspect",
+              "evidence_ms": [
+                9333,
+                10333,
+                11667
+              ],
+              "product": "green apple can",
+              "detail": "The shopper brings the upright green apple can closer to the body."
+            },
+            {
+              "ms": 11917,
+              "x": 0.481,
+              "y": 0.754,
+              "kind": "held",
+              "evidence_ms": [
+                11667,
+                11917
+              ],
+              "product": "green apple can",
+              "detail": "The shopper still holds the green apple can upright near waist height."
+            }
+          ],
+          "warnings": [],
+          "device": null,
+          "camera_moved": false,
+          "requests": 3,
+          "frames": 60,
+          "cost_usd": 0.254048,
+          "video": null,
+          "action_frames_ms": null
+        }
+      },
+      "video_local_ms": 1609,
+      "video": {
+        "elapsed_ms": 42890,
+        "result": {
+          "model": "gpt-6.3-astra",
+          "version": "encounter-video-v2",
+          "gaze": [
+            {
+              "ms": 0,
+              "x": 0.61,
+              "y": 0.375,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 1083,
+              "x": 0.61,
+              "y": 0.375,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 2167,
+              "x": 0.61,
+              "y": 0.375,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 3250,
+              "x": 0.61,
+              "y": 0.37,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 4333,
+              "x": 0.519,
+              "y": 0.482,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 5417,
+              "x": 0.527,
+              "y": 0.493,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 6500,
+              "x": 0.61,
+              "y": 0.37,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 7583,
+              "x": 0.61,
+              "y": 0.375,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 8667,
+              "x": 0.609,
+              "y": 0.606,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 9750,
+              "x": 0.609,
+              "y": 0.606,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 10833,
+              "x": 0.531,
+              "y": 0.615,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 11917,
+              "x": 0.48,
+              "y": 0.714,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            }
+          ],
+          "events": [
+            {
+              "ms": 2000,
+              "x": 0.552,
+              "y": 0.423,
+              "kind": "reach",
+              "evidence_ms": [
+                1500,
+                1750,
+                2000
+              ],
+              "product": "red can with white lettering",
+              "detail": "The shopper extends an open hand toward the red can on the upper middle shelf."
+            },
+            {
+              "ms": 2500,
+              "x": 0.613,
+              "y": 0.41,
+              "kind": "touch",
+              "evidence_ms": [
+                2250,
+                2500
+              ],
+              "product": "red can with white lettering",
+              "detail": "The shopper closes a hand around the lower half of the red can."
+            },
+            {
+              "ms": 3500,
+              "x": 0.58,
+              "y": 0.382,
+              "kind": "lift",
+              "evidence_ms": [
+                3000,
+                3250,
+                3500
+              ],
+              "product": "red can with white lettering",
+              "detail": "The red can moves away from its original shelf position in the shopper's grasp."
+            },
+            {
+              "ms": 3750,
+              "x": 0.612,
+              "y": 0.39,
+              "kind": "gap",
+              "evidence_ms": [
+                3000,
+                3500,
+                3750
+              ],
+              "product": "red can with white lettering",
+              "detail": "An empty shelf space becomes visible where the red can stood."
+            },
+            {
+              "ms": 4500,
+              "x": 0.517,
+              "y": 0.508,
+              "kind": "inspect",
+              "evidence_ms": [
+                3500,
+                4000,
+                4250,
+                4500
+              ],
+              "product": "red can with white lettering",
+              "detail": "The shopper draws the upright red can closer to the body and lowers it beneath the face."
+            },
+            {
+              "ms": 7500,
+              "x": 0.612,
+              "y": 0.389,
+              "kind": "return",
+              "evidence_ms": [
+                5250,
+                6000,
+                6500,
+                7000,
+                7250,
+                7500
+              ],
+              "product": "red can with white lettering",
+              "detail": "The shopper moves the red can back to its original shelf position and withdraws the open hand, leaving the can upright."
+            },
+            {
+              "ms": 8750,
+              "x": 0.544,
+              "y": 0.661,
+              "kind": "reach",
+              "evidence_ms": [
+                8250,
+                8500,
+                8750
+              ],
+              "product": "green can with white lettering",
+              "detail": "The shopper extends an open hand toward the green can on the shelf below the red can."
+            },
+            {
+              "ms": 9250,
+              "x": 0.615,
+              "y": 0.64,
+              "kind": "touch",
+              "evidence_ms": [
+                8750,
+                9000,
+                9250
+              ],
+              "product": "green can with white lettering",
+              "detail": "The shopper closes a hand around the lower half of the green can."
+            },
+            {
+              "ms": 10250,
+              "x": 0.556,
+              "y": 0.615,
+              "kind": "lift",
+              "evidence_ms": [
+                9750,
+                10000,
+                10250
+              ],
+              "product": "green can with white lettering",
+              "detail": "The shopper pulls the green can away from its original shelf position."
+            },
+            {
+              "ms": 10500,
+              "x": 0.611,
+              "y": 0.615,
+              "kind": "gap",
+              "evidence_ms": [
+                9750,
+                10250,
+                10500
+              ],
+              "product": "green can with white lettering",
+              "detail": "The shelf space previously occupied by the green can is visibly empty."
+            },
+            {
+              "ms": 11250,
+              "x": 0.51,
+              "y": 0.665,
+              "kind": "inspect",
+              "evidence_ms": [
+                10250,
+                10750,
+                11000,
+                11250
+              ],
+              "product": "green can with white lettering",
+              "detail": "The shopper brings the upright green can closer to the body beneath the lowered face."
+            },
+            {
+              "ms": 11917,
+              "x": 0.48,
+              "y": 0.735,
+              "kind": "held",
+              "evidence_ms": [
+                11917
+              ],
+              "product": "green can with white lettering",
+              "detail": "The green can remains visibly in the shopper's hand in the final frame."
+            }
+          ],
+          "warnings": [],
+          "device": null,
+          "camera_moved": false,
+          "requests": 1,
+          "frames": 59,
+          "cost_usd": 0.18372,
+          "video": {
+            "reads": 4,
+            "full_ms": [
+              0,
+              250,
+              500,
+              750,
+              1000,
+              1083,
+              1250,
+              1500,
+              1750,
+              2000,
+              2167,
+              2250,
+              2500,
+              2750,
+              3000,
+              3250,
+              3500,
+              3750,
+              4000,
+              4250,
+              4333,
+              4500,
+              4750,
+              5000,
+              5250,
+              5417,
+              5500,
+              5750,
+              6000,
+              6250,
+              6500,
+              6750,
+              7000,
+              7250,
+              7500,
+              7583,
+              7750,
+              8000,
+              8250,
+              8500,
+              8667,
+              8750,
+              9000,
+              9250,
+              9500,
+              9750,
+              10000,
+              10250,
+              10500,
+              10750,
+              10833,
+              11000,
+              11250,
+              11500,
+              11583,
+              11667,
+              11750,
+              11833,
+              11917
+            ],
+            "gaze_ms": [
+              0,
+              1083,
+              2167,
+              3250,
+              4333,
+              5417,
+              6500,
+              7583,
+              8667,
+              9750,
+              10833,
+              11917
+            ],
+            "remote_deleted": true
+          },
+          "action_frames_ms": null
+        }
+      }
+    },
+    "B": {
+      "sha256": "4ad4fc714bb7f92ced82c1fafdb5d4361765bbe1a4efbef17fa608e2d0322de6",
+      "normalized_sha256": "ab5c23c279d1aeb6c26fa0fb70bc2b1832229d460a414770c4f59a0455b4a479",
+      "stills_local_ms": 1687,
+      "local": {
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@1.0 / tinylens-dfine / visit-v1",
+        "gaze": [
+          {
+            "ms": 0,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.24249267578125,
+              0.1044921875,
+              0.39569091796875,
+              0.400390625
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 1083,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.24249267578125,
+              0.1041259765625,
+              0.39617919921875,
+              0.4007568359375
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 2167,
+            "x": 0.6015625,
+            "y": 0.3671875,
+            "state": "target",
+            "head": [
+              0.2401123046875,
+              0.10498046875,
+              0.3966064453125,
+              0.40087890625
+            ],
+            "reason": null
+          },
+          {
+            "ms": 3250,
+            "x": 0.6015625,
+            "y": 0.3671875,
+            "state": "target",
+            "head": [
+              0.2410888671875,
+              0.104248046875,
+              0.3956298828125,
+              0.398681640625
+            ],
+            "reason": null
+          },
+          {
+            "ms": 4333,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.264404296875,
+              0.118896484375,
+              0.409912109375,
+              0.434326171875
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 5417,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.2645263671875,
+              0.116455078125,
+              0.4102783203125,
+              0.430908203125
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 6500,
+            "x": 0.6015625,
+            "y": 0.3671875,
+            "state": "target",
+            "head": [
+              0.24072265625,
+              0.104248046875,
+              0.3955078125,
+              0.397705078125
+            ],
+            "reason": null
+          },
+          {
+            "ms": 7583,
+            "x": 0.6015625,
+            "y": 0.3671875,
+            "state": "target",
+            "head": [
+              0.239501953125,
+              0.1043701171875,
+              0.396240234375,
+              0.3995361328125
+            ],
+            "reason": null
+          },
+          {
+            "ms": 8667,
+            "x": 0.5546875,
+            "y": 0.6328125,
+            "state": "target",
+            "head": [
+              0.2645263671875,
+              0.1182861328125,
+              0.4210205078125,
+              0.4364013671875
+            ],
+            "reason": null
+          },
+          {
+            "ms": 9750,
+            "x": 0.6328125,
+            "y": 0.6015625,
+            "state": "target",
+            "head": [
+              0.2662353515625,
+              0.1192626953125,
+              0.4212646484375,
+              0.4354248046875
+            ],
+            "reason": null
+          },
+          {
+            "ms": 10833,
+            "x": 0.6328125,
+            "y": 0.6015625,
+            "state": "target",
+            "head": [
+              0.2645263671875,
+              0.11767578125,
+              0.4210205078125,
+              0.43603515625
+            ],
+            "reason": null
+          },
+          {
+            "ms": 11917,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.2623291015625,
+              0.11376953125,
+              0.4114990234375,
+              0.42333984375
+            ],
+            "reason": "The model favors an offscreen target."
+          }
+        ],
+        "events": null,
+        "warnings": [
+          "Gaze-LLE can use head pose and scene context even when eyes are hidden."
+        ],
+        "device": "Intel GPU · OpenVINO FP16",
+        "camera_moved": false,
+        "requests": 0,
+        "frames": 12,
+        "cost_usd": null,
+        "video": null,
+        "action_frames_ms": null
+      },
+      "stills": {
+        "elapsed_ms": 19812,
+        "result": {
+          "model": "gpt-6.3-astra",
+          "version": "encounter-stills-v1",
+          "gaze": [
+            {
+              "ms": 0,
+              "x": 0.61,
+              "y": 0.365,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 1083,
+              "x": 0.61,
+              "y": 0.365,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 2167,
+              "x": 0.61,
+              "y": 0.365,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 3250,
+              "x": 0.61,
+              "y": 0.36,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 4333,
+              "x": 0.515,
+              "y": 0.49,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 5417,
+              "x": 0.53,
+              "y": 0.49,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 6500,
+              "x": 0.61,
+              "y": 0.36,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 7583,
+              "x": 0.61,
+              "y": 0.365,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 8667,
+              "x": 0.61,
+              "y": 0.605,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 9750,
+              "x": 0.61,
+              "y": 0.605,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 10833,
+              "x": 0.61,
+              "y": 0.605,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 11917,
+              "x": 0.61,
+              "y": 0.55,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            }
+          ],
+          "events": [
+            {
+              "ms": 2083,
+              "x": 0.552,
+              "y": 0.424,
+              "kind": "reach",
+              "evidence_ms": [
+                0,
+                2083
+              ],
+              "product": "red pulp can",
+              "detail": "The shopper extends an open hand toward the red can on shelf A."
+            },
+            {
+              "ms": 2583,
+              "x": 0.616,
+              "y": 0.414,
+              "kind": "touch",
+              "evidence_ms": [
+                2083,
+                2583
+              ],
+              "product": "red pulp can",
+              "detail": "The shopper closes a hand around the red can while it is on shelf A."
+            },
+            {
+              "ms": 3667,
+              "x": 0.552,
+              "y": 0.39,
+              "kind": "lift",
+              "evidence_ms": [
+                0,
+                2583,
+                3667
+              ],
+              "product": "red pulp can",
+              "detail": "The shopper draws the red can away from its original position on shelf A."
+            },
+            {
+              "ms": 5167,
+              "x": 0.612,
+              "y": 0.398,
+              "kind": "gap",
+              "evidence_ms": [
+                0,
+                5167
+              ],
+              "product": "red pulp can",
+              "detail": "The red can's original spot on shelf A is visibly empty."
+            },
+            {
+              "ms": 5167,
+              "x": 0.529,
+              "y": 0.549,
+              "kind": "inspect",
+              "evidence_ms": [
+                2583,
+                3667,
+                5167
+              ],
+              "product": "red pulp can",
+              "detail": "The shopper brings the upright red can closer to the torso at chest height."
+            },
+            {
+              "ms": 8000,
+              "x": 0.613,
+              "y": 0.385,
+              "kind": "return",
+              "evidence_ms": [
+                5167,
+                6000,
+                6750,
+                8000
+              ],
+              "product": "red pulp can",
+              "detail": "The shopper places the red can upright in its original spot on shelf A and withdraws the hand."
+            },
+            {
+              "ms": 8833,
+              "x": 0.559,
+              "y": 0.658,
+              "kind": "reach",
+              "evidence_ms": [
+                8000,
+                8833
+              ],
+              "product": "green apple pulp can",
+              "detail": "The shopper extends an open hand toward the green apple can on shelf B."
+            },
+            {
+              "ms": 9833,
+              "x": 0.613,
+              "y": 0.641,
+              "kind": "touch",
+              "evidence_ms": [
+                8833,
+                9833
+              ],
+              "product": "green apple pulp can",
+              "detail": "The shopper grips the green apple can while its base remains on shelf B."
+            },
+            {
+              "ms": 11917,
+              "x": 0.612,
+              "y": 0.616,
+              "kind": "other",
+              "evidence_ms": [
+                9833,
+                11417,
+                11917
+              ],
+              "product": "green apple pulp can",
+              "detail": "The shopper withdraws an empty hand, leaving the green apple can upright in its original position."
+            }
+          ],
+          "warnings": [],
+          "device": null,
+          "camera_moved": false,
+          "requests": 3,
+          "frames": 60,
+          "cost_usd": 0.248728,
+          "video": null,
+          "action_frames_ms": [
+            0,
+            2083,
+            2583,
+            3667,
+            5167,
+            6000,
+            6750,
+            8000,
+            8833,
+            9833,
+            11417,
+            11917
+          ]
+        }
+      },
+      "video_local_ms": 6484,
+      "video": {
+        "elapsed_ms": 36500,
+        "result": {
+          "model": "gpt-6.3-astra",
+          "version": "encounter-video-v2",
+          "gaze": [
+            {
+              "ms": 0,
+              "x": 0.61,
+              "y": 0.366,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 1083,
+              "x": 0.61,
+              "y": 0.366,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 2167,
+              "x": 0.61,
+              "y": 0.366,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 3250,
+              "x": 0.608,
+              "y": 0.361,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 4333,
+              "x": 0.518,
+              "y": 0.492,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 5417,
+              "x": 0.531,
+              "y": 0.454,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 6500,
+              "x": 0.61,
+              "y": 0.366,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 7583,
+              "x": 0.61,
+              "y": 0.37,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 8667,
+              "x": 0.608,
+              "y": 0.608,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 9750,
+              "x": 0.608,
+              "y": 0.608,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 10833,
+              "x": 0.608,
+              "y": 0.608,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 11917,
+              "x": 0.606,
+              "y": 0.553,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            }
+          ],
+          "events": [
+            {
+              "ms": 2000,
+              "x": 0.558,
+              "y": 0.43,
+              "kind": "reach",
+              "evidence_ms": [
+                1500,
+                1750,
+                2000
+              ],
+              "product": "red can with berry graphic",
+              "detail": "The shopper extends an open hand toward the red can on the upper of the two central shelves."
+            },
+            {
+              "ms": 2500,
+              "x": 0.616,
+              "y": 0.411,
+              "kind": "touch",
+              "evidence_ms": [
+                2000,
+                2250,
+                2500
+              ],
+              "product": "red can with berry graphic",
+              "detail": "The shopper closes the hand around the lower half of the upright red can."
+            },
+            {
+              "ms": 3250,
+              "x": 0.611,
+              "y": 0.369,
+              "kind": "lift",
+              "evidence_ms": [
+                2750,
+                3000,
+                3250
+              ],
+              "product": "red can with berry graphic",
+              "detail": "The red can rises slightly above its resting spot in the shopper's grasp."
+            },
+            {
+              "ms": 3750,
+              "x": 0.612,
+              "y": 0.389,
+              "kind": "gap",
+              "evidence_ms": [
+                3000,
+                3500,
+                3750
+              ],
+              "product": "red can with berry graphic",
+              "detail": "The red can moves toward the shopper, exposing its former spot on the shelf."
+            },
+            {
+              "ms": 4500,
+              "x": 0.516,
+              "y": 0.525,
+              "kind": "inspect",
+              "evidence_ms": [
+                3500,
+                4000,
+                4250,
+                4500
+              ],
+              "product": "red can with berry graphic",
+              "detail": "The shopper brings the upright red can closer to the body and lowers it beneath the face."
+            },
+            {
+              "ms": 7500,
+              "x": 0.611,
+              "y": 0.386,
+              "kind": "return",
+              "evidence_ms": [
+                5250,
+                6000,
+                6500,
+                7000,
+                7250,
+                7500
+              ],
+              "product": "red can with berry graphic",
+              "detail": "The shopper places the red can upright in its original spot and withdraws the open hand."
+            },
+            {
+              "ms": 8750,
+              "x": 0.548,
+              "y": 0.668,
+              "kind": "reach",
+              "evidence_ms": [
+                8250,
+                8500,
+                8750
+              ],
+              "product": "green can with white apple graphic",
+              "detail": "The shopper extends an open hand toward the green can on the shelf directly below the red can."
+            },
+            {
+              "ms": 9250,
+              "x": 0.612,
+              "y": 0.633,
+              "kind": "touch",
+              "evidence_ms": [
+                8750,
+                9000,
+                9250
+              ],
+              "product": "green can with white apple graphic",
+              "detail": "The shopper wraps the hand around the lower half of the upright green can."
+            },
+            {
+              "ms": 11500,
+              "x": 0.611,
+              "y": 0.612,
+              "kind": "other",
+              "evidence_ms": [
+                9250,
+                10500,
+                11000,
+                11250,
+                11500
+              ],
+              "product": "green can with white apple graphic",
+              "detail": "The shopper releases the green can and draws the empty hand back while the can remains upright in the same spot."
+            }
+          ],
+          "warnings": [],
+          "device": null,
+          "camera_moved": false,
+          "requests": 1,
+          "frames": 52,
+          "cost_usd": 0.165368,
+          "video": {
+            "reads": 3,
+            "full_ms": [
+              0,
+              250,
+              500,
+              750,
+              1000,
+              1250,
+              1500,
+              1750,
+              2000,
+              2250,
+              2500,
+              2750,
+              3000,
+              3250,
+              3500,
+              3750,
+              4000,
+              4250,
+              4500,
+              4750,
+              5000,
+              5250,
+              5500,
+              5750,
+              6000,
+              6250,
+              6500,
+              6750,
+              7000,
+              7250,
+              7500,
+              7750,
+              8000,
+              8250,
+              8500,
+              8750,
+              9000,
+              9250,
+              9500,
+              9750,
+              10000,
+              10250,
+              10500,
+              10750,
+              11000,
+              11250,
+              11500,
+              11583,
+              11667,
+              11750,
+              11833,
+              11917
+            ],
+            "gaze_ms": [
+              0,
+              1000,
+              2250,
+              3250,
+              4250,
+              5500,
+              6500,
+              7500,
+              8750,
+              9750,
+              10750,
+              11917
+            ],
+            "remote_deleted": true
+          },
+          "action_frames_ms": null
+        }
+      }
+    },
+    "C": {
+      "sha256": "e6603193a56b8d4afaafa44a6e334830a9ab3fd2835bb6f0323aab8d15906b9a",
+      "normalized_sha256": "c6796086ef2d58409382494f50800e5d2f05c39c9ff6aaa4fbfef864721ecba8",
+      "stills_local_ms": 1859,
+      "local": {
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@1.0 / tinylens-dfine / visit-v1",
+        "gaze": [
+          {
+            "ms": 0,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.2445068359375,
+              0.1044921875,
+              0.3961181640625,
+              0.39990234375
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 1667,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.23895263671875,
+              0.1063232421875,
+              0.40753173828125,
+              0.4161376953125
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 3250,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.25830078125,
+              0.1103515625,
+              0.4150390625,
+              0.431640625
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 4917,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.2601318359375,
+              0.112060546875,
+              0.4117431640625,
+              0.423583984375
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 6500,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.24395751953125,
+              0.1041259765625,
+              0.39569091796875,
+              0.4007568359375
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 8167,
+            "x": 0.6015625,
+            "y": 0.3671875,
+            "state": "target",
+            "head": [
+              0.23931884765625,
+              0.104736328125,
+              0.39642333984375,
+              0.400146484375
+            ],
+            "reason": null
+          },
+          {
+            "ms": 9750,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.2430419921875,
+              0.104248046875,
+              0.3956298828125,
+              0.401611328125
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 11417,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.2650146484375,
+              0.118408203125,
+              0.4215087890625,
+              0.436767578125
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 13000,
+            "x": 0.6015625,
+            "y": 0.3671875,
+            "state": "target",
+            "head": [
+              0.240478515625,
+              0.1044921875,
+              0.396240234375,
+              0.400390625
+            ],
+            "reason": null
+          },
+          {
+            "ms": 14667,
+            "x": 0.5546875,
+            "y": 0.3671875,
+            "state": "target",
+            "head": [
+              0.2410888671875,
+              0.10498046875,
+              0.3956298828125,
+              0.40478515625
+            ],
+            "reason": null
+          },
+          {
+            "ms": 16250,
+            "x": 0.6015625,
+            "y": 0.3671875,
+            "state": "target",
+            "head": [
+              0.238037109375,
+              0.10400390625,
+              0.395751953125,
+              0.39794921875
+            ],
+            "reason": null
+          },
+          {
+            "ms": 17917,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.2625732421875,
+              0.11328125,
+              0.4112548828125,
+              0.4228515625
+            ],
+            "reason": "The model favors an offscreen target."
+          }
+        ],
+        "events": null,
+        "warnings": [
+          "Gaze-LLE can use head pose and scene context even when eyes are hidden."
+        ],
+        "device": "Intel GPU · OpenVINO FP16",
+        "camera_moved": false,
+        "requests": 0,
+        "frames": 12,
+        "cost_usd": null,
+        "video": null,
+        "action_frames_ms": null
+      },
+      "stills": {
+        "elapsed_ms": 17265,
+        "result": {
+          "model": "gpt-6.3-astra",
+          "version": "encounter-stills-v1",
+          "gaze": [
+            {
+              "ms": 0,
+              "x": 0.61,
+              "y": 0.371,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 1667,
+              "x": 0.61,
+              "y": 0.493,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 3250,
+              "x": 0.596,
+              "y": 0.645,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 4917,
+              "x": 0.609,
+              "y": 0.591,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 6500,
+              "x": 0.61,
+              "y": 0.371,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 8167,
+              "x": 0.61,
+              "y": 0.371,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 9750,
+              "x": 0.61,
+              "y": 0.371,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 11417,
+              "x": 0.585,
+              "y": 0.7,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 13000,
+              "x": 0.61,
+              "y": 0.371,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 14667,
+              "x": 0.551,
+              "y": 0.37,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 16250,
+              "x": 0.61,
+              "y": 0.369,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 17917,
+              "x": 0.609,
+              "y": 0.591,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            }
+          ],
+          "events": [
+            {
+              "ms": 2333,
+              "x": 0.58,
+              "y": 0.418,
+              "kind": "attempt",
+              "evidence_ms": [
+                0,
+                2333,
+                3333
+              ],
+              "product": "red Pulp can",
+              "detail": "The shopper extends an open hand just short of the red can on shelf A, then withdraws empty-handed."
+            },
+            {
+              "ms": 7750,
+              "x": 0.58,
+              "y": 0.418,
+              "kind": "attempt",
+              "evidence_ms": [
+                3333,
+                7750,
+                9333
+              ],
+              "product": "red Pulp can",
+              "detail": "The shopper again reaches just short of the red can and lowers the empty hand."
+            },
+            {
+              "ms": 13250,
+              "x": 0.593,
+              "y": 0.42,
+              "kind": "reach",
+              "evidence_ms": [
+                9333,
+                13250
+              ],
+              "product": "red Pulp can",
+              "detail": "The shopper extends an arm toward the red can on shelf A again."
+            },
+            {
+              "ms": 14000,
+              "x": 0.616,
+              "y": 0.415,
+              "kind": "touch",
+              "evidence_ms": [
+                13250,
+                14000
+              ],
+              "product": "red Pulp can",
+              "detail": "The shopper wraps a hand around the red can while it remains on the shelf."
+            },
+            {
+              "ms": 14500,
+              "x": 0.581,
+              "y": 0.385,
+              "kind": "lift",
+              "evidence_ms": [
+                14000,
+                14500
+              ],
+              "product": "red Pulp can",
+              "detail": "The shopper draws the upright red can away from its original resting spot."
+            },
+            {
+              "ms": 15583,
+              "x": 0.544,
+              "y": 0.39,
+              "kind": "inspect",
+              "evidence_ms": [
+                14000,
+                14500,
+                15583
+              ],
+              "product": "red Pulp can",
+              "detail": "The shopper brings the upright red can closer to the face."
+            },
+            {
+              "ms": 15583,
+              "x": 0.614,
+              "y": 0.443,
+              "kind": "gap",
+              "evidence_ms": [
+                14000,
+                15583
+              ],
+              "product": "red Pulp can",
+              "detail": "The original position of the red can on shelf A is visibly empty."
+            },
+            {
+              "ms": 17917,
+              "x": 0.613,
+              "y": 0.387,
+              "kind": "return",
+              "evidence_ms": [
+                15583,
+                16333,
+                17167,
+                17917
+              ],
+              "product": "red Pulp can",
+              "detail": "The shopper puts the red can upright in its original position on shelf A and withdraws the empty hand."
+            }
+          ],
+          "warnings": [
+            "Some evidence frames are over 2.5 seconds apart. Brief actions can be missed."
+          ],
+          "device": null,
+          "camera_moved": false,
+          "requests": 3,
+          "frames": 60,
+          "cost_usd": 0.248008,
+          "video": null,
+          "action_frames_ms": [
+            0,
+            2333,
+            3333,
+            7750,
+            9333,
+            13250,
+            14000,
+            14500,
+            15583,
+            16333,
+            17167,
+            17917
+          ]
+        }
+      },
+      "video_local_ms": 1734,
+      "video": {
+        "elapsed_ms": 52516,
+        "result": {
+          "model": "gpt-6.3-astra",
+          "version": "encounter-video-v2",
+          "gaze": [
+            {
+              "ms": 0,
+              "x": 0.611,
+              "y": 0.384,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 1667,
+              "x": 0.61,
+              "y": 0.609,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 3250,
+              "x": 0.552,
+              "y": 0.791,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 4917,
+              "x": 0.61,
+              "y": 0.609,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 6500,
+              "x": 0.611,
+              "y": 0.384,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 8167,
+              "x": 0.611,
+              "y": 0.384,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 9750,
+              "x": 0.611,
+              "y": 0.384,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 11417,
+              "x": 0.552,
+              "y": 0.791,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 13000,
+              "x": 0.611,
+              "y": 0.384,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 14667,
+              "x": 0.552,
+              "y": 0.377,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 16250,
+              "x": 0.611,
+              "y": 0.384,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 17917,
+              "x": 0.61,
+              "y": 0.609,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            }
+          ],
+          "events": [
+            {
+              "ms": 2250,
+              "x": 0.58,
+              "y": 0.41,
+              "kind": "attempt",
+              "evidence_ms": [
+                1500,
+                1750,
+                2000,
+                2250,
+                2750,
+                3000
+              ],
+              "product": "red can with grape graphic",
+              "detail": "The shopper extends an open hand just short of the red can and withdraws empty-handed."
+            },
+            {
+              "ms": 8000,
+              "x": 0.58,
+              "y": 0.41,
+              "kind": "attempt",
+              "evidence_ms": [
+                7000,
+                7250,
+                7500,
+                8000,
+                8750,
+                9000
+              ],
+              "product": "red can with grape graphic",
+              "detail": "The shopper again extends an open hand toward the red can, stops short and lowers the empty hand."
+            },
+            {
+              "ms": 13000,
+              "x": 0.572,
+              "y": 0.411,
+              "kind": "reach",
+              "evidence_ms": [
+                12500,
+                12750,
+                13000
+              ],
+              "product": "red can with grape graphic",
+              "detail": "The shopper raises and extends an open hand toward the red can on the upper of the two central shelves."
+            },
+            {
+              "ms": 13500,
+              "x": 0.615,
+              "y": 0.41,
+              "kind": "touch",
+              "evidence_ms": [
+                13000,
+                13250,
+                13500
+              ],
+              "product": "red can with grape graphic",
+              "detail": "The fingers wrap around the red can while it remains in its original position."
+            },
+            {
+              "ms": 14417,
+              "x": 0.595,
+              "y": 0.382,
+              "kind": "lift",
+              "evidence_ms": [
+                14000,
+                14250,
+                14333,
+                14417
+              ],
+              "product": "red can with grape graphic",
+              "detail": "The gripped red can moves leftward away from its original resting spot."
+            },
+            {
+              "ms": 14667,
+              "x": 0.612,
+              "y": 0.389,
+              "kind": "gap",
+              "evidence_ms": [
+                13000,
+                14250,
+                14667
+              ],
+              "product": "red can with grape graphic",
+              "detail": "The shelf position directly above the solitary green can is visibly empty as the red can moves away."
+            },
+            {
+              "ms": 15000,
+              "x": 0.545,
+              "y": 0.387,
+              "kind": "inspect",
+              "evidence_ms": [
+                14250,
+                14500,
+                14750,
+                15000
+              ],
+              "product": "red can with grape graphic",
+              "detail": "The shopper brings the upright red can closer to the face and holds it there."
+            },
+            {
+              "ms": 17500,
+              "x": 0.612,
+              "y": 0.386,
+              "kind": "return",
+              "evidence_ms": [
+                15750,
+                16000,
+                16250,
+                16750,
+                17250,
+                17500
+              ],
+              "product": "red can with grape graphic",
+              "detail": "The shopper moves the same red can back to its original shelf position and withdraws the open hand, leaving the can upright."
+            }
+          ],
+          "warnings": [],
+          "device": null,
+          "camera_moved": false,
+          "requests": 1,
+          "frames": 80,
+          "cost_usd": 0.223104,
+          "video": {
+            "reads": 4,
+            "full_ms": [
+              0,
+              250,
+              500,
+              750,
+              1000,
+              1250,
+              1500,
+              1750,
+              2000,
+              2250,
+              2500,
+              2750,
+              3000,
+              3250,
+              3500,
+              3750,
+              4000,
+              4250,
+              4500,
+              4750,
+              5000,
+              5250,
+              5500,
+              5750,
+              6000,
+              6250,
+              6500,
+              6750,
+              7000,
+              7250,
+              7500,
+              7750,
+              8000,
+              8250,
+              8500,
+              8750,
+              9000,
+              9250,
+              9500,
+              9750,
+              10000,
+              10250,
+              10500,
+              10750,
+              11000,
+              11250,
+              11500,
+              11750,
+              12000,
+              12250,
+              12500,
+              12750,
+              13000,
+              13250,
+              13500,
+              13750,
+              14000,
+              14250,
+              14333,
+              14417,
+              14500,
+              14583,
+              14667,
+              14750,
+              15000,
+              15250,
+              15500,
+              15750,
+              16000,
+              16250,
+              16500,
+              16750,
+              17000,
+              17250,
+              17500,
+              17583,
+              17667,
+              17750,
+              17833,
+              17917
+            ],
+            "gaze_ms": [
+              0,
+              1750,
+              3250,
+              5000,
+              6500,
+              8250,
+              9750,
+              11500,
+              13000,
+              14667,
+              16250,
+              17917
+            ],
+            "remote_deleted": true
+          },
+          "action_frames_ms": null
+        }
+      }
+    },
+    "D": {
+      "sha256": "2ae63ba6b20d8d52dfa991b1d23f2c518948d7334d39ca214a6021104c39533a",
+      "normalized_sha256": "70dbd2697e018040eb184f94bd9a3861badc578a1519f9ba3e7f42a34f8a78b8",
+      "stills_local_ms": 2000,
+      "local": {
+        "model": "Gaze-LLE",
+        "version": "dinov2_vitb14_inout@1.0 / tinylens-dfine / visit-v1",
+        "gaze": [
+          {
+            "ms": 0,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.2445068359375,
+              0.1044921875,
+              0.3961181640625,
+              0.39990234375
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 1667,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.23895263671875,
+              0.1063232421875,
+              0.40753173828125,
+              0.4161376953125
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 3250,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.25830078125,
+              0.1103515625,
+              0.4150390625,
+              0.431640625
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 4917,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.2601318359375,
+              0.112060546875,
+              0.4117431640625,
+              0.423583984375
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 6500,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.24395751953125,
+              0.1041259765625,
+              0.39569091796875,
+              0.4007568359375
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 8167,
+            "x": 0.6015625,
+            "y": 0.3671875,
+            "state": "target",
+            "head": [
+              0.23931884765625,
+              0.104736328125,
+              0.39642333984375,
+              0.400146484375
+            ],
+            "reason": null
+          },
+          {
+            "ms": 9750,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.2430419921875,
+              0.104248046875,
+              0.3956298828125,
+              0.401611328125
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 11417,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.2650146484375,
+              0.118408203125,
+              0.4215087890625,
+              0.436767578125
+            ],
+            "reason": "The model favors an offscreen target."
+          },
+          {
+            "ms": 13000,
+            "x": 0.6015625,
+            "y": 0.3671875,
+            "state": "target",
+            "head": [
+              0.240478515625,
+              0.1044921875,
+              0.396240234375,
+              0.400390625
+            ],
+            "reason": null
+          },
+          {
+            "ms": 14667,
+            "x": 0.6015625,
+            "y": 0.3671875,
+            "state": "target",
+            "head": [
+              0.23834228515625,
+              0.1044921875,
+              0.39642333984375,
+              0.39892578125
+            ],
+            "reason": null
+          },
+          {
+            "ms": 16250,
+            "x": 0.6015625,
+            "y": 0.3671875,
+            "state": "target",
+            "head": [
+              0.239990234375,
+              0.1044921875,
+              0.396728515625,
+              0.39892578125
+            ],
+            "reason": null
+          },
+          {
+            "ms": 17917,
+            "x": null,
+            "y": null,
+            "state": "away",
+            "head": [
+              0.26220703125,
+              0.11376953125,
+              0.4111328125,
+              0.4228515625
+            ],
+            "reason": "The model favors an offscreen target."
+          }
+        ],
+        "events": null,
+        "warnings": [
+          "Gaze-LLE can use head pose and scene context even when eyes are hidden."
+        ],
+        "device": "Intel GPU · OpenVINO FP16",
+        "camera_moved": false,
+        "requests": 0,
+        "frames": 12,
+        "cost_usd": null,
+        "video": null,
+        "action_frames_ms": null
+      },
+      "stills": {
+        "elapsed_ms": 15953,
+        "result": {
+          "model": "gpt-6.3-astra",
+          "version": "encounter-stills-v1",
+          "gaze": [
+            {
+              "ms": 0,
+              "x": 0.61,
+              "y": 0.382,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 1667,
+              "x": 0.609,
+              "y": 0.49,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 3250,
+              "x": 0.603,
+              "y": 0.61,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 4917,
+              "x": 0.608,
+              "y": 0.565,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 6500,
+              "x": 0.61,
+              "y": 0.382,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 8167,
+              "x": 0.608,
+              "y": 0.382,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 9750,
+              "x": 0.61,
+              "y": 0.382,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 11417,
+              "x": 0.601,
+              "y": 0.645,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 13000,
+              "x": 0.608,
+              "y": 0.382,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 14667,
+              "x": 0.61,
+              "y": 0.38,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 16250,
+              "x": 0.61,
+              "y": 0.38,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 17917,
+              "x": 0.608,
+              "y": 0.565,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            }
+          ],
+          "events": [
+            {
+              "ms": 2333,
+              "x": 0.582,
+              "y": 0.414,
+              "kind": "attempt",
+              "evidence_ms": [
+                0,
+                2333,
+                2667,
+                3917
+              ],
+              "product": "red berry can",
+              "detail": "The shopper extends an open hand just short of the red berry can and withdraws empty-handed."
+            },
+            {
+              "ms": 7750,
+              "x": 0.582,
+              "y": 0.414,
+              "kind": "attempt",
+              "evidence_ms": [
+                3917,
+                7750,
+                8750,
+                11667
+              ],
+              "product": "red berry can",
+              "detail": "The shopper reaches toward the red berry can again, stops short and lowers the empty hand."
+            },
+            {
+              "ms": 13250,
+              "x": 0.608,
+              "y": 0.413,
+              "kind": "reach",
+              "evidence_ms": [
+                11667,
+                13250
+              ],
+              "product": "red berry can",
+              "detail": "The shopper extends an arm toward the red berry can on shelf A."
+            },
+            {
+              "ms": 14000,
+              "x": 0.615,
+              "y": 0.412,
+              "kind": "touch",
+              "evidence_ms": [
+                13250,
+                14000,
+                17167
+              ],
+              "product": "red berry can",
+              "detail": "The shopper wraps a hand around the red berry can while the can remains upright on the shelf."
+            },
+            {
+              "ms": 17917,
+              "x": 0.613,
+              "y": 0.388,
+              "kind": "other",
+              "evidence_ms": [
+                14000,
+                17167,
+                17667,
+                17917
+              ],
+              "product": "red berry can",
+              "detail": "The shopper withdraws the empty hand, leaving the red berry can upright in its original position."
+            }
+          ],
+          "warnings": [
+            "Some evidence frames are over 2.5 seconds apart. Brief actions can be missed."
+          ],
+          "device": null,
+          "camera_moved": false,
+          "requests": 3,
+          "frames": 60,
+          "cost_usd": 0.241688,
+          "video": null,
+          "action_frames_ms": [
+            0,
+            2333,
+            2667,
+            3917,
+            7750,
+            8750,
+            11667,
+            13250,
+            14000,
+            17167,
+            17667,
+            17917
+          ]
+        }
+      },
+      "video_local_ms": 1937,
+      "video": {
+        "elapsed_ms": 44109,
+        "result": {
+          "model": "gpt-6.3-astra",
+          "version": "encounter-video-v2",
+          "gaze": [
+            {
+              "ms": 0,
+              "x": 0.611,
+              "y": 0.367,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 1667,
+              "x": 0.604,
+              "y": 0.501,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 3250,
+              "x": 0.593,
+              "y": 0.649,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 4917,
+              "x": 0.609,
+              "y": 0.581,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 6500,
+              "x": 0.611,
+              "y": 0.367,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 8167,
+              "x": 0.611,
+              "y": 0.367,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 9750,
+              "x": 0.611,
+              "y": 0.367,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 11417,
+              "x": 0.567,
+              "y": 0.771,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 13000,
+              "x": 0.611,
+              "y": 0.367,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 14667,
+              "x": 0.611,
+              "y": 0.367,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 16250,
+              "x": 0.611,
+              "y": 0.367,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            },
+            {
+              "ms": 17917,
+              "x": 0.609,
+              "y": 0.581,
+              "state": "target",
+              "head": null,
+              "reason": "Visible eye and head direction suggest this region."
+            }
+          ],
+          "events": [
+            {
+              "ms": 2250,
+              "x": 0.582,
+              "y": 0.417,
+              "kind": "attempt",
+              "evidence_ms": [
+                1500,
+                1750,
+                2000,
+                2250,
+                2750,
+                3000
+              ],
+              "product": "red can with grape graphic",
+              "detail": "The shopper extends an open hand toward the red can, stops just short of it and lowers the empty hand."
+            },
+            {
+              "ms": 8000,
+              "x": 0.582,
+              "y": 0.417,
+              "kind": "attempt",
+              "evidence_ms": [
+                7000,
+                7250,
+                7500,
+                8000,
+                8750,
+                9000
+              ],
+              "product": "red can with grape graphic",
+              "detail": "The shopper reaches toward the red can again, leaves a visible gap between the fingertips and the can and retracts the empty hand."
+            },
+            {
+              "ms": 13250,
+              "x": 0.579,
+              "y": 0.423,
+              "kind": "reach",
+              "evidence_ms": [
+                12500,
+                12750,
+                13000,
+                13250
+              ],
+              "product": "red can with grape graphic",
+              "detail": "The shopper raises the open hand and extends the arm toward the red can a third time."
+            },
+            {
+              "ms": 13750,
+              "x": 0.615,
+              "y": 0.415,
+              "kind": "touch",
+              "evidence_ms": [
+                13250,
+                13500,
+                13750
+              ],
+              "product": "red can with grape graphic",
+              "detail": "The fingers close around the lower portion of the red can while the base remains on the shelf."
+            },
+            {
+              "ms": 17500,
+              "x": 0.613,
+              "y": 0.387,
+              "kind": "other",
+              "evidence_ms": [
+                16250,
+                16750,
+                17000,
+                17250,
+                17500
+              ],
+              "product": "red can with grape graphic",
+              "detail": "The shopper opens the fingers and withdraws the empty hand, leaving the red can upright in the same shelf position."
+            }
+          ],
+          "warnings": [],
+          "device": null,
+          "camera_moved": false,
+          "requests": 1,
+          "frames": 76,
+          "cost_usd": 0.21308,
+          "video": {
+            "reads": 4,
+            "full_ms": [
+              0,
+              250,
+              500,
+              750,
+              1000,
+              1250,
+              1500,
+              1750,
+              2000,
+              2250,
+              2500,
+              2750,
+              3000,
+              3250,
+              3500,
+              3750,
+              4000,
+              4250,
+              4500,
+              4750,
+              5000,
+              5250,
+              5500,
+              5750,
+              6000,
+              6250,
+              6500,
+              6750,
+              7000,
+              7250,
+              7500,
+              7750,
+              8000,
+              8250,
+              8500,
+              8750,
+              9000,
+              9250,
+              9500,
+              9750,
+              10000,
+              10250,
+              10500,
+              10750,
+              11000,
+              11250,
+              11500,
+              11750,
+              12000,
+              12250,
+              12500,
+              12750,
+              13000,
+              13250,
+              13500,
+              13750,
+              14000,
+              14250,
+              14500,
+              14750,
+              15000,
+              15250,
+              15500,
+              15750,
+              16000,
+              16250,
+              16500,
+              16750,
+              17000,
+              17250,
+              17500,
+              17583,
+              17667,
+              17750,
+              17833,
+              17917
+            ],
+            "gaze_ms": [
+              0,
+              1750,
+              3250,
+              5000,
+              6500,
+              8250,
+              9750,
+              11500,
+              13000,
+              14750,
+              16250,
+              17917
+            ],
+            "remote_deleted": true
+          },
+          "action_frames_ms": null
+        }
+      }
+    }
+  }
+}

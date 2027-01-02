@@ -139,15 +139,86 @@ try {
   const selected = page.locator('.example-frame img')
   const strip = page.locator('.example-strip img')
   await page.goto(url)
+  const encounter = bundle.json['/api/encounters/example/A/video']
+  const poster = bundle.files['/api/encounters/example/frame.webp'].file
+  const movie = bundle.files['/api/encounters/example/video.mp4'].file
+  // Browsers may split one movie into several range requests. Keep the
+  // one-request budget for each of the non-video assets and thumbnails.
+  const nonMovieRequests = () =>
+    requests
+      .map((r) => r.name)
+      .filter((name) => name !== movie)
+      .sort()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(encounter.title)
+  await page.waitForFunction(() => document.querySelector('.sl-player video')?.readyState >= 2)
+  await expect(page.locator('.sl-player video')).toHaveAttribute('src', url + movie)
+  await expect(button('Astra')).toHaveAttribute('aria-pressed', 'true')
+  const events = encounter.lanes.astra.result.events
+  const entries = page.locator('.sl-event-main')
+  assert.ok(events.length > 0, 'The recorded example must include its product observations')
+  await expect(entries).toHaveCount(events.length)
+  await entries.last().click()
+  await page.waitForFunction((ms) => {
+    const v = document.querySelector('.sl-player video')
+    return v && !v.seeking && Math.abs(v.currentTime * 1000 - ms) < 42
+  }, events.at(-1).ms)
+  await button('Report options').click()
+  const exportedVisit = JSON.parse(
+    await download(button('Export results as JSON'), 'sightline-A-video.json'),
+  )
+  const recorded = JSON.parse(
+    readFileSync(new URL('../docs/encounter-page.json', import.meta.url), 'utf8'),
+  )
+  const pageReading = recorded.films.A.predictions
+  assert.equal(pageReading.model, 'PaGE')
+  assert.equal(pageReading.gaze.length, 12)
+  assert.deepEqual(exportedVisit, {
+    schema: 'sightline-encounter/1',
+    ...encounter,
+    additional_readings: { page: pageReading },
+  })
+  await button('PaGE').click()
+  await expect(button('PaGE')).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.sl-ticks button')).toHaveCount(pageReading.gaze.length)
+  await expect(page.locator('.sl-event-main')).toHaveCount(0)
+  await button('Gaze-LLE').click()
+  await expect(page.locator('.sl-ticks button')).toHaveCount(12)
+  await expect(page.locator('.sl-event-main')).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'History' })).toHaveCount(0)
+  assert.ok(videos().some((r) => r.name === movie))
+  assert.deepEqual(
+    nonMovieRequests(),
+    ['index.html', poster].sort(),
+    'The report must fetch only the page, its own poster and movie',
+  )
+  const coldBytes = requests.reduce((n, r) => n + r.bytes, 0)
+  await link('Experiments').click()
+  // Scrolling to the pairs link can load nearby experiment stills. Visit each
+  // explicitly so the request budget does not depend on Chrome's lazy-load margin.
+  const experiments = [
+    'shopbench-rest.webp',
+    'repeat-c-grasp.webp',
+    'repeat-d-grasp.webp',
+    'scene-carry.webp',
+    'scene-release.webp',
+  ].map((name) => bundle.files['/api/encounters/example/' + name].file)
+  const stills = page.locator('.sl-arm-stage img, .sl-film-pair img, .sl-pair-images img')
+  await expect(stills).toHaveCount(experiments.length)
+  for (const image of await stills.all()) {
+    await image.scrollIntoViewIfNeeded()
+    await image.evaluate((img) => img.decode())
+  }
+  const experimentFiles = ['index.html', poster, ...experiments]
+  assert.deepEqual(nonMovieRequests(), [...experimentFiles].sort(), 'Expected five experiment stills')
+  await link('Compare the animations').click()
   await expect(page.locator('.sh-verdict strong')).toHaveText('0 / 2')
   await page.locator('.sh-stage img').evaluate((img) => img.decode())
   const opening = bundle.files['/api/interactions/moment-02.webp'].file
   assert.deepEqual(
-    requests.map((r) => r.name).sort(),
-    ['index.html', opening].sort(),
-    'Shopper opens with exactly one verified picture',
+    nonMovieRequests(),
+    [...experimentFiles, opening].sort(),
+    'The pairs experiment adds exactly one verified picture',
   )
-  const coldBytes = requests.reduce((n, r) => n + r.bytes, 0)
   await link('Explore the eight-photo heatmap').click()
   await expect(page.locator('.replay-totals')).toContainText('5 correct')
   await expect(strip).toHaveCount(8)
@@ -169,8 +240,8 @@ try {
     'Expected smaller previews',
   )
   assert.deepEqual(
-    requests.map((r) => r.name).sort(),
-    ['index.html', opening, photos[0].file, ...photos.slice(0, 8).map((p) => p.preview)].sort(),
+    nonMovieRequests(),
+    [...experimentFiles, opening, photos[0].file, ...photos.slice(0, 8).map((p) => p.preview)].sort(),
     'Opening the photo study adds only one original and eight thumbnails',
   )
   await button('Open photo 2').click()
@@ -269,7 +340,11 @@ try {
   assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0)
   assert.deepEqual(await page.evaluate(() => indexedDB.databases()), [])
 
-  assert.deepEqual(videos(), [], 'Video fetched before a viewer requested playback')
+  assert.deepEqual(
+    new Set(videos().map((r) => r.name)),
+    new Set([movie]),
+    'Unexpected movie in a photo experiment',
+  )
   async function watch(label, seconds, title) {
     await link(label).click()
     await expect(page.locator('.study-heading h1')).toContainText(title)
@@ -283,13 +358,14 @@ try {
   await button('Play').click()
   await page.waitForFunction(() => document.querySelector('video').currentTime > 2.75)
   await button('Pause').click()
+  await button('Research tools').click()
   await link('Photos').click()
   await link('Inspect 12 synthetic examples').click()
   await button('Steady head').click()
   await button('Open photo 11').click()
   const second = await watch('Watch at 00:05.25', 5.25, 'Steady head')
   assert.notEqual(first, second)
-  assert.deepEqual(new Set(videos().map((r) => url + r.name)), new Set([first, second]))
+  assert.deepEqual(new Set(videos().map((r) => url + r.name)), new Set([url + movie, first, second]))
   await page.goto(url + '#/photos/compare?example=move')
   const visits = bundle.json['/api/visit-study'].record
   await expect(page.locator('.visit-proof')).toContainText('Photo 6 of 8')
@@ -574,13 +650,11 @@ try {
   assert.equal(publicCounts.budget.parts, 131)
   assert.equal(publicCounts.methods.gate.offers, publicCounts.methods.matched.offers)
   await page.goto(url + '#/shopper?view=counts')
-  await button('Compare reports').click()
-  await button('Same visits').click()
-  await expect(page.locator('.vc-side strong')).toHaveText(['100%', '25–100%'])
-  const totals = JSON.parse(await download(button('Comparison JSON'), 'Sightline-comparison.json'))
-  assert.equal(totals.result.a.yes, 4)
-  assert.equal(totals.result.b.open, 3)
-  await page.keyboard.press('Escape')
+  await expect(page.locator('.vp-totals tfoot td')).toHaveText(['14', '14'])
+  await expect(page.getByRole('slider')).toHaveCount(0)
+  await button('Visit details').click()
+  const totals = JSON.parse(await download(button('Counts JSON'), 'Sightline-visit-counts.json'))
+  assert.equal(totals.total, 14)
   assert.equal(requests.length, atMotion, 'Unexpected request for grouped data')
   const table = bundle.files['/api/interactions/table.mp4'].file
   assert.equal(requests.filter((r) => r.name === table).length, 0)
@@ -618,7 +692,7 @@ try {
   await context.close()
   assert.deepEqual(errors, [])
   console.log(
-    `PASS: ${coldBytes} cold bytes, 8 previews, QR calibration, 8 replies, 156-photo comparison, private guide, downloads, two video seeks, moved products, location markers, transfer, can, product comparisons, two cameras, visit replay, private action and product ZIPs, on-demand barcode reader, matched clip budgets, two counts, workbench crop, shelf sequence and sensor, no API or external requests.`,
+    `PASS: ${coldBytes} cold bytes, example report, model switch, 8 previews, QR calibration, 8 replies, 156-photo comparison, private guide, downloads, two video seeks, moved products, location markers, transfer, can, product comparisons, two cameras, visit replay, private action and product ZIPs, on-demand barcode reader, matched clip budgets, two counts, workbench crop, shelf sequence and sensor, no API or external requests.`,
   )
 } catch (error) {
   if (errors.length) console.error(errors.slice(0, 5))

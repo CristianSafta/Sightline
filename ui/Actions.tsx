@@ -1,19 +1,6 @@
-import { useState } from 'react'
+import { lazy, useState } from 'react'
 import { ArrowRight, Download, Eye, Hand, ScanLine, ZoomIn } from 'lucide-react'
 import { asset, downloadJson } from './portable'
-import { ActionLab } from './ActionLab'
-import { TrackLab } from './TrackLab'
-import { MovementStudy } from './MovementStudy'
-import { ShelfChange } from './ChangeStudy'
-import { PathStudy } from './PathStudy'
-import { RecoveryStudy } from './RecoveryStudy'
-import { Products } from './ProductStudy'
-import { PackStudy } from './PackStudy'
-import { InspectionStudy } from './InspectionStudy'
-import { AngleStudy } from './AngleStudy'
-import { FixtureStudy } from './FixtureStudy'
-import { DomainStudy } from './DomainStudy'
-import { StreamStudy } from './StreamStudy'
 import {
   currentPose,
   displacement,
@@ -30,7 +17,22 @@ import {
   type Look,
   type HandPose,
 } from './reach'
-import './actions.css'
+
+const PackStudy = lazy(() => import('./PackStudy').then((m) => ({ default: m.PackStudy })))
+const InspectionStudy = lazy(() =>
+  import('./InspectionStudy').then((m) => ({ default: m.InspectionStudy })),
+)
+const AngleStudy = lazy(() => import('./AngleStudy').then((m) => ({ default: m.AngleStudy })))
+const DomainStudy = lazy(() => import('./DomainStudy').then((m) => ({ default: m.DomainStudy })))
+const FixtureStudy = lazy(() => import('./FixtureStudy').then((m) => ({ default: m.FixtureStudy })))
+const Products = lazy(() => import('./ProductStudy').then((m) => ({ default: m.Products })))
+const TrackLab = lazy(() => import('./TrackLab').then((m) => ({ default: m.TrackLab })))
+const MovementStudy = lazy(() => import('./MovementStudy').then((m) => ({ default: m.MovementStudy })))
+const ActionLab = lazy(() => import('./ActionLab').then((m) => ({ default: m.ActionLab })))
+const StreamStudy = lazy(() => import('./StreamStudy').then((m) => ({ default: m.StreamStudy })))
+const RecoveryStudy = lazy(() => import('./RecoveryStudy').then((m) => ({ default: m.RecoveryStudy })))
+const ShelfChange = lazy(() => import('./ChangeStudy').then((m) => ({ default: m.ShelfChange })))
+const PathStudy = lazy(() => import('./PathStudy').then((m) => ({ default: m.PathStudy })))
 
 export type ActionRoute = { query: URLSearchParams; replaceView: (next: string) => void }
 const tabs = [

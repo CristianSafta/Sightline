@@ -1,6 +1,34 @@
 # Estimating shelf attention with Astra
 
-Sightline asks one question at each half-second interval. Which area of the marked shelf does the selected shopper appear to look toward? An answer can be a zone, a clear look away, or insufficient evidence. This estimates orientation. It cannot establish exact fixation, preference or intent.
+For **Analyze** and **History**, start with the [video workflow](encounter-astra.md) and [recorded comparison](encounter-results.md). This page covers the earlier research tools. For **Shopper → Try a clip**, see [automatic shopper visits](#automatic-shopper-visits).
+
+In **Workspace**, Sightline asks one question at each half-second interval. Which area of the marked shelf does the selected shopper appear to look toward? An answer can be a zone, a clear look away, or insufficient evidence. This estimates orientation. It cannot establish exact fixation, preference or intent.
+
+## Automatic shopper visits
+
+1. Check [API billing](https://platform.openai.com/settings/organization/billing/overview) for the organization that will run the analysis. Eligible paid Pro subscribers can [claim monthly API credits](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions) in ChatGPT under **Settings → Billing** after seven days. Confirm the grant in the receiving organization. Paid funds may be used after the grant runs out.
+2. Create a [project key](https://platform.openai.com/api-keys) with permission to use the Responses API and access to [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra). Open **Start Sightline.cmd** on Windows, or follow [local setup](../README.md#run-locally). Use the local dashboard on your own trusted computer. The standalone HTML and public preview show instructions only.
+3. Choose **Connect OpenAI** in the top bar. Paste your key in the masked **OpenAI project key** field and select **Connect**. The app clears the field and encrypts the submission for the local server. Choose **Check access** if you want to request model details from OpenAI. This check sends no media. Restricted keys may lack Models read permission. A successful check cannot confirm your credit balance or permission to run an analysis. Click **Done**, then open **Shopper → Try a clip**.
+4. Select **Choose local clip**. Use a steady 0.6–20 second MP4 or WebM showing one shopper and one gesture. The app previews the clip locally. If you have permission to share the pictures, approve the two requests and click **Analyze with Astra**. The offline HTML and manual review path work without a key.
+5. Check the marked shelf openings and use the picture links beside the answers. Choose **Count this visit** to create a one-visit report, or **Review manually** to make your own assessment. Unclear gaze is a valid result. Look for visible separation from the shelf before accepting a lift.
+
+### Managing the connection
+
+One connection covers Analyze, Shopper, Photos and Workspace for all tabs on this local server. A paid approval applies to the connection in use when you check the box. If the connection changes, review the input and approve again. The server checks the [connection revision](api.md) before sending another request. After a video upload it retains the original client for file removal, even after disconnect. **OpenAI → Disconnect** removes the session key. Closing a tab leaves the server running. Stop the server with **Ctrl+C** when finished. A request already underway may finish. The server never returns a key to the browser. Use the hidden terminal prompt in **Start Sightline Astra.cmd** if you prefer to keep the key out of the browser entirely. The terminal also accepts keys longer than the dashboard limit of 318 characters.
+
+If a secret manager supplies `OPENAI_API_KEY`, the dashboard shows a server key. Disconnect disables it until the next server start without changing the environment. Never paste credentials into a shared page, report, chat or command line.
+
+### What Astra receives
+
+The browser combines motion cues with coverage across the clip. It sends 5–18 small previews (up to 320 pixels on the long edge) through the local server to OpenAI. Astra selects five ordered picture numbers. The browser reopens those moments from the video at up to 1280 pixels on the long edge. Astra receives those five pictures together to locate the upper and lower openings, estimate the first look and reach, and identify a lift or return. Both requests use JPEG images, instructions and a structured response format. The original video, audio and filename stay on the device.
+
+**Include an eye close-up in picture 1** is an optional experiment on installations with local head detection. Enable it before approving the run. Sightline looks for one head in the selected opening frame and enlarges a horizontal band across it in a lower corner. The inset uses existing pixels and can cover part of the scene. It can miss the eyes, especially in tilted or overhead views. If the box is missing, ambiguous, too small or poorly placed, the original frame goes through instead. The other four pictures and the two-request limit stay the same. Select **Picture 1 → Show original** to compare. See the [library clip test](library-gaze-check.md) for an example and limitations.
+
+The server checks the model, order, positions and supporting picture numbers. These checks cannot establish that the decisions are correct. A gesture can fall between previews. The model sees the hand while judging the first look, even though it is asked to use only picture 1 for that judgment. The separate-reader results in the [scripted study](customer.md#what-was-measured) do not measure this pipeline's accuracy. The integration tests use simulated API responses.
+
+If the first look is **Unclear** and the two shelves and local detector are available, choose **Preview first-look check**. This uses the original opening and estimates two rectangular zones from the two shelf centers. Check that the orange box fits the head and the cyan divider follows the actual shelf. If the camera moved or the boxes look wrong, skip this check. **Send picture 1 to Astra** approves one additional metered Photos request. It includes the marked opening without any later pictures. The initial answer remains visible. Only a row supported by visible eyes and head can replace an unclear look for counting. A head-only guess or an off-grid reading leaves it unclear. The counts export stores the final row without the history of this check.
+
+The initial run permits two metered requests with output limits of 1,536 and 3,072 tokens respectively. The optional separate check has a 2,048 token output limit. The app shows an estimate when usage is available. Check [actual usage](https://platform.openai.com/usage) before trying again after an error or cancellation. Requests already sent may be billed. There are no automatic retries. All calls set `store=false` and disable implicit prompt caching. [OpenAI data controls](https://developers.openai.com/api/docs/guides/your-data) still apply. Sightline saves counts and report metadata when requested. It does not save the pictures, API key or raw replies in the report.
 
 ## Choose a path
 
@@ -23,7 +51,7 @@ A bundled result is stored as an import with an explicit source. The builder bin
 ### Live run
 
 1. Start with a short synthetic or authorized study. Keep the camera still. Draw the shelf corners and box one head on the opening frame. Check that every zone code is readable.
-2. Set `OPENAI_API_KEY` in the server process environment using your secret manager and restart Sightline. Keep keys out of the browser, repository and shell history. The availability indicator checks local configuration only. The project needs access to [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), the Files API and Responses API.
+2. Choose [Connect OpenAI](#managing-the-connection) in the local dashboard. Workspace video analysis needs access to [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), the Files API and the Responses API.
 3. Select Astra and confirm permission to share the footage and incur API charges. One job submits one analysis. On a timeout or cancellation, check API usage before starting another. Cancellation takes effect between stages, so a request already sent can still complete and incur charges.
 4. Inspect the timeline, then export JSON. In `run.result.metadata`, check `resolved_model`, `video_reads`, `full_frames`, `nearest_frame_ms`, `remote_deleted` and any warnings. Compare the results with separately collected reference labels and the local model on the same layout. Review examples where they disagree.
 

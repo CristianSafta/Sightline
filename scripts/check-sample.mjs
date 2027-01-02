@@ -59,6 +59,7 @@ try {
   await expect(p.locator('.replay-totals')).toContainText('Attention by photo')
   await expect(p.locator('.workspace-top')).toContainText('Saved Astra reviews in Codex')
   await expect(b('Inspect SQLite run')).toBeVisible()
+  await b('Research tools').click()
   await l('Workspace').click()
   await l('Explore 8 photos').waitFor()
   await snap('entry')

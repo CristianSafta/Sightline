@@ -3,7 +3,6 @@ import { type Episode, episodeLink } from './customer'
 import { MarkerTest } from './MarkerTest'
 import { TurnTest } from './TurnTest'
 import { PairTest } from './PairTest'
-import './elevationLab.css'
 
 export function ElevationLab({ start, test }: { start: Episode; test: string | null }) {
   const turn = test === 'turn'

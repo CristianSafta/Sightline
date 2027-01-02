@@ -1,15 +1,16 @@
 import { useState } from 'react'
 import { ChevronDown, Download, MousePointerClick } from 'lucide-react'
-import { asset } from './portable'
+import { downloadJson } from './portable'
+import retail from '../docs/page-retail.json'
 import { shelfHeat } from './shelfHeat'
 import { percent } from './utils'
-import './bias.css'
 
 const methods = {
   astra: 'Astra · Codex',
   gaze: 'Gaze-LLE',
-  cascade: 'Local with Astra fallback',
-  agreement: 'Agreement only',
+  page: 'PaGE',
+  cascade: 'Gaze-LLE with Astra fallback',
+  agreement: 'Astra and Gaze-LLE agree',
 } as const
 type Method = keyof typeof methods
 type Pair = {
@@ -20,9 +21,10 @@ type Pair = {
   both_correct: number
   agreement: number
 }
-type MethodCounts = Record<Method, number>
+type Archived = Exclude<Method, 'page'>
+type MethodCounts = Record<Archived, number>
 type FalseCalls = MethodCounts & { total: number; difference_ci: [number, number] | null }
-type Counts = Record<Method | 'reference', number[]> & { labels: string[] }
+type Counts = Record<Archived | 'reference', number[]> & { labels: string[] }
 type JointResolution = { answered: number; astra: number[]; gaze: number[] }
 type Sheet = {
   joint_resolution: JointResolution
@@ -32,7 +34,7 @@ type Sheet = {
   joint_on: Pair
   agreement: { zone_calls: number; on_correct: number }
   totals: { zone: Counts; column: Counts }
-  confusion: { zone: Record<Method, number[][]> }
+  confusion: { zone: Record<Archived, number[][]> }
   by_camera: { camera: number; false_shelf: FalseCalls }[]
   false_shelf: FalseCalls
 }
@@ -40,6 +42,7 @@ export type Diagnostics = Record<'pilot' | 'extension' | 'full', Sheet>
 const definitions: Record<Method, string> = {
   astra: 'Astra saw each photograph with a shopper marked and a grid drawn over the shelf.',
   gaze: 'The local model received a photograph and head box. It can withhold weak predictions.',
+  page: 'PaGE used the same head box and shelf grid as Gaze-LLE. Weak estimates stay unassigned.',
   cascade: 'In this simulation, Astra fills only those samples where Gaze-LLE withheld its answer.',
   agreement:
     'This simulation keeps a label only when both methods gave the same answer. All other cases become unknown.',
@@ -98,9 +101,9 @@ export function Bias({ report }: { report: Diagnostics }) {
   const [method, change] = useState<Method>('astra')
   const [selected, choose] = useState(1)
   const data = report.full
-  const cols = data.totals.column
-  const cells = data.totals.zone
-  const matrix = data.confusion.zone[method]
+  const cols = { ...data.totals.column, page: retail.bias.totals.column.page }
+  const cells = { ...data.totals.zone, page: retail.bias.totals.zone.page }
+  const matrix = method === 'page' ? retail.bias.confusion.zone.page : data.confusion.zone[method]
   const predicted = cells[method],
     truth = cells.reference
   const max = Math.max(1, ...predicted.slice(0, 6), ...truth.slice(0, 6))
@@ -108,7 +111,10 @@ export function Bias({ report }: { report: Diagnostics }) {
   const called = predicted[selected],
     actual = truth[selected]
   const name = cells.labels[selected]
-  const falseCounts = data.by_camera.map((view) => view.false_shelf)
+  const falseCounts = data.by_camera.map((view) => ({
+    ...view.false_shelf,
+    page: retail.bias.false_by_camera.find((c) => c.camera === view.camera)!.page,
+  }))
   const interval = data.false_shelf.difference_ci
   const peak = Math.max(...cols.reference.slice(0, 3), ...cols[method].slice(0, 3))
   return (
@@ -219,17 +225,20 @@ export function Bias({ report }: { report: Diagnostics }) {
         <section className="panel method-note">
           <h2>Can agreement act as a filter?</h2>
           <p>
-            Both methods agreed on a cell or a target outside the bay {data.joint.agreement} times. They
-            were wrong on {data.joint.agreement - data.joint.both_correct} of those photographs.
+            Astra and Gaze-LLE agreed on a cell or a target outside the bay {data.joint.agreement} times.
+            They were wrong on {data.joint.agreement - data.joint.both_correct} of those photographs.
           </p>
           <p>
             They named the same shelf zone in {data.agreement.zone_calls} cases and got{' '}
             {data.agreement.on_correct} of {data.agreement.zone_calls} right. Agreement still leaves room
             for shared mistakes.
           </p>
-          <a className="text-btn" href={asset('/api/diagnostics')} download="shelf-diagnostics.json">
+          <button
+            className="text-btn"
+            onClick={() => downloadJson({ ...report, page: retail.bias }, 'shelf-diagnostics.json')}
+          >
             Download diagnostics <Download />
-          </a>
+          </button>
         </section>
         <section className="panel method-note">
           <h2>False assignments by camera</h2>
@@ -241,6 +250,7 @@ export function Bias({ report }: { report: Diagnostics }) {
               <span>View</span>
               <span>Astra</span>
               <span>Gaze-LLE</span>
+              <span>PaGE</span>
             </div>
             {falseCounts.map((v, i) => (
               <div key={i} className="count-row">
@@ -251,14 +261,16 @@ export function Bias({ report }: { report: Diagnostics }) {
                 <span>
                   {v.gaze} / {v.total}
                 </span>
+                <span>
+                  {v.page} / {v.total}
+                </span>
               </div>
             ))}
           </div>
           {interval && (
             <p>
-              The overall difference has a 95% interval from {(interval[0] * 100).toFixed(1)} to{' '}
-              {(interval[1] * 100).toFixed(1)} percentage points. Either model could have the lower false
-              assignment rate.
+              The overall difference between Astra and Gaze-LLE has a 95% interval from{' '}
+              {(interval[0] * 100).toFixed(1)} to {(interval[1] * 100).toFixed(1)} percentage points.
             </p>
           )}
         </section>

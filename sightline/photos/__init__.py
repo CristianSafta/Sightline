@@ -57,6 +57,7 @@ class Photo(Record):
 class Predict(Photo):
     method: Method
     consent: StrictBool
+    revision: int | None = Field(default=None, ge=0, strict=True)
     answer: str = Field(max_length=review.MAX_ANSWER)
 
 
@@ -158,8 +159,19 @@ def make_router(db: Callable[[], Store], workers: Callable[[], Workers]) -> APIR
         elif body.method == "gaze":
             result = workers().one_shot(lambda: _gaze(rgb, layout))
         else:
-            result = workers().one_shot(
-                lambda: review.hosted(layout, check, _guide(rgb, layout), consent=body.consent)
+            worker = workers()
+            if not body.consent:
+                raise AnalysisError(
+                    "Confirm permission to send this marked photo to OpenAI and incur charges."
+                )
+            revision = worker.openai.require_revision(body.revision)
+            result = worker.one_shot(
+                lambda: review.hosted(
+                    layout,
+                    check,
+                    _guide(rgb, layout),
+                    get_key=lambda: worker.openai.key(revision),
+                )
             )
         token = reports.issue(secret, layout, digest, (rgb.shape[1], rgb.shape[0]), body.method, result)
         return dict(

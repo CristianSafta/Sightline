@@ -18,7 +18,6 @@ import {
   type Base,
   type Method,
 } from './stream'
-import './stream.css'
 
 const { methods, minutes, proposals, grid, frontier, total, outcome } = results
 const title = {

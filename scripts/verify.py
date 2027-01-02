@@ -37,6 +37,8 @@ PYTHON_DIRS = (
     "tools/kit_lift",
     "tools/mogaze",
     "tools/scene/customer",
+    "tools/scene/encounter",
+    "tools/scene/shopbench",
     "tools/merl",
     "tools/fixtures",
     "tools/aisle",
@@ -53,6 +55,7 @@ PYTHON_DIRS = (
     "tools/scene/revisit",
 )
 OFFLINE_SPECS = (
+    "encounters",
     "handoff",
     "camera-check",
     "grid-file",
@@ -63,7 +66,9 @@ OFFLINE_SPECS = (
     "store-map",
     "shopper",
     "visit-review",
-    "visit-comparison",
+    "visit-counts",
+    "visit-astra",
+    "openai",
     "visit-recheck",
     "shelf-scale",
 )
@@ -117,10 +122,18 @@ def plan(*, browser: bool):
             "tools/domain/*.mjs",
             "tools/spatialcheck/*.mjs",
             "tools/soup/*.mjs",
+            "tools/scene/shopbench/gallery.js",
         ),
     )
     yield "Production UI", ("pnpm", "build")
     yield "Python tests", (*py, "pytest", "-q")
+    if (ROOT / "demo/shopbench/manifest.json").is_file():
+        yield "ShopBench video and answer checks", (*py, "tools.scene.shopbench.verify")
+    yield "Video input comparison", (*py, "scripts.encounter_video")
+    yield "Native frame coverage", (*py, "scripts.encounter_density")
+    # Windows is the reference encoder for the recorded input digests.
+    strict = ("--require-match",) if sys.platform == "win32" else ()
+    yield "Example uploads", (*py, "scripts.verify_encounter_local", "--media-only", *strict)
     yield "Temporal reference", (*py, "pytest", "-q", "tools/merl")
     yield (
         "Product motion and recognition",
@@ -145,6 +158,9 @@ def plan(*, browser: bool):
     yield "Matched eye pairs", (sys.executable, "-B", "tools/scene/glance/test_glance.py")
     yield "Shopper motion", (sys.executable, "-B", "tools/scene/customer/test_customer.py")
     yield "Shopper geometry", (sys.executable, "-B", "tools/scene/customer/test_audit.py")
+    yield "Two drinks", (sys.executable, "-B", "tools/scene/encounter/test_scene.py")
+    yield "Two endings", (sys.executable, "-B", "tools/scene/encounter/build.py", "verify")
+    yield "Frame selection", (sys.executable, "-B", "tools/scene/encounter/upload_check.py")
     yield "Inspection cameras", (sys.executable, "-B", "tools/scene/revisit/test_revisit.py")
     yield "Web tests", ("pnpm", "test")
     yield "Two reports", ("node", "scripts/check-reports.mjs", sys.executable)

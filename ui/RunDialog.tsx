@@ -1,8 +1,10 @@
+import { OpenAIButton } from './OpenAISettings'
 import { useEffect, useState } from 'react'
 import { Check, Clipboard, Cloud, Cpu, Download, FileJson, Play, ShieldCheck } from 'lucide-react'
 import { api, type Catalog, explain, mediaUrl, type Method, type Study, studyUrl } from './api'
 import { Dialog, Notice, Spinner } from './kit'
 import { seconds } from './utils'
+import { useAstraApproval } from './useAstraApproval'
 
 function Manual({
   study,
@@ -121,12 +123,13 @@ export function RunDialog({
   const [method, setMethod] = useState<Method>(
     initial ?? (catalog.gaze ? 'gaze' : catalog.astra ? 'astra' : 'manual'),
   )
-  const [consent, setConsent] = useState(false)
   const [tracker, track] = useState(catalog.detector && !study.media.demo ? 'detector' : 'flow')
   const [busy, setBusy] = useState(false)
   const [answer, setAnswer] = useState('')
   const [error, setError] = useState('')
+  const approval = useAstraApproval(method === 'astra' && catalog.astra, setError)
   const start = async () => {
+    if (locked) return
     setBusy(true)
     try {
       const payload =
@@ -134,10 +137,11 @@ export function RunDialog({
           ? { method, answer }
           : method === 'gaze'
             ? { method, tracker }
-            : { method, consent }
+            : { method, consent: true, revision: approval.revision }
       const r = await api<{ id: string }>(studyUrl(study.id) + '/runs', 'POST', payload)
       started(r.id)
     } catch (e) {
+      approval.reset()
       setError(explain(e))
       setBusy(false)
     }
@@ -148,7 +152,7 @@ export function RunDialog({
       ? !answer.trim()
       : method === 'gaze'
         ? !catalog.gaze
-        : !catalog.astra || !consent)
+        : approval.revision === null)
   return (
     <Dialog
       title="Run analysis"
@@ -199,7 +203,7 @@ export function RunDialog({
               aria-pressed={method === id}
               onClick={() => {
                 setMethod(id)
-                setConsent(false)
+                approval.reset()
                 setError('')
               }}
             >
@@ -257,8 +261,7 @@ export function RunDialog({
             </p>
             {!catalog.astra ? (
               <Notice tone="warn">
-                Set OPENAI_API_KEY on the local server and restart it to use the API. You can also choose
-                Import JSON for a manual comparison.
+                <OpenAIButton /> to use Astra, or choose Import JSON for a manual comparison.
               </Notice>
             ) : (
               <>
@@ -269,8 +272,9 @@ export function RunDialog({
                 <label className="check">
                   <input
                     type="checkbox"
-                    checked={consent}
-                    onChange={(e) => setConsent(e.target.checked)}
+                    checked={approval.checking || approval.revision !== null}
+                    disabled={busy || approval.checking}
+                    onChange={(e) => void approval.consent(e.target.checked)}
                   />
                   I’m authorized to send this clip and guide to OpenAI and approve billing for this
                   request.

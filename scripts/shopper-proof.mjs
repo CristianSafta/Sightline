@@ -162,7 +162,8 @@ try {
   } else {
     await button('Explore these counts').click()
     await expect(page.getByRole('dialog').locator('.vp-matches')).toContainText('14 / 14')
-    await expect(page.getByRole('dialog')).toContainText('6 pairs matched')
+    await page.getByRole('dialog').getByRole('button', { name: 'Check first looks' }).click()
+    await expect(page.getByRole('dialog').locator('.lr-bar b')).toHaveText(['6 same · 6 crossed'])
   }
   await ctx.close()
   assert.deepEqual(issues, [])

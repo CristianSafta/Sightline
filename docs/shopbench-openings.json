@@ -1,0 +1,418 @@
+{
+  "version": 1,
+  "split": "dev",
+  "manifest_sha256": "f9fa6398563fed905c99cf152fe494d889cec987a6d732b51670ae11a69d47b5",
+  "visits": 144,
+  "shoppers": 6,
+  "unique": 120,
+  "radius_px": 55.07268,
+  "multiple": 11,
+  "eye_inside": 109,
+  "methods": {
+    "gpu": {
+      "n": 109,
+      "hits": 0,
+      "away": 80,
+      "unclear": 0,
+      "mapped": 29,
+      "other": 0,
+      "raw": 26,
+      "raw_other": 9
+    },
+    "cpu": {
+      "n": 109,
+      "hits": 0,
+      "away": 80,
+      "unclear": 0,
+      "mapped": 29,
+      "other": 0,
+      "raw": 26,
+      "raw_other": 9
+    },
+    "page": {
+      "n": 109,
+      "hits": 69,
+      "away": 0,
+      "unclear": 0,
+      "mapped": 109,
+      "other": 3,
+      "raw": 69,
+      "raw_other": 3
+    },
+    "rest": {
+      "n": 109,
+      "hits": 0,
+      "away": 84,
+      "unclear": 0,
+      "mapped": 25,
+      "other": 0,
+      "raw": 29,
+      "raw_other": 10
+    },
+    "same": {
+      "n": 109,
+      "hits": 91,
+      "away": 18,
+      "unclear": 0,
+      "mapped": 91,
+      "other": 0,
+      "raw": 109,
+      "raw_other": 0
+    },
+    "mesh": {
+      "n": 120,
+      "hits": 0,
+      "away": 85,
+      "unclear": 0,
+      "mapped": 35,
+      "other": 0,
+      "raw": 27,
+      "raw_other": 9
+    }
+  },
+  "by_shelf": {
+    "upper": {
+      "n": 57,
+      "multiple": 2,
+      "away": 53,
+      "mapped": 2,
+      "raw": 24,
+      "hits": 0,
+      "page_hits": 50
+    },
+    "lower": {
+      "n": 57,
+      "multiple": 8,
+      "away": 23,
+      "mapped": 26,
+      "raw": 1,
+      "hits": 0,
+      "page_hits": 15
+    },
+    "single": {
+      "n": 6,
+      "multiple": 1,
+      "away": 4,
+      "mapped": 1,
+      "raw": 1,
+      "hits": 0,
+      "page_hits": 4
+    }
+  },
+  "by_shopper": {
+    "S01": {
+      "n": 20,
+      "multiple": 9,
+      "away": 11,
+      "mapped": 0,
+      "raw": 6,
+      "hits": 0,
+      "page_hits": 11
+    },
+    "S02": {
+      "n": 20,
+      "multiple": 0,
+      "away": 14,
+      "mapped": 6,
+      "raw": 3,
+      "hits": 0,
+      "page_hits": 12
+    },
+    "S03": {
+      "n": 20,
+      "multiple": 1,
+      "away": 13,
+      "mapped": 6,
+      "raw": 7,
+      "hits": 0,
+      "page_hits": 12
+    },
+    "S04": {
+      "n": 20,
+      "multiple": 0,
+      "away": 13,
+      "mapped": 7,
+      "raw": 3,
+      "hits": 0,
+      "page_hits": 10
+    },
+    "S05": {
+      "n": 20,
+      "multiple": 1,
+      "away": 18,
+      "mapped": 1,
+      "raw": 2,
+      "hits": 0,
+      "page_hits": 12
+    },
+    "S06": {
+      "n": 20,
+      "multiple": 0,
+      "away": 11,
+      "mapped": 9,
+      "raw": 5,
+      "hits": 0,
+      "page_hits": 12
+    }
+  },
+  "first_box": {
+    "first": {
+      "n": 11,
+      "hits": 0,
+      "away": 5,
+      "unclear": 0,
+      "mapped": 6,
+      "other": 0,
+      "raw": 1,
+      "raw_other": 0
+    },
+    "page_first": {
+      "n": 11,
+      "hits": 8,
+      "away": 0,
+      "unclear": 0,
+      "mapped": 11,
+      "other": 0,
+      "raw": 8,
+      "raw_other": 0
+    }
+  },
+  "checks": {
+    "cpu_state_matches": 109,
+    "cpu_cell_matches": 108,
+    "raw_below": 101,
+    "median_in_frame": 0.154,
+    "hidden_hits": 26,
+    "hidden_max_in_frame": 0.3247,
+    "hidden_max_score": 0.0855,
+    "score_threshold": 0.14,
+    "mapped_below": 29,
+    "min_drop_px": 99.6,
+    "median_drop_px": 117.77,
+    "min_error_px": 106.83,
+    "median_error_px": 136.915
+  },
+  "pairs": {
+    "rest": {
+      "n": 104,
+      "hits": 0,
+      "away": 80,
+      "unclear": 0,
+      "mapped": 24,
+      "other": 0,
+      "raw": 27,
+      "raw_other": 10
+    },
+    "same": {
+      "n": 104,
+      "hits": 88,
+      "away": 16,
+      "unclear": 0,
+      "mapped": 88,
+      "other": 0,
+      "raw": 104,
+      "raw_other": 0
+    },
+    "other": {
+      "n": 104,
+      "hits": 0,
+      "away": 36,
+      "unclear": 0,
+      "mapped": 68,
+      "other": 68,
+      "raw": 0,
+      "raw_other": 104
+    },
+    "page_rest": {
+      "n": 104,
+      "hits": 71,
+      "away": 0,
+      "unclear": 0,
+      "mapped": 104,
+      "other": 4,
+      "raw": 71,
+      "raw_other": 4
+    },
+    "page_same": {
+      "n": 104,
+      "hits": 104,
+      "away": 0,
+      "unclear": 0,
+      "mapped": 104,
+      "other": 0,
+      "raw": 104,
+      "raw_other": 0
+    },
+    "page_other": {
+      "n": 104,
+      "hits": 47,
+      "away": 0,
+      "unclear": 0,
+      "mapped": 104,
+      "other": 56,
+      "raw": 47,
+      "raw_other": 56
+    }
+  },
+  "identical_head": {
+    "rest": {
+      "n": 96,
+      "hits": 0,
+      "away": 72,
+      "unclear": 0,
+      "mapped": 24,
+      "other": 0,
+      "raw": 24,
+      "raw_other": 10
+    },
+    "same": {
+      "n": 96,
+      "hits": 82,
+      "away": 14,
+      "unclear": 0,
+      "mapped": 82,
+      "other": 0,
+      "raw": 96,
+      "raw_other": 0
+    },
+    "other": {
+      "n": 96,
+      "hits": 0,
+      "away": 30,
+      "unclear": 0,
+      "mapped": 66,
+      "other": 66,
+      "raw": 0,
+      "raw_other": 96
+    },
+    "page_rest": {
+      "n": 96,
+      "hits": 63,
+      "away": 0,
+      "unclear": 0,
+      "mapped": 96,
+      "other": 4,
+      "raw": 63,
+      "raw_other": 4
+    },
+    "page_same": {
+      "n": 96,
+      "hits": 96,
+      "away": 0,
+      "unclear": 0,
+      "mapped": 96,
+      "other": 0,
+      "raw": 96,
+      "raw_other": 0
+    },
+    "page_other": {
+      "n": 96,
+      "hits": 43,
+      "away": 0,
+      "unclear": 0,
+      "mapped": 96,
+      "other": 52,
+      "raw": 43,
+      "raw_other": 52
+    }
+  },
+  "redirect": {
+    "eyes": {
+      "n": 104,
+      "hits": 0,
+      "both": 0,
+      "away": 79,
+      "raw": 14,
+      "unchanged_cell": 93
+    },
+    "turn": {
+      "n": 104,
+      "hits": 0,
+      "both": 0,
+      "away": 74,
+      "raw": 29,
+      "unchanged_cell": 6
+    },
+    "page_eyes": {
+      "n": 104,
+      "hits": 6,
+      "both": 4,
+      "away": 0,
+      "raw": 6,
+      "unchanged_cell": 55
+    },
+    "page_turn": {
+      "n": 104,
+      "hits": 66,
+      "both": 37,
+      "away": 0,
+      "raw": 66,
+      "unchanged_cell": 1
+    }
+  },
+  "median_eye_pixels": 59.0,
+  "example": {
+    "id": "006b5fb34a5f",
+    "product": "apple",
+    "target": [
+      0.408681,
+      0.410272
+    ],
+    "poses": {
+      "rest": {
+        "point": [
+          0.3828125,
+          0.6171875
+        ],
+        "state": "away",
+        "inside": 0.0272,
+        "distance_px": 114.5
+      },
+      "same": {
+        "point": [
+          0.3828125,
+          0.3984375
+        ],
+        "state": "target",
+        "inside": 0.8255,
+        "distance_px": 25.6
+      },
+      "other": {
+        "point": [
+          0.3984375,
+          0.6171875
+        ],
+        "state": "target",
+        "inside": 0.9024,
+        "distance_px": 112.2
+      },
+      "page_rest": {
+        "point": [
+          0.3828125,
+          0.4296875
+        ],
+        "state": "target",
+        "inside": 0.9795,
+        "distance_px": 27.0
+      },
+      "page_same": {
+        "point": [
+          0.3828125,
+          0.3984375
+        ],
+        "state": "target",
+        "inside": 0.9956,
+        "distance_px": 25.6
+      },
+      "page_other": {
+        "point": [
+          0.3828125,
+          0.6171875
+        ],
+        "state": "target",
+        "inside": 0.9907,
+        "distance_px": 114.5
+      }
+    }
+  }
+}

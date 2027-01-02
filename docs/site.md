@@ -18,7 +18,9 @@ The [integration check](../scripts/check-site.mjs) serves the ZIP in memory unde
 
 ## Why separate the assets?
 
-The browser check requests the entrance page and the first high-resolution shopper picture, about **4.9 MB** of uncompressed response bodies in the reference build. The movie loads on demand. The eight-photo walkthrough requests its previews and first full picture when opened. The self-contained offline file is about **193 MB**. The ZIP includes the complete films. For the current build, use the cold byte count printed by `scripts/check-site.mjs` and the `html_bytes` field in `.local/verification/results.json`. The transfer count excludes transport headers, compression and network time.
+The sample report requests the page, its poster and the example movie. A browser can use multiple byte ranges for playback and seeking. The check also compares the exported Astra, Gaze-LLE and PaGE readings with the saved records. It scrolls through five experiment stills before opening the paired animations, which add one new picture. The eight-photo walkthrough then requests eight small previews and its first full picture.
+
+For a current size comparison, use the cold byte count printed by `scripts/check-site.mjs` and the standalone file size in `html_bytes` in `.local/verification/results.json`. The cold count includes movie ranges served while opening and inspecting the example. It excludes transport headers and compression. The standalone file embeds all the media so it can run without a server.
 
 ## Hosting boundaries
 

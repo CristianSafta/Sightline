@@ -2,8 +2,7 @@
 .vw-counts,
 .vw-mark-control,
 .vw-import,
-.vw-choice-list,
-.vw-start-end {
+.vw-choice-list {
   display: grid;
   gap: 13px;
 }
@@ -11,11 +10,16 @@
   gap: var(--gap);
   scroll-margin-top: 12px;
 }
-.vw-open {
-  display: flex;
-  gap: var(--gap);
-}
 .vw-start,
+.vw-next-example {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  padding: var(--sh-gutter);
+}
+.vw-next-example select {
+  flex: 1;
+}
 .vw-instructions,
 .vw-card,
 .vw-busy {
@@ -26,8 +30,16 @@
   padding: var(--sh-gutter);
 }
 .vw-start {
-  flex: 1;
-  min-height: 275px;
+  justify-content: space-between;
+}
+.vw-clip-info {
+  display: grid;
+  gap: 12px;
+  max-width: 680px;
+}
+.vw-start .btn {
+  padding-inline: 26px;
+  min-height: 44px;
 }
 .vw-start p {
   font-size: 14px;
@@ -46,14 +58,6 @@
 }
 .vw-start .sh-kicker {
   color: var(--blue);
-}
-.vw-start-end {
-  margin-top: auto;
-  align-content: end;
-}
-.vw-start-end select {
-  width: 100%;
-  font-size: 13px;
 }
 .vw-busy {
   align-items: center;
@@ -368,17 +372,13 @@
   }
 }
 @media (max-width: 620px) {
-  .vw-open {
+  .vw-start,
+  .vw-next-example {
     flex-direction: column;
-  }
-  .vw-start {
-    min-height: 0;
+    align-items: stretch;
   }
   .vw-start h2 {
     font-size: 18px;
-  }
-  .vw-start-end {
-    gap: 9px;
   }
   .vw-frames {
     gap: 6px;

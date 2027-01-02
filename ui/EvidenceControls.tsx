@@ -27,7 +27,6 @@ import { TableReplay } from './TableReplay'
 import { VirtualShelf } from './VirtualShelf'
 import { AfterPickup } from './AfterPickup'
 import { MeasuredLink } from './MeasuredLink'
-import './evidenceControls.css'
 
 const panels = [
   ['video', 'Retail cameras', Video],

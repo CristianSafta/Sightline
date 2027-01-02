@@ -59,7 +59,47 @@ def extract(out: Path, stills: bool):
     print("Both pairs matched at all", FRAMES, "instants.")
 
 
+def extract_visits(out: Path) -> None:
+    """Decode the published visit and the synchronized last six seconds of C and D."""
+    from sightline.encounters.examples import EXAMPLE, load_study
+
+    load_study(verify_media=True)
+    out.mkdir(exist_ok=True, parents=True)
+    with av.open(str(EXAMPLE / "two-drinks.mp4")) as film:
+        check(len(film.streams) == 1, "Expected silent source")
+        frames = 0
+        for i, frame in enumerate(film.decode(video=0)):
+            check(frame.pts * frame.time_base * 24 == i, "Incorrect source clock")
+            check((frame.width, frame.height) == (1280, 720), "Unexpected source dimensions")
+            frame.to_image().save(out / f"motion-{i:03}.jpg", quality=97, subsampling=0)
+            frames += 1
+        check(frames == 288, "Expected the entire scripted visit")
+
+    with ExitStack() as stack:
+        sources = [stack.enter_context(av.open(str(EXAMPLE / f"repeat-{k}.mp4"))) for k in ("c", "d")]
+        count = 0
+        for i, pair in enumerate(zip(*(s.decode(video=0) for s in sources), strict=True)):
+            for frame in pair:
+                check(frame.pts * frame.time_base * 12 == i, "The two views lost sync")
+                check((frame.width, frame.height) == (1280, 720), "Unexpected comparison dimensions")
+            if i < 12 * 12:
+                continue
+            # Full views at their native resolution, with no temporal interpolation.
+            side_by_side = Image.new("RGB", (2560, 720))
+            for column, frame in enumerate(pair):
+                side_by_side.paste(frame.to_image(), (column * 1280, 0))
+            side_by_side.save(out / f"matched-{count:03}.jpg", quality=97, subsampling=0)
+            count += 1
+        check(count == 72, "Expected six seconds of paired source material")
+    print("Checked 288 frames from A and the final 72 matched frames from C and D.")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stills", action="store_true")
-    extract(ROOT / ".local/tour", parser.parse_args().stills)
+    parser.add_argument("--encounters", action="store_true")
+    args = parser.parse_args()
+    if args.encounters:
+        extract_visits(ROOT / ".local/encounter-tour")
+    else:
+        extract(ROOT / ".local/tour", args.stills)

@@ -3,7 +3,6 @@ import { ArrowRight, Download, ExternalLink } from 'lucide-react'
 import full from '../docs/shelf-events.json'
 import cut from '../docs/edge-browser.json'
 import { downloadJson } from './portable'
-import './suggestionStudy.css'
 
 const n = full.counts.events
 const duration = full.counts.frames / (30 * 60)

@@ -42,7 +42,10 @@ def _entry(path, participant):
 
 
 @pytest.fixture
-def bundle(tmp_path, monkeypatch):
+def bundle(tmp_path_factory, monkeypatch):
+    # The source hierarchy adds over 100 characters. Keep the fixture prefix
+    # short even when the Windows temporary directory is deeply nested.
+    tmp_path = tmp_path_factory.mktemp("h2")
     index = tmp_path / "archives.json"
     monkeypatch.setattr(archives, "_INDEX", index)
     path = tmp_path / f"{DAY}.zip"

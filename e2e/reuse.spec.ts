@@ -33,15 +33,18 @@ const baseline: Comparable = {
 }
 
 async function reuse(page: Page, astra: boolean) {
-  const requests: { method: string; consent: boolean }[] = []
+  const requests: { method: string; consent: boolean; revision: number }[] = []
+  await page.route('**/api/openai/connection', (route) =>
+    route.fulfill({ json: { source: astra ? 'session' : 'none', revision: 42 } }),
+  )
   await page.route('**/api/catalog', async (route) => {
     const response = await route.fetch()
     await route.fulfill({ response, json: { ...(await response.json()), astra } })
   })
   // Intercept every prediction before it leaves the browser. No provider or model is involved.
   await page.route('**/api/photos/predict', async (route) => {
-    const { method, consent } = route.request().postDataJSON()
-    requests.push({ method, consent })
+    const { method, consent, revision } = route.request().postDataJSON()
+    requests.push({ method, consent, revision })
     await route.fulfill({
       json: {
         method,
@@ -174,7 +177,7 @@ test('a repeat checks setup before billing and pauses after a different resolved
   await expect(check).not.toBeChecked()
   await expect(bill).not.toBeChecked()
   await expect(send).toBeDisabled()
-  expect(requests).toEqual([{ method: 'astra', consent: true }])
+  expect(requests).toEqual([{ method: 'astra', consent: true, revision: 42 }])
 })
 
 test('an unavailable estimator requires an explicit choice before using a different method', async ({

@@ -4,7 +4,6 @@ import { downloadJson } from './portable'
 import scan from '../docs/domain-scan.json'
 import proof from '../docs/domain-proof.json'
 import challenge from '../docs/anchor-results.json'
-import './portal.css'
 
 const outliers = scan.diagnostics.outliers
 const blue = '#2856e5',

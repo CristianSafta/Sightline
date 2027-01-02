@@ -74,7 +74,7 @@ Reducing both dimensions eightfold changes the number correct by just five. It r
 
 ## Use the result
 
-In Shopper, **Counts → Check first looks** shows what a changed label could do to a report. **Ignore first looks** keeps the reach and item observations. Before saving a draft, [Recheck first look](customer.md#recheck-a-doubtful-look-before-saving) opens picture 1 alone. Replacing that reading leaves the reach and item state unchanged. An uncertain look can stay unclear. Avoid choosing a replacement label because it makes a pattern stronger.
+In Shopper, **Counts → Visit details → Check first looks** shows what a changed label could do to a report. **Ignore first looks** keeps the reach and item observations. Before saving a draft, [Recheck first look](customer.md#recheck-a-doubtful-look-before-saving) opens picture 1 alone. Replacing that reading leaves the reach and item state unchanged. An uncertain look can stay unclear. Avoid choosing a replacement label because it makes a pattern stronger.
 
 Stronger evidence would require a [prospective test](visit-pilot.md) with synchronized eye references and independent hand observations. Include trials where someone turns while looking at the same marker. Randomize the order of target cues and keep the head instructions independent of the change.
 

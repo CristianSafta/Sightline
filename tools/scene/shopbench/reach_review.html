@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; media-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'"
+  />
+  <title>ShopBench · Compare stopped reaches</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f6f9;
+      color: #172638;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 1420px;
+      margin: auto;
+      padding: 26px 38px 70px;
+    }
+    header,
+    nav,
+    .line,
+    .buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header,
+    nav,
+    .line {
+      justify-content: space-between;
+    }
+    header {
+      padding-bottom: 19px;
+      border-bottom: 1px solid #d8e0e7;
+    }
+    header b {
+      font-size: 18px;
+      letter-spacing: -0.4px;
+    }
+    .mark {
+      display: inline-block;
+      background: #203750;
+      color: #fff;
+      border-radius: 9px;
+      padding: 4px 8px;
+      margin-right: 8px;
+    }
+    small,
+    .sub {
+      color: #54687b;
+      font-size: 13px;
+    }
+    h1,
+    h2,
+    h3,
+    p,
+    figure {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(24px, 2.7vw, 36px);
+      letter-spacing: -1.2px;
+      line-height: 1.2;
+    }
+    h2 {
+      font-size: 21px;
+      letter-spacing: -0.55px;
+    }
+    h3 {
+      font-size: 15px;
+    }
+    p {
+      margin: 8px 0;
+      max-width: 95ch;
+    }
+    button,
+    select,
+    a {
+      font: inherit;
+      cursor: pointer;
+      font-weight: 580;
+      font-size: 14px;
+    }
+    button,
+    select {
+      color: #24384e;
+      background: white;
+      border: 1px solid #ced8e3;
+      border-radius: 8px;
+      padding: 8px 13px;
+    }
+    select {
+      max-width: 100%;
+    }
+    button:hover,
+    select:hover {
+      background: #f1f7fa;
+      border-color: #6a8b9a;
+    }
+    button:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #9ee3d6;
+    }
+    a {
+      color: #276483;
+      text-underline-offset: 3px;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    button:disabled {
+      opacity: 0.46;
+      cursor: default;
+    }
+    .primary {
+      color: white;
+      background: #086757;
+      border-color: #086757;
+      min-width: 106px;
+    }
+    .primary:hover {
+      background: #08594c;
+    }
+    nav {
+      padding: 22px 0 18px;
+    }
+    nav .sub {
+      margin-top: 5px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .panel {
+      background: white;
+      border: 1px solid #dce3ea;
+      padding: 19px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #142433;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    figcaption {
+      padding: 0 2px 12px;
+    }
+    figcaption b {
+      font-size: 17px;
+    }
+    .dot {
+      height: 9px;
+      width: 9px;
+      border-radius: 50%;
+      background: #8e9dab;
+      display: inline-block;
+      margin-right: 8px;
+    }
+    .green {
+      background: #09836d;
+    }
+    #bar {
+      display: block;
+      width: 100%;
+      accent-color: #0d7863;
+      margin: 18px 0;
+      cursor: pointer;
+    }
+    #time {
+      font-variant-numeric: tabular-nums;
+      color: #415267;
+      font-size: 14px;
+    }
+    .buttons {
+      gap: 7px;
+    }
+    .jump {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #e5eaee;
+    }
+    #peaks button {
+      padding: 5px 10px;
+      border-radius: 7px;
+    }
+    #peaks button:hover {
+      background: #e6f6f2;
+    }
+    #compare {
+      padding-top: 12px;
+    }
+    #compare[hidden] {
+      display: none;
+    }
+    .lanes {
+      margin-top: 14px;
+    }
+    .lanes > section {
+      padding: 15px;
+      border-radius: 10px;
+      background: #f3f6f8;
+    }
+    .event {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: max-content 1fr;
+      align-items: baseline;
+      border-top: 1px solid #dce4eb;
+      padding: 9px 0;
+    }
+    .event button {
+      padding: 5px 7px;
+      min-width: 72px;
+      font-variant-numeric: tabular-nums;
+    }
+    .event small {
+      display: block;
+      margin-top: 3px;
+    }
+    .event b {
+      text-transform: capitalize;
+    }
+    .summary {
+      color: #274f69;
+      font-weight: 600;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    td,
+    th {
+      text-align: right;
+      padding: 12px 10px;
+      border-bottom: 1px solid #e0e7ed;
+      white-space: nowrap;
+    }
+    th {
+      color: #41566c;
+      font-size: 13px;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+      padding-left: 0;
+    }
+    td:last-child,
+    th:last-child {
+      padding-right: 0;
+    }
+    td:first-child {
+      font-weight: 600;
+    }
+    #status {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: #075e51;
+    }
+    .error {
+      color: #8b3418;
+    }
+    @media (max-width: 850px) {
+      main {
+        padding: 16px;
+      }
+      .grid {
+        gap: 12px;
+      }
+      .panel {
+        padding: 14px;
+      }
+      .buttons {
+        max-width: 100%;
+      }
+      .lanes {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        gap: 14px;
+      }
+    }
+    @media (max-width: 610px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .line {
+        gap: 10px;
+      }
+      button,
+      select {
+        padding: 7px 10px;
+      }
+      figcaption {
+        padding-bottom: 7px;
+      }
+      nav {
+        padding-top: 14px;
+      }
+      #time {
+        display: block;
+      }
+      main {
+        padding: 10px;
+      }
+      #movie {
+        padding: 10px;
+      }
+      td,
+      th {
+        font-size: 13px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <b><span class="mark">SB</span>ShopBench <small> · Motion review</small></b
+      ><span id="status"></span>
+    </header>
+    <nav>
+      <div>
+        <h1>Stopping short of a drink</h1>
+        <div class="sub">42 matched visits · 6 shoppers · 60 interrupted reaches</div>
+      </div>
+      <div class="buttons">
+        <button id="prev" aria-label="Previous visit">←</button
+        ><select id="visit" aria-label="Visit"></select
+        ><button id="next" aria-label="Next visit">→</button>
+      </div>
+    </nav>
+    <section class="panel" id="movie">
+      <div class="grid">
+        <figure>
+          <figcaption class="line">
+            <b><i class="dot"></i>Original</b
+            ><a target="_blank" rel="noopener" id="oldLink">Open MP4 ↗</a>
+          </figcaption>
+          <video playsinline preload="auto" muted id="old" aria-label="Original animation"></video>
+        </figure>
+        <figure>
+          <figcaption class="line">
+            <b><i class="dot green"></i>Revised</b
+            ><a target="_blank" rel="noopener" id="newLink">Open MP4 ↗</a>
+          </figcaption>
+          <video playsinline preload="auto" muted id="new" aria-label="Revised animation"></video>
+        </figure>
+      </div>
+      <input id="bar" type="range" min="0" value="0" step="1" aria-label="Frame in both videos" />
+      <div class="line">
+        <div class="buttons">
+          <button class="primary" id="play">Play both</button><button id="rewind">Replay</button
+          ><button id="back">−1 frame</button><button id="step">+1 frame</button
+          ><select id="rate" aria-label="Playback speed">
+            <option value="1">1× speed</option>
+            <option value=".5">0.5×</option>
+            <option value=".25">0.25×</option>
+          </select>
+        </div>
+        <output id="time"></output>
+      </div>
+      <div class="line jump">
+        <div id="peaks" class="buttons"></div>
+        <small id="ref"></small>
+      </div>
+      <p class="error" hidden id="error">
+        Keep the two video folders in the project with the review page.
+      </p>
+    </section>
+    <section class="panel">
+      <div class="line">
+        <h2>Did the fingers touch the package?</h2>
+        <button id="reveal" aria-expanded="false" aria-controls="compare">Reveal readings</button>
+      </div>
+      <p class="sub">
+        Judge the video first. Both versions have the same script, clock, drink and camera.
+      </p>
+      <div id="compare" hidden>
+        <div class="line">
+          <select id="mode" aria-label="Astra workflow"></select
+          ><small id="gap"></small>
+        </div>
+        <p id="truth"></p>
+        <div class="grid lanes">
+          <section id="v1"></section>
+          <section id="v2"></section>
+        </div>
+        <p id="none" hidden>
+          There is no completed Astra comparison for this clip. All 42 visits are in the local rerun.
+        </p>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="line">
+        <h2>Astra on the same visits</h2>
+        <small id="refresh"></small>
+      </div>
+      <p class="sub">
+        Each cell compares original → revised. The table includes only fully saved pairs of readings.
+        Counts from different workflows can refer to the same visit.
+      </p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Workflow</th>
+              <th>Visits</th>
+              <th>Timed stops</th>
+              <th>With correct drink</th>
+              <th>False contact¹</th>
+              <th>Full sequence</th>
+              <th>Product outcome</th>
+              <th>Timed F1</th>
+            </tr>
+          </thead>
+          <tbody id="results"></tbody>
+        </table>
+      </div>
+      <p class="sub">
+        ¹ Visits with a reported touch or lift before the first real grasping reach, including any such
+        report in a clip with no actual grip. A full sequence requires every scored action and drink in
+        order, including inspections. Timed stops fall inside the scripted interval. The benchmark also
+        requires the correct drink for each stop.
+      </p>
+    </section>
+    <section id="local" hidden class="panel">
+      <h2>Local gaze during stopped reaches</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Workflow</th>
+              <th>Hits</th>
+              <th>Eligible</th>
+              <th>Offscreen calls</th>
+              <th>Unclear</th>
+            </tr>
+          </thead>
+          <tbody id="localdata"></tbody>
+        </table>
+      </div>
+      <p class="sub">
+        Both models estimate gaze only. Each eligible target is on screen. Error tolerance is 5% of the
+        image diagonal.
+      </p>
+    </section>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      a = $('old'),
+      b = $('new'),
+      pair = [a, b]
+    const names = {
+      'astra-video': 'Adaptive',
+      'astra-video-dense': 'Every frame',
+      'astra-stills': 'Stills',
+    }
+    const examples = ['d6c901f84def', '934fcdd701e6', 'dd0f55e951a1', '806e994d067f']
+    const preferred = (cid) => (examples.includes(cid) ? examples.indexOf(cid) : 5)
+    const el = (type, parent, text) => {
+      const x = document.createElement(type)
+      x.textContent = text
+      parent.append(x)
+      return x
+    }
+    let data,
+      active,
+      playing = false,
+      token = 0,
+      ready = 0
+    const seconds = (t) => t.toFixed(3) + ' s'
+    const current = () => Math.min(active.frames - 1, Math.floor(a.currentTime * 12))
+    function clock(f) {
+      $('bar').value = f
+      $('time').value = seconds(f / 12) + '  ·  Frame ' + (f + 1) + ' / ' + active.frames
+    }
+    function pause() {
+      token++
+      playing = false
+      pair.forEach((v) => v.pause())
+      $('play').textContent = 'Play both'
+    }
+    function seek(index) {
+      pause()
+      const f = Math.max(0, Math.min(index, active.frames - 1))
+      for (const v of pair) if (v.readyState > 0) v.currentTime = (f + 0.5) / 12
+      clock(f)
+    }
+    async function play() {
+      if (ready < 2) return
+      if (playing) {
+        seek(current())
+        return
+      }
+      if (current() >= active.frames - 1) seek(0)
+      const n = ++token
+      playing = true
+      $('play').textContent = 'Pause'
+      for (const v of pair) v.playbackRate = Number($('rate').value)
+      try {
+        await Promise.all(pair.map((v) => v.play()))
+      } catch {
+        if (n === token) pause()
+        return
+      }
+      function tick() {
+        if (n !== token) return
+        if (a.ended || b.ended) {
+          seek(active.frames - 1)
+          return
+        }
+        if (!b.seeking && Math.abs(b.currentTime - a.currentTime) > 0.055) b.currentTime = a.currentTime
+        clock(current())
+        requestAnimationFrame(tick)
+      }
+      tick()
+    }
+    function select(k) {
+      pause()
+      ready = 0
+      $('error').hidden = true
+      active = data.visits[k]
+      $('visit').value = active.id
+      $('prev').disabled = !k
+      $('next').disabled = k === data.visits.length - 1
+      $('bar').max = active.frames - 1
+      for (const id of ['bar', 'play', 'rewind', 'back', 'step']) $(id).disabled = true
+      for (const [i, v] of pair.entries()) {
+        const url =
+          '../../../demo/' + (i ? 'shopbench-reach' : 'shopbench') + '/videos/' + active.id + '.mp4'
+        v.onloadeddata = () => {
+          if (++ready === 2)
+            for (const id of ['bar', 'play', 'rewind', 'back', 'step']) $(id).disabled = false
+        }
+        v.onerror = () => {
+          $('error').hidden = false
+        }
+        v.src = $(i ? 'newLink' : 'oldLink').href = url
+        v.onclick = play
+      }
+      clock(0)
+      $('peaks').replaceChildren()
+      el('small', $('peaks'), 'Jump to the revised hand’s closest approach')
+      active.peaks.forEach(
+        (e, i) =>
+          (el('button', $('peaks'), 'Reach ' + (i + 1) + ' · ' + seconds(e.peak / 12)).onclick = () =>
+            seek(e.peak)),
+      )
+      $('ref').textContent = active.shopper + ' · ' + active.id
+      try {
+        history.replaceState(null, '', '#' + active.id)
+      } catch {}
+      reveal(false)
+    }
+    function reveal(show) {
+      $('compare').hidden = !show
+      $('reveal').setAttribute('aria-expanded', String(show))
+      $('reveal').textContent = show ? 'Hide readings' : 'Reveal readings'
+      if (!show) return
+      const m = $('mode').value
+      $('mode').replaceChildren()
+      for (const k of Object.keys(active.methods)) el('option', $('mode'), names[k]).value = k
+      if (active.methods[m]) $('mode').value = m
+      $('mode').hidden = !$('mode').options.length
+      $('gap').textContent =
+        'Revised minimum gap by reach ≥ ' +
+        active.peaks.map((p) => (Math.floor(p.gap_mm) / 10).toFixed(1) + ' cm').join(', ')
+      $('truth').textContent =
+        'Script  ·  ' + active.events.map((e) => e.kind + ' ' + e.product).join(' → ')
+      compare()
+    }
+    function compare() {
+      const item = active.methods[$('mode').value]
+      $('none').hidden = !!item
+      for (const key of ['original', 'corrected']) {
+        const target = $(key === 'original' ? 'v1' : 'v2')
+        target.hidden = !item
+        target.replaceChildren()
+        if (!item) continue
+        const result = item[key],
+          s = result.scores
+        el(
+          'h3',
+          target,
+          (key === 'original' ? 'Original' : 'Revised') +
+            ' · ' +
+            s.matched +
+            '/' +
+            s.attempts +
+            ' stops on the correct drink',
+        )
+        el(
+          'p',
+          target,
+          (s.timed_attempts > s.matched ? s.timed_attempts + ' stops timed correctly. ' : '') +
+            (s.path ? 'Full sequence matched.' : 'Sequence differs.') +
+            (s.early_contacts ? ' Early contact reported.' : ''),
+        ).className = 'summary'
+        for (const e of result.claims) {
+          const group = el('div', target, '')
+          group.className = 'event'
+          el('button', group, seconds(e.ms / 1000)).onclick = () => {
+            seek(Math.round((e.ms * 12) / 1000))
+            $('movie').scrollIntoView({ block: 'center' })
+          }
+          const caption = el('div', group, '')
+          el('b', caption, e.kind + ' · ' + (e.product || e.label || 'unresolved'))
+          el('small', caption, e.detail)
+        }
+      }
+    }
+    function row(parent, items) {
+      const tr = el('tr', parent, '')
+      for (const value of items) el('td', tr, value)
+    }
+    window.drawStudy = (study) => {
+      data = study
+      data.visits.sort(
+        (a, b) =>
+          preferred(a.id) - preferred(b.id) ||
+          a.scenario.localeCompare(b.scenario) ||
+          a.shopper.localeCompare(b.shopper),
+      )
+      $('status').textContent =
+        data.readings +
+        ' / ' +
+        data.planned +
+        ' Astra readings · $' +
+        data.cost.toFixed(2) +
+        ' of $' +
+        data.limit +
+        ' estimated'
+      if (!active) {
+        data.visits.forEach((r, i) => {
+          el(
+            'option',
+            $('visit'),
+            i + 1 + ' · ' + r.shopper + ' · ' + r.scenario.replaceAll('_', ' '),
+          ).value = r.id
+        })
+        select(
+          Math.max(
+            0,
+            data.visits.findIndex((v) => v.id === location.hash.slice(1)),
+          ),
+        )
+      } else {
+        active = data.visits.find((v) => v.id === active.id)
+        if (!$('compare').hidden) reveal(true)
+      }
+      $('results').replaceChildren()
+      for (const [key, r] of Object.entries(data.methods)) {
+        const both = (k, n) => r.original[k] + ' → ' + r.corrected[k] + (n ? ' / ' + n : '')
+        const f1 = (k) => (100 * r[k].timed_f1).toFixed(1) + '%'
+        row($('results'), [
+          names[key],
+          r.clips + ' / ' + r.planned,
+          r.original.timed_attempts == null ? '—' : both('timed_attempts', r.original.attempts),
+          both('matched', r.original.attempts),
+          both('early_contacts'),
+          both('path'),
+          both('outcome'),
+          f1('original') + ' → ' + f1('corrected'),
+        ])
+      }
+      if (data.local) {
+        $('local').hidden = false
+        $('localdata').replaceChildren()
+        for (const [k, r] of Object.entries(data.local)) {
+          const v = r.attempt_window
+          const both = (field) => v['original_' + field] + ' → ' + v['corrected_' + field]
+          row($('localdata'), [
+            { page: 'PaGE', gazelle: 'Gaze-LLE', center: 'Center' }[k.split('-')[0]] +
+              (k.endsWith('-dense') ? ' · 12 fps' : ' · 12 samples'),
+            both('hits'),
+            v.eligible,
+            both('false_away'),
+            both('unclear'),
+          ])
+        }
+      }
+      $('refresh').textContent = data.local ? 'Verified results' : 'Progress · checking local receipts'
+      if (!data.local)
+        setTimeout(() => {
+          const script = document.createElement('script')
+          script.src = 'review.js?t=' + Date.now()
+          script.onload = () => script.remove()
+          document.body.append(script)
+        }, 20000)
+    }
+    $('rate').onchange = () => pair.forEach((v) => (v.playbackRate = Number($('rate').value)))
+    $('play').onclick = play
+    $('rewind').onclick = () => {
+      seek(0)
+      play()
+    }
+    $('bar').oninput = (e) => seek(Number(e.target.value))
+    $('back').onclick = () => seek(current() - 1)
+    $('step').onclick = () => seek(current() + 1)
+    $('visit').onchange = () => select($('visit').selectedIndex)
+    $('prev').onclick = () => select($('visit').selectedIndex - 1)
+    $('next').onclick = () => select($('visit').selectedIndex + 1)
+    $('reveal').onclick = () => reveal($('compare').hidden)
+    $('mode').onchange = compare
+  </script>
+  <script src="review.js"></script>
+</html>

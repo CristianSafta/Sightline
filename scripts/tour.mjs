@@ -178,6 +178,7 @@ try {
   await expect(page.locator('.sh-verdict strong')).toHaveText('0 / 2')
   await shot('crossed', pair)
   await nav('counts').click()
+  await btn('Visit details').click()
   const graph = {
     start: '.vp-matches',
     chart: '.vp-graph',

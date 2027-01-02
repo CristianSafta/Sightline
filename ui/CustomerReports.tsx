@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, Download, Trash2 } from 'lucide-react'
 import { api, explain } from './api'
 import { SavedPaths } from './VisitExplorer'
-import { CompareVisits } from './CompareVisits'
 import { vulnerability } from './CountViews'
 import { reviewLooks } from './lookReview'
 import { Confirm, Notice, Spinner } from './kit'
@@ -193,7 +192,6 @@ export function SavedVisits({ query = '' }: { query?: string }) {
           </summary>
           <VisitTotals report={r} />
           <div className="inline wrap">
-            <CompareVisits initial={r} />
             <button className="btn small-btn" onClick={() => downloadVisitCounts(r)}>
               <Download /> Counts JSON
             </button>

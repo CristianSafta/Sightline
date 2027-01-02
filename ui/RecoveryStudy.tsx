@@ -28,7 +28,6 @@ import {
   type Trial,
   type Grade,
 } from './recover'
-import './recovery.css'
 
 const status: Record<Grade, string> = {
   hit: 'On the can',

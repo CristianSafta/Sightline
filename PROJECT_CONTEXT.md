@@ -2,6 +2,12 @@
 
 ## Project direction
 
+Start with the [shopper video dashboard](docs/encounters.md). A short video becomes an attention heatmap, a timeline and a record of what happened to each visible product. Gaze-LLE supplies an independent local estimate of apparent attention. With permission, Astra examines the silent video in parallel. Switching models makes the scope of each prediction visible. Saved reports keep a local copy for replay until deletion.
+
+The critical test is a product that ends up back where it started. In [films C and D](docs/encounter-results.md), the same two short reaches precede a third grip. In one visit the shopper takes the can out and puts it back. In the other it stays on the shelf. The final shelf state alone misses that difference.
+
+### The original question
+
 Follow one visit at a known shelf. Which row did the shopper appear to look at first? Did a hand go to that row or another? Did the product move out and back? Keep the answers together long enough to count that combination, then let the reviewer close the clip. A report has no need for a shopper profile.
 
 The [interactive comparison](docs/customer.md) starts with two pairs of seven-second visits. Each row gets a look and a reach in each pair. Only the link changes. Both reaches follow the first look in one pair. Neither does in the other. Even a perfectly accurate heatmap cannot tell them apart. That's a reason to test the extra observation before spending time trying to localize attention more precisely.
@@ -30,7 +36,7 @@ In [a comparison of 50 people](docs/elevation.md), Astra chose the steeper instr
 
 I then [balanced the order across head positions](docs/turn-pairs.md). Astra found the steeper target both ways in 119 of 150 sets of four photos. Measured pitch did so in 48. Yet Astra reported a direction in 117 of 300 comparisons where the target stayed put. Even with a steady camera and nearly constant marker angle it made 32 calls on 84 pairs. I would keep the two readings available to a reviewer and require independent evidence before counting a product switch.
 
-What if a first look was simply wrong? **Counts → Check first looks** shows how many corrections could overturn a reported lead. **Ignore first looks** preserves the hand and product observations. An operator with access to the same footage can [recheck the opening](docs/customer.md#recheck-a-doubtful-look-before-saving) without changing the rest of the visit.
+What if a first look was simply wrong? **Counts → Visit details → Check first looks** shows how many corrections could overturn a reported lead. **Ignore first looks** preserves the hand and product observations. An operator with access to the same footage can [recheck the opening](docs/customer.md#recheck-a-doubtful-look-before-saving) without changing the rest of the visit.
 
 In [staged shopping footage](docs/after.md) the same final image with earlier context led to more correct distinctions between inspecting a product and inspecting a shelf. The reader still called four shelf inspections product inspections. In the [continuous trial](docs/stream.md), finding the right part of the recording proved difficult. Both studies test parts of the problem. Neither tests the full chain.
 
@@ -38,7 +44,7 @@ The browser can now [find motion near a shelf edge](docs/edge-browser.md) in an 
 
 Astra was more useful for [choosing what to review](docs/triage.md) than for naming the final inspection. In 18 more staged recordings I asked for one suggestion per short clip. A filter kept 50 of 51 correctly timed gestures and cut the queue from 131 to 73. Sorting by motion alone kept 37 for those 73 reviews. The complete system still caught just 50 of 268 eligible gestures. I would use it to find examples for review. To estimate a shelf-wide rate, I would also need a sample of the visits the picker skipped.
 
-A useful pilot report should expose what an unclear visit can change. **Counts → Compare reports** compares two [visit tables](docs/compare-reports.md), keeps the underlying counts visible and computes how far the difference can move. A raw claim that all lifted items came back means very different things if four lifts were clearly observed or if just one was clear and three visits could have hidden a lift.
+The [worked example](docs/compare-reports.md) shows how much the three unclear visits matter. Four returns in four visible lifts and one return in one visible lift both give 100%. The second result leaves three visits that could have hidden a lift.
 
 ## What would justify a field trial?
 
@@ -50,6 +56,8 @@ A useful pilot report should expose what an unclear visit can change. **Counts �
 The [visit pilot kit](docs/visit-pilot.md) prepares these roles, holds back people for evaluation and keeps cases with an inconclusive reference separate. Its included rehearsal has invented answers. The [six-zone pilot](docs/pilot.md) tests a different question about timed attention. The [research review](docs/research.md) covers alternatives and explains what can be tested without a store partner.
 
 ## What the demo shows
+
+The main demonstration uses four scripted 3D films. [The two-minute walkthrough](docs/demo.md#the-main-demonstration) starts on one 12-second visit. The remaining examples are earlier research tools accessible through **Experiments**.
 
 The [photo workflow](docs/photos.md) accepts a marked image or a set of images from one viewpoint. The grid can be reused for a second period, with an explicit choice to compare locations or products. An operator can keep counts without keeping the pictures. On marked research photographs the dashboard lets a reviewer trace each cell in both directions. Where did these estimates come from? Which targets were missed?
 
@@ -73,4 +81,4 @@ Could a store limit how many pictures it sends for a second opinion? In a [repla
 
 We tested that idea on [156 different pictures of those same people](docs/confirmation.md). Checking 66 local shelf calls against Astra withheld 34 wrong cells and 15 correct ones. Four agreements were wrong, all at B2. At bay level the same procedure withheld more correct answers than mistakes. The installed camera check lets operators replay this tradeoff and trace shared errors before deciding whether to use the camera or a coarser grid.
 
-The paid photo and native video routes still need a live evaluation. The [pilot design](docs/pilot.md) specifies what to measure on consented video and how to compare it with an existing pipeline. The prototype is independent. It uses Auki’s public open-source libraries without access to private data, internal services or performance metrics.
+In [eight completed API runs](docs/encounter-results.md), native video and selected stills both got the four main outcomes right. They missed some action times. The photo workflow and generalization to real stores still need separate evaluation. The [pilot design](docs/pilot.md) specifies what to measure on consented video and how to compare it with an existing pipeline. The prototype is independent. It uses Auki’s public open-source libraries without access to private data, internal services or performance metrics.

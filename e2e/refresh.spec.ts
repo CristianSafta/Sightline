@@ -12,8 +12,13 @@ test('a failed refresh keeps review edits, and completion cannot replace an open
   const loading = { ...later, status: 'running' as const, result: null, progress: 14 }
   let interrupt = false,
     complete = false
-  await page.route('**/api/catalog', (route) => {
+  let catalogRequests = 0
+  await page.route('**/api/runs/active', (route) => {
     if (interrupt) return route.fulfill({ status: 503, json: { detail: 'Polling interrupted' } })
+    return route.fulfill({ json: complete ? [] : [{ id: loading.id, status: 'running', progress: 67 }] })
+  })
+  await page.route('**/api/catalog', (route) => {
+    catalogRequests++
     return route.fulfill({
       json: {
         ...catalog,
@@ -42,11 +47,14 @@ test('a failed refresh keeps review edits, and completion cannot replace an open
   await page.keyboard.press('2')
   const draft = page.getByText('1 of 6 labelled')
   await expect(draft).toBeVisible()
+  const beforePolling = catalogRequests
   interrupt = true
   await expect(page.getByText('Retry connection')).toBeVisible()
   await expect(draft).toBeVisible()
   interrupt = false
   await expect(page.getByText('Retry connection')).toHaveCount(0)
+  await expect(page.locator('.job.running')).toContainText('67%')
+  expect(catalogRequests).toBe(beforePolling)
   await expect(draft).toBeVisible()
   await page.keyboard.press('z')
   await expect(page.getByText('0 of 6 labelled')).toBeVisible()

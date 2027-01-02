@@ -4,7 +4,6 @@ import type { MarkResult } from './markerGeometry'
 import { cardScale, type CardScale } from './qrScale'
 import { demoLens } from './pose'
 import { Notice } from './kit'
-import './inkScale.css'
 
 const dimension = (n: number) => n.toFixed(1) + ' mm'
 const percent = (n: number) => (n >= 0.05 ? '+' : '') + (Math.abs(n) < 0.05 ? 0 : n).toFixed(1) + '%'

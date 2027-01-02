@@ -27,7 +27,6 @@ import {
   type Episode,
 } from './customer'
 import { downloadJson } from './portable'
-import './glanceLab.css'
 
 const basePath = '#/shopper?view=readings'
 const modes = [

@@ -18,7 +18,13 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 5173,
     strictPort: true,
-    proxy: { '/api': 'http://127.0.0.1:8765' },
+    proxy: {
+      '/api': 'http://127.0.0.1:8765',
+      '/qr/': 'http://127.0.0.1:8765',
+      '/shopbench-stop-': 'http://127.0.0.1:8765',
+    },
   },
-  build: { outDir: 'dist', sourcemap: false },
+  // FastAPI serves the five sample movies from demo/encounters in both dev and release.
+  // Keep the CSS cascade stable when navigating between dynamically loaded views.
+  build: { outDir: 'dist', sourcemap: false, manifest: 'assets.json', cssCodeSplit: false },
 })

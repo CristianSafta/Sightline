@@ -8,6 +8,9 @@
 node_modules/
 dist/
 release/
+# Optional ShopBench galleries are distributed with the GitHub release.
+/demo/shopbench/
+/demo/shopbench-reach/
 spatial/target/
 spatial/markers/target/
 output/

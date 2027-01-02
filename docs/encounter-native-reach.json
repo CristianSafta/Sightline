@@ -1,0 +1,77 @@
+{
+  "schema": "sightline.merl-video.v1",
+  "protocol_sha256": "7ac9bfeadf93ff8018f8681f120964e38f383578e11aece529f0a6a5624b0dee",
+  "model": "gpt-6.3-astra",
+  "version": "encounter-video-v2",
+  "clips": 8,
+  "seconds_per_clip": 18,
+  "labeled": 20,
+  "native": {
+    "selected": 8,
+    "usable": 8,
+    "reported": 19,
+    "covered": 20,
+    "two_inside": 20,
+    "reads": 29,
+    "frames": 631,
+    "deleted": 8,
+    "exact": {
+      "matched": 14,
+      "missed": 6,
+      "unmatched": 5,
+      "f1": 0.717949
+    },
+    "tolerant": {
+      "matched": 16,
+      "missed": 4,
+      "unmatched": 3,
+      "f1": 0.820513
+    },
+    "priced": 8,
+    "estimated_usd": 2.148936,
+    "elapsed_ms": 386017,
+    "median_ms": 49187.5
+  },
+  "paired": {
+    "chosen": {
+      "exact": {
+        "both": 8,
+        "native_only": 6,
+        "stills_only": 1,
+        "neither": 5,
+        "people_native_more": 4,
+        "people_stills_more": 0,
+        "people_tied": 4
+      },
+      "tolerant": {
+        "both": 9,
+        "native_only": 7,
+        "stills_only": 2,
+        "neither": 2,
+        "people_native_more": 3,
+        "people_stills_more": 0,
+        "people_tied": 5
+      }
+    },
+    "even": {
+      "exact": {
+        "both": 2,
+        "native_only": 12,
+        "stills_only": 1,
+        "neither": 5,
+        "people_native_more": 8,
+        "people_stills_more": 0,
+        "people_tied": 0
+      },
+      "tolerant": {
+        "both": 4,
+        "native_only": 12,
+        "stills_only": 1,
+        "neither": 3,
+        "people_native_more": 7,
+        "people_stills_more": 0,
+        "people_tied": 1
+      }
+    }
+  }
+}

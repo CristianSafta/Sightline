@@ -1,0 +1,419 @@
+{
+  "films": {
+    "A": {
+      "stills": {
+        "requests": 3,
+        "frames": 60,
+        "reads": null,
+        "remote_deleted": null,
+        "elapsed_ms": 25578,
+        "cost_usd": 0.254048,
+        "counts": {
+          "reach": 2,
+          "touch": 2,
+          "lift": 2,
+          "gap": 2,
+          "inspect": 2,
+          "return": 1,
+          "held": 1
+        },
+        "mapped": 12,
+        "held": [
+          "green apple can"
+        ],
+        "product_outcome": true,
+        "exact": {
+          "labeled": 9,
+          "reported": 10,
+          "matched": 6,
+          "missed": 3,
+          "unmatched": 4,
+          "matching_kinds": [
+            "reach",
+            "lift",
+            "inspect",
+            "reach",
+            "lift",
+            "held"
+          ]
+        },
+        "tolerant": {
+          "labeled": 9,
+          "reported": 10,
+          "matched": 7,
+          "missed": 2,
+          "unmatched": 3,
+          "matching_kinds": [
+            "reach",
+            "lift",
+            "inspect",
+            "reach",
+            "touch",
+            "lift",
+            "held"
+          ]
+        }
+      },
+      "video": {
+        "requests": 1,
+        "frames": 59,
+        "reads": 4,
+        "remote_deleted": true,
+        "elapsed_ms": 42890,
+        "cost_usd": 0.18372,
+        "counts": {
+          "reach": 2,
+          "touch": 2,
+          "lift": 2,
+          "gap": 2,
+          "inspect": 2,
+          "return": 1,
+          "held": 1
+        },
+        "mapped": 12,
+        "held": [
+          "green can with white lettering"
+        ],
+        "product_outcome": true,
+        "exact": {
+          "labeled": 9,
+          "reported": 10,
+          "matched": 6,
+          "missed": 3,
+          "unmatched": 4,
+          "matching_kinds": [
+            "reach",
+            "lift",
+            "inspect",
+            "reach",
+            "lift",
+            "held"
+          ]
+        },
+        "tolerant": {
+          "labeled": 9,
+          "reported": 10,
+          "matched": 7,
+          "missed": 2,
+          "unmatched": 3,
+          "matching_kinds": [
+            "reach",
+            "lift",
+            "inspect",
+            "reach",
+            "touch",
+            "lift",
+            "held"
+          ]
+        }
+      },
+      "gaze": {
+        "reference_targets": 12,
+        "common": 7,
+        "common_schedule": 7,
+        "methods": {
+          "stills": {
+            "mapped": 12,
+            "exact_time": 12,
+            "same_frame_mean_px": 23.44,
+            "scheduled_mean_px": 23.44
+          },
+          "video": {
+            "mapped": 12,
+            "exact_time": 12,
+            "same_frame_mean_px": 29.86,
+            "scheduled_mean_px": 29.86
+          },
+          "local": {
+            "mapped": 7,
+            "exact_time": 7,
+            "same_frame_mean_px": 35.23,
+            "scheduled_mean_px": 35.23
+          }
+        }
+      }
+    },
+    "B": {
+      "stills": {
+        "requests": 3,
+        "frames": 60,
+        "reads": null,
+        "remote_deleted": null,
+        "elapsed_ms": 19812,
+        "cost_usd": 0.248728,
+        "counts": {
+          "reach": 2,
+          "touch": 2,
+          "lift": 1,
+          "gap": 1,
+          "inspect": 1,
+          "return": 1,
+          "other": 1
+        },
+        "mapped": 12,
+        "held": [],
+        "product_outcome": true,
+        "exact": {
+          "labeled": 7,
+          "reported": 7,
+          "matched": 5,
+          "missed": 2,
+          "unmatched": 2,
+          "matching_kinds": [
+            "reach",
+            "lift",
+            "inspect",
+            "reach",
+            "touch"
+          ]
+        },
+        "tolerant": {
+          "labeled": 7,
+          "reported": 7,
+          "matched": 5,
+          "missed": 2,
+          "unmatched": 2,
+          "matching_kinds": [
+            "reach",
+            "lift",
+            "inspect",
+            "reach",
+            "touch"
+          ]
+        }
+      },
+      "video": {
+        "requests": 1,
+        "frames": 52,
+        "reads": 3,
+        "remote_deleted": true,
+        "elapsed_ms": 36500,
+        "cost_usd": 0.165368,
+        "counts": {
+          "reach": 2,
+          "touch": 2,
+          "lift": 1,
+          "gap": 1,
+          "inspect": 1,
+          "return": 1,
+          "other": 1
+        },
+        "mapped": 12,
+        "held": [],
+        "product_outcome": true,
+        "exact": {
+          "labeled": 7,
+          "reported": 7,
+          "matched": 4,
+          "missed": 3,
+          "unmatched": 3,
+          "matching_kinds": [
+            "reach",
+            "lift",
+            "inspect",
+            "reach"
+          ]
+        },
+        "tolerant": {
+          "labeled": 7,
+          "reported": 7,
+          "matched": 5,
+          "missed": 2,
+          "unmatched": 2,
+          "matching_kinds": [
+            "reach",
+            "lift",
+            "inspect",
+            "reach",
+            "touch"
+          ]
+        }
+      },
+      "gaze": {
+        "reference_targets": 11,
+        "common": 3,
+        "common_schedule": 7,
+        "methods": {
+          "stills": {
+            "mapped": 11,
+            "exact_time": 11,
+            "same_frame_mean_px": 28.46,
+            "scheduled_mean_px": 28.54
+          },
+          "video": {
+            "mapped": 11,
+            "exact_time": 4,
+            "same_frame_mean_px": 28.73,
+            "scheduled_mean_px": 28.95
+          },
+          "local": {
+            "mapped": 7,
+            "exact_time": 7,
+            "same_frame_mean_px": 33.92,
+            "scheduled_mean_px": 36.78
+          }
+        }
+      }
+    },
+    "C": {
+      "stills": {
+        "requests": 3,
+        "frames": 60,
+        "reads": null,
+        "remote_deleted": null,
+        "elapsed_ms": 17265,
+        "cost_usd": 0.248008,
+        "counts": {
+          "attempt": 2,
+          "reach": 1,
+          "touch": 1,
+          "lift": 1,
+          "inspect": 1,
+          "gap": 1,
+          "return": 1
+        },
+        "mapped": 12,
+        "held": [],
+        "cycles": {
+          "assessed": true,
+          "attempts": 2,
+          "attempt_windows": 2,
+          "attempt_holds": 2,
+          "two_attempts": true,
+          "early_touch_or_lift": 0,
+          "third_outcome": true,
+          "third_timing": true
+        },
+        "product_outcome": true,
+        "peak_frames": [
+          1,
+          1
+        ]
+      },
+      "video": {
+        "requests": 1,
+        "frames": 80,
+        "reads": 4,
+        "remote_deleted": true,
+        "elapsed_ms": 52516,
+        "cost_usd": 0.223104,
+        "counts": {
+          "attempt": 2,
+          "reach": 1,
+          "touch": 1,
+          "lift": 1,
+          "gap": 1,
+          "inspect": 1,
+          "return": 1
+        },
+        "mapped": 12,
+        "held": [],
+        "cycles": {
+          "assessed": true,
+          "attempts": 2,
+          "attempt_windows": 2,
+          "attempt_holds": 2,
+          "two_attempts": true,
+          "early_touch_or_lift": 0,
+          "third_outcome": true,
+          "third_timing": true
+        },
+        "product_outcome": true,
+        "peak_frames": [
+          2,
+          3
+        ]
+      }
+    },
+    "D": {
+      "stills": {
+        "requests": 3,
+        "frames": 60,
+        "reads": null,
+        "remote_deleted": null,
+        "elapsed_ms": 15953,
+        "cost_usd": 0.241688,
+        "counts": {
+          "attempt": 2,
+          "reach": 1,
+          "touch": 1,
+          "other": 1
+        },
+        "mapped": 12,
+        "held": [],
+        "cycles": {
+          "assessed": true,
+          "attempts": 2,
+          "attempt_windows": 2,
+          "attempt_holds": 2,
+          "two_attempts": true,
+          "early_touch_or_lift": 0,
+          "third_outcome": true,
+          "third_timing": true
+        },
+        "product_outcome": true,
+        "peak_frames": [
+          1,
+          1
+        ]
+      },
+      "video": {
+        "requests": 1,
+        "frames": 76,
+        "reads": 4,
+        "remote_deleted": true,
+        "elapsed_ms": 44109,
+        "cost_usd": 0.21308,
+        "counts": {
+          "attempt": 2,
+          "reach": 1,
+          "touch": 1,
+          "other": 1
+        },
+        "mapped": 12,
+        "held": [],
+        "cycles": {
+          "assessed": true,
+          "attempts": 2,
+          "attempt_windows": 2,
+          "attempt_holds": 2,
+          "two_attempts": true,
+          "early_touch_or_lift": 0,
+          "third_outcome": true,
+          "third_timing": false
+        },
+        "product_outcome": true,
+        "peak_frames": [
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "totals": {
+    "video": {
+      "requests": 4,
+      "product_outcomes": 4,
+      "elapsed_ms": 176015,
+      "cost_usd": 0.785272,
+      "matched": 10,
+      "labeled": 16,
+      "unmatched": 7,
+      "tolerant": 12,
+      "two_attempts": 2,
+      "final_action": 2
+    },
+    "stills": {
+      "requests": 12,
+      "product_outcomes": 4,
+      "elapsed_ms": 78608,
+      "cost_usd": 0.992472,
+      "matched": 11,
+      "labeled": 16,
+      "unmatched": 6,
+      "tolerant": 12,
+      "two_attempts": 2,
+      "final_action": 2
+    }
+  }
+}

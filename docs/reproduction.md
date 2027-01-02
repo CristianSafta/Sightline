@@ -370,7 +370,7 @@ node scripts/check-glb.mjs
 uv run --no-sync python -m scripts.package --only local
 ```
 
-The standalone builder uses a temporary library and embeds synthetic media and research results. The browser checks open `release/Sightline.html` with network access disabled. The application archive `release/Sightline-local.zip` includes source and the compiled UI.
+The standalone builder uses a temporary library and embeds synthetic media and research results. The browser checks open `release/Sightline.html` with network access disabled. The application archive `release/Sightline-local.zip` includes source and a fresh production UI. The packager uses the installed Node dependencies and a temporary output directory so an older `dist/` cannot supply stale study data. Keep the earlier `pnpm build` step for TypeScript checks.
 
 The [static preview](site.md) uses the same snapshot and creates a separate ZIP for HTTPS hosting. Run `uv run --no-sync python -m scripts.site`, then `node scripts/check-site.mjs` to verify the archived site under a nested path on loopback.
 
@@ -380,19 +380,25 @@ The [brief builder](../scripts/brief.py) uses a separate script environment and 
 uv run --no-project --script scripts/brief.py
 ```
 
-To record the full walkthrough, replay the 14 scripted visits with the installed app after the UI build. This starts two temporary servers in succession and a fresh browser for each. Recorded answers require a match to the archived browser images. The replay fails closed if the PNGs differ. Keep both the installed UI and the standalone HTML unchanged between steps. The recorder checks the installed asset and screenshot digests and drives an offline browser at a fixed size. The renderer checks the HTML digest, composites the captured interface with [the script](../scripts/tour-story.mjs) and encodes frames with PyAV in the project environment. Set `SIGHTLINE_PYTHON` to an alternate project interpreter if needed. Omit `--installed` to make a shorter recording without the installed application scenes.
+To prepare the personal walkthrough for an interview, also run the two commands below. These use the original film frames and measurements. The [guide builder](../scripts/encounter_guide.py) writes an eleven-page PDF with bookmarks to `output/pdf/Sightline-walkthrough.pdf`. It includes the real reach comparison and presentation notes and stays separate from the reviewer ZIP.
 
 ```sh
-uv run --no-sync python -m scripts.shopper_story
-node scripts/tour.mjs --installed
-node scripts/tour-render.mjs --preview
-node scripts/tour-render.mjs --smoke
-node scripts/tour-render.mjs
+uv run --no-sync python -B -m scripts.tour_frames --encounters
+uv run --no-project --script scripts/encounter_guide.py
 ```
 
-Inspect the stills in `.local/tour/proof` for crops and legibility. The smoke check encodes the first and last frames of every scene into a temporary file. The full run decodes the finished film and verifies all presentation times. Its caption data and chapter boundaries are in `.local/tour/captions.json`. The silent recording includes the scripted shopper, aggregate results and two credited examples from real recordings. The transcript gives the sources and licences. The four-way replay decodes the included movies in lockstep and compares both image pairs at all 168 instants. The seeking and pauses illustrate the decisions and do not measure inference speed.
+To record the current shopper walkthrough, build the production UI and standalone HTML first. The [recorder](../scripts/encounter-tour.mjs) drives the offline demo. It reads the script-verified films and the unconnected Analyze screenshot from the isolated browser tests. The recorder never contacts a private server. The [renderer](../scripts/tour-render.mjs) checks the HTML digest and uses the [captions](../scripts/encounter-story.mjs) and PyAV in the project environment. Set `SIGHTLINE_PYTHON` to an alternate project interpreter if needed.
 
-The full render also writes `release/Sightline-tour.txt`, with a timestamp for each caption. Once the brief, film and transcript are ready, run `uv run --no-sync python -m scripts.package`. It verifies both archives, writes `release/Sightline-review.zip` and saves the checksums to `release/SHA256SUMS.txt`. Each archive has its own internal file manifest.
+```sh
+node scripts/encounter-tour.mjs
+node scripts/tour-render.mjs --encounters --preview
+node scripts/tour-render.mjs --encounters --smoke
+node scripts/tour-render.mjs --encounters
+```
+
+Inspect the stills in `.local/encounter-tour/proof` for crops and legibility. The smoke check encodes the first and last frames of each scene. The full run decodes the film and checks all presentation times. Its captions and chapter boundaries are in `.local/encounter-tour/captions.json`. Film A plays in full at 24 fps. The two final reaches play side by side at the original speed. Each of the last 72 source frames per film appears twice on the 24 fps output timeline. The video includes aggregate results from separate real recordings without including their footage.
+
+The full render writes `release/Sightline-tour.mp4` and its timestamped transcript, `release/Sightline-tour.txt`. Once the brief, film and transcript are ready, run `uv run --no-sync python -m scripts.package`. It builds and verifies the reviewer, application and static site archives and writes checksums to `release/SHA256SUMS.txt`. Each archive has an internal file manifest.
 
 ### Try a clean installation
 

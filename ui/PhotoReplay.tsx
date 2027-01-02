@@ -36,8 +36,6 @@ import {
 import { SampleBatch } from './SampleBatch'
 import { CameraStudy } from './CameraStudy'
 import { ConfirmationStudy } from './ConfirmationStudy'
-import './replay.css'
-import './photoReplay.css'
 
 type Props = { query: URLSearchParams; replaceView: (q: string) => void; create: () => void }
 type Study = SampleStudy

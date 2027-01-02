@@ -1,0 +1,61 @@
+{
+  "clips": 8,
+  "seconds_per_clip": 18,
+  "labeled": 20,
+  "chosen": {
+    "selected": 8,
+    "usable": 8,
+    "reported": 18,
+    "covered": 14,
+    "two_inside": 5,
+    "exact": {
+      "matched": 9,
+      "missed": 11,
+      "unmatched": 9,
+      "f1": 0.473684
+    },
+    "tolerant": {
+      "matched": 11,
+      "missed": 9,
+      "unmatched": 7,
+      "f1": 0.578947
+    }
+  },
+  "even": {
+    "selected": 8,
+    "usable": 8,
+    "reported": 15,
+    "covered": 10,
+    "two_inside": 0,
+    "exact": {
+      "matched": 3,
+      "missed": 17,
+      "unmatched": 12,
+      "f1": 0.171429
+    },
+    "tolerant": {
+      "matched": 5,
+      "missed": 15,
+      "unmatched": 10,
+      "f1": 0.285714
+    }
+  },
+  "exact": {
+    "both": 3,
+    "chosen_only": 6,
+    "even_only": 0,
+    "neither": 11,
+    "people_chosen_more": 5,
+    "people_even_more": 0,
+    "people_tied": 3
+  },
+  "tolerant": {
+    "both": 5,
+    "chosen_only": 6,
+    "even_only": 0,
+    "neither": 9,
+    "people_chosen_more": 5,
+    "people_even_more": 0,
+    "people_tied": 3
+  }
+}

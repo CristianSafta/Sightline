@@ -1,0 +1,454 @@
+{
+  "version": 1,
+  "manifest_sha256": "f9fa6398563fed905c99cf152fe494d889cec987a6d732b51670ae11a69d47b5",
+  "split": "dev",
+  "visits": 144,
+  "shoppers": 6,
+  "radius_px": 55.07268,
+  "excluded": {
+    "ignore": 164,
+    "away": 20
+  },
+  "openings": {
+    "matched": {
+      "samples": 66,
+      "visits": 66,
+      "distinct_frames": 52,
+      "hand_proxy": {
+        "eligible": 66,
+        "hits": 66
+      },
+      "gazelle": {
+        "hits": 0,
+        "away": 42,
+        "unclear": 6,
+        "wrong_product": 0,
+        "other_miss": 18,
+        "missing": 0,
+        "mapped": 18,
+        "compared": 18,
+        "closer_look": 17,
+        "closer_other": 1,
+        "ties": 0,
+        "mean_look_px": 139.26,
+        "mean_other_px": 230.02
+      },
+      "page": {
+        "hits": 35,
+        "away": 0,
+        "unclear": 6,
+        "wrong_product": 2,
+        "other_miss": 23,
+        "missing": 0,
+        "mapped": 60,
+        "compared": 60,
+        "closer_look": 58,
+        "closer_other": 2,
+        "ties": 0,
+        "mean_look_px": 53.0,
+        "mean_other_px": 150.31
+      }
+    },
+    "crossed": {
+      "samples": 60,
+      "visits": 60,
+      "distinct_frames": 50,
+      "hand_proxy": {
+        "eligible": 60,
+        "hits": 0
+      },
+      "gazelle": {
+        "hits": 0,
+        "away": 42,
+        "unclear": 5,
+        "wrong_product": 0,
+        "other_miss": 13,
+        "missing": 0,
+        "mapped": 13,
+        "compared": 13,
+        "closer_look": 12,
+        "closer_other": 1,
+        "ties": 0,
+        "mean_look_px": 142.41,
+        "mean_other_px": 230.76
+      },
+      "page": {
+        "hits": 37,
+        "away": 0,
+        "unclear": 5,
+        "wrong_product": 3,
+        "other_miss": 15,
+        "missing": 0,
+        "mapped": 55,
+        "compared": 55,
+        "closer_look": 52,
+        "closer_other": 3,
+        "ties": 0,
+        "mean_look_px": 45.19,
+        "mean_other_px": 137.36
+      }
+    },
+    "no_reach": {
+      "samples": 12,
+      "visits": 12,
+      "distinct_frames": 12,
+      "hand_proxy": {
+        "eligible": 0,
+        "hits": 0
+      },
+      "gazelle": {
+        "hits": 0,
+        "away": 8,
+        "unclear": 1,
+        "wrong_product": 0,
+        "other_miss": 3,
+        "missing": 0,
+        "mapped": 3,
+        "compared": 3,
+        "closer_look": 3,
+        "closer_other": 0,
+        "ties": 0,
+        "mean_look_px": 126.93,
+        "mean_other_px": 236.78
+      },
+      "page": {
+        "hits": 7,
+        "away": 0,
+        "unclear": 1,
+        "wrong_product": 0,
+        "other_miss": 4,
+        "missing": 0,
+        "mapped": 11,
+        "compared": 11,
+        "closer_look": 11,
+        "closer_other": 0,
+        "ties": 0,
+        "mean_look_px": 51.19,
+        "mean_other_px": 156.73
+      }
+    },
+    "single": {
+      "samples": 6,
+      "visits": 6,
+      "distinct_frames": 6,
+      "hand_proxy": {
+        "eligible": 6,
+        "hits": 6
+      },
+      "gazelle": {
+        "hits": 0,
+        "away": 4,
+        "unclear": 1,
+        "wrong_product": 0,
+        "other_miss": 1,
+        "missing": 0,
+        "mapped": 1,
+        "compared": 0,
+        "closer_look": 0,
+        "closer_other": 0,
+        "ties": 0,
+        "mean_look_px": null,
+        "mean_other_px": null
+      },
+      "page": {
+        "hits": 4,
+        "away": 0,
+        "unclear": 1,
+        "wrong_product": 0,
+        "other_miss": 1,
+        "missing": 0,
+        "mapped": 5,
+        "compared": 0,
+        "closer_look": 0,
+        "closer_other": 0,
+        "ties": 0,
+        "mean_look_px": null,
+        "mean_other_px": null
+      }
+    }
+  },
+  "phases": {
+    "opening": {
+      "samples": 144,
+      "visits": 144,
+      "distinct_frames": 120,
+      "hand_proxy": {
+        "eligible": 132,
+        "hits": 72
+      },
+      "gazelle": {
+        "hits": 0,
+        "away": 96,
+        "unclear": 13,
+        "wrong_product": 0,
+        "other_miss": 35,
+        "missing": 0,
+        "mapped": 35,
+        "compared": 34,
+        "closer_look": 32,
+        "closer_other": 2,
+        "ties": 0,
+        "mean_look_px": 139.37,
+        "mean_other_px": 230.9
+      },
+      "page": {
+        "hits": 83,
+        "away": 0,
+        "unclear": 13,
+        "wrong_product": 5,
+        "other_miss": 43,
+        "missing": 0,
+        "mapped": 131,
+        "compared": 126,
+        "closer_look": 121,
+        "closer_other": 5,
+        "ties": 0,
+        "mean_look_px": 49.43,
+        "mean_other_px": 145.21
+      }
+    },
+    "approach": {
+      "samples": 195,
+      "visits": 112,
+      "distinct_frames": 165,
+      "hand_proxy": {
+        "eligible": 195,
+        "hits": 193
+      },
+      "gazelle": {
+        "hits": 87,
+        "away": 58,
+        "unclear": 16,
+        "wrong_product": 3,
+        "other_miss": 31,
+        "missing": 0,
+        "mapped": 121,
+        "compared": 119,
+        "closer_look": 115,
+        "closer_other": 4,
+        "ties": 0,
+        "mean_look_px": 43.77,
+        "mean_other_px": 139.67
+      },
+      "page": {
+        "hits": 134,
+        "away": 0,
+        "unclear": 16,
+        "wrong_product": 5,
+        "other_miss": 40,
+        "missing": 0,
+        "mapped": 179,
+        "compared": 170,
+        "closer_look": 162,
+        "closer_other": 8,
+        "ties": 0,
+        "mean_look_px": 34.5,
+        "mean_other_px": 128.55
+      }
+    },
+    "attempt": {
+      "samples": 72,
+      "visits": 40,
+      "distinct_frames": 62,
+      "hand_proxy": {
+        "eligible": 72,
+        "hits": 72
+      },
+      "gazelle": {
+        "hits": 24,
+        "away": 35,
+        "unclear": 6,
+        "wrong_product": 1,
+        "other_miss": 6,
+        "missing": 0,
+        "mapped": 31,
+        "compared": 31,
+        "closer_look": 29,
+        "closer_other": 2,
+        "ties": 0,
+        "mean_look_px": 51.14,
+        "mean_other_px": 136.68
+      },
+      "page": {
+        "hits": 52,
+        "away": 0,
+        "unclear": 6,
+        "wrong_product": 3,
+        "other_miss": 11,
+        "missing": 0,
+        "mapped": 66,
+        "compared": 66,
+        "closer_look": 63,
+        "closer_other": 3,
+        "ties": 0,
+        "mean_look_px": 35.4,
+        "mean_other_px": 128.35
+      }
+    },
+    "grip": {
+      "samples": 475,
+      "visits": 118,
+      "distinct_frames": 444,
+      "hand_proxy": {
+        "eligible": 475,
+        "hits": 475
+      },
+      "gazelle": {
+        "hits": 245,
+        "away": 184,
+        "unclear": 44,
+        "wrong_product": 0,
+        "other_miss": 2,
+        "missing": 0,
+        "mapped": 247,
+        "compared": 241,
+        "closer_look": 240,
+        "closer_other": 1,
+        "ties": 0,
+        "mean_look_px": 16.4,
+        "mean_other_px": 132.2
+      },
+      "page": {
+        "hits": 395,
+        "away": 2,
+        "unclear": 43,
+        "wrong_product": 12,
+        "other_miss": 23,
+        "missing": 0,
+        "mapped": 430,
+        "compared": 408,
+        "closer_look": 384,
+        "closer_other": 24,
+        "ties": 0,
+        "mean_look_px": 26.85,
+        "mean_other_px": 128.23
+      }
+    },
+    "other": {
+      "samples": 658,
+      "visits": 140,
+      "distinct_frames": 620,
+      "hand_proxy": {
+        "eligible": 0,
+        "hits": 0
+      },
+      "gazelle": {
+        "hits": 89,
+        "away": 376,
+        "unclear": 52,
+        "wrong_product": 6,
+        "other_miss": 135,
+        "missing": 0,
+        "mapped": 230,
+        "compared": 220,
+        "closer_look": 202,
+        "closer_other": 18,
+        "ties": 0,
+        "mean_look_px": 89.94,
+        "mean_other_px": 171.12
+      },
+      "page": {
+        "hits": 396,
+        "away": 2,
+        "unclear": 52,
+        "wrong_product": 34,
+        "other_miss": 174,
+        "missing": 0,
+        "mapped": 604,
+        "compared": 579,
+        "closer_look": 534,
+        "closer_other": 45,
+        "ties": 0,
+        "mean_look_px": 47.69,
+        "mean_other_px": 136.94
+      }
+    },
+    "conflict": {
+      "samples": 2,
+      "visits": 2,
+      "distinct_frames": 2,
+      "hand_proxy": {
+        "eligible": 2,
+        "hits": 0
+      },
+      "gazelle": {
+        "hits": 0,
+        "away": 1,
+        "unclear": 0,
+        "wrong_product": 0,
+        "other_miss": 1,
+        "missing": 0,
+        "mapped": 1,
+        "compared": 1,
+        "closer_look": 1,
+        "closer_other": 0,
+        "ties": 0,
+        "mean_look_px": 131.11,
+        "mean_other_px": 230.95
+      },
+      "page": {
+        "hits": 0,
+        "away": 0,
+        "unclear": 0,
+        "wrong_product": 0,
+        "other_miss": 2,
+        "missing": 0,
+        "mapped": 2,
+        "compared": 2,
+        "closer_look": 2,
+        "closer_other": 0,
+        "ties": 0,
+        "mean_look_px": 119.99,
+        "mean_other_px": 222.24
+      }
+    }
+  },
+  "conflicts": {
+    "full": {
+      "grip_targets": 5575,
+      "grip_conflicts": 0,
+      "approach_targets": 3016,
+      "approach_conflicts": 50,
+      "short_conflicts": 9,
+      "conflict_visits": 24,
+      "after_onset": 27,
+      "last_offset_frames": 3,
+      "max_wrist_displacement_mm": 79.48,
+      "min_wrist_to_origin_mm": 388.08
+    },
+    "sampled": {
+      "grip_targets": 475,
+      "grip_conflicts": 0,
+      "approach_targets": 267,
+      "approach_conflicts": 2,
+      "short_conflicts": 0,
+      "conflict_visits": 2,
+      "after_onset": 0,
+      "last_offset_frames": 0,
+      "max_wrist_displacement_mm": 0.0,
+      "min_wrist_to_origin_mm": 487.43
+    },
+    "examples": [
+      {
+        "id": "2d92ca3065d5",
+        "ms": 1500,
+        "phase": "approach",
+        "sampled": true,
+        "different": true,
+        "offset": 0,
+        "displacement_mm": 0.0,
+        "distance_mm": 488.73
+      },
+      {
+        "id": "7129ccc95d49",
+        "ms": 1000,
+        "phase": "approach",
+        "sampled": true,
+        "different": true,
+        "offset": 0,
+        "displacement_mm": 0.0,
+        "distance_mm": 487.43
+      }
+    ]
+  }
+}

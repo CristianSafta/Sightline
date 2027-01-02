@@ -4,7 +4,6 @@ import { Original } from './CustomerPlayer'
 import { episodeLink, fps, frameNote, products, sampleFrames, type Product } from './customer'
 import { Dialog } from './kit'
 import { contrastFor, cropAt, type SceneChange } from './oneFrame'
-import './oneFrame.css'
 
 const steps = ['Opening', 'Reach', 'Grip', 'Pull?', 'End']
 export function OneFrame({ opening, target }: { opening: Product; target: Product }) {

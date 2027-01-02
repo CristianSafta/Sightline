@@ -1,365 +1,149 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import './styles'
+import { lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { ViewBoundary } from './ViewBoundary'
 import { createRoot } from 'react-dom/client'
 import {
-  BookOpen,
+  History as HistoryIcon,
   Columns2,
   ChevronRight,
   CircleHelp,
-  ExternalLink,
+  Video,
   FlaskConical,
-  FolderOpen,
   Hand,
   Images,
   LayoutDashboard,
   LibraryBig,
   Plus,
   ScanEye,
-  Search,
 } from 'lucide-react'
-import { api, type Catalog, explain, isActive, mediaUrl, runName, type Study, studyUrl } from './api'
-import { Dialog, Notice, Spinner } from './kit'
+import {
+  api,
+  type Capabilities,
+  type Catalog,
+  explain,
+  isActive,
+  type RunProgress,
+  type Study,
+  studyUrl,
+} from './api'
+import { Dialog, Menu, Notice, Spinner } from './kit'
 import { DraftGuard, routePosition, type HashGuard } from './useDraftGuard'
-import { SavedReports } from './ShelfReports'
-import { SavedPhotos } from './PhotoReports'
-import { SavedVisits } from './CustomerReports'
-import { Setup } from './Setup'
-import { PhotoStudy } from './PhotoStudy'
-import { PhotoReplay } from './PhotoReplay'
-import { SurveyReport } from './SurveyReport'
-import { RowsStudy } from './RowsStudy'
-import { CompareSurveys } from './CompareSurveys'
-import { Workspace } from './Workspace'
-import { Benchmark } from './Benchmark'
-import { Swap } from './Swap'
-import { Actions } from './Actions'
-import { Shopper } from './Shopper'
+import { ConnectionDialog, OpenAIButton, OpenAISettings } from './OpenAISettings'
 import { asset, hosted, portable } from './portable'
-import { seconds, when } from './utils'
-import './style.css'
-import './responsive.css'
-import './swap.css'
+import { Analyze } from './encounters/Analyze'
+import { History } from './encounters/History'
+import { Report } from './encounters/Report'
+import { filmFrom } from './encounters/data'
 
-function Help({ close, catalog }: { close: () => void; catalog: Catalog }) {
+const Library = lazy(() => import('./Library').then((m) => ({ default: m.Library })))
+const Empty = lazy(() => import('./Library').then((m) => ({ default: m.Empty })))
+const Setup = lazy(() => import('./Setup').then((m) => ({ default: m.Setup })))
+const PhotoStudy = lazy(() => import('./PhotoStudy').then((m) => ({ default: m.PhotoStudy })))
+const PhotoReplay = lazy(() => import('./PhotoReplay').then((m) => ({ default: m.PhotoReplay })))
+const SurveyReport = lazy(() => import('./SurveyReport').then((m) => ({ default: m.SurveyReport })))
+const RowsStudy = lazy(() => import('./RowsStudy').then((m) => ({ default: m.RowsStudy })))
+const CompareSurveys = lazy(() =>
+  import('./CompareSurveys').then((m) => ({ default: m.CompareSurveys })),
+)
+const Workspace = lazy(() => import('./Workspace').then((m) => ({ default: m.Workspace })))
+const Benchmark = lazy(() => import('./Benchmark').then((m) => ({ default: m.Benchmark })))
+const Swap = lazy(() => import('./Swap').then((m) => ({ default: m.Swap })))
+const Actions = lazy(() => import('./Actions').then((m) => ({ default: m.Actions })))
+const Shopper = lazy(() => import('./Shopper').then((m) => ({ default: m.Shopper })))
+const Experiments = lazy(() =>
+  import('./encounters/Experiments').then((m) => ({ default: m.Experiments })),
+)
+
+function Help({ close }: { close: () => void }) {
   return (
-    <Dialog title="Using Sightline" close={close}>
+    <Dialog title="How Sightline works" close={close}>
       <div className="dialog-body stack-gap">
         <div>
-          <h3>What happens after a look?</h3>
+          <h3>One video, two independent readings</h3>
           <p>
-            Compare two pairs of visits to the same shelf. Both pairs give identical attention totals.
-            Follow the hand to see what changes. Then test the idea on your own short clip.
+            Use a short, steady shot of one shopper. The app makes a silent 12 fps copy. Choose Gaze-LLE
+            or PaGE for local gaze estimation. Astra can run alongside either model or on its own.
+          </p>
+        </div>
+        <div>
+          <h3>The attention heatmap</h3>
+          <p>
+            Both local models use a head detector on this computer. Astra can revisit specific moments in
+            the video. Each model checks gaze at 12 times by default. Choose Every frame for a denser
+            local map. Unclear and offscreen readings stay off the map.
+          </p>
+        </div>
+        <div>
+          <h3>What the shopper did</h3>
+          <p>
+            Astra also checks the visit for product movements, repeated attempts and shelf changes.
+            Select an observation to replay its evidence. A dash means the model didn’t assess that
+            field. A visible pickup cannot confirm a purchase.
+          </p>
+        </div>
+        <div>
+          <h3>Privacy and usage</h3>
+          <p>
+            Use footage you have permission to analyze. The installed app stores silent videos and
+            results on this computer until you delete them. Anyone with access to this workspace may see
+            them. Keep it private.
+          </p>
+          <p>
+            Video mode sends the silent copy to OpenAI for one paid request with up to eight video reads.
+            Sightline requests a one-hour file expiry and asks OpenAI to delete the upload after
+            analysis. Stills mode sends up to 60 pictures in up to three paid requests. Both may show
+            faces. The key you enter stays in server memory for this session. Disconnecting stops new
+            requests. In-flight requests can finish.
           </p>
         </div>
         {portable && (
-          <Notice>
-            {hosted
-              ? 'Examples load from this site. Your survey photos stay in this tab.'
-              : 'This file works offline.'}{' '}
-            Try one of 14 scripted visits or mark your own pictures and import replies. The installed app
-            adds direct model runs, video studies, labels and a local library.
-          </Notice>
-        )}
-        <div className="guide-row">
-          <ScanEye />
-          <div>
-            <h3>Follow one visit</h3>
-            <p>
-              Watch the seven-second film. Check the five pictures that Astra saw. Switch the opening
-              look while the hand movement stays the same.
-            </p>
-            <a href="#/shopper" onClick={close} className="text-btn">
-              Follow the shopper
+          <>
+            <Notice>
+              This is a read-only preview of the video report. Open Start Sightline.cmd in the project
+              folder to analyze new videos.
+            </Notice>
+            <a className="text-btn" href={asset('/notices.txt')} download="Sightline-notices.txt">
+              Third-party notices
             </a>
-          </div>
-        </div>
-        <div className="guide-row">
-          <FlaskConical />
-          <div>
-            <h3>Check the evidence on people</h3>
-            <p>
-              Shuffle shelf answers, compare gaze with object movements or change the cut around a
-              gesture. The camera tests and wearable measurements use separate datasets.
-            </p>
-            <a href="#/shopper?view=evidence" onClick={close} className="text-btn">
-              Evidence
-            </a>
-          </div>
-        </div>
-        <div className="guide-row">
-          <Hand />
-          <div>
-            <h3>Review one gesture</h3>
-            <p>
-              Use a seven-second example or a clip you have permission to review. Trim around the reach,
-              then inspect each picture. Import replies can load saved answers for matching examples.
-              Local clips stay in this tab. Share exported pictures only with permission.
-            </p>
-            <a href="#/shopper?view=try" onClick={close} className="text-btn">
-              Try a clip
-            </a>
-          </div>
-        </div>
-        {catalog.photo_study && (
-          <div className="guide-row">
-            <Images />
-            <div>
-              <h3>Explore the photo heatmap</h3>
-              <p>
-                Choose a count to see the photos behind it. Inspect the run to follow the saved replies
-                through a database restart. Choose Replay Astra QR batch to import those answers
-                yourself. Auki calibration opens the same bay with a deliberate shelf measurement error.
-              </p>
-              <a href="#/photos/sample" onClick={close} className="text-btn">
-                Explore 8 photos
-              </a>
-            </div>
-          </div>
+          </>
         )}
-        <div className="guide-row">
-          <Hand />
-          <div>
-            <h3>Separate a look from a reach</h3>
-            <p>
-              Change one pose at a time. See how each reader handles a hand reaching away from the
-              direction of the head.
-            </p>
-            <a href="#/actions" onClick={close} className="text-btn">
-              Explore actions
-            </a>
-          </div>
-        </div>
-        <div className="guide-row">
-          <ScanEye />
-          <div>
-            <h3>Look for evidence</h3>
-            <p>
-              Choose a zone to find its first appearance. The heatmap shows total estimated time across
-              the clip. Its spots represent whole regions. Switch to Tracking for individual estimates
-              when available.
-            </p>
-          </div>
-        </div>
-        <div className="guide-row">
-          <LayoutDashboard />
-          <div>
-            <h3>Read the timeline</h3>
-            <p>
-              Each sample represents up to half a second. Solid grey means off shelf. Stripes mean
-              unknown. Space plays or pauses. Left and right arrows move one sample.
-            </p>
-          </div>
-        </div>
-        {!portable ? (
-          <div className="guide-row">
-            <BookOpen />
-            <div>
-              <h3>Test your own clip</h3>
-              <p>
-                Create a study from a short recording you have permission to use. Mark the shelf and one
-                shopper. For independent labels, choose Review labels before running a model. Use O for
-                off shelf, U for unknown, and Z to undo. For stills, choose New analysis → Photo survey.
-                Each picture contributes one observation.
-              </p>
-            </div>
-          </div>
-        ) : (
-          <div className="guide-row">
-            <BookOpen />
-            <div>
-              <h3>Compare the methods</h3>
-              <p>
-                Switch between recorded runs in the workspace. Try a blind read in Photos, or start a
-                photo survey to mark a shelf and import an answer. Shelf swap replays the same motion
-                with different product positions. Benchmark covers published retail datasets.
-              </p>
-            </div>
-          </div>
-        )}
-        {!portable && (
-          <details>
-            <summary>Models and privacy</summary>
-            <p>
-              Gaze-LLE · {catalog.gaze ? 'Local model ready' : 'Setup required'}. Estimates a target in
-              the image from the tracked head and scene. Saved video may still show identifiable faces.
-            </p>
-            <p>
-              GPT-6.3 Astra ·{' '}
-              {catalog.astra ? 'Key configured, access unverified' : 'No API key configured'}. Each cloud
-              run requires confirmation. An imported answer is labelled separately.
-            </p>
-            <p>
-              In Shopper, Try a clip keeps video in your tab. Saving sends only a count table and report
-              details to this computer. Video studies in Workspace store silent clips and estimates until
-              you delete their studies. You can remove a study from its options menu. Saved shelf reports
-              keep aggregate values separately until you remove them from the library. The built-in scene
-              is synthetic.
-            </p>
-            <a
-              className="text-btn"
-              href="https://developers.openai.com/api/docs/guides/tools-video-understanding"
-              target="_blank"
-              rel="noreferrer"
-            >
-              OpenAI video guide <ExternalLink />
-            </a>
-          </details>
-        )}
-        {portable && (
-          <a className="text-btn" href={asset('/notices.txt')} download="Sightline-notices.txt">
-            Third-party notices
-          </a>
-        )}
-        <details>
-          <summary>How it was built</summary>
-          <p>
-            Cristian chose the attention problem and asked what Astra could add beyond a heatmap. Codex
-            and delegated agents researched the question, built the application and ran the evaluations.
-            Separate Astra sessions supplied recorded visual answers. The paid API routes were tested
-            with simulated responses.
-          </p>
-          <p>
-            The React client runs Auki QR Lab and PnP Lab in WebAssembly. The installed Python service
-            stores survey counts and simulated inspection histories in SQLite. The location example uses
-            the Cactus position format with invented coordinates.
-          </p>
-        </details>
-        <p className="tiny">Independent engineering project · Unaffiliated with Auki Labs</p>
+        <a className="text-btn" href="#/experiments" onClick={close}>
+          <FlaskConical /> See the experiments
+        </a>
+        <p className="tiny">
+          Independent engineering project by Cristian Safta with Codex · Unaffiliated with Auki Labs
+        </p>
       </div>
     </Dialog>
   )
 }
-function Library({
-  catalog,
-  pick,
-  create,
-  refresh,
-}: {
-  refresh: boolean
-  catalog: Catalog
-  pick: (id: string) => void
-  create: () => void
-}) {
-  const [filter, set] = useState('')
-  const items = catalog.studies.filter((s) =>
-    s.title.toLowerCase().includes(filter.trim().toLowerCase()),
-  )
-  return (
-    <main className="page library">
-      <header className="workspace-top">
-        <div>
-          <h1>Study library</h1>
-          <p>
-            {catalog.studies.length}{' '}
-            {portable
-              ? 'bundled video studies'
-              : (catalog.studies.length === 1 ? 'study' : 'studies') + ' on this computer'}
-            {portable && catalog.photo_study && (
-              <>
-                {' · '}
-                <a href="#/photos/sample" className="text-btn">
-                  Explore 8 photos
-                </a>
-              </>
-            )}
-          </p>
-        </div>
-        <label className="search">
-          <Search />
-          <input
-            type="search"
-            placeholder={portable ? 'Find a study' : 'Find a study or report'}
-            aria-label="Search studies"
-            value={filter}
-            onChange={(e) => set(e.target.value)}
-          />
-        </label>
-      </header>
-      {!portable && (
-        <>
-          <SavedVisits query={filter} />
-          <SavedReports query={filter} />
-          <SavedPhotos key={refresh ? 'working' : 'ready'} query={filter} />
-        </>
-      )}
-      {items.length ? (
-        <div className="study-list">
-          {items.map((item) => {
-            const runs = item.runs.filter((r) => r.status === 'done')
-            const active = item.runs.find(isActive)
-            return (
-              <button className="panel library-item" key={item.id} onClick={() => pick(item.id)}>
-                <div className="thumb">
-                  <img alt="" src={mediaUrl(item.media_id, 'frame.webp')} />
-                  <span>{seconds(item.duration_ms)}</span>
-                </div>
-                <div className="item-body">
-                  <div className="section-top">
-                    <h3>{item.title}</h3>
-                    <ChevronRight />
-                  </div>
-                  <p>
-                    {item.demo ? 'Synthetic scene' : when(item.created)} ·{' '}
-                    {item.layout.rows * item.layout.cols} zones · {runs.length}{' '}
-                    {runs.length === 1 ? 'run' : 'runs'}
-                  </p>
-                  {active ? (
-                    <Spinner label={active.progress + '% complete'} />
-                  ) : (
-                    <div className="tags">
-                      {[...new Set(runs.map((r) => runName(r)))].map((m) => (
-                        <span className="badge" key={m}>
-                          {m}
-                        </span>
-                      ))}
-                      {!runs.length && <span className="badge">Ready to analyse</span>}
-                    </div>
-                  )}
-                </div>
-              </button>
-            )
-          })}
-          {!portable && (
-            <button className="new-tile" onClick={create}>
-              <Plus />
-              New analysis
-            </button>
-          )}
-        </div>
-      ) : (
-        <Empty filtered={!!filter} create={create} />
-      )}
-    </main>
-  )
-}
-
-function Empty({ filtered = false, create }: { filtered?: boolean; create: () => void }) {
-  return (
-    <div className="page empty-page">
-      <FolderOpen />
-      <h2>{filtered ? 'No matching results' : 'Create your first study'}</h2>
-      <p>
-        {filtered
-          ? 'Try a different title.'
-          : 'Start with a short, fixed-camera recording of a shopper and a shelf.'}
-      </p>
-      {!portable && (
-        <button className="btn primary" onClick={create}>
-          <Plus />
-          New analysis
-        </button>
-      )}
-    </div>
-  )
-}
-
 function App() {
   const [hash, setHash] = useState(window.location.hash)
   const [readingFile, setReadingFile] = useState(
     () => portable && !hosted && document.readyState === 'loading',
   )
-  const [catalog, setCatalog] = useState<Catalog | null>(null)
+  const [loaded, setCatalog] = useState<(Catalog & { full: boolean }) | null>(null)
   const [study, setStudy] = useState<Study | null>(null)
   const [help, setHelp] = useState(false)
+  const [connection, configure] = useState(
+    () =>
+      !portable && new URLSearchParams(window.location.hash.split('?')[1]).get('connect') === 'openai',
+  )
+  const updateConnection = useCallback((connected: boolean) => {
+    setCatalog((c) =>
+      c && c.astra !== connected ? { ...c, astra: connected, visit_astra: connected } : c,
+    )
+  }, [])
+  useEffect(() => {
+    if (portable) return
+    const refresh = () => {
+      void api<{ source: string }>('/api/openai/connection')
+        .then((s) => updateConnection(s.source !== 'none'))
+        .catch(() => {})
+    }
+    window.addEventListener('focus', refresh)
+    return () => window.removeEventListener('focus', refresh)
+  }, [updateConnection])
   const [setup, setSetup] = useState<'new' | 'copy' | 'photos' | null>(null)
   const [launch, setLaunch] = useState('')
   const [error, setError] = useState('')
@@ -368,47 +152,71 @@ function App() {
   const comparing = hash.split('?')[0] === '#/photos/compare'
   const comparingRows = hash.split('?')[0] === '#/photos/rows'
   const replay = hash.split('?')[0] === '#/photos/sample'
-  const shopper = hash.split('?')[0] === '#/shopper' || (portable && !hash)
+  const path = hash.split('?')[0]
+  const shopper = path === '#/shopper'
+  const reportId =
+    path.match(/^#\/report\/(example|[0-9a-f]{32})$/)?.[1] ??
+    (portable && (!path || path === '#/') ? 'example' : null)
+  const primary = reportId
+    ? 'report'
+    : path === '#/history' && !portable
+      ? 'history'
+      : path === '#/experiments'
+        ? 'experiments'
+        : ['', '#/', '#/analyze'].includes(path)
+          ? 'analyze'
+          : null
   const survey = hash.split('?')[0] === '#/photos'
-  const page = shopper
-    ? 'shopper'
-    : comparing ||
-        comparingRows ||
-        replay ||
-        survey ||
-        ['#/photos/examples', '#/photos/blind'].includes(hash)
-      ? 'photos'
-      : hash.split('?')[0] === '#/actions'
-        ? 'actions'
-        : hash === '#/library'
-          ? 'library'
-          : hash === '#/benchmark'
-            ? 'benchmark'
-            : hash === '#/swap'
-              ? 'swap'
-              : 'study'
+  const needLibrary = !primary || portable
+  const catalog = needLibrary && !loaded?.full ? null : loaded
+  const page =
+    primary ??
+    (shopper
+      ? 'shopper'
+      : comparing ||
+          comparingRows ||
+          replay ||
+          survey ||
+          ['#/photos/examples', '#/photos/blind'].includes(hash)
+        ? 'photos'
+        : hash.split('?')[0] === '#/actions'
+          ? 'actions'
+          : hash === '#/library'
+            ? 'library'
+            : hash === '#/benchmark'
+              ? 'benchmark'
+              : hash === '#/swap'
+                ? 'swap'
+                : 'study')
   const sid = hash.split('?')[0].match(/^#\/study\/([a-z0-9-]+)$/)?.[1]
   const query = new URLSearchParams(hash.split('?')[1] ?? '')
-  // Only Compare visits and Help have all their media before the offline module.
-  const waitingForMedia = readingFile && !(shopper && (query.get('view') ?? 'pair') === 'pair')
-  const displayId = sid ?? study?.id ?? catalog?.studies[0]?.id
+  // The example report and first pair ship before the offline module runs.
+  const film = filmFrom(query.get('film'))
+  const waitingForMedia =
+    readingFile &&
+    !(reportId === 'example' && film === 'A') &&
+    !(shopper && (query.get('view') ?? 'pair') === 'pair')
+  const preferredId = sid ?? study?.id
+  const displayId = preferredId ?? catalog?.studies[0]?.id
   const pick = (id: string) => {
     window.location.hash = '/study/' + id
   }
   const load = useCallback(async () => {
     const serial = ++loadToken.current
     try {
-      const c = await api<Catalog>('/api/catalog')
+      const c: Catalog = needLibrary
+        ? await api<Catalog>('/api/catalog')
+        : { ...(await api<Capabilities>('/api/capabilities')), studies: [] }
       const id =
         sid ??
-        c.studies.find((s) => s.id === displayId)?.id ??
+        c.studies.find((s) => s.id === preferredId)?.id ??
         c.studies.find((s) => s.id === 'demo')?.id ??
         c.studies[0]?.id
       let data = null
       if (id && page === 'study' && c.studies.some((s) => s.id === id))
         data = await api<Study>(studyUrl(id))
       if (serial !== loadToken.current) return
-      setCatalog(c)
+      setCatalog({ ...c, full: needLibrary })
       if (page === 'study') {
         setStudy(data)
         if (!data && sid) window.location.hash = '/library'
@@ -417,7 +225,7 @@ function App() {
     } catch (e) {
       if (serial === loadToken.current) throw e
     }
-  }, [sid, page, displayId])
+  }, [sid, page, preferredId, needLibrary])
   useEffect(() => {
     let current = routePosition()
     const listener = (event: HashChangeEvent) => {
@@ -426,9 +234,7 @@ function App() {
       if (draftGuard.current)
         return draftGuard.current(current.index < 0 ? 0 : next.index - current.index)
       current = next
-      loadToken.current++
       setHash(window.location.hash)
-      setError('')
       window.scrollTo(0, 0)
     }
     window.addEventListener('hashchange', listener)
@@ -444,15 +250,47 @@ function App() {
     return () => document.removeEventListener('DOMContentLoaded', ready)
   }, [readingFile])
   useEffect(() => {
+    setError('')
     void load().catch((e) => setError(explain(e)))
+    // Hash aliases and in-page controls can leave the data request unchanged.
+    // Invalidate it only when this view stops using it.
+    return () => {
+      loadToken.current++
+    }
   }, [load])
-  const active = catalog?.studies.some((s) => s.runs.some(isActive))
+  const running = useMemo(
+    () => catalog?.studies.flatMap((s) => s.runs.filter(isActive).map((r) => r.id)) ?? [],
+    [catalog],
+  )
+  const active = needLibrary && running.length > 0
   useEffect(() => {
     if (!active) return
     let stopped = false
     const poll = async () => {
+      const serial = loadToken.current
       try {
-        await load()
+        const rows = await api<RunProgress[]>('/api/runs/active')
+        if (!stopped && serial === loadToken.current) {
+          const progress = new Map(rows.map((row) => [row.id, row]))
+          if (progress.size !== running.length || running.some((id) => !progress.has(id))) {
+            // New or finished work changes the result set. Fetch it once.
+            await load()
+          } else {
+            const patch = <T extends RunProgress>(run: T): T =>
+              progress.has(run.id) ? { ...run, ...progress.get(run.id) } : run
+            setCatalog(
+              (c) =>
+                c && {
+                  ...c,
+                  studies: c.studies.map((s) =>
+                    s.runs.some(isActive) ? { ...s, runs: s.runs.map(patch) } : s,
+                  ),
+                },
+            )
+            setStudy((s) => s && { ...s, runs: s.runs.map(patch) })
+            setError('')
+          }
+        }
       } catch (e) {
         if (!stopped) setError(explain(e))
       }
@@ -463,7 +301,7 @@ function App() {
       stopped = true
       window.clearTimeout(handle)
     }
-  }, [active, load])
+  }, [active, running, load])
   const create = () => {
     setSetup('new')
   }
@@ -478,188 +316,249 @@ function App() {
   ] as const
   return (
     <DraftGuard value={draftGuard}>
-      <header className="app-header">
-        <div className="inner">
-          <a className="brand" href={nav[0][3]}>
-            <img src={asset('/mark.svg')} alt="" width="34" height="34" />
-            Sightline
-          </a>
-          <nav>
-            {nav.map(([id, Icon, title, url]) =>
-              (id === 'photos' && !catalog?.photo_study) ||
-              (id === 'swap' && !catalog?.studies.some((s) => s.id === 'rotation')) ? null : (
-                <a
-                  key={id}
-                  href={url}
-                  aria-label={title}
-                  aria-current={page === id ? 'page' : undefined}
-                >
-                  <Icon />
-                  {id === 'study' || id === 'swap' || id === 'benchmark' ? (
-                    <>
-                      <span className="nav-long">{title}</span>
-                      <span className="nav-short">
-                        {{ study: 'Video', swap: 'Swap', benchmark: 'Tests' }[id]}
-                      </span>
-                    </>
-                  ) : (
-                    title
-                  )}
-                  {id === 'library' && active && <span className="dot busy" />}
+      <OpenAISettings value={() => configure(true)}>
+        <header className={'app-header sl-header' + (primary ? '' : ' sl-lab-header')}>
+          <div className="inner">
+            <a className="brand" href={portable ? '#/report/example' : '#/analyze'}>
+              <img src={asset('/mark.svg')} alt="" width="34" height="34" />
+              Sightline
+            </a>
+            <nav aria-label="Main">
+              {portable ? (
+                <a href="#/report/example" aria-current={reportId ? 'page' : undefined}>
+                  <ScanEye />
+                  Example report
                 </a>
-              ),
-            )}
-          </nav>
-          <div className="top-actions">
-            {portable ? (
-              <button className="btn primary" onClick={() => setHelp(true)}>
-                <BookOpen />
-                How it works
-              </button>
-            ) : (
-              <>
-                <button
-                  className="icon help"
-                  aria-label="Help and privacy"
-                  title="Help and privacy"
-                  onClick={() => setHelp(true)}
+              ) : (
+                <a
+                  href="#/analyze"
+                  aria-current={primary === 'analyze' || reportId === 'example' ? 'page' : undefined}
                 >
-                  <CircleHelp />
-                </button>
-                <button className="btn primary" onClick={create}>
-                  <Plus size={17} />
-                  New analysis
-                </button>
-              </>
-            )}
+                  <Video />
+                  Analyze
+                </a>
+              )}
+              {!portable && (
+                <a
+                  href="#/history"
+                  aria-current={
+                    primary === 'history' || (reportId && reportId !== 'example') ? 'page' : undefined
+                  }
+                >
+                  <HistoryIcon />
+                  History
+                </a>
+              )}
+              <a
+                href="#/experiments"
+                aria-current={!primary || primary === 'experiments' ? 'page' : undefined}
+              >
+                <FlaskConical />
+                Experiments
+              </a>
+              {portable && (
+                <a href="#/analyze" aria-current={primary === 'analyze' ? 'page' : undefined}>
+                  Run locally
+                </a>
+              )}
+            </nav>
+            <div className="top-actions">
+              {(!portable || !primary) && (
+                <OpenAIButton header connected={!portable && !!catalog?.astra} />
+              )}
+              <button
+                className="icon help"
+                aria-label="Help and privacy"
+                title="Help and privacy"
+                onClick={() => setHelp(true)}
+              >
+                <CircleHelp />
+              </button>
+            </div>
           </div>
-        </div>
-      </header>
-      {error && (
-        <div className="page stack-gap" role="alert">
-          <Notice tone="error">{error}</Notice>
-          <button className="btn" onClick={() => void load().catch((e) => setError(explain(e)))}>
-            Retry connection
-          </button>
-        </div>
-      )}
-      {error && (!catalog || (page === 'study' && study?.id !== displayId)) ? null : !catalog ||
-        waitingForMedia ? (
-        <div className="loading" role="status">
-          <Spinner label={waitingForMedia ? 'Loading offline examples…' : 'Opening workspace…'} />
-        </div>
-      ) : page === 'shopper' ? (
-        <Shopper query={query} />
-      ) : page === 'library' ? (
-        <Library {...{ catalog, pick, create }} refresh={!!setup} />
-      ) : page === 'photos' ? (
-        comparing ? (
-          <CompareSurveys
-            key={hash}
-            initial={query.get('from') ?? undefined}
-            example={query.get('example') ?? undefined}
-            mapDay={query.get('trace') ?? undefined}
-            mapReader={query.get('reader') ?? undefined}
-            moves={
-              catalog.photo_study &&
-              ['demo', 'rotation'].every((id) => catalog.studies.some((s) => s.id === id))
-            }
-          />
-        ) : replay ? (
-          <PhotoReplay
-            query={query}
-            create={() => setSetup('photos')}
-            replaceView={(next) => {
-              const address = '#/photos/sample' + (next ? '?' + next : '')
-              window.history.replaceState(window.history.state, '', address)
-              setHash(address)
-            }}
-          />
-        ) : comparingRows ? (
-          <RowsStudy
-            query={query}
-            create={() => setSetup('photos')}
-            replaceView={(next) => {
-              const address = '#/photos/rows' + (next ? '?' + next : '')
-              window.history.replaceState(window.history.state, '', address)
-              setHash(address)
-            }}
-          />
-        ) : survey ? (
-          <SurveyReport
-            create={() => setSetup('photos')}
-            query={query}
-            replaceView={(next) => {
-              // Preserve the filters when reloading a local file. Changing a filter
-              // should neither scroll the grid away nor add a browser history entry.
-              const address = '#/photos' + (next ? '?' + next : '')
-              window.history.replaceState(window.history.state, '', address)
-              setHash(address)
-            }}
-          />
-        ) : (
-          <PhotoStudy
-            key={hash}
-            startBlind={hash === '#/photos/blind'}
-            create={() => setSetup('photos')}
-          />
-        )
-      ) : page === 'actions' ? (
-        <Actions
-          query={query}
-          replaceView={(next) => {
-            const address = '#/actions' + (next ? '?' + next : '')
-            window.history.replaceState(window.history.state, '', address)
-            setHash(address)
-          }}
-        />
-      ) : page === 'benchmark' ? (
-        <Benchmark />
-      ) : page === 'swap' ? (
-        <Swap />
-      ) : !study || study.id !== displayId ? (
-        catalog.studies.length ? (
-          <div className="loading">
-            <Spinner />
-          </div>
-        ) : (
-          <Empty create={create} />
-        )
-      ) : (
-        <Workspace
-          key={study.id + hash}
-          initialTime={Number(query.get('at'))}
-          initialRun={query.get('run')}
-          initialTracking={query.get('view') === 'tracking'}
-          {...{ study, catalog, pick }}
-          setStudy={(s) => {
-            loadToken.current++
-            setStudy(s)
-          }}
-          reload={load}
-          copy={() => setSetup('copy')}
-          removed={() => {
-            setStudy(null)
-            window.location.hash = '/library'
-          }}
-          openRun={launch === study.id}
-          reset={() => setLaunch('')}
-        />
-      )}
-      {setup && (
-        <Setup
-          startPhotos={setup === 'photos'}
-          catalog={catalog}
-          base={setup === 'copy' ? study : null}
-          close={() => setSetup(null)}
-          created={(id) => {
-            setSetup(null)
-            setLaunch(id)
-            pick(id)
-          }}
-        />
-      )}
-      {catalog && help && <Help catalog={catalog} close={() => setHelp(false)} />}
+          {!primary && (
+            <div className="sl-archive">
+              <div>
+                <a className="text-btn" href="#/experiments">
+                  Experiments
+                </a>
+                <ChevronRight />
+                <span>{nav.find((n) => n[0] === page)?.[2]}</span>
+                <Menu text="Research tools" label="Research tools">
+                  {nav.map(([id, Icon, title, url]) =>
+                    (id === 'photos' && !catalog?.photo_study) ||
+                    (id === 'swap' && !catalog?.studies.some((s) => s.id === 'rotation')) ? null : (
+                      <a key={id} href={url} aria-current={page === id ? 'page' : undefined}>
+                        <Icon />
+                        {title}
+                        {id === 'library' && active && <span className="dot busy" />}
+                      </a>
+                    ),
+                  )}
+                </Menu>
+                {!portable && ['study', 'photos', 'library'].includes(page) && (
+                  <button className="btn" onClick={create}>
+                    <Plus />
+                    New analysis
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+        </header>
+        <ViewBoundary route={hash}>
+          {error && (
+            <div className="page stack-gap" role="alert">
+              <Notice tone="error">{error}</Notice>
+              <button className="btn" onClick={() => void load().catch((e) => setError(explain(e)))}>
+                Retry connection
+              </button>
+            </div>
+          )}
+          {error && (!catalog || (page === 'study' && study?.id !== displayId)) ? null : !catalog ||
+            waitingForMedia ? (
+            <div className="loading" role="status">
+              <Spinner label={waitingForMedia ? 'Loading offline examples…' : 'Opening workspace…'} />
+            </div>
+          ) : primary ? (
+            <main className="sl-body" key={path}>
+              {reportId ? (
+                <Report
+                  key={hash}
+                  id={reportId}
+                  film={film}
+                  input={query.get('input') === 'stills' ? 'stills' : 'video'}
+                  initialSample={Number(query.get('sample'))}
+                />
+              ) : primary === 'history' ? (
+                <History />
+              ) : primary === 'experiments' ? (
+                <Experiments shopbench={!!catalog?.shopbench} />
+              ) : (
+                <Analyze key={query.get('from') || 'new'} catalog={catalog} from={query.get('from')} />
+              )}
+            </main>
+          ) : page === 'shopper' ? (
+            <Shopper
+              query={query}
+              astra={!portable && !!catalog.visit_astra}
+              detector={catalog.detector}
+            />
+          ) : page === 'library' ? (
+            <Library {...{ catalog, pick, create }} refresh={!!setup} />
+          ) : page === 'photos' ? (
+            comparing ? (
+              <CompareSurveys
+                key={hash}
+                initial={query.get('from') ?? undefined}
+                example={query.get('example') ?? undefined}
+                mapDay={query.get('trace') ?? undefined}
+                mapReader={query.get('reader') ?? undefined}
+                moves={
+                  catalog.photo_study &&
+                  ['demo', 'rotation'].every((id) => catalog.studies.some((s) => s.id === id))
+                }
+              />
+            ) : replay ? (
+              <PhotoReplay
+                query={query}
+                create={() => setSetup('photos')}
+                replaceView={(next) => {
+                  const address = '#/photos/sample' + (next ? '?' + next : '')
+                  window.history.replaceState(window.history.state, '', address)
+                  setHash(address)
+                }}
+              />
+            ) : comparingRows ? (
+              <RowsStudy
+                query={query}
+                create={() => setSetup('photos')}
+                replaceView={(next) => {
+                  const address = '#/photos/rows' + (next ? '?' + next : '')
+                  window.history.replaceState(window.history.state, '', address)
+                  setHash(address)
+                }}
+              />
+            ) : survey ? (
+              <SurveyReport
+                create={() => setSetup('photos')}
+                query={query}
+                replaceView={(next) => {
+                  // Preserve the filters when reloading a local file. Changing a filter
+                  // should neither scroll the grid away nor add a browser history entry.
+                  const address = '#/photos' + (next ? '?' + next : '')
+                  window.history.replaceState(window.history.state, '', address)
+                  setHash(address)
+                }}
+              />
+            ) : (
+              <PhotoStudy
+                key={hash}
+                startBlind={hash === '#/photos/blind'}
+                create={() => setSetup('photos')}
+              />
+            )
+          ) : page === 'actions' ? (
+            <Actions
+              query={query}
+              replaceView={(next) => {
+                const address = '#/actions' + (next ? '?' + next : '')
+                window.history.replaceState(window.history.state, '', address)
+                setHash(address)
+              }}
+            />
+          ) : page === 'benchmark' ? (
+            <Benchmark />
+          ) : page === 'swap' ? (
+            <Swap />
+          ) : !study || study.id !== displayId ? (
+            catalog.studies.length ? (
+              <div className="loading">
+                <Spinner />
+              </div>
+            ) : (
+              <Empty create={create} />
+            )
+          ) : (
+            <Workspace
+              key={study.id + hash}
+              initialTime={Number(query.get('at'))}
+              initialRun={query.get('run')}
+              initialTracking={query.get('view') === 'tracking'}
+              {...{ study, catalog, pick }}
+              setStudy={(s) => {
+                loadToken.current++
+                setStudy(s)
+              }}
+              reload={load}
+              copy={() => setSetup('copy')}
+              removed={() => {
+                setStudy(null)
+                window.location.hash = '/library'
+              }}
+              openRun={launch === study.id}
+              reset={() => setLaunch('')}
+            />
+          )}
+        </ViewBoundary>
+        {setup && (
+          <ViewBoundary route={setup} close={() => setSetup(null)}>
+            <Setup
+              startPhotos={setup === 'photos'}
+              catalog={catalog}
+              base={setup === 'copy' ? study : null}
+              close={() => setSetup(null)}
+              created={(id) => {
+                setSetup(null)
+                setLaunch(id)
+                pick(id)
+              }}
+            />
+          </ViewBoundary>
+        )}
+        {catalog && help && <Help close={() => setHelp(false)} />}
+        {connection && <ConnectionDialog close={() => configure(false)} update={updateConnection} />}
+      </OpenAISettings>
     </DraftGuard>
   )
 }

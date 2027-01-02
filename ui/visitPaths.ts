@@ -22,7 +22,7 @@ export function codeVisit(code: string): Visit {
   if (!/^[ABXU][ABNU][RHSU]$/.test(code)) throw Error('Invalid observation.')
   return { look: code[0], reach: code[1], item: code[2] } as Visit
 }
-export function countExamples(rows: Episode[], method: 'split' | 'joint') {
+export function countExamples(rows: Episode[], method: 'reference' | 'split' | 'joint') {
   const counts = new Map<string, Count>()
   for (const e of rows) {
     const s = e[method]
@@ -53,7 +53,7 @@ export function parseCounts(text: string): VisitTable {
       !only(d, ['schema', 'total', 'source', 'reader', 'counts', 'legend', 'scope']) ||
       d.schema !== 'sightline-shelf-visits/1' ||
       (d.source !== 'sample' && d.source !== 'local') ||
-      (d.reader !== 'operator' && d.reader !== 'import') ||
+      (d.reader !== 'operator' && d.reader !== 'import' && d.reader !== 'astra') ||
       !Array.isArray(d.counts) ||
       d.counts.length < 1 ||
       d.counts.length > 64 ||

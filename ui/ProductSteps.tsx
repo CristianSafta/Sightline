@@ -1,6 +1,5 @@
 import { type ProductMove, pp } from './comparison'
 import { percent } from './utils'
-import './productSteps.css'
 
 export function ProductSteps({
   move: m,

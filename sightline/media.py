@@ -27,6 +27,31 @@ class Movie:
     byte_size: int
 
 
+def movie_bytes(path: Path, digest: str | None) -> bytes:
+    """Give every pass the same bounded input. Library jobs supply the import digest."""
+    try:
+        with path.open("rb") as file:
+            raw = file.read(MAX_BYTES + 1)
+    except OSError:
+        raise AnalysisError("The normalized video is unavailable. Import it again.") from None
+    if len(raw) > MAX_BYTES:
+        raise AnalysisError("Use a normalized video of 80 MiB or less.")
+    if digest is not None and hashlib.sha256(raw).hexdigest() != digest:
+        raise AnalysisError("The saved movie changed. Restore the original or import it again.")
+    return raw
+
+
+def first_frame(snapshot: bytes) -> av.VideoFrame:
+    """Decode the same verified recording used for playback and review."""
+    try:
+        with av.open(
+            BytesIO(snapshot), format="mov", container_options={"protocol_whitelist": "pipe"}
+        ) as video:
+            return next(video.decode(video=0))
+    except (OSError, av.error.FFmpegError, ValueError, StopIteration):
+        raise AnalysisError("The first frame is unreadable. Import the clip again.") from None
+
+
 def inspect_movie(path: Path) -> Movie:
     with av.open(path) as container:
         stream = container.streams.video[0]

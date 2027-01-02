@@ -2,9 +2,11 @@
 
 import argparse
 import asyncio
+import getpass
 import os
 import socket
 import sys
+import warnings
 import webbrowser
 from pathlib import Path
 from threading import Thread
@@ -45,14 +47,38 @@ def open_browser(url: str):
     print(f"Could not start the browser. Open {url} manually.", file=sys.stderr, flush=True)
 
 
+def visit_api_key() -> str:
+    """Fail closed rather than falling back to echoed input or command-line arguments."""
+    if not sys.stdin or not sys.stdin.isatty():
+        raise SystemExit("Start the Astra launcher in an interactive terminal.")
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", getpass.GetPassWarning)
+        try:
+            key = getpass.getpass("OpenAI project key for this session (hidden, press Enter): ").strip()
+        except (getpass.GetPassWarning, OSError, EOFError, KeyboardInterrupt):
+            raise SystemExit("Secure key entry cancelled or unavailable.") from None
+    if not (
+        key.startswith("sk-")
+        and 20 <= len(key) <= 4096
+        and key.isascii()
+        and key.isprintable()
+        and " " not in key
+    ):
+        raise SystemExit("Expected an OpenAI project key. No connection was made.")
+    return key
+
+
 class LocalServer(uvicorn.Server):
-    def __init__(self, config: uvicorn.Config, *, launch_browser: bool):
+    def __init__(self, config: uvicorn.Config, *, launch_browser: bool, shopper: bool = False):
         super().__init__(config)
         self.launch_browser = launch_browser
+        self.shopper = shopper
 
     async def main_loop(self):
         # Uvicorn enters this loop after lifespan startup and listener registration.
         url = f"http://{HOST}:{self.config.port}/"
+        if self.shopper and INDEX.is_file():
+            url += "#/analyze"
         endpoint = url if INDEX.is_file() else url + "api/health"
         print(f"Sightline is ready at {endpoint} (Ctrl+C to stop).", flush=True)
         if self.launch_browser:
@@ -65,6 +91,9 @@ def main(argv: list[str] | None = None):
         prog="python -m sightline", description="Start the loopback-only Sightline workspace."
     )
     parser.add_argument("--open", action="store_true", help="Open a local browser after startup.")
+    parser.add_argument(
+        "--astra", action="store_true", help="Open video analysis with a hidden session key."
+    )
     parser.add_argument(
         "--port",
         type=int,
@@ -95,16 +124,32 @@ def main(argv: list[str] | None = None):
             )
         if args.auto_device:
             auto_device()
+        factory = "sightline.app:create_app"
+        if args.astra:
+            from sightline.app import create_app
+            from sightline.astra.client import available
+
+            if not available():
+                key = visit_api_key()
+
+                def with_visit_key():
+                    nonlocal key
+                    app = create_app(visit_key=key)
+                    key = None
+                    return app
+
+                factory = with_visit_key
         config = uvicorn.Config(
-            "sightline.app:create_app",
+            factory,
             factory=True,
             host=HOST,
             port=args.port,
             proxy_headers=False,
+            access_log=False,
             loop=LOCAL_LOOP,
             workers=1,
         )
-        server = LocalServer(config, launch_browser=args.open)
+        server = LocalServer(config, launch_browser=args.open, shopper=args.astra)
         try:
             server.run(sockets=[listener])
         except KeyboardInterrupt:

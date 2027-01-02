@@ -1,6 +1,5 @@
 import { type Study, type Run, type Metrics, runName, isFrameReview, isVideoReview } from './api'
 import { keyColor, percent, refName, seconds, zoneName } from './utils'
-import './report.css'
 import { asset } from './portable'
 
 const levels = [

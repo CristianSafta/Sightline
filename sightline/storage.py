@@ -76,6 +76,7 @@ def one(conn: sqlite3.Connection, sql: str, *args) -> dict:
 class Store:
     def __init__(self, home: Path, demo: Path | None = None):
         from sightline.customer_counts import MIGRATION as CUSTOMER_MIGRATION
+        from sightline.encounters import repository
         from sightline.inspection.journal import MIGRATION as INSPECTION_MIGRATION
         from sightline.shelf_reports import MIGRATION as REPORTS_MIGRATION
 
@@ -83,10 +84,17 @@ class Store:
         self.demo = demo
         self.home.mkdir(parents=True, exist_ok=True)
         with self.connection() as con:
-            con.executescript(MIGRATION + REPORTS_MIGRATION + INSPECTION_MIGRATION + CUSTOMER_MIGRATION)
+            con.executescript(
+                MIGRATION
+                + REPORTS_MIGRATION
+                + INSPECTION_MIGRATION
+                + CUSTOMER_MIGRATION
+                + repository.MIGRATION
+            )
             # SQLite commits prior transactions before executescript. Keep upgrades
             # atomic. For a pre-upgrade study even deleted attempts are unknowable.
             con.execute("BEGIN IMMEDIATE")
+            repository.recover(con)
             study_columns = {r["name"] for r in con.execute("PRAGMA table_info(studies)")}
             if "first_enqueue_revision" not in study_columns:
                 con.execute("ALTER TABLE studies ADD COLUMN first_enqueue_revision INTEGER")
@@ -182,7 +190,7 @@ class Store:
             con.execute("DELETE FROM pending_files WHERE id=?", (row["id"],))
 
     @contextmanager
-    def _removing(self):
+    def removing(self):
         """Only unlink after commit. Both names can be restored on rollback."""
         mid = None
 
@@ -209,7 +217,8 @@ class Store:
             self._purge(con)
             # Abandoned uploads have no linked study. Never age out completed studies.
             old = con.execute(
-                "SELECT id FROM media WHERE demo=0 AND created<? AND id NOT IN (SELECT media_id FROM studies)",
+                "SELECT id FROM media WHERE demo=0 AND created<? AND id NOT IN (SELECT media_id FROM studies) "
+                "AND id NOT IN (SELECT media_id FROM encounters)",
                 (now() - 3_600_000,),
             ).fetchall()
         for row in old:
@@ -223,15 +232,24 @@ class Store:
         with self.connection() as con:
             return one(con, "SELECT * FROM media WHERE id=?", media_id)
 
+    @staticmethod
+    def in_use(con: sqlite3.Connection, mid: str) -> bool:
+        return (
+            con.execute(
+                "SELECT 1 FROM media WHERE id=? AND demo=1 UNION ALL "
+                "SELECT 1 FROM studies WHERE media_id=? UNION ALL "
+                "SELECT 1 FROM encounters WHERE media_id=? LIMIT 1",
+                (mid, mid, mid),
+            ).fetchone()
+            is not None
+        )
+
     def discard(self, media_id: str):
-        with self._removing() as (con, retire):
+        with self.removing() as (con, retire):
             media = con.execute("SELECT demo FROM media WHERE id=?", (media_id,)).fetchone()
             if not media:
                 return
-            if (
-                media["demo"]
-                or con.execute("SELECT 1 FROM studies WHERE media_id=?", (media_id,)).fetchone()
-            ):
+            if self.in_use(con, media_id):
                 raise Conflict("That clip is already in the library.")
             retire(media_id)
 
@@ -263,7 +281,7 @@ class Store:
     def remove_study(self, sid: str):
         if sid in SAMPLES.values():
             raise Conflict("The built-in study is read-only.")
-        with self._removing() as (con, retire):
+        with self.removing() as (con, retire):
             study = one(con, "SELECT * FROM studies WHERE id=?", sid)
             if con.execute(
                 "SELECT 1 FROM runs WHERE study_id=? AND status IN (?,?,?)", (sid, *ACTIVE)
@@ -271,40 +289,49 @@ class Store:
                 raise Conflict("Stop the running analyses before deleting this study.")
             con.execute("DELETE FROM studies WHERE id=?", (sid,))
             mid = study["media_id"]
-            if (
-                mid not in SAMPLES
-                and not con.execute("SELECT 1 FROM studies WHERE media_id=?", (mid,)).fetchone()
-            ):
+            if not self.in_use(con, mid):
                 retire(mid)
 
     def catalog(self) -> list[dict]:
         with self.connection() as con:
-            rows = con.execute(
+            studies = {}
+            for row in con.execute(
                 "SELECT s.id,s.media_id,s.created,s.title,s.reference_kind,m.demo,m.duration_ms,m.width,m.height,s.layout "
-                "FROM studies s JOIN media m ON s.media_id=m.id ORDER BY s.created DESC"
-            ).fetchall()
-            data = []
-            for row in rows:
+                "FROM studies s JOIN media m ON s.media_id=m.id ORDER BY s.created DESC,s.rowid DESC"
+            ):
                 item = dict(row)
                 item["layout"] = json.loads(item["layout"])
-                item["runs"] = [
-                    dict(x)
-                    for x in con.execute(
-                        "SELECT id,method,status,progress,created,bundled, "
-                        "CASE WHEN bundled=1 THEN json_extract(result, '$.metadata.source') END AS source, "
-                        "CASE WHEN method='gaze' THEN json_extract(result, '$.metadata.tracking') END AS tracking "
-                        "FROM runs WHERE study_id=? ORDER BY created DESC",
-                        (item["id"],),
-                    )
-                ]
-                data.append(item)
-            return data
+                item["runs"] = []
+                studies[item["id"]] = item
+            # Fetch every run summary in index order in the same read transaction.
+            for row in con.execute(
+                "SELECT study_id,id,method,status,progress,created,bundled, "
+                "CASE WHEN bundled=1 THEN json_extract(result, '$.metadata.source') END AS source, "
+                "CASE WHEN method='gaze' THEN json_extract(result, '$.metadata.tracking') END AS tracking "
+                "FROM runs ORDER BY study_id,created DESC"
+            ):
+                run = dict(row)
+                studies[run.pop("study_id")]["runs"].append(run)
+            return list(studies.values())
+
+    def active_runs(self) -> list[dict]:
+        """Use the partial unique_active index without reading historical results."""
+        with self.connection() as con:
+            return [
+                dict(row)
+                for row in con.execute(
+                    "SELECT id,status,progress FROM runs WHERE status IN ('queued','running','cancelling')"
+                )
+            ]
 
     def _study(self, con: sqlite3.Connection, sid: str) -> tuple[dict, Clip]:
         study = one(con, "SELECT * FROM studies WHERE id=?", sid)
         movie = one(con, "SELECT * FROM media WHERE id=?", study["media_id"])
         clip = Clip(
-            self.path(movie["id"]), movie["duration_ms"], Layout.model_validate_json(study["layout"])
+            self.path(movie["id"]),
+            movie["duration_ms"],
+            Layout.model_validate_json(study["layout"]),
+            digest=movie["digest"],
         )
         study.update(
             media=movie, layout=clip.layout.model_dump(), reference=json.loads(study["reference"])

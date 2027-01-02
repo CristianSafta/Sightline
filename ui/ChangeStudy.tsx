@@ -35,7 +35,6 @@ import {
   type Scenario,
   type Trial,
 } from './shelfChange'
-import './shelf-change.css'
 
 function path(file: string) {
   return '/api/interactions/' + file

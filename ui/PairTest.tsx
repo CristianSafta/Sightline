@@ -5,7 +5,6 @@ import intervals from '../docs/turn-pairs-intervals.json'
 import intel from '../docs/elevation-turn.json'
 import { downloadJson } from './portable'
 import { paired, type Block, type EdgeCount, type Reader, mainReaders, detailReaders } from './turnPairs'
-import './pairTest.css'
 
 const names: Record<Reader, string> = {
   visible: 'Astra · original',

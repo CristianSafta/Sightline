@@ -2,6 +2,7 @@
 
 from collections.abc import Iterator
 from dataclasses import dataclass
+from io import BytesIO
 from pathlib import Path
 
 import av
@@ -19,7 +20,7 @@ class Step:
     requests_ms: list[int]
 
 
-def display_frames(path: Path, requested: list[int]) -> Iterator[Step]:
+def display_frames(path: Path | bytes, requested: list[int]) -> Iterator[Step]:
     """Trackable playback in order, attaching requested times to the nearest PTS.
 
     Process all intervening frames so tracking does not jump between samples.
@@ -28,7 +29,7 @@ def display_frames(path: Path, requested: list[int]) -> Iterator[Step]:
     """
     if not requested or sorted(requested) != requested:
         raise ValueError("Expected nonempty, ordered sample times.")
-    with av.open(str(path)) as source:
+    with av.open(BytesIO(path) if isinstance(path, bytes) else str(path)) as source:
         stream = source.streams.video[0]
         if not stream.average_rate:
             raise AnalysisError("Analysis needs a video with a known frame rate.")

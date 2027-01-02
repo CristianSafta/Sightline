@@ -1,8 +1,24 @@
 # Sightline documentation
 
-[Run the application](../README.md#run-locally) · [Watch the comparison](demo.md) · [Read the evidence](evidence.md) · [Contribute](../CONTRIBUTING.md)
+See the [scoring audit across 21 benchmark families](benchmark-audit.md) and the [432-video ShopBench test](shopbench-heldout.md).
 
-## Use Sightline
+[Run the application](../README.md#run-locally) · [Walk through a shopper video](encounters.md) · [Read the evidence](evidence.md) · [Contribute](../CONTRIBUTING.md)
+
+## Shopper video dashboard
+
+Start with the [illustrated report guide](encounters.md). The main dashboard has three destinations. Analyze runs the models, History holds the saved reports and Experiments explains the checks behind the results.
+
+| Question | Where to look |
+| --- | --- |
+| How do the two models read a video? | [Native video and selected stills](encounter-astra.md) · [Local gaze estimation](encounter-local.md) |
+| How do variants compare across hundreds of visits? | [ShopBench videos and ground truth](shopbench.md) · [Local results and opening gaze](shopbench-phase1.md) · [Astra video and stills](shopbench-phase2.md) · [Run models](shopbench-running.md) · [Compare scores](shopbench-scoring.md) |
+| How did we build a known answer? | [Two films with different endings](encounter-scene.md) · [Repeated reaches](encounter-cycles.md) |
+| How did we compare the inputs? | [Video and stills results](encounter-results.md) · [Video protocol](encounter-video-protocol.md) · [Four-second visits](encounter-labels.md) · [Longer clips](encounter-selection.md) |
+| Does asking for every frame improve Astra’s results? | [Adaptive vs. 12 fps, including costs](encounter-density.md) · [Scoring plan](encounter-density-protocol.md) |
+| How well did native video locate real reaches? | [Results on eight MERL Shopping clips](encounter-native-reach.md) · [Scoring plan](encounter-native-reach-protocol.md) |
+| Can head pose help when eyes are hidden? | [Paired attention experiment](attention-cues.md) · [Scoring plan](attention-cues-protocol.md) |
+
+## Earlier experiments and research tools
 
 | Task | Guide |
 | --- | --- |

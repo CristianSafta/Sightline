@@ -94,6 +94,8 @@ def guide(client, body):
 
 
 def prediction(client, body, method="manual", answer="", consent=False):
+    if method == "astra":
+        body = body | {"revision": client.get("/api/openai/connection").json()["revision"]}
     return client.post(PREDICT, json=body | {"method": method, "answer": answer, "consent": consent})
 
 
@@ -604,6 +606,10 @@ def test_astra_approval_and_key_required_each_time(client, network, monkeypatch)
     for consent in (False, "yes", "true", 1, None):
         assert prediction(client, body, "astra", consent=consent).status_code == 422
     assert prediction(client, body, "other", consent=True).status_code == 422
+    paid = body | {"method": "astra", "answer": "", "consent": True}
+    assert client.post(PREDICT, json=paid).status_code == 409
+    assert client.post(PREDICT, json=paid | {"revision": 1}).status_code == 409
+    assert client.post(PREDICT, json=paid | {"revision": True}).status_code == 422
     assert not network[1]
 
 
