@@ -5,6 +5,8 @@ import type { Shelf } from './shelf'
 export const base = '/api/encounters'
 export type Provider = 'local' | 'astra'
 export type AstraMode = 'video' | 'stills'
+export const densities = { standard: 'Standard', detailed: 'Detailed', high: 'High density' } as const
+export type Density = keyof typeof densities
 export const providers: Provider[] = ['astra', 'local']
 export const localModels = { gazelle: 'Gaze-LLE', page: 'PaGE' } as const
 export type LocalModel = keyof typeof localModels
@@ -42,6 +44,8 @@ export type Finding = Position & {
   detail: string
 }
 export type VideoAudit = {
+  density?: Density | 'every' | null
+  verified_requests?: number
   reads: number
   full_ms: number[]
   gaze_ms: (number | null)[]
@@ -70,6 +74,7 @@ export type Task = {
   result?: Reading | null
   mapped: number
   gaze_count?: number | null
+  incomplete_video?: boolean
   event_count: number | null
 }
 export type Visit = {
@@ -84,6 +89,7 @@ export type Visit = {
   lanes: Partial<Record<Provider, Task>>
   astra_mode?: AstraMode
   astra_every_frame?: boolean
+  astra_density?: Density | 'every' | null
   shelf?: Shelf | null
   local_model?: LocalModel
   local_every_frame?: boolean
@@ -99,11 +105,13 @@ export const methodLabel = (r: Visit, p: Provider) =>
     ? usesVideo(r)
       ? r.astra_every_frame
         ? 'Astra · Video · 12 fps'
-        : 'Astra · Video'
+        : r.astra_density && r.astra_density !== 'every'
+          ? 'Astra · Video · ' + densities[r.astra_density]
+          : 'Astra · Video'
       : 'Astra · Stills'
     : modelName(r, p) + (r.local_every_frame ? ' · 12 fps' : '')
 
-// Preserve the shared 12-point schedule in JSON. When replaying an estimate,
+// Preserve the requested schedule in JSON. When replaying an estimate,
 // seek to the nearest confirmed full frame Astra received. A missing frame
 // keeps its scheduled time, with an unclear estimate supplied by the server.
 export function replayGaze(reading?: Reading): Sample[] {
@@ -121,7 +129,8 @@ export function status(r: Visit): Status {
   if (jobs.some(pending)) return 'Analyzing'
   if (jobs.every((j) => j.status === 'done')) {
     const a = r.lanes.astra
-    return a && (a.event_count === null || (a.result?.gaze.length ?? a.gaze_count) === 0)
+    return a &&
+      (a.incomplete_video || a.event_count === null || (a.result?.gaze.length ?? a.gaze_count) === 0)
       ? 'Partial'
       : 'Complete'
   }

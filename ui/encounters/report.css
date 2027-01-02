@@ -771,6 +771,12 @@
   border-color: var(--muted);
   border-width: 2px;
 }
+.sl-coverage-checks[data-dense='true'] i {
+  height: 10px;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 0;
+}
 .sl-coverage-clock {
   grid-column: 2;
   display: flex;

@@ -4,22 +4,30 @@ The default input is **Native video**. An alternative **Selected stills** workfl
 
 ## Native video
 
-Choose a sampling setting before approving the request. Each new analysis starts with **Adaptive**, including when you reopen a saved video with **Analyze again**.
+Each new analysis starts on **Adaptive → Standard**. Choose the gaze frequency before approving the analysis. The app shows the expected number of checks and paid requests. Changing either setting clears approval.
 
-- **Adaptive** starts with an overview at 4 fps, or 8 fps for clips up to four seconds. Astra can revisit brief movements and check the ending at 12 fps.
-- **Every frame · 12 fps** asks Astra to read every frame in the silent copy. It can still revisit details. The [four-film benchmark](encounter-density.md) found that this cost 73% more on average. Actual usage varies. Both settings ask for 12 gaze estimates and allow up to eight video reads within one paid response.
+| Gaze setting | 10 seconds | 20 seconds | 45 seconds |
+| --- | ---: | ---: | ---: |
+| Standard · about 1 per second | 12 | 20 | 45 |
+| Detailed · about 2 per second | 20 | 40 | 90 |
+| High density · about 4 per second | 40 | 80 | 180 |
+| Every frame · 12 per second | 120 | 240 | 540 |
 
-Changing the setting clears the approval. After analysis, open **How this report was made** to see how many frames the reader returned. If the 12 fps request misses frames, the report flags the gap and keeps the verified results. There is no automatic second request. Local gaze sampling is independent.
+**Adaptive** uses the normalized duration to calculate the count, rounds up and requests at least 12 moments. These span the first to last frame, snapped to the nearest playback frame. The reader starts at 4 fps, or 8 fps for clips up to four seconds. Astra can revisit brief movements and check the ending at 12 fps. **Every frame** asks for an independent gaze estimate on every frame of the silent copy. The [earlier benchmark](encounter-density.md) kept gaze fixed at 12 checks in both modes. Its costs describe that earlier protocol.
+
+**Request budget.** All three adaptive schedules fit one planned response. Every frame uses one through 216 frames (18 seconds) and two above that. The planner estimates 24 output tokens per numbered gaze entry within a 10,240-token limit. It reserves 5,056 tokens for the first response's reasoning and action review and 2,464 for the gaze-only follow-up. It divides the schedule into consecutive groups, up to 216 and 324 checks respectively. These estimates cannot guarantee completion or a particular price.
+
+The first request reviews actions across the entire visit. The second, when needed, uses the same upload and original timestamps for the remaining gaze checks. A failed first request stops the run. If the follow-up fails verification, the first result remains available with a warning, the remaining points stay unclear and total cost is unavailable. No paid request is retried. Local sampling is independent.
 
 Sightline normalizes a clip to a silent H.264 MP4 at 12 fps with a maximum long side of 1,280 pixels. The server checks the saved digest, track count and presentation timestamps on the same copy it will upload. A file with unexpected content fails before transmission.
 
 1. Upload the normalized movie using the [Files API](https://developers.openai.com/api/reference/resources/files/methods/create). Request expiry one hour after creation and use a generic filename.
-2. Make one metered Responses request. Its inputs are the file reference and the task. [Astra's video reader](https://developers.openai.com/api/docs/guides/tools-video-understanding) can inspect time ranges at different frame rates and resolutions and return to ambiguous moments. We ask for the whole visit, up to eight reads, and a separate check of the last frame. The model chooses where to spend those reads. Giving it the complete file does not establish that it looked at every frame.
-3. Receive progress over a [single response stream](https://developers.openai.com/api/docs/guides/streaming-responses). The parser drops large inline media fields while reading. It accepts only the completed result. No partial text becomes a finding. There is no automatic retry.
+2. Submit the approved request or pair of requests in order. Each includes the file reference and its task. [Astra's video reader](https://developers.openai.com/api/docs/guides/tools-video-understanding) can inspect time ranges at different frame rates and resolutions. Each response allows up to eight reads.
+3. Receive progress over a [response stream](https://developers.openai.com/api/docs/guides/streaming-responses) for each request. The parser drops large inline media fields and accepts only completed answers. Each response must provide its own supporting frames. A disconnect or cancellation prevents another submission.
 4. Request deletion of the upload even if the user stops the job, disconnects or the answer fails. A successful job includes the deletion status in **How this report was made**. The one-hour expiry request is a fallback. A deletion receipt applies to the uploaded file. [Provider data controls](https://developers.openai.com/api/docs/guides/your-data) also apply.
 5. Match each completed video call to a unique completed result. Only uncropped video frames can support positions in the full picture. Ignore audio-only, missing, duplicate or failed receipts. Convert timestamps to the frame visible at that time on the local 12 fps clock, allowing for integer millisecond rounding. Count repeated frames once for coverage. The cost estimate includes repeated inputs if the API billed them.
 
-The model returns gaze estimates for 12 requested times and a separate action timeline that can use any confirmed frame. Each gaze time needs a distinct full view within 125 ms. An individual missing time stays unclear. When none of the times match, the entire gaze assessment is unavailable. Verified actions can still appear in a partial report.
+Open **How this report was made** to compare requested times with verified coverage. Adaptive needs a distinct full view within 125 ms of each requested time. Every frame requires the exact playback frame. A missing view stays unclear. An estimate can also be unclear when a frame was read but the visual evidence was insufficient. Verified actions can still appear without a map.
 
 An event timestamp must be within one display tick (83 ms) of a full view. The report jumps to that verified picture. A final hold requires both a read of the final frame and a citation from that frame. An empty answer with gaps longer than a second stays unassessed. The frame records establish which images were available. Reviewers still need to judge the interpretation.
 
@@ -37,7 +45,7 @@ The client never enlarges a frame. A one-second normalized clip has exactly 12 f
 
 ## How to read the heatmap
 
-Both inputs share 12 requested gaze times from the first frame to the last. In **Native video**, Astra sees the sequence, can revisit it and may use context from later actions. In **Selected stills**, Astra gets the gaze pictures in a fixed scrambled order without timestamps, hand labels or local estimates. This reduces the cue from a chronological pickup sequence. The pictures are still visible in one batch, so the arrangement cannot guarantee independent judgments. The [paired comparison](encounter-results.md) uses only exact shared frame times to score moving gaze targets.
+In **Native video**, Astra sees the sequence and can revisit it. The prompt asks for an independent judgment at each scheduled time. In **Selected stills**, Astra gets 12 gaze pictures in a fixed scrambled order without timestamps, hand labels or local estimates. This reduces the cue from a chronological pickup sequence. The pictures are still visible in one batch, so the arrangement cannot guarantee independent judgments. The [paired comparison](encounter-results.md) uses only exact shared frame times to score moving gaze targets.
 
 New analyses allow **inferred attention** by default in both modes. Astra checks visible eye direction and head pose first. If eye detail is insufficient, head pose, torso orientation and scene layout must together support one visible region. A head turn alone, conflicting evidence or several plausible regions leave the sample unclear. Clear eye and head direction out of the picture counts as outside. A reach or later action cannot supply a missing gaze target.
 

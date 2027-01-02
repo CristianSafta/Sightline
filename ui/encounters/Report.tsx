@@ -26,6 +26,7 @@ import { seconds } from '../utils'
 import {
   base,
   dateLabel,
+  densities,
   methodLabel,
   modelName,
   pending,
@@ -184,7 +185,11 @@ function Viewer({ r, initialSample, page }: { r: Visit; initialSample: number; p
                 ? 'Scripted reference'
                 : usesVideo(r)
                   ? 'Astra API · Native video · ' +
-                    (r.astra_every_frame ? '12 fps requested' : 'Adaptive')
+                    (r.astra_every_frame
+                      ? '12 fps requested'
+                      : r.astra_density && r.astra_density !== 'every'
+                        ? densities[r.astra_density]
+                        : 'Adaptive')
                   : 'Astra API · Selected stills'}{' '}
           · {seconds(r.duration_ms)} · {r.width} × {r.height}
         </span>

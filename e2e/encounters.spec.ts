@@ -791,6 +791,87 @@ test.describe('installed app', () => {
     )
   }
 
+  test('Astra previews the gaze schedule and requires fresh approval for two requests', async ({
+    page,
+  }) => {
+    await availableModels(page)
+    const starts: Record<string, unknown>[] = []
+    const visit = { ...videoVisit(), id: reportId, duration_ms: 19167 }
+    await page.route('**/api/encounters/' + reportId, (route) => route.fulfill({ json: visit }))
+    await page.route('**/api/encounters', async (route) => {
+      starts.push(route.request().postDataJSON())
+      await route.fulfill({ status: 409, json: { detail: 'Simulated rejection' } })
+    })
+    await page.goto('/#/analyze?from=' + reportId)
+    const approval = page.getByRole('checkbox', { name: /I have permission/ })
+    const run = button(page, 'Run both models')
+    for (const [name, count] of [
+      ['Standard', 20],
+      ['Detailed', 39],
+      ['High density', 77],
+    ] as const) {
+      await button(page, name).click()
+      await expect(button(page, name)).toHaveAttribute('aria-pressed', 'true')
+      await expect(page.getByText(count + ' gaze checks', { exact: false })).toBeVisible()
+      await expect(page.getByText('1 paid request')).toBeVisible()
+      await expect(approval).not.toBeChecked()
+      await approval.check()
+    }
+    await capture(page, 'astra-high-density')
+    await run.click()
+    await expect(approval).not.toBeChecked()
+    expect(starts[0]).toMatchObject({ astra_density: 'high', astra_requests: 1 })
+    await approval.check()
+    await button(page, 'Every frame · 12 fps').click()
+    await expect(approval).not.toBeChecked()
+    await expect(run).toBeDisabled()
+    await expect(page.getByText(/230 gaze checks/)).toBeVisible()
+    await expect(page.getByText('2 paid requests')).toBeVisible()
+    await expect(page.locator('.sl-consent')).toContainText('16 video reads')
+    await capture(page, 'astra-split')
+    await page.setViewportSize({ width: 320, height: 820 })
+    expect(await overflow(page)).toBeLessThanOrEqual(1)
+    await approval.check()
+    await run.click()
+    await expect(approval).not.toBeChecked()
+    expect(starts[1]).toMatchObject({ astra_every_frame: true, astra_requests: 2 })
+    expect(starts[1]).not.toHaveProperty('astra_density')
+  })
+
+  for (const density of ['high', 'every'] as const) {
+    test('Astra ' + density + ' lets reviewers step through dense gaze evidence', async ({ page }) => {
+      const visit = videoVisit()
+      visit.astra_density = density
+      visit.astra_every_frame = density === 'every'
+      const reading = visit.lanes.astra!.result!
+      const count = density === 'every' ? 144 : 48
+      const times = Array.from({ length: count }, (_, i) =>
+        Math.round((Math.round((i * 143) / (count - 1)) * 1000) / 12),
+      )
+      reading.gaze = times.map((ms, i) => ({ ...reading.gaze[i % 12], ms }))
+      reading.video = { density, reads: 4, full_ms: times, gaze_ms: times, remote_deleted: true }
+      reading.version = 'encounter-video-v4'
+      await stored(page, visit)
+      const noun = density === 'every' ? 'frame' : 'sample'
+      const step = page.locator('.sl-frame-step')
+      await expect(step).toContainText('1 of ' + count)
+      await button(page, 'Next ' + noun).click()
+      await expect(step).toContainText('2 of ' + count)
+      await expect(button(page, 'Moment')).toHaveAttribute('aria-pressed', 'true')
+      await expect
+        .poll(() => video(page).evaluate((v) => Math.round((v as HTMLVideoElement).currentTime * 1000)))
+        .toBe(times[1] + 12)
+      await button(page, 'Previous ' + noun).click()
+      await expect(step).toContainText('1 of ' + count)
+      await button(page, 'Heatmap').click()
+      await expect(page.locator('canvas.sl-density')).toBeVisible()
+      await page.getByText('How this report was made').click()
+      await expect(page.locator('.sl-audit')).toContainText(count + ' of ' + count + ' gaze samples')
+      await page.setViewportSize({ width: 320, height: 820 })
+      expect(await overflow(page)).toBeLessThanOrEqual(1)
+    })
+  }
+
   test('Astra every frame requires a fresh approval and reports actual coverage', async ({
     page,
     request,
@@ -819,6 +900,7 @@ test.describe('installed app', () => {
     await expect(run).toBeDisabled()
     await expect(button(page, '12 samples')).toHaveAttribute('aria-pressed', 'true')
     await expect(page.getByText(/Requests all 144 frames/)).toBeVisible()
+    await expect(page.getByText(/144 gaze checks/)).toBeVisible()
     await button(page, 'Selected stills').click()
     await expect(all).toHaveCount(0)
     await button(page, 'Native video').click()
@@ -836,6 +918,7 @@ test.describe('installed app', () => {
     expect(starts[0]).toMatchObject({
       astra_mode: 'video',
       astra_every_frame: true,
+      astra_requests: 1,
       video_consent: true,
       consent: true,
       revision: 14,
@@ -927,6 +1010,8 @@ test.describe('installed app', () => {
         local: true,
         consent: true,
         astra_mode: 'video',
+        astra_density: 'standard',
+        astra_requests: 1,
         video_consent: true,
         revision: 14,
       },

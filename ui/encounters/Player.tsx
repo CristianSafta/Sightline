@@ -59,7 +59,11 @@ export function Player({ visit, reading, ref, clear, selected, initialSample, ju
   const initialTime = gaze[initialSample - 1]?.ms
   const pendingSeek = useRef<number | undefined>(initialTime)
   const pinned = useRef(reading?.gaze[initialSample - 1]?.ms ?? -1)
-  const everyFrame = visit.local_every_frame && reading === visit.lanes.local?.result && gaze.length > 0
+  const everyFrame =
+    gaze.length > 0 &&
+    ((visit.local_every_frame && reading === visit.lanes.local?.result) ||
+      reading?.video?.density === 'every')
+  const stepper = everyFrame || gaze.length > 12
   const [activeView, mode] = useState<View>(initialTime !== undefined ? 'moment' : 'heat')
   const [ms, setTime] = useState(initialTime ?? 0)
   const [presented, setPresented] = useState<number>()
@@ -109,8 +113,7 @@ export function Player({ visit, reading, ref, clear, selected, initialSample, ju
     pendingSeek.current = undefined
     player.currentTime = playbackTime(time, duration)
   }
-  // Pin by requested time, not ordinal. A local frame that falls between the
-  // shared 12 samples should return to that exact frame after toggling back.
+  // Pin by requested time so switching between different schedules is reversible.
   useEffect(() => {
     if (!reading || pinned.current < 0) return
     const requested = nearest(reading.gaze, pinned.current)
@@ -423,9 +426,9 @@ export function Player({ visit, reading, ref, clear, selected, initialSample, ju
             </div>
             {activeView === 'heat' && onMap && (
               <small className="sl-legend" title="Overlapping gaze samples, same scale for both models">
-                {everyFrame ? 'Low' : '1'}
+                {stepper ? 'Low' : '1'}
                 <i />
-                {everyFrame ? 'High overlap' : '3+ samples'}
+                {stepper ? 'High overlap' : '3+ samples'}
               </small>
             )}
           </div>
@@ -446,22 +449,26 @@ export function Player({ visit, reading, ref, clear, selected, initialSample, ju
               )}
             </div>
           )}
-          {everyFrame ? (
-            <div className="sl-frame-step" role="group" aria-label="Inspect gaze frames">
+          {stepper ? (
+            <div
+              className="sl-frame-step"
+              role="group"
+              aria-label={everyFrame ? 'Inspect gaze frames' : 'Inspect gaze samples'}
+            >
               <button
                 className="icon"
-                aria-label="Previous frame"
+                aria-label={everyFrame ? 'Previous frame' : 'Previous sample'}
                 disabled={failed || frame === 0}
                 onClick={() => focus(frame - 1)}
               >
                 <ChevronLeft />
               </button>
               <button className="text-btn" disabled={failed} onClick={() => focus(frame)}>
-                Frame {frame + 1} of {gaze.length} · {seconds(sample!.ms, 2)}
+                {everyFrame ? 'Frame' : 'Sample'} {frame + 1} of {gaze.length} · {seconds(sample!.ms, 2)}
               </button>
               <button
                 className="icon"
-                aria-label="Next frame"
+                aria-label={everyFrame ? 'Next frame' : 'Next sample'}
                 disabled={failed || frame === gaze.length - 1}
                 onClick={() => focus(frame + 1)}
               >
@@ -521,7 +528,7 @@ export function Player({ visit, reading, ref, clear, selected, initialSample, ju
             <p className="sl-caption">
               <Focus />{' '}
               {activeView === 'moment'
-                ? modelName(visit, 'local') + ' · Every frame at 12 fps'
+                ? (reading?.video ? 'Astra' : modelName(visit, 'local')) + ' · Every frame at 12 fps'
                 : 'Use the arrows or choose Moment to follow gaze at 12 fps.'}
             </p>
           ) : activeView === 'film' ? (
@@ -535,7 +542,9 @@ export function Player({ visit, reading, ref, clear, selected, initialSample, ju
               {gaze.length
                 ? reference
                   ? 'Select a sample to compare with the scripted target when the times match.'
-                  : 'Select a sample to inspect it. Heat shows overlap across the whole clip.'
+                  : stepper
+                    ? 'Use the arrows to inspect each gaze sample.'
+                    : 'Select a sample to inspect it. Heat shows overlap across the whole clip.'
                 : 'Actions can still be reviewed when gaze is unavailable.'}
             </p>
           )}

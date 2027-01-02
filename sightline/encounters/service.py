@@ -19,7 +19,7 @@ from sightline.jobs import Cancelled, Workers
 from sightline.media import movie_bytes
 from sightline.storage import Conflict, Store
 
-from .models import LocalModel, Mode, Reading, Record, Shelf, sample_times
+from .models import Density, GazeMode, LocalModel, Mode, Reading, Record, Shelf, gaze_plan, sample_times
 from .repository import Lane, Reports
 
 SECRET = re.compile(r"(?i)sk-[\w.-]{12,}|bearer\s+[a-z0-9._-]{8,}")
@@ -36,6 +36,8 @@ class Start(Record):
     consent: bool = False
     astra_mode: Mode = "stills"
     astra_every_frame: bool = False
+    astra_density: Density = "standard"
+    astra_requests: int = Field(default=1, ge=1, le=2)
     video_consent: bool = False
     shelf: Shelf | None = None
     revision: int | None = Field(default=None, ge=0)
@@ -61,7 +63,17 @@ class Start(Record):
             raise ValueError("Video permission is for a video request only.")
         if self.astra_every_frame and self.astra_mode != "video":
             raise ValueError("Astra can request every frame only with native video.")
+        if self.astra_density != "standard" and (self.astra_mode != "video" or self.astra_every_frame):
+            raise ValueError("Choose a gaze density only for adaptive video.")
+        if self.astra_requests > 1 and self.astra_mode != "video":
+            raise ValueError("Split requests are for native video only.")
         return self
+
+    @property
+    def gaze_mode(self) -> GazeMode | None:
+        if self.astra_mode != "video":
+            return None
+        return "every" if self.astra_every_frame else self.astra_density
 
     @property
     def lanes(self) -> tuple[Lane, ...]:
@@ -85,10 +97,10 @@ def _astra(path, times, progress, get_key, digest):
     return analyze(path, times, progress, get_key, digest)
 
 
-def _video(path, times, progress, get_key, digest, *, every_frame):
+def _video(path, times, progress, get_key, digest, *, every_frame, density):
     from .native import analyze
 
-    return analyze(path, times, progress, get_key, digest, every_frame=every_frame)
+    return analyze(path, times, progress, get_key, digest, every_frame=every_frame, density=density)
 
 
 @dataclass(frozen=True)
@@ -121,10 +133,19 @@ class Pipeline:
                 body.local_model,
                 body.astra_every_frame,
                 body.shelf.model_dump_json() if body.shelf else None,
+                body.gaze_mode,
             )
             existing = self.reports.lookup(*params)
             if existing:
                 return existing
+            if body.gaze_mode:
+                duration = self.reports.store.media(body.media_id)["duration_ms"]
+                planned = len(gaze_plan(duration, body.gaze_mode))
+                if planned != body.astra_requests:
+                    raise Conflict(
+                        f"This setting requires {planned} paid Astra request{'s' if planned > 1 else ''}. "
+                        "Refresh and approve the current request count."
+                    )
             if len(self._active) >= 4:
                 raise Conflict("Four visits are in progress. Wait for a report to finish.")
             if body.local:
@@ -207,10 +228,18 @@ class Pipeline:
             elif body.astra_mode == "video":
                 get_key()
                 reading = _video(
-                    path, times, progress, get_key, digest, every_frame=body.astra_every_frame
+                    path,
+                    times,
+                    progress,
+                    get_key,
+                    digest,
+                    every_frame=body.astra_every_frame,
+                    density=body.astra_density,
                 )
                 if reading.video is None:
                     raise AnalysisError("Astra did not confirm any video reads. Check API usage.")
+                if reading.video.density != body.gaze_mode or reading.requests != body.astra_requests:
+                    raise AnalysisError("The video result does not match the approved sampling plan.")
             else:
                 get_key()
                 reading = _astra(path, times, progress, get_key, digest)

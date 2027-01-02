@@ -1,7 +1,8 @@
-"""A single, tool-driven Astra reading of the normalized video. No supplied keyframes."""
+"""Astra video requests and receipt-bound gaze and action evidence."""
 
 import json
 import math
+from dataclasses import dataclass
 from itertools import pairwise
 
 from sightline.astra.evidence import MAX_SKEW_MS, _frame_times, usage_estimate, verified_answer
@@ -21,9 +22,10 @@ from .cloud_protocol import (
     checked_review,
     gaze_sample,
 )
-from .models import TICKS, Reading, Sample, VideoAudit, sample_times
+from .models import OUTPUT_TOKENS, TICKS, Event, GazeMode, Reading, Sample, VideoAudit, sample_times
 
 VERSION = "encounter-video-v3"
+LIVE_VERSION = "encounter-video-v4"
 EYES_ONLY_VERSION = "encounter-video-v2"
 MAX_READS = 8
 # Allow rounding to a neighboring frame, never attribute a distant guess to a real read.
@@ -72,6 +74,7 @@ several plausible regions and lost for an absent or ambiguous shopper."""
 
 
 def task(duration_ms: int, *, every_frame: bool = False, eyes_only: bool = False) -> str:
+    """Frozen v2/v3 study prompt. Live requests supply an explicit clock."""
     clock = sample_times(duration_ms)
     cues = ", ".join(f"{n}={t}" for n, t in enumerate(clock, 1))
     fps = FPS if every_frame else (8 if duration_ms <= 4000 else 4)
@@ -102,19 +105,78 @@ Actions.
 {_SEQUENCE}{_ACTION_GUIDE}"""
 
 
-def schema(duration_ms: int, *, eyes_only: bool = False) -> dict:
-    looks = _schema("gaze", TICKS)
+def _live_task(duration_ms: int, clock: list[int], *, every_frame: bool, review: bool) -> str:
+    frames = sample_times(duration_ms, every_frame=True)
+    fps = 8 if duration_ms <= 4000 else 4
+    if every_frame:
+        # The reader's end time is exclusive. Use the next frame boundary.
+        end = min(duration_ms, round((round(clock[-1] * FPS / 1000) + 1) * 1000 / FPS))
+        overview = (
+            f"Read all {len(clock)} frames from {clock[0] / 1000:.3f} to {end / 1000:.3f} s "
+            f"using {FPS} fps without skipping any. Use consecutive ranges as needed. "
+            "Use each exact frame for its own gaze estimate, never a neighboring frame."
+        )
+        if review and end < duration_ms:
+            overview += (
+                f" For actions also cover the rest of the movie through {duration_ms / 1000:.3f} s "
+                f"at {fps} fps. Check actions across the boundary."
+            )
+    else:
+        overview = (
+            f"Read the entire movie using {fps} fps. For each gaze time use the closest "
+            f"full frame within {MAX_SKEW_MS} ms. Never reuse a frame for two gaze estimates."
+        )
+    actions = ""
+    if review:
+        overview += (
+            f" Read the final half-second at {FPS} fps including the final frame at {frames[-1]} ms. "
+            "Use short targeted reads for uncertain details. Use any full-frame time for actions."
+        )
+        actions = f"\n\nActions.\n{_SEQUENCE}{_ACTION_GUIDE}"
+    cues = ", ".join(f"{n}={t}" for n, t in enumerate(clock, 1))
+    return f"""Silent {duration_ms} ms video at {FPS} fps. Use at most {MAX_READS} video reads.
+Use full frames at 512 pixels on the long edge. Use the full frame for coordinates.
+{overview}
+
+Gaze. Assess all {len(clock)} instants individually. Number = milliseconds from the start
+of the original video. Only give estimates for these numbers, starting with number 1.
+{cues}
+If no matching full frame was read, report blocked with null coordinates. Do not
+interpolate, repeat a previous estimate or use later actions to fill gaps.
+{_DIRECTION}{actions}"""
+
+
+def schema(
+    duration_ms: int, *, eyes_only: bool = False, count: int = TICKS, review: bool = True
+) -> dict:
+    looks = _schema("gaze", count)
     if eyes_only:
         looks["$defs"]["look"]["properties"]["cue"]["enum"].remove("inferred")
-    review = _Review.model_json_schema()
-    definitions = {**looks.pop("$defs"), **review.pop("$defs")}
+    definitions = looks.pop("$defs")
+    if not review:
+        return _closed({"gaze": looks}) | {"$defs": definitions}
+    actions = _Review.model_json_schema()
+    definitions.update(actions.pop("$defs"))
     fields = definitions["_Claim"]["properties"]
     for t in (fields["frame"], fields["evidence"]["items"]):
         t.update(minimum=0, maximum=duration_ms - 1)
-    return _closed({"gaze": looks, "review": review}) | {"$defs": definitions}
+    return _closed({"gaze": looks, "review": actions}) | {"$defs": definitions}
 
 
-def body(file_id: str, duration_ms: int, *, every_frame: bool = False, eyes_only: bool = False) -> dict:
+def body(
+    file_id: str,
+    duration_ms: int,
+    *,
+    every_frame: bool = False,
+    eyes_only: bool = False,
+    clock: list[int] | None = None,
+    review: bool = True,
+) -> dict:
+    prompt = (
+        task(duration_ms, every_frame=every_frame, eyes_only=eyes_only)
+        if clock is None
+        else _live_task(duration_ms, clock, every_frame=every_frame, review=review)
+    )
     return {
         "model": MODEL,
         "store": False,
@@ -122,7 +184,7 @@ def body(file_id: str, duration_ms: int, *, every_frame: bool = False, eyes_only
         "service_tier": "default",
         "tools": [{"type": "video_read", "execution": "server"}],
         "max_tool_calls": MAX_READS,
-        "max_output_tokens": 10240,
+        "max_output_tokens": OUTPUT_TOKENS,
         "reasoning": {"effort": "medium"},
         "instructions": _RULES,
         "input": [
@@ -132,7 +194,7 @@ def body(file_id: str, duration_ms: int, *, every_frame: bool = False, eyes_only
                     {"type": "input_video_reference", "execution": "server", "file_id": file_id},
                     {
                         "type": "input_text",
-                        "text": task(duration_ms, every_frame=every_frame, eyes_only=eyes_only),
+                        "text": prompt,
                     },
                 ],
             }
@@ -142,7 +204,9 @@ def body(file_id: str, duration_ms: int, *, every_frame: bool = False, eyes_only
                 "type": "json_schema",
                 "name": "shopper_video",
                 "strict": True,
-                "schema": schema(duration_ms, eyes_only=eyes_only),
+                "schema": schema(
+                    duration_ms, eyes_only=eyes_only, count=len(clock) if clock else TICKS, review=review
+                ),
             }
         },
     }
@@ -164,9 +228,9 @@ def _full_frames(output: list[dict], file_id: str, duration_ms: int) -> tuple[li
 def _nearby(clock: list[int], full: list[int]) -> list[int | None]:
     # On 1–2 second clips, neighboring windows can overlap. A single observed frame
     # can support at most one estimate. Ties are resolved in favor of the earlier tick.
-    by_tick: list[int | None] = [None] * TICKS
+    by_tick: list[int | None] = [None] * len(clock)
     for ms in full:
-        index = min(range(TICKS), key=lambda i: abs(clock[i] - ms))
+        index = min(range(len(clock)), key=lambda i: abs(clock[i] - ms))
         previous = by_tick[index]
         distance = abs(clock[index] - ms)
         if distance <= MAX_SKEW_MS and (previous is None or distance < abs(clock[index] - previous)):
@@ -216,18 +280,40 @@ def _actions(review: dict, full: list[int], duration_ms: int):
     return checked_review(packet, json.dumps({**review, "events": translated}))
 
 
-def verify(
-    response: dict, file_id: str, duration_ms: int, *, deleted: bool, key: str, eyes_only: bool = False
-) -> Reading:
+@dataclass
+class VideoPart:
+    model: str
+    full: list[int]
+    reads: int
+    seen: list[int | None]
+    gaze: list[Sample]
+    events: list[Event] | None
+    moved: bool | None
+    warnings: list[str]
+    cost: float | None
+
+
+def verify_part(
+    response: dict,
+    file_id: str,
+    duration_ms: int,
+    clock: list[int],
+    *,
+    key: str,
+    exact: bool = False,
+    review: bool = True,
+    eyes_only: bool = False,
+) -> VideoPart:
+    """Verify against this request alone. Reads from another pass cannot support a claim."""
     model, answer = verified_answer(response, medium="video")
     if key in answer or "sk-" in answer.lower():
         raise AnalysisError("Unexpected content in the model response.")
     full, reads = _full_frames(response["output"], file_id, duration_ms)
-    clock = sample_times(duration_ms)
-    seen = _nearby(clock, full)
+    observed_frames = set(full)
+    seen = [t if t in observed_frames else None for t in clock] if exact else _nearby(clock, full)
     try:
         data = _object(answer)
-        if set(data) != {"gaze", "review"}:
+        if set(data) != ({"gaze", "review"} if review else {"gaze"}):
             raise ValueError
     except (ValueError, RecursionError):
         raise AnalysisError("The video answer did not match this report. Check API usage.") from None
@@ -236,55 +322,105 @@ def verify(
     gaze: list[Sample] = []
     try:
         looks = data["gaze"]
-        if not isinstance(looks, dict) or set(looks) != {str(i) for i in range(1, TICKS + 1)}:
+        if not isinstance(looks, dict) or set(looks) != {str(i) for i in range(1, len(clock) + 1)}:
             raise ValueError
         for i, (ms, observed) in enumerate(zip(clock, seen, strict=True), 1):
             if observed is None:
                 gaze.append(
-                    Sample(ms=ms, state="unclear", reason="No confirmed full video frame nearby.")
+                    Sample(ms=ms, state="unclear", reason="No matching full video frame was confirmed.")
                 )
             else:
                 sample = gaze_sample(ms, looks[str(i)])
                 if eyes_only and sample.basis == "inferred":
                     raise ValueError
                 gaze.append(sample)
-        if missing := seen.count(None):
-            warnings.append(
-                f"{missing} of {TICKS} gaze times lack a confirmed full frame within {MAX_SKEW_MS} ms."
-            )
-            # Unseen timestamps are placeholders for the shared clock. Only
-            # a reviewed frame can support even an "unclear" gaze assessment.
-            if missing == TICKS:
-                gaze = []
+        if not any(t is not None for t in seen):
+            gaze = []
     except (ValueError, TypeError, KeyError):
         gaze = []
         warnings.append("Astra's gaze estimates could not be matched to the requested times.")
 
-    try:
-        events, notes, moved = _actions(data["review"], full, duration_ms)
-        warnings.extend(notes)
-    except AnalysisError:
-        events, moved = None, None
-        warnings.append("Action evidence could not be verified against video reads.")
-    sparse = len(full) < 3 or any(b - a > 1000 for a, b in pairwise([0, *full, duration_ms]))
-    if sparse:
-        warnings.append(
-            "Some parts of the visit lack full video frames for over a second. Brief actions may be missed."
-        )
-    if events == [] and sparse:
-        events = None
-        warnings.append("There were too few video reads to establish whether actions occurred.")
+    events, moved = None, None
+    if review:
+        try:
+            events, notes, moved = _actions(data["review"], full, duration_ms)
+            warnings.extend(notes)
+        except AnalysisError:
+            warnings.append("Action evidence could not be verified against video reads.")
+        sparse = len(full) < 3 or any(b - a > 1000 for a, b in pairwise([0, *full, duration_ms]))
+        if sparse:
+            warnings.append(
+                "Some parts of the visit lack full video frames for over a second. Brief actions may be missed."
+            )
+        if events == [] and sparse:
+            events = None
+            warnings.append("There were too few video reads to establish whether actions occurred.")
     if not gaze and events is None:
         raise AnalysisError("Neither part of the video review could be verified. Check API usage.")
+    return VideoPart(
+        model, full, reads, seen, gaze, events, moved, warnings, usage_estimate(response).get("cost_usd")
+    )
+
+
+def assemble(
+    parts: list[VideoPart],
+    plan: list[list[int]],
+    duration_ms: int,
+    *,
+    deleted: bool,
+    density: GazeMode | None,
+    eyes_only: bool = False,
+) -> Reading:
+    first = parts[0]
+    full = sorted({t for part in parts for t in part.full})
+    seen = [t for part in parts for t in part.seen]
+    gaze = [sample for part in parts for sample in part.gaze]
+    warnings = first.warnings.copy()
+    costs = [part.cost for part in parts]
+    if len(parts) < len(plan):
+        # The second request did not return a verifiable answer. Never retry it.
+        missing = plan[-1]
+        seen.extend([None] * len(missing))
+        gaze.extend(Sample(ms=t, state="unclear", reason="Second request unconfirmed.") for t in missing)
+        warnings.append(
+            "The second Astra request could not be verified. Only the first part is shown. Check API usage."
+        )
+        costs.append(None)
+    if missing_count := seen.count(None):
+        if density == "every":
+            warnings.append(
+                f"Every frame was requested. Only {len(seen) - missing_count} of {len(seen)} full frames "
+                "were confirmed for gaze. Brief looks may be missing."
+            )
+        else:
+            warnings.append(
+                f"{missing_count} of {len(seen)} gaze times lack a confirmed full frame within {MAX_SKEW_MS} ms."
+            )
     return Reading(
-        model=model,
-        version=EYES_ONLY_VERSION if eyes_only else VERSION,
+        model=first.model,
+        version=LIVE_VERSION if density else (EYES_ONLY_VERSION if eyes_only else VERSION),
         gaze=gaze,
-        events=events,
-        camera_moved=moved,
+        events=first.events,
+        camera_moved=first.moved,
         warnings=warnings,
-        requests=1,
+        requests=len(plan),
         frames=len(full),
-        video=VideoAudit(reads=reads, full_ms=full, gaze_ms=seen, remote_deleted=deleted),
-        cost_usd=usage_estimate(response).get("cost_usd"),
+        video=VideoAudit(
+            density=density,
+            verified_requests=len(parts),
+            reads=sum(p.reads for p in parts),
+            full_ms=full,
+            gaze_ms=seen,
+            remote_deleted=deleted,
+        ),
+        cost_usd=round(sum(costs), 8) if None not in costs else None,
     ).checked(duration_ms, "astra")
+
+
+def verify(
+    response: dict, file_id: str, duration_ms: int, *, deleted: bool, key: str, eyes_only: bool = False
+) -> Reading:
+    """Replay the original, single-answer 12-point studies."""
+    clock = sample_times(duration_ms)
+    part = verify_part(response, file_id, duration_ms, clock, key=key, eyes_only=eyes_only)
+    return assemble([part], [clock], duration_ms, deleted=deleted, density=None, eyes_only=eyes_only)

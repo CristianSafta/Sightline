@@ -181,7 +181,8 @@ def test_explicit_paid_gate_failure_and_no_retry(dataset, monkeypatch, capsys):
 def test_video_keeps_twelve_gaze_ticks_and_checks_deletion(dataset, monkeypatch, variant):
     calls = []
 
-    def fake(path, times, progress, get_key, digest, *, every_frame):
+    def fake(path, times, progress, get_key, digest, *, every_frame, study):
+        assert study
         assert get_key() and digest == hashlib.sha256(path.read_bytes()).hexdigest()
         calls.append((every_frame, times))
         return Reading(

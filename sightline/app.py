@@ -26,6 +26,7 @@ from sightline.demo import install_demo
 from sightline.encounters import routes as encounter_routes
 from sightline.encounters import shopbench
 from sightline.encounters.examples import QR_MOVIES, REACH_MOVIES
+from sightline.encounters.models import GAZE_RATES, SINGLE_LIMIT
 from sightline.encounters.service import Pipeline
 from sightline.export import csv_run, export_run
 from sightline.files import exclusive_home
@@ -243,6 +244,7 @@ def create_app(
             "encounter_video": True,
             "encounter_shelf": True,
             "astra_every_frame": True,
+            "astra_gaze": {"rates": GAZE_RATES, "single_limit": SINGLE_LIMIT},
             "local_every_frame": True,
         }
 

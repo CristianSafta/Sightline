@@ -116,7 +116,10 @@ def _predict(variant: str, path: Path, movie: Movie, key: str) -> Reading:
         if variant == "astra-stills":
             reading = cloud.analyze(path, times, progress, lambda: key, movie.digest)
         else:
-            reading = native.analyze(path, times, progress, lambda: key, movie.digest, every_frame=dense)
+            # Keep the preregistered v3 study at 12 checks and a single paid request.
+            reading = native.analyze(
+                path, times, progress, lambda: key, movie.digest, every_frame=dense, study=True
+            )
             if reading.video is None:
                 raise ValueError("Missing native video evidence.")
         return reading.checked(movie.duration_ms, "astra")

@@ -160,6 +160,10 @@ def test_full_lifecycle(client, tmp_path):
         "encounter_video": True,
         "encounter_shelf": True,
         "astra_every_frame": True,
+        "astra_gaze": {
+            "rates": {"standard": 1, "detailed": 2, "high": 4, "every": 12},
+            "single_limit": 216,
+        },
         "local_every_frame": True,
         "page": False,
         "gaze": False,

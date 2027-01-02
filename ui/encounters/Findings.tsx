@@ -263,6 +263,8 @@ function VideoCoverage({ reading, duration }: { reading: Reading; duration: numb
   // avoids making a repeated read look like more time was covered.
   const marks = video.full_ms.map((ms) => 'M' + ms + ' 0v1').join('')
   const missing = video.gaze_ms.filter((ms) => ms === null).length
+  const exact = video.density === 'every'
+  const dense = reading.gaze.length > 32
   return (
     <figure className="sl-coverage" aria-label="Astra video coverage">
       <span>Full frames</span>
@@ -279,13 +281,14 @@ function VideoCoverage({ reading, duration }: { reading: Reading; duration: numb
           <span>Gaze checks</span>
           <div
             className="sl-coverage-checks"
+            data-dense={dense}
             role="img"
             aria-label={
               reading.gaze.length -
               missing +
               ' of ' +
               reading.gaze.length +
-              ' gaze checks have a frame within 125 ms'
+              (exact ? ' gaze checks have an exact frame' : ' gaze checks have a frame within 125 ms')
             }
           >
             {reading.gaze.map(({ ms }, i) => {
@@ -296,9 +299,14 @@ function VideoCoverage({ reading, duration }: { reading: Reading; duration: numb
                   data-missing={seen === null}
                   title={
                     seconds(ms, 2) +
-                    (seen === null ? ' · No nearby full frame' : ' · Frame at ' + seconds(seen, 2))
+                    (seen === null ? ' · No matching full frame' : ' · Frame at ' + seconds(seen, 2))
                   }
-                  style={{ left: (100 * ms) / duration + '%' }}
+                  style={{
+                    left: (100 * ms) / duration + '%',
+                    width: dense
+                      ? (100 * ((reading.gaze[i + 1]?.ms ?? duration) - ms)) / duration + '%'
+                      : undefined,
+                  }}
                 />
               )
             })}
@@ -312,8 +320,11 @@ function VideoCoverage({ reading, duration }: { reading: Reading; duration: numb
       <figcaption>
         {video.full_ms.length} of {Math.round((duration * 12) / 1000)} playback frames verified. Each
         line marks one time the video reader returned a full frame.
-        {!!reading.gaze.length && ' Dots show the requested gaze times.'}
-        {!!reading.gaze.length && missing > 0 && ' Hollow dots have no nearby frame.'}
+        {!!reading.gaze.length &&
+          (dense ? ' The lower strip shows gaze coverage.' : ' Dots show the requested gaze times.')}
+        {!!reading.gaze.length &&
+          missing > 0 &&
+          (dense ? ' Gaps indicate missing evidence.' : ' Hollow dots have no matching frame.')}
       </figcaption>
     </figure>
   )
@@ -363,11 +374,13 @@ export function Legend({
         ) : null}
         {provider === 'astra' && (
           <>
-            {['encounter-video-v3', 'encounter-stills-v2'].includes(reading.version) && (
+            {['encounter-video-v4', 'encounter-video-v3', 'encounter-stills-v2'].includes(
+              reading.version,
+            ) && (
               <p>
                 Astra checks eye direction first. When eye detail is insufficient, it can infer one
-                likely region from head pose, body orientation and the scene. Amber sample buttons mark
-                these estimates. The heatmap filter leaves the saved readings, totals and shelf
+                likely region from head pose, body orientation and the scene. Inferred points appear in
+                amber in Moment view. The heatmap filter leaves the saved readings, totals and shelf
                 projections unchanged.
               </p>
             )}
@@ -388,8 +401,11 @@ export function Legend({
                 {reading.gaze.length > 0 && (
                   <p>
                     {video.gaze_ms.filter((ms) => ms !== null).length} of {video.gaze_ms.length} gaze
-                    samples had a full frame within 125 ms of the requested time. Moment view shows the
-                    nearest confirmed frame. Missing frames count as unclear.
+                    samples had{' '}
+                    {video.density === 'every'
+                      ? 'an exact full-frame match.'
+                      : 'a full frame within 125 ms of the requested time. Moment view shows the nearest confirmed frame.'}{' '}
+                    Missing frames count as unclear.
                   </p>
                 )}
                 <p>
@@ -419,7 +435,8 @@ export function Legend({
             {reading.requests > 0 && (
               <p>
                 {video
-                  ? '1 API request'
+                  ? reading.requests +
+                    (reading.requests === 1 ? ' API request' : ' API requests · 1 upload')
                   : reading.requests +
                     ' API requests · ' +
                     reading.frames +
@@ -436,7 +453,11 @@ export function Legend({
           {everyFrame
             ? localName +
               ' checks every frame of the silent 12 fps copy independently. The heatmap scales each point by 12 divided by the total frame count. This keeps the same color scale as the 12-sample view.'
-            : 'The heatmap uses 12 evenly spaced moments. One sample produces a cool spot. Three overlapping samples can produce red.'}{' '}
+            : !combined && video && reading.gaze.length > 12
+              ? `The heatmap uses ${reading.gaze.length} scheduled gaze checks. Each point is weighted by 12 divided by the number of checks to keep the color scale comparable.`
+              : !combined && !reading.gaze.length
+                ? 'No gaze samples were available for the heatmap.'
+                : 'The heatmap uses 12 evenly spaced moments. One sample produces a cool spot. Three overlapping samples can produce red.'}{' '}
           Unclear and offscreen estimates stay off the map. Color shows overlap, not confidence or exact
           viewing time.
         </p>

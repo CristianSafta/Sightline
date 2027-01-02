@@ -73,7 +73,7 @@ export function DensityStudy() {
         <section>
           <p>
             We sent the same four movies twice. Adaptive starts at 4 frames per second. The second prompt
-            asks for all 12 frames per second. Both can revisit details.
+            asks for all 12 frames per second. Both runs in this study requested 12 gaze estimates.
           </p>
           <table className="sl-outcomes" aria-label="Native video sampling comparison">
             <thead>

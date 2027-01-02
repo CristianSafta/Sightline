@@ -122,6 +122,10 @@ export type Catalog = {
   encounter_video?: boolean
   encounter_shelf?: boolean
   astra_every_frame?: boolean
+  astra_gaze?: {
+    rates: Record<'standard' | 'detailed' | 'high' | 'every', number>
+    single_limit: number
+  }
   local_every_frame?: boolean
   studies: Item[]
 }

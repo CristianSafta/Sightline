@@ -421,7 +421,7 @@ def test_external_link_opens_only_the_application_document(client):
 
 
 def test_video_requires_distinct_consent_and_preserves_mode_in_history(client, monkeypatch):
-    from sightline.encounters.models import VideoAudit
+    from sightline.encounters.models import VideoAudit, gaze_plan
 
     assert client.get("/api/catalog").json()["encounter_video"] is True
     assert client.get("/api/catalog").json()["astra_every_frame"] is True
@@ -436,26 +436,36 @@ def test_video_requires_distinct_consent_and_preserves_mode_in_history(client, m
         {"revision": None},
         {"video_consent": 1},
         {"astra_every_frame": 1},
+        {"astra_density": "always"},
+        {"astra_density": "high", "astra_every_frame": True},
+        {"astra_density": "high", "astra_mode": "stills", "video_consent": False},
+        {"astra_requests": True},
+        {"astra_requests": 3},
         {"astra_every_frame": True, "astra_mode": "stills", "video_consent": False},
         {"astra_every_frame": True, "video_consent": False},
     ]:
         assert client.post(URL, json=params | changes).status_code == 422
     calls = []
 
-    def video(path, times, progress, get_key, digest, *, every_frame):
+    def video(path, times, progress, get_key, digest, *, every_frame, density):
         assert get_key() == "test-session"
         assert digest == hashlib.sha256(path.read_bytes()).hexdigest()
-        calls.append((every_frame, len(times)))
+        mode = "every" if every_frame else density
+        plan = gaze_plan(7000, mode)
+        times = plan[0]
+        calls.append((mode, len(times)))
         return Reading(
             model="Astra",
             gaze=[Sample(ms=t, state="unclear") for t in times],
             events=[],
             requests=1,
-            frames=12,
-            video=VideoAudit(reads=2, full_ms=times, gaze_ms=times, remote_deleted=True),
+            frames=len(times),
+            video=VideoAudit(density=mode, reads=2, full_ms=times, gaze_ms=times, remote_deleted=True),
         )
 
     monkeypatch.setattr(service, "_video", video)
+    assert client.post(URL, json=params | {"astra_requests": 2}).status_code == 409
+    assert not calls
     path = create(client, params)
     assert create(client, params) == path
     report = completed(client, path)
@@ -477,7 +487,63 @@ def test_video_requires_distinct_consent_and_preserves_mode_in_history(client, m
     history = {r["id"]: r for r in client.get(URL).json()["items"]}
     assert history[saved["id"]]["astra_every_frame"] is True
     assert history[report["id"]]["astra_every_frame"] is False
-    assert calls == [(False, 12), (True, 12)]
+    assert history[saved["id"]]["astra_density"] == "every"
+    assert history[report["id"]]["astra_density"] == "standard"
+    high = params | {"astra_density": "high"}
+    assert client.post(URL, json=high).status_code == 409
+    high["request_key"] = uuid4().hex
+    report = completed(client, create(client, high))
+    assert report["astra_density"] == "high"
+    assert len(report["lanes"]["astra"]["result"]["gaze"]) == 28
+    assert calls == [("standard", 12), ("every", 84), ("high", 28)]
+
+
+def test_split_video_requires_two_request_approval_before_scheduling(client, monkeypatch):
+    from sightline.encounters.models import VideoAudit, gaze_plan
+
+    params = prepare(client) | {
+        "local": False,
+        "astra_mode": "video",
+        "video_consent": True,
+        "astra_every_frame": True,
+    }
+    # Only exercise the API and persistence boundary. The video reader is a double.
+    duration = 19167
+    with client.app.state.store.connection(write=True) as con:
+        con.execute("UPDATE media SET duration_ms=? WHERE id=?", (duration, params["media_id"]))
+    calls = []
+
+    def partial(path, times, progress, get_key, digest, *, every_frame, density):
+        calls.append(every_frame)
+        first, second = gaze_plan(duration, "every")
+        return Reading(
+            model="Astra",
+            requests=2,
+            frames=len(first),
+            events=[],
+            gaze=[Sample(ms=t, state="unclear") for t in first + second],
+            video=VideoAudit(
+                density="every",
+                verified_requests=1,
+                reads=3,
+                full_ms=first,
+                gaze_ms=first + [None] * len(second),
+                remote_deleted=True,
+            ),
+        )
+
+    monkeypatch.setattr(service, "_video", partial)
+    for extras in ({}, {"astra_requests": 1}):
+        rejected = client.post(URL, json=params | extras)
+        assert rejected.status_code == 409 and "2 paid" in rejected.text
+    assert client.get(URL).json()["total"] == 0 and not calls
+    approved = params | {"astra_requests": 2}
+    path = create(client, approved)
+    assert create(client, approved) == path
+    lane = completed(client, path)["lanes"]["astra"]
+    assert lane["status"] == "done" and lane["gaze_count"] == 230
+    assert lane["incomplete_video"] is True and calls == [True]
+    assert client.get(URL).json()["items"][0]["lanes"]["astra"]["incomplete_video"] is True
 
 
 def test_existing_reports_migrate_without_new_video_consent(client, monkeypatch):
@@ -490,12 +556,14 @@ def test_existing_reports_migrate_without_new_video_consent(client, monkeypatch)
     with client.app.state.store.connection(write=True) as con:
         con.execute("ALTER TABLE encounters DROP COLUMN astra_mode")
         con.execute("ALTER TABLE encounters DROP COLUMN astra_every_frame")
+        con.execute("ALTER TABLE encounters DROP COLUMN astra_density")
         con.execute("ALTER TABLE encounters DROP COLUMN local_every_frame")
         con.execute("ALTER TABLE encounters DROP COLUMN local_model")
         recover(con)
         recover(con)
     assert client.get(path).json()["astra_mode"] == "stills"
     assert client.get(path).json()["astra_every_frame"] is False
+    assert client.get(path).json()["astra_density"] is None
     assert client.get(path).json()["local_every_frame"] is False
     assert client.get(path).json()["local_model"] == "gazelle"
     assert create(client, params) == path

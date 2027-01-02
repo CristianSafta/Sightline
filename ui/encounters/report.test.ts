@@ -136,6 +136,7 @@ describe('report semantics', () => {
   it('distinguishes no events, no gaze points and a missing pass', () => {
     expect(status(visit({}))).toBe('Complete')
     expect(status(visit({ gaze_count: 0 }))).toBe('Partial')
+    expect(status(visit({ incomplete_video: true }))).toBe('Partial')
     expect(status(visit({ event_count: null }))).toBe('Partial')
     expect(status(visit({ status: 'failed' }, {}))).toBe('Partial')
     expect(status(visit({ status: 'running' }, {}))).toBe('Analyzing')

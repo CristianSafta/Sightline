@@ -57,6 +57,8 @@ uv run --no-sync python -m sightline --open
 
 **For Astra**, select **Connect OpenAI** in the installed app and enter a project key. Review what will leave your computer before approving each run.
 
+On the current source build, **Native video → Adaptive** offers three gaze settings. **Standard** checks roughly once a second, **Detailed** twice and **High density** four times, with at least 12 checks. **Every frame** asks for a separate estimate on each frame of the 12 fps copy. Above 18 seconds, that option splits the work into two paid requests on one upload. The app shows the counts before you approve. [See how Astra verifies each moment](docs/encounter-astra.md#native-video).
+
 Choose **Analyze → Choose video** and select an MP4, MOV or WebM lasting **1–45 seconds**, up to **80 MiB**. Use a steady shot of one shopper with the shelf, hands and face visible. Select your models and start the analysis. Use **History** to reopen reports, inspect observations, export JSON or delete results. [Step-by-step guide](docs/encounters.md#run-your-own-clip)
 
 > [!IMPORTANT]

@@ -23,6 +23,7 @@ import { portable } from '../portable'
 import { seconds } from '../utils'
 import {
   base,
+  densities,
   filmFrom,
   isExample,
   localModels,
@@ -31,6 +32,7 @@ import {
   sampleReport,
   videoPath,
   type AstraMode,
+  type Density,
   type LocalModel,
 } from './data'
 import { History } from './History'
@@ -168,8 +170,13 @@ function Configure({
   const [selection, setSelection] = useState<AstraMode>('video')
   const mode = supportsVideo ? selection : 'stills'
   const [allFrames, setAllFrames] = useState(false)
+  const [density, setDensity] = useState<Density>('standard')
   const supportsSampling = mode === 'video' && catalog.astra_every_frame === true
   const fullVideo = supportsSampling && allFrames
+  const plan = supportsSampling ? catalog.astra_gaze : undefined
+  const rate = plan?.rates[fullVideo ? 'every' : density]
+  const checks = rate ? Math.max(12, Math.ceil((frameCount * rate) / 12)) : 12
+  const requests = plan && checks > plan.single_limit ? 2 : 1
   const [busy, waiting] = useState(false)
   const [error, setError] = useState('')
   const { revision, checking, consent, reset } = useAstraApproval(astra && catalog.astra, setError)
@@ -179,7 +186,8 @@ function Configure({
     useAstra(catalog.astra)
     reset()
     setAllFrames(false)
-  }, [catalog.astra, supportsVideo, catalog.astra_every_frame, reset])
+    setDensity('standard')
+  }, [catalog.astra, supportsVideo, catalog.astra_every_frame, catalog.astra_gaze?.single_limit, reset])
   useEffect(
     () => () => {
       leaving.current = true
@@ -212,6 +220,8 @@ function Configure({
         revision: astra ? revision : null,
         ...(astra && supportsVideo ? { astra_mode: mode } : {}),
         ...(astra && fullVideo ? { astra_every_frame: true } : {}),
+        ...(astra && plan ? { astra_requests: requests } : {}),
+        ...(astra && plan && !fullVideo ? { astra_density: density } : {}),
         ...(astra && mode === 'video' && revision !== null ? { video_consent: true } : {}),
       })
       started()
@@ -315,6 +325,7 @@ function Configure({
                     onChange={(e) => {
                       useAstra(e.target.checked)
                       setAllFrames(false)
+                      setDensity('standard')
                       reset()
                     }}
                   />
@@ -335,6 +346,7 @@ function Configure({
                           if (mode === value) return
                           setSelection(value)
                           setAllFrames(false)
+                          setDensity('standard')
                           reset()
                           setError('')
                         }}
@@ -375,10 +387,31 @@ function Configure({
                       </button>
                     ))}
                   </div>
-                  <p>
+                  {plan && !fullVideo && (
+                    <div className="sl-input-mode" role="group" aria-label="Astra gaze density">
+                      {(Object.keys(densities) as Density[]).map((key) => (
+                        <button
+                          key={key}
+                          type="button"
+                          aria-pressed={density === key}
+                          onClick={() => {
+                            if (density === key) return
+                            setDensity(key)
+                            reset()
+                            setError('')
+                          }}
+                        >
+                          {densities[key]}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <p aria-live="polite">
                     {fullVideo
-                      ? `Requests all ${frameCount} frames · 12 gaze samples · Higher cost likely`
-                      : 'Astra samples the video and revisits details as needed.'}
+                      ? `Requests all ${frameCount} frames · ${checks} gaze checks`
+                      : plan
+                        ? `${checks} gaze checks · About ${rate} per second, minimum 12`
+                        : '12 gaze checks. Restart Sightline for more sampling options.'}
                   </p>
                 </>
               ) : astra && mode === 'video' ? (
@@ -462,9 +495,11 @@ function Configure({
             <div className="sl-consent">
               {mode === 'video' ? (
                 <p>
-                  <b>1 paid request</b> · Up to 8 video reads. Cost varies with usage. The silent MP4 may
-                  show faces. Sightline requests a one-hour expiry and tries to delete the upload after
-                  analysis.
+                  <b>{requests === 2 ? '2 paid requests' : '1 paid request'}</b> · Up to {requests * 8}{' '}
+                  video reads.{' '}
+                  {requests === 2 && 'Gaze checks split across two requests to fit the output limit. '}
+                  Cost varies with usage. One silent MP4 upload may show faces. Sightline requests a
+                  one-hour expiry and tries to delete it after analysis.
                 </p>
               ) : (
                 <p>

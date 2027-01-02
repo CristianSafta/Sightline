@@ -4,6 +4,7 @@ import hashlib
 import json
 import secrets
 from contextlib import closing
+from io import BytesIO
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -13,7 +14,7 @@ import pytest
 from sightline.astra.protocol import MODEL
 from sightline.contracts import AnalysisError
 from sightline.encounters import native
-from sightline.encounters.models import sample_times
+from sightline.encounters.models import FOLLOWUP_LIMIT, SINGLE_LIMIT, gaze_plan, sample_times
 from sightline.encounters.native_protocol import verify
 from sightline.jobs import Cancelled
 from sightline.media import normalize
@@ -40,7 +41,7 @@ def event(kind, t, evidence):
 def response(times, *, read=None, claims=None):
     last = times[-1]
     data = {
-        "gaze": {str(i): dict(cue="eyes", x=381, y=31) for i in range(1, 13)},
+        "gaze": {str(i): dict(cue="eyes", x=381, y=31) for i in range(1, len(times) + 1)},
         "review": dict(
             visibility="clear",
             moving_camera=False,
@@ -91,6 +92,8 @@ def hosted(monkeypatch):
         else:
             assert request.url.path == "/v1/responses"
             result = options["answer"]
+            if isinstance(result, list):
+                result = result.pop(0)
         if isinstance(result, Exception):
             raise result
         if isinstance(result, httpx.Response):
@@ -140,14 +143,17 @@ def test_every_frame_requests_full_movie_but_only_credits_confirmed_views(clip, 
     path, times, digest = clip
     options, calls = hosted
     clock = sample_times(7000, every_frame=True)
-    options["answer"] = response(times, read=clock if complete else times)
+    options["answer"] = response(clock, read=clock if complete else times, claims=[])
     result = native.analyze(path, times, Mock(), lambda: KEY, digest, every_frame=True)
     request = json.loads(calls[1].content)
     question = request["input"][0]["content"][1]["text"]
     assert "using 12 fps" in question and "Read all 84 frames" in question
     assert "cue inferred" in question
     assert len(calls) == 3 and result.requests == 1 and result.video.remote_deleted
-    assert len(result.gaze) == 12 and result.video.gaze_ms == times
+    assert len(request["text"]["format"]["schema"]["properties"]["gaze"]["required"]) == 84
+    assert len(result.gaze) == 84 and result.video.density == "every"
+    assert [t for t in result.video.gaze_ms if t is not None] == (clock if complete else times)
+    assert sum(s.state == "target" for s in result.gaze) == (84 if complete else 12)
     assert result.frames == (84 if complete else 12)
     if complete:
         assert not result.warnings
@@ -524,3 +530,120 @@ def test_sanitized_stream_failure_includes_rate_and_cost_without_provider_text()
     assert KEY not in err and "rate limit" in err and "$0.0120" in err
     err = str(_failure({"type": "error", "code": KEY, "message": KEY}, 0))
     assert KEY not in err and "streaming error" in err
+
+
+@pytest.mark.parametrize(
+    ("duration", "expected"),
+    [
+        (1000, (12, 12, 12, 12)),
+        (10000, (12, 20, 40, 120)),
+        (19167, (20, 39, 77, 230)),
+        (20000, (20, 40, 80, 240)),
+        (45000, (45, 90, 180, 540)),
+    ],
+)
+def test_adaptive_counts_and_endpoints(duration, expected):
+    playback = sample_times(duration, every_frame=True)
+    for mode, count in zip(("standard", "detailed", "high", "every"), expected, strict=True):
+        plan = gaze_plan(duration, mode)
+        times = [t for part in plan for t in part]
+        assert len(times) == count
+        assert times == sorted(set(times)) and set(times) <= set(playback)
+        assert times[0] == 0 and times[-1] == playback[-1]
+        assert len(plan) == (2 if count > SINGLE_LIMIT else 1)
+        assert len(plan[0]) <= SINGLE_LIMIT and len(plan[-1]) <= FOLLOWUP_LIMIT
+
+
+@pytest.mark.parametrize("mode", ["standard", "detailed", "high"])
+def test_variable_schema_and_result_use_same_schedule(clip, hosted, mode):
+    path, times, digest = clip
+    options, calls = hosted
+    clock = gaze_plan(7000, mode)[0]
+    options["answer"] = response(clock)
+    reading = native.analyze(path, times, Mock(), lambda: KEY, digest, density=mode)
+    request = json.loads(calls[1].content)
+    prompt = request["input"][0]["content"][1]["text"]
+    assert all(f"{i}={t}" in prompt for i, t in enumerate(clock, 1))
+    assert len(request["text"]["format"]["schema"]["properties"]["gaze"]["required"]) == len(clock)
+    assert reading.video.density == mode and reading.video.gaze_ms == clock
+    assert [s.ms for s in reading.gaze] == clock and reading.requests == 1
+
+
+@pytest.fixture
+def long_clip(monkeypatch):
+    monkeypatch.setattr(native, "_snapshot", lambda *_: BytesIO(b"movie"))
+
+    def run_long(ms, *, key=lambda: KEY, progress=None):
+        return native.analyze(
+            Path("clip.mp4"), sample_times(ms), progress or Mock(), key, "ignored", every_frame=True
+        )
+
+    return run_long
+
+
+def gaze_only(times, *, read=None):
+    answer = response(times, read=read)
+    payload = answer["output"][-1]["content"][0]
+    payload["text"] = json.dumps({"gaze": json.loads(payload["text"])["gaze"]})
+    return answer
+
+
+@pytest.mark.parametrize("duration", [18083, 19167, 45000])
+def test_two_responses_one_upload_no_borrowed_frames(long_clip, hosted, duration):
+    options, calls = hosted
+    first, second = gaze_plan(duration, "every")
+    # The whole-movie action review saw the first frame of the second range.
+    # Its receipt cannot support gaze returned by the other request.
+    options["answer"] = [
+        response(
+            first, read=first + [second[0], second[-1]], claims=[event("held", second[-1], [second[-1]])]
+        ),
+        gaze_only(second, read=second[1:]),
+    ]
+    progress = Mock()
+    result = long_clip(duration, progress=progress)
+    assert [c.method for c in calls] == ["POST", "POST", "POST", "DELETE"]
+    assert result.requests == 2 and result.cost_usd == 0.072 and result.video.reads == 2
+    assert result.video.verified_requests == 2
+    assert result.video.full_ms == first + second
+    assert result.video.gaze_ms == first + [None] + second[1:]
+    assert result.gaze[len(first)].state == "unclear"
+    assert [s.ms for s in result.gaze] == first + second
+    assert [e.kind for e in result.events] == ["held"]
+    for i, clock in enumerate((first, second)):
+        req = json.loads(calls[i + 1].content)
+        ref, question = req["input"][0]["content"]
+        assert ref["file_id"] == FILE and f"1={clock[0]}" in question["text"]
+        fields = req["text"]["format"]["schema"]["properties"]
+        assert ("review" in fields) == (i == 0)
+        assert len(fields["gaze"]["required"]) == len(clock)
+    percents = [c.args[0] for c in progress.call_args_list]
+    assert sorted(percents) == percents and percents[-1] == 100
+
+
+def test_no_second_request_after_invalid_first_or_changed_approval(long_clip, hosted):
+    options, calls = hosted
+    first, _ = gaze_plan(45000, "every")
+    options["answer"] = response(first)
+    with pytest.raises(AnalysisError, match="connection changed"):
+        long_clip(45000, key=Mock(side_effect=[KEY, KEY, KEY + "changed"]))
+    assert [c.method for c in calls] == ["POST", "POST", "DELETE"]
+    calls.clear()
+    options["answer"] = response(first, read=[])
+    with pytest.raises(AnalysisError):
+        long_clip(45000)
+    assert [c.method for c in calls] == ["POST", "POST", "DELETE"]
+
+
+def test_failed_followup_keeps_verified_part_no_retries(long_clip, hosted):
+    options, calls = hosted
+    first, second = gaze_plan(45000, "every")
+    options["answer"] = [response(first), httpx.TimeoutException(KEY)]
+    result = long_clip(45000)
+    assert [c.method for c in calls] == ["POST", "POST", "POST", "DELETE"]
+    assert result.cost_usd is None and result.video.remote_deleted and result.events
+    assert result.requests == 2 and result.video.verified_requests == 1
+    assert result.video.gaze_ms == first + [None] * len(second)
+    assert all(s.state == "unclear" for s in result.gaze[len(first) :])
+    assert KEY not in result.model_dump_json()
+    assert any("second Astra request" in warning for warning in result.warnings)

@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Literal
 
 from sightline.storage import Conflict, now, one, uid
 
-from .models import LocalModel, Mode, Reading
+from .models import GazeMode, LocalModel, Mode, Reading
 
 if TYPE_CHECKING:
     from sightline.storage import Store
@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS encounters(
     local_every_frame INTEGER NOT NULL DEFAULT 0 CHECK(local_every_frame IN (0,1)),
     local_model TEXT NOT NULL DEFAULT 'gazelle' CHECK(local_model IN ('gazelle','page')),
     astra_every_frame INTEGER NOT NULL DEFAULT 0 CHECK(astra_every_frame IN (0,1)),
+    astra_density TEXT CHECK(astra_density IN ('standard','detailed','high','every')),
     astra_mode TEXT NOT NULL DEFAULT 'stills' CHECK(astra_mode IN ('stills','video'))
 );
 CREATE INDEX IF NOT EXISTS encounter_order ON encounters(created DESC, id DESC);
@@ -49,13 +50,14 @@ CREATE TABLE IF NOT EXISTS encounter_results(
 
 SUMMARY = """
 SELECT e.id, e.created, e.media_id, e.title, e.approved, e.astra_mode, e.local_every_frame, e.local_model,
-       e.astra_every_frame, e.shelf, m.duration_ms, m.width, m.height
+       e.astra_every_frame, e.astra_density, e.shelf, m.duration_ms, m.width, m.height
 FROM encounters e JOIN media m ON m.id=e.media_id
 """
 RESULT_COLUMNS = """
 lane, status, progress, stage, elapsed_ms, error,
 CASE WHEN json_type(result,'$.events')='array' THEN json_array_length(result, '$.events') END AS event_count,
 json_array_length(result, '$.gaze') AS gaze_count,
+json_extract(result, '$.video.verified_requests') < json_extract(result, '$.requests') AS incomplete_video,
 (SELECT count(*) FROM json_each(result,'$.gaze') WHERE value->>'state'='target') AS mapped
 """
 
@@ -81,6 +83,11 @@ def recover(con: sqlite3.Connection):
         con.execute(
             "ALTER TABLE encounters ADD COLUMN astra_every_frame INTEGER NOT NULL DEFAULT 0 "
             "CHECK(astra_every_frame IN (0,1))"
+        )
+    if "astra_density" not in columns:
+        con.execute(
+            "ALTER TABLE encounters ADD COLUMN astra_density TEXT "
+            "CHECK(astra_density IN ('standard','detailed','high','every'))"
         )
     if "astra_mode" not in columns:
         con.execute(
@@ -120,6 +127,7 @@ def _serialize(con: sqlite3.Connection, items: list[dict], *, detail: bool = Fal
         tuple(reports),
     ):
         part = dict(row)
+        part["incomplete_video"] = bool(part["incomplete_video"])
         lanes = reports[part.pop("encounter_id")]["lanes"]
         if detail and part["result"] is not None:
             part["result"] = json.loads(part["result"])
@@ -142,6 +150,7 @@ class Reports:
         local_model: LocalModel = "gazelle",
         astra_every_frame: bool = False,
         shelf: str | None = None,
+        astra_density: GazeMode | None = None,
     ) -> str | None:
         with self.store.connection() as con:
             row = con.execute("SELECT * FROM encounters WHERE request_key=?", (request_key,)).fetchone()
@@ -165,6 +174,7 @@ class Reports:
                 or matched != set(lanes)
                 or row["astra_mode"] != mode
                 or bool(row["astra_every_frame"]) != astra_every_frame
+                or row["astra_density"] != astra_density
                 or bool(row["local_every_frame"]) != local_every_frame
                 or row["local_model"] != local_model
                 or (row["shelf"] or "null") != (shelf or "null")
@@ -183,6 +193,7 @@ class Reports:
         local_model: LocalModel = "gazelle",
         astra_every_frame: bool = False,
         shelf: str | None = None,
+        astra_density: GazeMode | None = None,
     ) -> tuple[str, int]:
         rid = uid()
         with self.store.connection(write=True) as con:
@@ -195,7 +206,7 @@ class Reports:
                 raise Conflict("This video is no longer available. Choose it again.")
             con.execute(
                 "INSERT INTO encounters (id,media_id,created,title,request_key,approved,astra_mode,"
-                "local_every_frame,local_model,astra_every_frame,shelf) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                "local_every_frame,local_model,astra_every_frame,shelf,astra_density) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                 (
                     rid,
                     mid,
@@ -209,6 +220,7 @@ class Reports:
                     int(astra_every_frame),
                     # SQL NULL identifies pre-upgrade records. JSON null is an explicit opt-out.
                     shelf or "null",
+                    astra_density,
                 ),
             )
             con.executemany(

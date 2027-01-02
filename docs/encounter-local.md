@@ -24,7 +24,7 @@ Restart after setup. The [installer](../sightline/gaze/page.py) verifies pinned 
 
 ## From video to heatmap
 
-1. Sightline makes a silent 12 fps copy. **12 samples** uses the same requested times as Astra, including the first and last frames. Native video can return a nearby confirmed frame up to 125 ms away. **Every frame** checks each frame of the local copy, up to 540 in 45 seconds. This can catch brief glances between samples. Each local prediction still uses a single image.
+1. Sightline makes a silent 12 fps copy. **12 samples** uses the same requested times as Astra's Selected stills, including the first and last frames. **Every frame** checks each frame of the local copy, up to 540 in 45 seconds. Choose Every frame for both models to compare them on this schedule. Each local prediction uses a single image.
 2. Tinylens detects the head on each sampled image. No marking is required. Multiple candidate heads make the sample unclear. If a detection is missing, optical flow from the immediately preceding and following frames must agree on the head box. The app never fills in a missing gaze point from another time.
 3. Very small, severely cropped or low-detail head regions are withheld. Both models receive a full RGB picture and a box identifying the head. PaGE also receives a crop of that box. Each produces a 64 × 64 target map and an in-frame score.
 4. A peak on the head is unclear. An in-frame score below 0.5 yields an offscreen estimate. A peak response multiplied by the in-frame score below 0.14 is too weak to plot. These thresholds are heuristics. The remaining samples contribute their winning cell centers, normalized to the picture width and height.
